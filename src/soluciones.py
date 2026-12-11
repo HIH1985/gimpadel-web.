@@ -136,6 +136,8 @@ SOL_CSS = """
 .gal2 figure,.gal3 figure{margin:0}.gal2 img,.gal3 img{width:100%%;border-radius:14px;object-fit:cover}.gal2 img{aspect-ratio:16/9}.gal3 img{aspect-ratio:3/4}
 .acg{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}.acc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .acc svg{width:64px;height:64px;color:var(--steel)}.acc h3{font-size:1.35rem}.acc p{color:var(--mut);font-size:.95rem}.acc .go{margin-top:auto;font-weight:700;color:var(--steel)}@media(max-width:760px){.acg{grid-template-columns:1fr}}
+.obra{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:36px}.obra figure{margin:0;display:flex;flex-direction:column}.obra picture{display:block;flex:1;min-height:0}.obra img{width:100%%;height:100%%;object-fit:cover;border-radius:14px}.obra .oa picture{aspect-ratio:4/3}
+@media(max-width:860px){.obra{grid-template-columns:1fr}.obra .ob picture{aspect-ratio:3/4}}
 figcaption{font-size:.84rem;color:var(--mut);margin-top:8px}.gal1{display:grid;gap:16px}.gal1 img{width:100%%;border-radius:18px;aspect-ratio:3/2;object-fit:cover}
 @media(max-width:860px){.gal2,.gal3{grid-template-columns:1fr}}
 .solh{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}.solh a{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .3s,transform .3s}
@@ -183,8 +185,15 @@ def page_cubiertas():
 <span class="eb">Cubiertas</span><h1>Cubiertas para pistas de pádel: <em>juega los 12 meses</em></h1>
 <p class="lead">Cubiertas de aluminio y membrana de PVC para una pista, varias pistas en línea o clubes completos en paralelo. Te entregamos pista y cubierta en un único proyecto, con un solo interlocutor.</p>
 <div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('?extra=cubierta#configurador')}">Pedir presupuesto</a><a class="btn b3" href="#modelos-cubierta">Ver modelos</a></div></div>
-<div class="shi">{picture(pg, 'cubierta-arena-competition', 'Club de pádel con dos pistas bajo una cubierta Arena Competition', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
+<div class="shi">{picture(pg, 'cubierta-obra-exterior', 'Cubierta Line Club de GIMPADEL sobre una pista de pádel, con las cortinas laterales recogidas', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
 <section class="dark" style="padding:64px 0"><div class="w"><div class="vt4" style="margin-top:0">{vent}</div></div></section>
+<section id="obra-cubierta"><div class="w">
+<span class="eb">Obra realizada</span><h2>Cubierta Line Club, <em>de la grúa al primer partido</em></h2>
+<p class="lead">Una pista ya construida que pasa a jugarse todo el año: pórticos de aluminio izados con grúa, membrana de PVC blanco y cortinas laterales transparentes que se recogen para ventilar.</p>
+<div class="obra">
+<figure class="oa">{picture(pg, 'cubierta-obra-aerea', 'Vista aérea de una cubierta Line Club sobre una pista de pádel junto a un parque', '(max-width:860px) 100vw, 760px')}<figcaption>La cubierta terminada, integrada junto al parque.</figcaption></figure>
+<figure class="ob">{picture(pg, 'cubierta-obra-interior', 'Interior de la cubierta Line Club: pórticos de aluminio y membrana blanca sobre la pista', '(max-width:860px) 100vw, 420px')}<figcaption>Por dentro: luz natural difusa y altura libre para jugar.</figcaption></figure>
+</div></div></section>
 <section id="modelos-cubierta"><div class="w">
 <span class="eb">Modelos</span><h2>Line para pistas en línea, <em>Arena para pistas en paralelo</em></h2>
 <p class="lead">Los modelos <b>Line</b> cubren una pista o varias colocadas una tras otra: el Club cubre solo el área de juego y el Competition también los pasillos de circulación y acceso. Los modelos <b>Arena</b> cubren dos o más pistas en paralelo y pueden incluir pasillos, zonas de ocio, bar, vestuarios o zonas técnicas.</p>
@@ -205,7 +214,7 @@ def page_cubiertas():
 <li><b>Fabricación.</b> Estructura calculada y fabricada conforme a los Eurocódigos y a los estándares internacionales de calidad y seguridad.</li>
 <li><b>Logística.</b> Embalaje profesional, protección y entrega en plazo, en España y en el extranjero.</li>
 <li><b>Instalación.</b> Montaje por equipos especializados, coordinado con la instalación de tus pistas GIMPADEL.</li></ol></div>
-<div class="gal1">{picture(pg, 'cubierta-montaje', 'Montaje de la membrana de una cubierta para pistas de pádel con plataforma elevadora', '(max-width:960px) 100vw, 600px')}{picture(pg, 'cubierta-montaje-estructura', 'Izado de los pórticos de aluminio de una cubierta para pistas de pádel', '(max-width:960px) 100vw, 600px')}</div></div>
+<div class="gal1"><figure style="margin:0">{picture(pg, 'cubierta-obra-montaje', 'Vista aérea del montaje de una cubierta para pista de pádel con camión grúa', '(max-width:960px) 100vw, 600px')}<figcaption>Montaje de los pórticos con camión grúa, en el día.</figcaption></figure><figure style="margin:0">{picture(pg, 'cubierta-obra-estructura', 'Pórticos de aluminio de una cubierta montados alrededor de una pista de pádel existente', '(max-width:960px) 100vw, 600px')}<figcaption>Estructura de aluminio alrededor de la pista, antes de tender la membrana.</figcaption></figure></div></div>
 <div class="w prose">
 <div class="note">Las medidas son de referencia. El largo depende del número de pistas y cada cubierta se adapta a los requisitos técnicos, arquitectónicos y de uso del proyecto. ¿Prefieres no hacer obra en el suelo? Combínala con nuestra <a href="{pg.u('plataforma-portatil-pista-padel/')}" style="text-decoration:underline">plataforma portátil</a>.</div>
 <h2>Preguntas frecuentes sobre cubiertas</h2>{faq_html(faq)}
@@ -221,7 +230,7 @@ def page_cubiertas():
               + [{'@type': 'PropertyValue', 'name': n, 'value': d} for n, d in CUB_COMUN[:5]]}} for i, c in enumerate(CUBIERTAS)]
     schema = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Cubiertas para pistas de pádel', 'itemListElement': items},
               faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Cubiertas para pistas de pádel', pg.path)])]
-    return pg, head(pg, title, desc, schema, og_img='cubierta-arena-competition') + body
+    return pg, head(pg, title, desc, schema, og_img='cubierta-obra-exterior') + body
 
 
 def page_plataforma():
@@ -341,7 +350,7 @@ def home_soluciones(pg):
 <h2 id="sol-t">Cubiertas, plataformas y accesorios <em>para tu proyecto completo</em></h2>
 <p class="lead">Pista, cubierta y base en un único proyecto y con un solo interlocutor. Juega todo el año y monta tu club casi en cualquier lugar, sin obra civil compleja.</p>
 <div class="solh">
-<a href="{pg.u('cubiertas-pistas-padel/')}"><span class="eb">Cubiertas</span><h3>Cubiertas para pistas de pádel</h3>{picture(pg, 'cubierta-line-competition', 'Cubierta Line Competition sobre una pista de pádel', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Modelos Line para pistas en línea y Arena para pistas en paralelo. Aluminio 6082 T6, membrana de PVC ignífuga M2 y cálculo según Eurocódigos.</p><span class="go">Ver modelos y medidas →</span></a>
+<a href="{pg.u('cubiertas-pistas-padel/')}"><span class="eb">Cubiertas</span><h3>Cubiertas para pistas de pádel</h3>{picture(pg, 'cubierta-obra-exterior', 'Cubierta Line Club de GIMPADEL sobre una pista de pádel', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Modelos Line para pistas en línea y Arena para pistas en paralelo. Aluminio 6082 T6, membrana de PVC ignífuga M2 y cálculo según Eurocódigos.</p><span class="go">Ver modelos y medidas →</span></a>
 <a href="{pg.u('plataforma-portatil-pista-padel/')}"><span class="eb">Plataforma portátil</span><h3>Plataforma portátil para pistas</h3>{picture(pg, 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Base modular de aluminio y paneles VIROC que salva desniveles de hasta 1,50 m. Se instala en 1–2 días por pista y es 100 % reutilizable.</p><span class="go">Ver cómo funciona →</span></a>
 <a href="{pg.u('accesorios-pistas-padel/')}"><span class="eb">Accesorios</span><h3>Accesorios personalizados</h3>{picture(pg, 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Protecciones con el logo de tu club, rótulos de entrada, bancos, papeleras y marcadores, a juego con tu pista.</p><span class="go">Ver accesorios →</span></a>
 </div></div></section>

@@ -138,7 +138,11 @@ SOL_CSS = """
 .acc svg{width:64px;height:64px;color:var(--steel)}.acc h3{font-size:1.35rem}.acc p{color:var(--mut);font-size:.95rem}.acc .go{margin-top:auto;font-weight:700;color:var(--steel)}@media(max-width:760px){.acg{grid-template-columns:1fr}}
 .obra{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:36px}.obra figure{margin:0;display:flex;flex-direction:column}.obra picture{display:block;flex:1;min-height:0}.obra img{width:100%%;height:100%%;object-fit:cover;border-radius:14px}.obra .oa picture{aspect-ratio:4/3}
 @media(max-width:860px){.obra{grid-template-columns:1fr}.obra .ob picture{aspect-ratio:3/4}}
-.sxw{background:var(--k);color:#fff;padding:110px 0}.sxw .lead{color:#b6bcc6}.sxh{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:48px}.sxw h2{color:#fff}
+.sxw{background:var(--bg);color:var(--k);padding:110px 0;border-top:1px solid var(--line)}.sxw .lead{color:var(--mut)}.sxh{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:48px}.shw{box-shadow:0 24px 60px -30px rgba(10,10,11,.55)}
+.shled{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px;background:radial-gradient(120%% 140%% at 80%% 60%%,#0d2b52 0%%,#0a0a0b 62%%);color:#fff;border-radius:22px;padding:36px 44px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(10,10,11,.55)}
+.shled h3{font-size:clamp(1.6rem,2.6vw,2.3rem);margin:6px 0 8px;color:#fff}.shled em{color:#7fd3f7}.shled p{color:#c3c9d2;max-width:460px}.shled .eb{color:#7fd3f7}.led{width:100%%;height:auto;display:block}.ledh{max-height:240px}
+.lgl{animation:lgl 3.2s ease-in-out infinite}@keyframes lgl{50%%{opacity:.55}}@media(prefers-reduced-motion:reduce){.lgl{animation:none}}.shled:hover .sxg{background:#fff;color:#0a0a0b}
+@media(max-width:960px){.shled{grid-template-columns:1fr;padding:28px}}
 .sxg3{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:370px 370px;gap:18px}
 .shw{position:relative;border-radius:22px;overflow:hidden;color:#fff;display:block;isolation:isolate;background:#111}.shw1{grid-row:span 2}
 .shw picture{position:absolute;inset:0;z-index:-2}.shw img{width:100%%;height:100%%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
@@ -192,6 +196,45 @@ def svg_planta_4pistas():
             '</svg>')
 
 
+def svg_alzado_arena():
+    """Alzado esquemático del pórtico Arena Competition de 23 m sobre una pista."""
+    k = 22; ml, mt = 60, 26; A, hl, hc = 23, 4.79, 10.26
+    vw, vh = ml + A * k + 70, mt + hc * k + 58
+    X = lambda m: ml + m * k; Y = lambda h: mt + (hc - h) * k
+    c = hl + 2 * (hc - hl)
+    arco = f'M{X(0)} {Y(0)}L{X(0)} {Y(hl):.1f}Q{X(A / 2)} {Y(c):.1f} {X(A)} {Y(hl):.1f}L{X(A)} {Y(0)}'
+    pista = (f'<rect x="{X(1.5)}" y="{Y(3):.1f}" width="{20 * k}" height="{3 * k}" class="gl" opacity=".55"/>'
+             f'<line x1="{X(1.5)}" y1="{Y(4):.1f}" x2="{X(1.5)}" y2="{Y(0):.1f}" class="po"/><line x1="{X(21.5)}" y1="{Y(4):.1f}" x2="{X(21.5)}" y2="{Y(0):.1f}" class="po"/>'
+             f'<line x1="{X(11.5)}" y1="{Y(0.92):.1f}" x2="{X(11.5)}" y2="{Y(0):.1f}" class="po"/>')
+    return (f'<svg viewBox="0 0 {vw} {vh:.0f}" role="img" aria-label="Alzado del pórtico de la cubierta Arena Competition: 23 metros de luz, 4,79 metros de altura lateral y 10,26 metros de altura central" class="dw">'
+            f'<defs><marker id="ap5" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L7 4L0 7" fill="none" stroke="#4A72B2" stroke-width="1.2"/></marker></defs>'
+            f'<line x1="{X(-1)}" y1="{Y(0)}" x2="{X(A + 1)}" y2="{Y(0)}" class="gr"/>{pista}'
+            f'<path d="{arco}" class="fr"/>'
+            f'<line x1="{X(0)}" y1="{Y(0) + 24}" x2="{X(A)}" y2="{Y(0) + 24}" class="dm" marker-start="url(#ap5)" marker-end="url(#ap5)"/><text x="{X(A / 2)}" y="{Y(0) + 44}" text-anchor="middle">23,00 m de luz libre</text>'
+            f'<line x1="{X(0) - 24}" y1="{Y(0)}" x2="{X(0) - 24}" y2="{Y(hl):.1f}" class="dm" marker-start="url(#ap5)" marker-end="url(#ap5)"/><text x="{X(0) - 32}" y="{Y(hl / 2):.1f}" text-anchor="middle" transform="rotate(-90 {X(0) - 32} {Y(hl / 2):.1f})">4,79 m</text>'
+            f'<line x1="{X(A) + 30}" y1="{Y(0)}" x2="{X(A) + 30}" y2="{Y(hc):.1f}" class="dm" marker-start="url(#ap5)" marker-end="url(#ap5)"/><line x1="{X(A / 2)}" y1="{Y(hc):.1f}" x2="{X(A) + 36}" y2="{Y(hc):.1f}" class="dm" stroke-dasharray="4 4"/><text x="{X(A) + 44}" y="{Y(hc / 2):.1f}" text-anchor="middle" transform="rotate(-90 {X(A) + 44} {Y(hc / 2):.1f})">10,26 m</text>'
+            '</svg>')
+
+
+def svg_led(cls='led'):
+    """Pista vista en perspectiva con el perímetro iluminado (ilustración)."""
+    # trapecio del suelo y alzado del cerramiento
+    fl = [(120, 300), (680, 300), (560, 150), (240, 150)]
+    tp = [(120, 200), (680, 200), (560, 80), (240, 80)]
+    poly = lambda pts: ' '.join(f'{x},{y}' for x, y in pts)
+    vert = ''.join(f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}"/>' for a, b in zip(fl, tp))
+    return (f'<svg viewBox="0 0 800 360" class="{cls}" role="img" aria-label="Ilustración de una pista de pádel con iluminación LED perimetral en la base del cerramiento">'
+            '<defs><filter id="lg" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>'
+            '<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3c78"/><stop offset="1" stop-color="#0050d0"/></linearGradient></defs>'
+            f'<polygon points="{poly(fl)}" fill="url(#lf)" opacity=".85"/>'
+            f'<g stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5" fill="none"><polygon points="{poly(tp)}"/>{vert}'
+            '<line x1="180" y1="225" x2="620" y2="225"/><line x1="400" y1="150" x2="400" y2="300"/><line x1="208" y1="190" x2="592" y2="190" stroke-opacity=".35"/></g>'
+            '<line x1="400" y1="225" x2="400" y2="205" stroke="#fff" stroke-width="2"/><line x1="160" y1="225" x2="640" y2="225" stroke="#fff" stroke-width="2.5" stroke-opacity=".9"/>'
+            f'<polygon points="{poly(fl)}" fill="none" stroke="#38d4ff" stroke-width="14" filter="url(#lg)" class="lgl"/>'
+            f'<polygon points="{poly(fl)}" fill="none" stroke="#bff4ff" stroke-width="3"/>'
+            '</svg>')
+
+
 def page_cubiertas():
     pg = Page('cubiertas-pistas-padel/')
     title = 'Cubiertas para Pistas de Pádel: Modelos y Medidas | GIMPADEL'
@@ -230,13 +273,18 @@ def page_cubiertas():
 <figure class="oa">{picture(pg, 'cubierta-obra-aerea', 'Vista aérea de la cubierta Line Club sobre la pista de pádel de La Milla del Río, León', '(max-width:860px) 100vw, 760px')}<figcaption>La cubierta terminada, junto al parque de La Milla del Río.</figcaption></figure>
 <figure class="ob">{picture(pg, 'cubierta-obra-interior', 'Interior de la cubierta Line Club: pórticos de aluminio y membrana blanca sobre la pista', '(max-width:860px) 100vw, 420px')}<figcaption>Por dentro: luz natural difusa y altura libre para jugar.</figcaption></figure>
 </div></div></section>
-<section class="soft" id="cubierta-4-pistas"><div class="w g2" style="align-items:center">
-<div><span class="eb">En ejecución · Boadilla del Monte (Madrid)</span><h2>Una cubierta Arena <em>para 4 pistas</em></h2>
-<p class="lead">Estamos ejecutando la cubierta de un centro deportivo con cuatro pistas en paralelo: una sola estructura Arena Competition de 23 × 48 m, sin pilares dentro de las pistas.</p>
-<div class="kv" style="margin-top:24px"><div><span>Superficie</span><b>1.104 m²</b></div><div><span>Altura central</span><b>10,26 m</b></div><div><span>Altura lateral</span><b>4,79 m</b></div></div>
-<ul class="chk" style="margin-top:18px;list-style:none;display:grid;gap:8px;color:#3a3d44"><li>✓ Pórticos de aluminio 6082 T6 de 240 × 110 mm cada 5 m</li><li>✓ Membrana de PVC blanco y laterales transparentes</li><li>✓ Uniones de acero galvanizado en caliente y tornillería M16 clase 8.8</li></ul></div>
-<div class="rv">{svg_planta_4pistas()}<p style="font-size:.8rem;color:var(--mut);margin-top:6px">Esquema orientativo de la planta: cuatro pistas de 20 × 10 m bajo una única cubierta.</p></div>
-</div></section>
+<section class="soft" id="cubierta-4-pistas"><div class="w">
+<div class="g2" style="align-items:center">
+<div><span class="eb">En ejecución · Be One Boadilla del Monte (Madrid)</span><h2>Una cubierta Arena <em>para 4 pistas</em></h2>
+<p class="lead">Estamos ejecutando la cubierta del club Be One en Boadilla del Monte: cuatro pistas en paralelo bajo una sola estructura Arena Competition de 23 × 48 m, sin pilares dentro de las pistas.</p>
+<div class="kv" style="margin-top:24px"><div><span>Superficie</span><b>1.104 m²</b></div><div><span>Altura central</span><b>10,26 m</b></div><div><span>Altura lateral</span><b>4,79 m</b></div></div></div>
+<div class="rv">{svg_planta_4pistas()}<p style="font-size:.8rem;color:var(--mut);margin-top:6px">Planta: cuatro pistas de 20 × 10 m bajo una única cubierta, con pórticos cada 5 m.</p></div>
+</div>
+<div class="g2" style="align-items:start;margin-top:64px">
+<div class="rv"><h3 style="font-size:1.3rem;margin:0 0 14px">Sección del pórtico</h3>{svg_alzado_arena()}<p style="font-size:.8rem;color:var(--mut);margin-top:6px">Alzado transversal: 23 m de luz libre sobre la pista, con altura de juego muy por encima de los mínimos de competición.</p></div>
+<div><h3 style="font-size:1.3rem;margin:0 0 6px">Ficha técnica del proyecto</h3>
+<table class="spec"><caption class="hp">Ficha técnica de la cubierta Arena Competition para cuatro pistas de pádel</caption><tbody><tr><th scope="row">Modelo</th><td>Arena Competition · 23 × 48 m</td></tr><tr><th scope="row">Pórticos</th><td>Perfil de 240 × 110 mm en aluminio 6082 T6, cada 5 m</td></tr><tr><th scope="row">Correas principales</th><td>125 × 75 × 3 mm, aluminio 6061 T6</td></tr><tr><th scope="row">Correas secundarias</th><td>60 × 60 × 2,5 mm, aluminio 6061 T6</td></tr><tr><th scope="row">Uniones</th><td>Acero de 4–5 mm galvanizado en caliente por inmersión</td></tr><tr><th scope="row">Tornillería</th><td>M16 clase 8.8 con tuercas autoblocantes</td></tr><tr><th scope="row">Arriostramiento</th><td>Cable de acero con tensores M16</td></tr><tr><th scope="row">Cubrición</th><td>Lona de PVC blanca de 650 g/m², laterales de PVC transparente</td></tr><tr><th scope="row">Acabado</th><td>Aluminio anodizado o lacado en el RAL del club</td></tr><tr><th scope="row">Anclaje</th><td>4 pernos M20 × 600 por apoyo sobre zapata de 1,2 × 1,2 × 1,5 m</td></tr><tr><th scope="row">Cálculo</th><td>Según Eurocódigos, con viento y nieve del emplazamiento</td></tr></tbody></table></div>
+</div></div></section>
 <section id="modelos-cubierta"><div class="w">
 <span class="eb">Modelos</span><h2>Line para pistas en línea, <em>Arena para pistas en paralelo</em></h2>
 <p class="lead">Los modelos <b>Line</b> cubren una pista o varias colocadas una tras otra: el Club cubre solo el área de juego y el Competition también los pasillos de circulación y acceso. Los modelos <b>Arena</b> cubren dos o más pistas en paralelo y pueden incluir pasillos, zonas de ocio, bar, vestuarios o zonas técnicas.</p>
@@ -349,9 +397,10 @@ ACCESORIOS = [
 def page_accesorios():
     pg = Page('accesorios-pistas-padel/')
     title = 'Accesorios Personalizados para Pistas de Pádel | GIMPADEL'
-    desc = 'Accesorios personalizados para pistas de pádel: protecciones con el logo de tu club, rótulos de entrada, bancos, papeleras y marcadores, a juego con tu pista.'
+    desc = 'Accesorios personalizados para pistas de pádel: protecciones con el logo de tu club, iluminación LED perimetral, rótulos de entrada, bancos, papeleras y marcadores, a juego con tu pista.'
     cards = ''.join(f'<article class="acc" id="{k}">{ACC_IC[k]}<h3>{esc(t)}</h3><p>{esc(d)}</p><a class="go" href="{pg.u("?extra=" + q + "#configurador")}">Añadir al presupuesto →</a></article>' for k, t, d, q in ACCESORIOS)
     faq = [('¿Puedo poner el logo de mi club en la pista?', 'Sí. La protección de la red y el rótulo de la entrada se personalizan con el logo de tu club, de tu patrocinador o de tu marca. Puedes verlo en el configurador 3D antes de pedir presupuesto.'),
+           ('¿Qué es la iluminación LED perimetral?', 'Es una línea de luz LED que recorre la base del cerramiento de la pista. Complementa la iluminación de juego, da una imagen premium al club y luce especialmente en partidos nocturnos, fotos y vídeos. Puedes añadirla en el configurador 3D.'),
            ('¿Los accesorios van a juego con la pista?', 'Sí. Coordinamos los accesorios con el color RAL de la estructura para que pista, bancos, papeleras y rótulos formen un conjunto.'),
            ('¿Puedo pedir solo accesorios para una pista que ya tengo?', 'Sí. Cuéntanos qué pista tienes y qué necesitas y te preparamos una propuesta.'),
            ('¿Cómo pido presupuesto de accesorios?', 'Márcalos en el paso «Personalización y accesorios» del configurador 3D o escríbenos por WhatsApp. Te respondemos en menos de 24 h.')]
@@ -367,6 +416,13 @@ def page_accesorios():
 <p class="lead">La protección de la red es el elemento más visible de la pista en fotos, vídeos y retransmisiones. Personalízala con tu logo o el de tu patrocinador.</p>
 <p style="margin-top:16px"><a class="btn b1" href="{pg.u('?extra=red#configurador')}">Pruébalo en el configurador 3D →</a></p></div>
 <div class="cb"><span class="fam">Qué puedes personalizar</span><ul><li>Logo del club o del patrocinador en la protección de la red</li><li>Colores de la protección a juego con tu imagen</li><li>Rótulo con tu logo en la puerta de acceso</li><li>Estructura en cualquier color RAL</li></ul></div>
+</div></section>
+<section class="dark" id="iluminacion-perimetral"><div class="w g2" style="align-items:center">
+<div><span class="eb">Iluminación LED perimetral</span><h2>Una pista que se ve <em>desde lejos</em></h2>
+<p class="lead">Una línea de luz LED recorre la base del cerramiento y dibuja la pista sobre el suelo. Da a tu club una imagen premium, destaca en fotos, vídeos y redes, y convierte cada partido nocturno en un espectáculo.</p>
+<ul class="chk" style="margin-top:20px;list-style:none;display:grid;gap:8px;color:#d5d9df"><li>✓ Perímetro completo de la pista iluminado</li><li>✓ Complementa la iluminación de juego, no la sustituye</li><li>✓ Ideal para clubes, pistas centrales y eventos</li></ul>
+<p style="margin-top:24px"><a class="btn b2" href="{pg.u('?extra=perimetral#configurador')}">Añadir al presupuesto →</a></p></div>
+<div class="rv">{svg_led()}</div>
 </div></section>
 <section class="soft" id="catalogo"><div class="w">
 <span class="eb">Equipamiento</span><h2>Equipa tu pista <em>y tu club</em></h2>
@@ -399,5 +455,6 @@ def home_soluciones(pg):
 {card('shw1', 'cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'Aluminio 6082 T6 y membrana de PVC para una pista o un club entero, calculadas según Eurocódigos.', [('23 m', 'de luz libre'), ('4 pistas', 'bajo una estructura'), ('10 m', 'de altura central')], 'cubierta-obra-exterior', 'Cubierta GIMPADEL de aluminio y membrana blanca sobre una pista de pádel en La Milla del Río', '(max-width:960px) 100vw, 1000px', 'Ver cubiertas')}
 {card('shw2', 'plataforma-portatil-pista-padel/', 'Plataforma portátil', 'Tu pista, sin obra', 'Base modular de aluminio y VIROC que se monta en días y se reutiliza.', [('1–2 días', 'por pista'), ('1,50 m', 'de desnivel')], 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:960px) 100vw, 640px', 'Cómo funciona')}
 {card('shw3', 'accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'Protecciones con tu logo, bancos, papeleras y marcadores a juego con la pista.', [('Tu logo', 'en la red'), ('RAL', 'a elegir')], 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel', '(max-width:960px) 100vw, 640px', 'Ver accesorios')}
+<a class="shled" href="{pg.u('accesorios-pistas-padel/#iluminacion-perimetral')}"><div class="sxt2"><span class="eb">Nuevo · Iluminación LED perimetral</span><h3>Tu pista, <em>dibujada con luz</em></h3><p>Una línea LED en la base del cerramiento que da a tu club una imagen premium, de día y de noche.</p><span class="sxg">Descúbrela <i aria-hidden="true">→</i></span></div>{svg_led('led ledh')}</a>
 </div></div></section>
 '''

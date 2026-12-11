@@ -398,6 +398,15 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 @media(max-width:1060px){.hd.open .nav{max-height:calc(100vh - 76px);overflow:auto}.hd.open .ddb{width:100%%;justify-content:space-between;padding:14px 0;border-bottom:1px solid #222;font-size:1.05rem;opacity:1}
  .mega{position:static;transform:none;width:auto;background:none;border:0;box-shadow:none;padding:4px 0 10px}.mg{grid-template-columns:1fr;gap:4px}.mega .mcta,.mega a span{display:none}
  .hd.open .mega a{padding:9px 12px;border:0;font-size:.98rem}.hd.open .mega .mcta{display:none}.mega a b{font-weight:600}.mh{margin:10px 12px 4px}}
+.dsw{position:relative;overflow:hidden;color:#fff;padding:120px 0;background:radial-gradient(90%% 120%% at 100%% 0%%,#1d4f9a 0%%,rgba(29,79,154,0) 60%%),radial-gradient(70%% 90%% at 0%% 100%%,#0a3a7a 0%%,rgba(10,58,122,0) 55%%),#0a0a0b}
+.dsw:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000 60%%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%%);pointer-events:none}
+.dsg{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}.dsw h2{color:#fff}.dsw .lead{color:#c3c9d2}.dsw .eb{color:#7fd3f7}
+.dsl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dsc{position:relative;padding:28px 26px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);transition:transform .35s,background .35s,border-color .35s}
+.dsc:hover{transform:translateY(-4px);background:rgba(255,255,255,.1);border-color:rgba(127,211,247,.5)}
+.dsc svg{width:40px;height:40px;color:#7fd3f7;display:block;margin-bottom:16px}.dsc h3{font-size:1.12rem;color:#fff;margin:0 0 6px}.dsc p{color:#aeb4bd;font-size:.92rem;margin:0}
+.dsn{position:absolute;top:22px;right:24px;font-size:.8rem;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.3)}
+@media(max-width:960px){.dsg{grid-template-columns:1fr;gap:40px}.dsw{padding:84px 0}}@media(max-width:560px){.dsl{grid-template-columns:1fr}}
 @media(max-width:1240px){.nav{gap:18px;font-size:.86rem}}
 .lgm{border:0!important;padding:0!important}.lgm summary:after{content:none!important}.nav a{white-space:nowrap}
 @media(max-width:600px){.btn{white-space:normal;text-align:center;max-width:100%%}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}.g2>*,.g3>*{min-width:0}}
@@ -573,7 +582,7 @@ COL_EST = [('Negro RAL 9005', '#111111'), ('Azul RAL 5010', '#22488a'), ('Gris R
 COL_CES = [('Azul', '#0050d0'), ('Verde', '#1e7531'), ('Negro', '#161616'), ('Rojo', '#e22e27'), ('Naranja', '#ec7a10'), ('Violeta', '#8c67d8')]
 ILUM = [('auto', 'Recomendada para el modelo'), ('LED 150 W ProTour Standard', 'LED 150 W ProTour Standard'), ('LED 150 W Asymmetric', 'LED 150 W Asymmetric'),
         ('LED 200 W ProTour Standard', 'LED 200 W ProTour Standard'), ('LED 200 W Asymmetric', 'LED 200 W Asymmetric'), ('Iluminación lineal', 'LED lineal 240 W asimétrico'), ('Sin iluminación', 'Sin iluminación')]
-EXTRAS = [('Logo en la protección de la red', True), ('Logo en la entrada', False), ('Bancos', False), ('Papeleras', False), ('Marcadores de juego', False),
+EXTRAS = [('Logo en la protección de la red', True), ('Iluminación LED perimetral', False), ('Logo en la entrada', False), ('Bancos', False), ('Papeleras', False), ('Marcadores de juego', False),
           ('Césped exterior', False), ('Cubierta', False), ('Plataforma portátil', False), ('Pista móvil', False), ('Obra civil / solera', False), ('Instalación', True), ('Mantenimiento', False)]
 
 def radios(name, opts, checked=0, cls='op'):
@@ -652,7 +661,7 @@ var BUNDLE='%(bundle)s',ENDPOINT='%(endpoint)s',CAD={full:'%(cadfull)s',pro:'%(c
 var $=function(s){return document.querySelector(s)},val=function(n){return document.querySelector('input[name='+n+']:checked')};
 var TR=/*TR*/{},T=function(s){return TR[s]||s},D=function(v){return String(v).split(', ').map(function(x){return x.split(' · ').map(T).join(' · ')}).join(', ')};
 var qty=2,c3=null,loading=null,viewer=$('#viewer');
-(new URLSearchParams(location.search).get('extra')||'').split(',').forEach(function(k){var xq={cubierta:'Cubierta',plataforma:'Plataforma portátil',red:'Logo en la protección de la red',entrada:'Logo en la entrada',bancos:'Bancos',papeleras:'Papeleras',marcadores:'Marcadores de juego'}[k];if(xq){var xb=document.querySelector('input[name=extra][value="'+xq+'"]');if(xb)xb.checked=true}});
+(new URLSearchParams(location.search).get('extra')||'').split(',').forEach(function(k){var xq={cubierta:'Cubierta',plataforma:'Plataforma portátil',red:'Logo en la protección de la red',perimetral:'Iluminación LED perimetral',entrada:'Logo en la entrada',bancos:'Bancos',papeleras:'Papeleras',marcadores:'Marcadores de juego'}[k];if(xq){var xb=document.querySelector('input[name=extra][value="'+xq+'"]');if(xb)xb.checked=true}});
 var q=new URLSearchParams(location.search).get('modelo');if(q){var r=document.querySelector('input[name=modelo][value="'+q+'"]');if(r)r.checked=true}
 function light(){var v=$('#ilum').value;if(v==='Sin iluminación')return{lights:false};return{lights:true,lightStyle:v==='auto'?'auto':(v==='Iluminación lineal'?'lineal':'proyector')}}
 function brand(){return !!document.querySelector('input[name=extra][value="Logo en la protección de la red"]:checked')||!!document.querySelector('input[name=extra][value="Logo en la entrada"]:checked')}
@@ -796,12 +805,12 @@ def page_home():
 <div class="ph rv" style="aspect-ratio:4/3">{picture(pg, 'detalle-red-gimpadel', 'Red de pista de pádel con protección personalizada GIMPADEL', '(max-width:960px) 100vw, 600px')}</div>
 </div></section>
 
-<section id="distribuidores" class="soft" aria-labelledby="dis-t">
-<div class="w g2">
-<div><span class="eb">Distribuidores</span><h2 id="dis-t">¿Quieres distribuir <em>nuestras pistas?</em></h2>
-<p class="lead">Buscamos profesionales para nuestra red de distribución. Ofrecemos formación continua con visitas a fábrica, información técnica de producto y argumentarios de venta, productos diferenciales a precios competitivos y una relación win to win.</p>
-<p style="margin-top:24px"><a class="btn b1" href="#configurador" data-tipo="Quiero ser distribuidor">Quiero ser distribuidor</a></p></div>
-<div class="ph rv" style="aspect-ratio:4/3">{picture(pg, 'proyecto-pistas-moviles-leon', 'Pista de pádel móvil GIMPADEL en León', '(max-width:960px) 100vw, 600px')}</div>
+<section id="distribuidores" class="dsw" aria-labelledby="dis-t">
+<div class="w dsg">
+<div class="dsh"><span class="eb">Red de distribución</span><h2 id="dis-t">¿Quieres distribuir <em>nuestras pistas?</em></h2>
+<p class="lead">Buscamos profesionales para crecer juntos en nuevos mercados. Te damos producto diferencial, formación y apoyo comercial para una relación win to win.</p>
+<div class="ctas" style="margin-top:28px"><a class="btn b2" href="#configurador" data-tipo="Quiero ser distribuidor">Quiero ser distribuidor</a><a class="btn b3" href="https://wa.me/{EMPRESA['tel_link']}?text={esc('Hola, me interesa ser distribuidor de GIMPADEL')}" target="_blank" rel="noopener">Hablar por WhatsApp</a></div></div>
+<ul class="dsl"><li class="dsc"><span class="dsn">01</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40V18l12-8v8l12-8v8l12-8v30z"/><path d="M14 40v-8h8v8M30 28h6"/></svg><h3>Formación en fábrica</h3><p>Visitas a nuestra planta de León y formación continua de producto e instalación.</p></li><li class="dsc"><span class="dsn">02</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 16h16M16 23h16M16 30h10"/></svg><h3>Información técnica</h3><p>Fichas, planos, certificados y documentación para presentar cada proyecto.</p></li><li class="dsc"><span class="dsn">03</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36l10-12 8 7 14-17"/><path d="M32 14h8v8"/></svg><h3>Argumentarios de venta</h3><p>Material comercial y apoyo de nuestro equipo para cerrar operaciones.</p></li><li class="dsc"><span class="dsn">04</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 14v20M29 18.5c-1.4-1.6-3.2-2.2-5-2.2-3 0-5 1.6-5 3.8 0 5.4 10 2.8 10 8.2 0 2.3-2.2 3.9-5.2 3.9-2.2 0-4.3-.9-5.6-2.6"/></svg><h3>Precios competitivos</h3><p>Productos diferenciales, fabricados en España, con margen para tu red.</p></li></ul>
 </div></section>
 
 <section aria-labelledby="faq-t"><div class="w" style="max-width:920px">
@@ -951,7 +960,7 @@ Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de segurid
 ## Guías
 - [Cubiertas para pistas de pádel]({SITE}/cubiertas-pistas-padel/): modelos Line Club, Line Competition, Arena Competition y Arena Premier, de aluminio 6082 T6 con membrana de PVC ignífuga M2, calculados según Eurocódigos; de 10,70 a 23 m de ancho.
 - [Plataforma portátil para pistas de pádel]({SITE}/plataforma-portatil-pista-padel/): base modular de aluminio y paneles VIROC, sin obra civil, salva desniveles de hasta 1,50 m y se instala en 1-2 días por pista.
-- [Accesorios para pistas de pádel]({SITE}/accesorios-pistas-padel/): protecciones de red personalizadas con logo, rótulo de entrada, bancos, papeleras y marcadores de juego, a juego con el color de la pista.
+- [Accesorios para pistas de pádel]({SITE}/accesorios-pistas-padel/): protecciones de red personalizadas con logo, iluminación LED perimetral, rótulo de entrada, bancos, papeleras y marcadores de juego, a juego con el color de la pista.
 - [Normativa de pistas de pádel]({SITE}/normativa-pistas-padel/): medidas reglamentarias, cerramientos, red y normas UNE de vidrio, pavimento, césped, iluminación y estructura.
 
 ## Preguntas frecuentes

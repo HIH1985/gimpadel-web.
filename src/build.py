@@ -123,7 +123,10 @@ FAQ_HOME = [
 
 # ------------------------------------------------------------------ UTILIDADES
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-LANGS = ['es', 'en', 'de', 'fr', 'it', 'nl', 'ru']
+TODOS = ['es', 'en', 'de', 'fr', 'it', 'nl', 'ru']
+# Mientras se termina la web se trabaja solo en español; con --idiomas se generan los 7 idiomas
+# (las traducciones ya hechas se conservan en src/i18n/ y solo faltará traducir lo nuevo).
+LANGS = TODOS if '--idiomas' in sys.argv else ['es']
 LANG = 'es'
 LNAME = {'es': 'Español', 'en': 'English', 'de': 'Deutsch', 'fr': 'Français', 'it': 'Italiano', 'nl': 'Nederlands', 'ru': 'Русский'}
 LOCALE = {'es': 'es_ES', 'en': 'en_GB', 'de': 'de_DE', 'fr': 'fr_FR', 'it': 'it_IT', 'nl': 'nl_NL', 'ru': 'ru_RU'}
@@ -399,7 +402,7 @@ ICONS = {
 # ------------------------------------------------------------------ PLANTILLA
 def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,follow', extra=''):
     css = CSS % {'f1': pg.a('fonts/montserrat-latin-var.woff2'), 'f2': pg.a('fonts/montserrat-latin-ext-var.woff2'), 'f3': pg.a('fonts/montserrat-latin-italic-var.woff2'), 'f4': pg.a('fonts/montserrat-cyrillic-var.woff2')}
-    hl = '' if pg.key.endswith('.html') else ''.join(f'<link rel="alternate" hreflang="{l}" href="{pg.abs(l)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{pg.abs("es")}">'
+    hl = '' if pg.key.endswith('.html') or len(LANGS) == 1 else ''.join(f'<link rel="alternate" hreflang="{l}" href="{pg.abs(l)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{pg.abs("es")}">'
     ogalt = ''.join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in LANGS if l != LANG)
     pre = f'<link rel="preload" href="{pg.a("fonts/montserrat-cyrillic-var.woff2")}" as="font" type="font/woff2" crossorigin>' if LANG == 'ru' else ''
     css = re.sub(r'\s*\n\s*', '', css)
@@ -433,7 +436,7 @@ NAV = [('pistas', 'Pistas de pádel', '#modelos'), ('cubiertas', 'Cubiertas', 'c
        ('plataforma', 'Plataforma', 'plataforma-portatil-pista-padel/'), ('accesorios', 'Accesorios', 'accesorios-pistas-padel/')]
 
 def lang_menu(pg):
-    if pg.key.endswith('.html'): return ''
+    if pg.key.endswith('.html') or len(LANGS) == 1: return ''
     li = ''.join(f'<li><a href="{pg.alt(l)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == LANG else ""}><b>{l.upper()}</b> {LNAME[l]}</a></li>' for l in LANGS)
     return f'<details class="lgm"><summary aria-label="Idioma / Language">{ICONS["globe"]}<span>{LANG.upper()}</span></summary><ul>{li}</ul></details>'
 
@@ -922,7 +925,7 @@ Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de segurid
 {faq}
 
 ## Idiomas
-La web está disponible en español ({SITE}/), inglés ({SITE}/en/), alemán ({SITE}/de/), francés ({SITE}/fr/), italiano ({SITE}/it/), neerlandés ({SITE}/nl/) y ruso ({SITE}/ru/).
+{'La web está disponible en español.' if len(LANGS) == 1 else ''}{'' if len(LANGS) == 1 else f'''La web está disponible en español ({SITE}/), inglés ({SITE}/en/), alemán ({SITE}/de/), francés ({SITE}/fr/), italiano ({SITE}/it/), neerlandés ({SITE}/nl/) y ruso ({SITE}/ru/).'''}
 
 ## Contacto
 - Presupuesto en 24 h con el configurador 3D: {SITE}/#configurador
@@ -940,9 +943,9 @@ def main():
     global LANG
     if PREVIEW:
         if os.path.exists(OUT): shutil.rmtree(OUT)
-        shutil.copytree(os.path.join(ROOT, 'web'), OUT, ignore=shutil.ignore_patterns('*.html', 'api', 'sitemap.xml', 'robots.txt', *LANGS[1:]))
+        shutil.copytree(os.path.join(ROOT, 'web'), OUT, ignore=shutil.ignore_patterns('*.html', 'api', 'sitemap.xml', 'robots.txt', *TODOS[1:]))
     else:
-        for l in LANGS[1:]:
+        for l in TODOS[1:]:
             if os.path.isdir(os.path.join(OUT, l)): shutil.rmtree(os.path.join(OUT, l))
     import i18n
     keys, missing = [], {}
@@ -962,7 +965,7 @@ def main():
         if m: print(f'  [{l}] {len(m)} textos sin traducir (quedan en español)')
     LANG = 'es'
     if not PREVIEW:
-        def alts(pg): return ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{pg.abs(l)}"/>' for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{pg.abs("es")}"/>'
+        def alts(pg): return '' if len(LANGS) == 1 else ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{pg.abs(l)}"/>' for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{pg.abs("es")}"/>'
         urls = ''.join(f'<url><loc>{pg.abs(l)}</loc><lastmod>{TODAY}</lastmod>{alts(pg)}</url>' for pg in keys for l in LANGS)
         write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>')
         bots = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',

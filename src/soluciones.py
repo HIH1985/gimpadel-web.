@@ -138,6 +138,18 @@ SOL_CSS = """
 .acc svg{width:64px;height:64px;color:var(--steel)}.acc h3{font-size:1.35rem}.acc p{color:var(--mut);font-size:.95rem}.acc .go{margin-top:auto;font-weight:700;color:var(--steel)}@media(max-width:760px){.acg{grid-template-columns:1fr}}
 .obra{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:36px}.obra figure{margin:0;display:flex;flex-direction:column}.obra picture{display:block;flex:1;min-height:0}.obra img{width:100%%;height:100%%;object-fit:cover;border-radius:14px}.obra .oa picture{aspect-ratio:4/3}
 @media(max-width:860px){.obra{grid-template-columns:1fr}.obra .ob picture{aspect-ratio:3/4}}
+.sxw{background:var(--k);color:#fff;padding:110px 0}.sxw .lead{color:#b6bcc6}.sxh{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:48px}.sxw h2{color:#fff}
+.sxg3{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:370px 370px;gap:18px}
+.sx{position:relative;border-radius:22px;overflow:hidden;color:#fff;display:block;isolation:isolate;background:#111}.sx1{grid-row:span 2}
+.sx picture{position:absolute;inset:0;z-index:-2}.sx img{width:100%%;height:100%%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.sx:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,11,.05) 25%%,rgba(10,10,11,.6) 58%%,rgba(10,10,11,.94) 100%%);transition:opacity .4s}
+.sx:hover img{transform:scale(1.06)}.sxt{position:absolute;inset:auto 0 0 0;padding:30px}.sx1 .sxt{padding:44px}
+.sxt .eb{color:#7fd3f7;text-shadow:0 1px 8px rgba(0,0,0,.6)}.sxt h3,.sxt p{text-shadow:0 2px 14px rgba(0,0,0,.45)}.sx2 .sxt p,.sx3 .sxt p{display:none}.sx1 img{object-position:50%% 30%%}.sxt h3{font-size:clamp(1.5rem,2.4vw,2.1rem);margin:6px 0 8px;color:#fff}.sx1 h3{font-size:clamp(2rem,3.6vw,3.2rem)}
+.sxt p{color:#d5d9df;font-size:.95rem;max-width:520px}.sxs{list-style:none;display:flex;gap:26px;margin:18px 0 0;padding:0}.sxs b{display:block;font-size:1.35rem;line-height:1.1;white-space:nowrap}.sx1 .sxs b{font-size:1.9rem}
+.sxs span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#aeb4bd;font-weight:700}
+.sxg{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:700;padding:.7rem 1.2rem;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);transition:background .3s}
+.sxg i{font-style:normal;transition:transform .3s}.sx:hover .sxg{background:#fff;color:#0a0a0b}.sx:hover .sxg i{transform:translateX(4px)}
+@media(max-width:960px){.sxh{grid-template-columns:1fr;gap:16px}.sxg3{grid-template-columns:1fr;grid-template-rows:auto}.sx1{grid-row:auto}.sx{min-height:440px}.sx1{min-height:520px}.sxt,.sx1 .sxt{padding:26px}.sxw{padding:80px 0}.sx2 .sxt p,.sx3 .sxt p{display:block}.sxs{gap:18px;flex-wrap:wrap}.sx1 .sxs b{font-size:1.5rem}.sxs span{font-size:.64rem}}
 figcaption{font-size:.84rem;color:var(--mut);margin-top:8px}.gal1{display:grid;gap:16px}.gal1 img{width:100%%;border-radius:18px;aspect-ratio:3/2;object-fit:cover}
 @media(max-width:860px){.gal2,.gal3{grid-template-columns:1fr}}
 .solh{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}.solh a{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .3s,transform .3s}
@@ -375,14 +387,17 @@ def page_accesorios():
 
 
 def home_soluciones(pg):
-    mini = CUBIERTAS[1]
-    return f'''<section id="cubiertas" aria-labelledby="sol-t"><div class="w">
-<span class="eb">Más allá de la pista</span>
-<h2 id="sol-t">Cubiertas, plataformas y accesorios <em>para tu proyecto completo</em></h2>
-<p class="lead">Pista, cubierta y base en un único proyecto y con un solo interlocutor. Juega todo el año y monta tu club casi en cualquier lugar, sin obra civil compleja.</p>
-<div class="solh">
-<a href="{pg.u('cubiertas-pistas-padel/')}"><span class="eb">Cubiertas</span><h3>Cubiertas para pistas de pádel</h3>{picture(pg, 'cubierta-la-milla-panoramica', 'Cubierta Line Club de GIMPADEL sobre una pista de pádel en La Milla del Río (León)', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Modelos Line para pistas en línea y Arena para pistas en paralelo. Aluminio 6082 T6, membrana de PVC ignífuga M2 y cálculo según Eurocódigos.</p><span class="go">Ver modelos y medidas →</span></a>
-<a href="{pg.u('plataforma-portatil-pista-padel/')}"><span class="eb">Plataforma portátil</span><h3>Plataforma portátil para pistas</h3>{picture(pg, 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Base modular de aluminio y paneles VIROC que salva desniveles de hasta 1,50 m. Se instala en 1–2 días por pista y es 100 % reutilizable.</p><span class="go">Ver cómo funciona →</span></a>
-<a href="{pg.u('accesorios-pistas-padel/')}"><span class="eb">Accesorios</span><h3>Accesorios personalizados</h3>{picture(pg, 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Protecciones con el logo de tu club, rótulos de entrada, bancos, papeleras y marcadores, a juego con tu pista.</p><span class="go">Ver accesorios →</span></a>
+    def card(cls, href, eb, h, p, stats, img, alt, sizes, go):
+        st = ''.join(f'<li><b>{v}</b><span>{t}</span></li>' for v, t in stats)
+        return (f'<a class="sx {cls}" href="{pg.u(href)}">{picture(pg, img, alt, sizes)}<div class="sxt"><span class="eb">{eb}</span>'
+                f'<h3>{h}</h3><p>{p}</p><ul class="sxs">{st}</ul><span class="sxg">{go} <i aria-hidden="true">→</i></span></div></a>')
+    return f'''<section id="cubiertas" class="sxw" aria-labelledby="sol-t"><div class="w">
+<div class="sxh"><div><span class="eb">Más allá de la pista</span>
+<h2 id="sol-t">Cubiertas, plataformas y accesorios <em>para tu proyecto completo</em></h2></div>
+<p class="lead">Pista, cubierta, base y equipamiento en un único proyecto y con un solo interlocutor. Juega los 12 meses y monta tu club casi en cualquier lugar.</p></div>
+<div class="sxg3">
+{card('sx1', 'cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'Aluminio 6082 T6 y membrana de PVC para una pista o un club entero, calculadas según Eurocódigos.', [('23 m', 'de luz libre'), ('4 pistas', 'bajo una estructura'), ('10 m', 'de altura central')], 'cubierta-obra-exterior', 'Cubierta GIMPADEL de aluminio y membrana blanca sobre una pista de pádel en La Milla del Río', '(max-width:960px) 100vw, 1000px', 'Ver cubiertas')}
+{card('sx2', 'plataforma-portatil-pista-padel/', 'Plataforma portátil', 'Tu pista, sin obra', 'Base modular de aluminio y VIROC que se monta en días y se reutiliza.', [('1–2 días', 'por pista'), ('1,50 m', 'de desnivel')], 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:960px) 100vw, 640px', 'Cómo funciona')}
+{card('sx3', 'accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'Protecciones con tu logo, bancos, papeleras y marcadores a juego con la pista.', [('Tu logo', 'en la red'), ('RAL', 'a elegir')], 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel', '(max-width:960px) 100vw, 640px', 'Ver accesorios')}
 </div></div></section>
 '''

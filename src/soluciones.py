@@ -139,11 +139,10 @@ SOL_CSS = """
 .obra{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:36px}.obra figure{margin:0;display:flex;flex-direction:column}.obra picture{display:block;flex:1;min-height:0}.obra img{width:100%%;height:100%%;object-fit:cover;border-radius:14px}.obra .oa picture{aspect-ratio:4/3}
 @media(max-width:860px){.obra{grid-template-columns:1fr}.obra .ob picture{aspect-ratio:3/4}}
 .sxw{background:var(--bg);color:var(--k);padding:110px 0;border-top:1px solid var(--line)}.sxw .lead{color:var(--mut)}.sxh{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:48px}.shw{box-shadow:0 24px 60px -30px rgba(10,10,11,.55)}
-.shled{grid-column:1/-1;position:relative;display:flex;align-items:center;min-height:400px;color:#fff;border-radius:22px;padding:44px;overflow:hidden;isolation:isolate;background:#111;box-shadow:0 24px 60px -30px rgba(10,10,11,.55)}
-.shled picture{position:absolute;inset:0;z-index:-2}.shled img{width:100%%;height:100%%;object-fit:cover;object-position:50%% 0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.shled:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,11,.92) 0%%,rgba(10,10,11,.7) 38%%,rgba(10,10,11,.08) 72%%)}
-.ledw img{width:100%%;height:auto;display:block;border-radius:18px}.shled:hover img{transform:scale(1.04)}.sxt2{max-width:470px}.shled h3{font-size:clamp(1.6rem,2.6vw,2.3rem);margin:6px 0 8px;color:#fff}.shled em{color:#7fd3f7}.shled p{color:#d5d9df}.shled .eb{color:#7fd3f7}.shled:hover .sxg{background:#fff;color:#0a0a0b}
-@media(max-width:960px){.shled{min-height:460px;align-items:flex-end;padding:26px}.shled:after{background:linear-gradient(180deg,rgba(10,10,11,.05) 20%%,rgba(10,10,11,.6) 55%%,rgba(10,10,11,.94) 100%%)}}
+.shled{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px;background:radial-gradient(120%% 140%% at 80%% 60%%,#0d2b52 0%%,#0a0a0b 62%%);color:#fff;border-radius:22px;padding:36px 44px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(10,10,11,.55)}
+.shled h3{font-size:clamp(1.6rem,2.6vw,2.3rem);margin:6px 0 8px;color:#fff}.shled em{color:#7fd3f7}.shled p{color:#c3c9d2;max-width:460px}.shled .eb{color:#7fd3f7}.led{width:100%%;height:auto;display:block}.ledh{max-height:240px}
+.lgl{animation:lgl 3.2s ease-in-out infinite}@keyframes lgl{50%%{opacity:.55}}@media(prefers-reduced-motion:reduce){.lgl{animation:none}}.shled:hover .sxg{background:#fff;color:#0a0a0b}
+@media(max-width:960px){.shled{grid-template-columns:1fr;padding:28px}}
 .sxg3{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:370px 370px;gap:18px}
 .shw{position:relative;border-radius:22px;overflow:hidden;color:#fff;display:block;isolation:isolate;background:#111}.shw1{grid-row:span 2}
 .shw picture{position:absolute;inset:0;z-index:-2}.shw img{width:100%%;height:100%%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
@@ -216,6 +215,28 @@ def svg_alzado_arena():
             f'<line x1="{X(A) + 30}" y1="{Y(0)}" x2="{X(A) + 30}" y2="{Y(hc):.1f}" class="dm" marker-start="url(#ap5)" marker-end="url(#ap5)"/><line x1="{X(A / 2)}" y1="{Y(hc):.1f}" x2="{X(A) + 36}" y2="{Y(hc):.1f}" class="dm" stroke-dasharray="4 4"/><text x="{X(A) + 44}" y="{Y(hc / 2):.1f}" text-anchor="middle" transform="rotate(-90 {X(A) + 44} {Y(hc / 2):.1f})">10,26 m</text>'
             '</svg>')
 
+
+def svg_led(cls='led'):
+    """Pista en perspectiva con el rectángulo LED suspendido sobre su perímetro (ilustración)."""
+    fl = [(120, 330), (680, 330), (560, 190), (240, 190)]   # suelo
+    tp = [(120, 240), (680, 240), (560, 120), (240, 120)]   # coronación del cerramiento
+    lt = [(110, 150), (690, 150), (566, 42), (234, 42)]     # rectángulo LED suspendido
+    poly = lambda pts: ' '.join(f'{x},{y}' for x, y in pts)
+    vert = ''.join(f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}"/>' for a, b in zip(fl, tp))
+    cab = ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="{y}"/>' for x, y in lt)
+    return (f'<svg viewBox="0 0 800 360" class="{cls}" role="img" aria-label="Ilustración de una pista de pádel con iluminación LED perimetral suspendida sobre su contorno">'
+            '<defs><filter id="lg" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>'
+            '<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3c78"/><stop offset="1" stop-color="#0050d0"/></linearGradient>'
+            '<linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe3ff" stop-opacity=".22"/><stop offset="1" stop-color="#7fe3ff" stop-opacity="0"/></linearGradient></defs>'
+            f'<g stroke="#ffffff" stroke-opacity=".25" stroke-width="1">{cab}</g>'
+            f'<polygon points="{poly([lt[0], lt[1], fl[1], fl[0]])}" fill="url(#lw)"/>'
+            f'<polygon points="{poly(fl)}" fill="url(#lf)" opacity=".85"/>'
+            f'<g stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5" fill="none"><polygon points="{poly(tp)}"/>{vert}'
+            '<line x1="180" y1="260" x2="620" y2="260"/><line x1="400" y1="190" x2="400" y2="330"/><line x1="208" y1="228" x2="592" y2="228" stroke-opacity=".35"/></g>'
+            '<line x1="400" y1="260" x2="400" y2="240" stroke="#fff" stroke-width="2"/><line x1="160" y1="260" x2="640" y2="260" stroke="#fff" stroke-width="2.5" stroke-opacity=".9"/>'
+            f'<polygon points="{poly(lt)}" fill="none" stroke="#38d4ff" stroke-width="14" filter="url(#lg)" class="lgl"/>'
+            f'<polygon points="{poly(lt)}" fill="none" stroke="#e9fbff" stroke-width="3.5"/>'
+            '</svg>')
 
 def page_cubiertas():
     pg = Page('cubiertas-pistas-padel/')
@@ -404,9 +425,8 @@ def page_accesorios():
 <p class="lead">Líneas LED suspendidas que siguen el contorno de cada pista y la marcan con un rectángulo de luz desde el techo. Tu club gana una imagen premium que destaca nada más entrar y en cada foto, vídeo y publicación.</p>
 <ul class="chk" style="margin-top:20px;list-style:none;display:grid;gap:8px;color:#d5d9df"><li>✓ El contorno de cada pista, marcado con luz</li><li>✓ Imagen de club premium, ideal para instalaciones indoor</li><li>✓ Destaca en fotos, vídeos y redes sociales</li></ul>
 <p style="margin-top:24px"><a class="btn b2" href="{pg.u('?extra=perimetral#configurador')}">Añadir al presupuesto →</a></p></div>
-<div class="ph rv" style="aspect-ratio:1/1.05">{picture(pg, 'led-perimetral-detalle', 'Iluminación LED perimetral suspendida sobre una pista de pádel indoor', '(max-width:960px) 100vw, 600px')}</div>
+<div class="rv">{svg_led()}</div>
 </div>
-<div class="w"><figure class="rv ledw" style="margin:48px 0 0">{picture(pg, 'led-perimetral-pistas', 'Club de pádel indoor con iluminación LED perimetral sobre cada pista', '(max-width:1240px) 100vw, 1200px')}<figcaption style="font-size:.85rem;color:#aeb4bd;margin-top:10px">Un rectángulo de luz sobre cada pista: el club entero se lee de un vistazo.</figcaption></figure></div>
 </section>
 <section class="soft" id="catalogo"><div class="w">
 <span class="eb">Equipamiento</span><h2>Equipa tu pista <em>y tu club</em></h2>
@@ -439,6 +459,6 @@ def home_soluciones(pg):
 {card('shw1', 'cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'Aluminio 6082 T6 y membrana de PVC para una pista o un club entero, calculadas según Eurocódigos.', [('23 m', 'de luz libre'), ('4 pistas', 'bajo una estructura'), ('10 m', 'de altura central')], 'cubierta-obra-exterior', 'Cubierta GIMPADEL de aluminio y membrana blanca sobre una pista de pádel en La Milla del Río', '(max-width:960px) 100vw, 1000px', 'Ver cubiertas')}
 {card('shw2', 'plataforma-portatil-pista-padel/', 'Plataforma portátil', 'Tu pista, sin obra', 'Base modular de aluminio y VIROC que se monta en días y se reutiliza.', [('1–2 días', 'por pista'), ('1,50 m', 'de desnivel')], 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:960px) 100vw, 640px', 'Cómo funciona')}
 {card('shw3', 'accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'Protecciones con tu logo, bancos, papeleras y marcadores a juego con la pista.', [('Tu logo', 'en la red'), ('RAL', 'a elegir')], 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel', '(max-width:960px) 100vw, 640px', 'Ver accesorios')}
-<a class="shled" href="{pg.u('accesorios-pistas-padel/#iluminacion-perimetral')}">{picture(pg, 'led-perimetral-pistas', 'Pistas de pádel indoor con iluminación LED perimetral', '(max-width:1240px) 100vw, 1200px')}<div class="sxt2"><span class="eb">Nuevo · Iluminación LED perimetral</span><h3>Cada pista, <em>dibujada con luz</em></h3><p>Líneas LED suspendidas que marcan el contorno de cada pista. La imagen premium que hace que tu club se recuerde.</p><span class="sxg">Descúbrela <i aria-hidden="true">→</i></span></div></a>
+<a class="shled" href="{pg.u('accesorios-pistas-padel/#iluminacion-perimetral')}"><div class="sxt2"><span class="eb">Nuevo · Iluminación LED perimetral</span><h3>Cada pista, <em>dibujada con luz</em></h3><p>Líneas LED suspendidas que marcan el contorno de cada pista. La imagen premium que hace que tu club se recuerde.</p><span class="sxg">Descúbrela <i aria-hidden="true">→</i></span></div>{svg_led('led ledh')}</a>
 </div></div></section>
 '''

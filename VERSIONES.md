@@ -11,6 +11,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v4-cubiertas-obra-real | 11/12/2026 | Cubiertas: fotos reales de una obra Line Club (cabecera, obra realizada, montaje) y en la portada | 1797001360-eab3 |
 | v5-la-milla | 11/12/2026 | Cabecera de Cubiertas con foto panorámica de La Milla del Río; La Milla del Río en Proyectos | 1797001797-8ade |
 | v6-boadilla | 11/12/2026 | Cubiertas: proyecto en ejecución en Boadilla del Monte (Arena 23 × 48 m, 4 pistas) con esquema propio y FAQ | 1797001864-86b2 |
+| v7-portada-escaparate | 11/12/2026 | Portada: bloque Cubiertas · Plataforma · Accesorios rediseñado como escaparate con fotos a sangre y cifras | 1797001985-4867 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

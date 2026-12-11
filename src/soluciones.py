@@ -157,6 +157,29 @@ def cub_card(pg, c, i):
             f'<div><span>Altura central</span><b>{f(c["cen"])} m</b></div></div><ul>{li}</ul></article>')
 
 
+def svg_planta_4pistas():
+    """Planta esquemática de una cubierta Arena de 23 × 48 m sobre 4 pistas en paralelo."""
+    k = 12; ml, mt = 58, 18; L, A = 48, 23
+    vw, vh = ml + L * k + 20, mt + A * k + 50
+    X = lambda m: ml + m * k; Y = lambda m: mt + m * k
+    por = ''.join(f'<line x1="{X(x):.1f}" y1="{Y(0):.1f}" x2="{X(x):.1f}" y2="{Y(A):.1f}" class="vl"/>' for x in list(range(0, 46, 5)) + [48])
+    pist = ''
+    for i in range(4):
+        x = 1 + i * 12
+        pist += (f'<rect x="{X(x):.1f}" y="{Y(1.5):.1f}" width="{10 * k}" height="{20 * k}" class="tu" rx="2"/>'
+                 f'<line x1="{X(x):.1f}" y1="{Y(11.5):.1f}" x2="{X(x + 10):.1f}" y2="{Y(11.5):.1f}" class="ln"/>'
+                 + ''.join(f'<line x1="{X(x):.1f}" y1="{Y(yy):.1f}" x2="{X(x + 10):.1f}" y2="{Y(yy):.1f}" class="ln" opacity=".6"/>' for yy in (4.45, 18.55))
+                 + f'<line x1="{X(x + 5):.1f}" y1="{Y(4.45):.1f}" x2="{X(x + 5):.1f}" y2="{Y(18.55):.1f}" class="ln" opacity=".6"/>'
+                 f'<text x="{X(x + 5):.1f}" y="{Y(8):.1f}" text-anchor="middle" class="nn">{i + 1}</text>')
+    return (f'<svg viewBox="0 0 {vw} {vh}" role="img" aria-label="Planta de una cubierta Arena Competition de 23 por 48 metros sobre cuatro pistas de pádel en paralelo" class="dw">'
+            f'<defs><marker id="ap4" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L7 4L0 7" fill="none" stroke="#4A72B2" stroke-width="1.2"/></marker></defs>'
+            f'<rect x="{X(0)}" y="{Y(0)}" width="{L * k}" height="{A * k}" class="mb"/>{por}{pist}'
+            f'<rect x="{X(0)}" y="{Y(0)}" width="{L * k}" height="{A * k}" class="fr" fill="none"/>'
+            f'<line x1="{X(0)}" y1="{Y(A) + 22}" x2="{X(L)}" y2="{Y(A) + 22}" class="dm" marker-start="url(#ap4)" marker-end="url(#ap4)"/><text x="{X(L / 2)}" y="{Y(A) + 40}" text-anchor="middle">48,00 m · pórticos cada 5 m</text>'
+            f'<line x1="{X(0) - 22}" y1="{Y(0)}" x2="{X(0) - 22}" y2="{Y(A)}" class="dm" marker-start="url(#ap4)" marker-end="url(#ap4)"/><text x="{X(0) - 30}" y="{Y(A / 2)}" text-anchor="middle" transform="rotate(-90 {X(0) - 30} {Y(A / 2)})">23,00 m</text>'
+            '</svg>')
+
+
 def page_cubiertas():
     pg = Page('cubiertas-pistas-padel/')
     title = 'Cubiertas para Pistas de Pádel: Modelos y Medidas | GIMPADEL'
@@ -176,6 +199,7 @@ def page_cubiertas():
            ('¿Qué cubierta es mejor para varias pistas?', 'Si las pistas están en línea, una tras otra, los modelos Line son modulares y se alargan según el número de pistas. Si están en paralelo, una junto a otra, los modelos Arena, de 23 m de ancho, cubren dos o más pistas junto con pasillos, zonas de ocio, bar o vestuarios.'),
            ('¿Qué altura tiene una cubierta para pista de pádel?', 'Según el modelo, la altura central va de 9,60 m (Line Club) a 10,12 m (Arena Premier), y la altura lateral de 4,65 m a 6,60 m. El reglamento de pádel recomienda una altura libre mínima de 6 m sobre la zona de juego.'),
            ('¿De qué material es la cubierta?', 'La estructura es de aluminio anodizado o lacado (aleación 6082 T6), con uniones de acero galvanizado en caliente, membrana de PVC blanco de 700 g/m² con tratamiento ignífugo M2 y arriostramiento con cables de acero de 10 mm.'),
+           ('¿Cuánto mide una cubierta para 4 pistas de pádel?', 'Con pistas en paralelo, una cubierta Arena de 23 m de ancho y unos 48 m de largo cubre cuatro pistas con sus pasillos, en una sola estructura sin pilares dentro de la zona de juego: unos 1.100 m² cubiertos. Es la solución que estamos ejecutando en Boadilla del Monte (Madrid).'),
            ('¿Se pueden abrir los laterales?', 'Sí. Las cortinas laterales son recogibles y pueden ser de PVC blanco o transparente, para ventilar de forma natural en los meses de calor y cerrar en invierno.'),
            ('¿Se puede ampliar la cubierta más adelante?', 'Sí. Todos los modelos tienen estructura modular y se pueden ampliar si el club crece y añade pistas.'),
            ('¿La cubierta cumple la normativa?', 'La estructura se calcula y fabrica conforme a los Eurocódigos, las normas estructurales europeas, y las membranas tienen clasificación de reacción al fuego M2. En cada proyecto revisamos además la normativa local y las cargas de viento y nieve de la ubicación.')]
@@ -194,6 +218,13 @@ def page_cubiertas():
 <figure class="oa">{picture(pg, 'cubierta-obra-aerea', 'Vista aérea de la cubierta Line Club sobre la pista de pádel de La Milla del Río, León', '(max-width:860px) 100vw, 760px')}<figcaption>La cubierta terminada, junto al parque de La Milla del Río.</figcaption></figure>
 <figure class="ob">{picture(pg, 'cubierta-obra-interior', 'Interior de la cubierta Line Club: pórticos de aluminio y membrana blanca sobre la pista', '(max-width:860px) 100vw, 420px')}<figcaption>Por dentro: luz natural difusa y altura libre para jugar.</figcaption></figure>
 </div></div></section>
+<section class="soft" id="cubierta-4-pistas"><div class="w g2" style="align-items:center">
+<div><span class="eb">En ejecución · Boadilla del Monte (Madrid)</span><h2>Una cubierta Arena <em>para 4 pistas</em></h2>
+<p class="lead">Estamos ejecutando la cubierta de un centro deportivo con cuatro pistas en paralelo: una sola estructura Arena Competition de 23 × 48 m, sin pilares dentro de las pistas.</p>
+<div class="kv" style="margin-top:24px"><div><span>Superficie</span><b>1.104 m²</b></div><div><span>Altura central</span><b>10,26 m</b></div><div><span>Altura lateral</span><b>4,79 m</b></div></div>
+<ul class="chk" style="margin-top:18px;list-style:none;display:grid;gap:8px;color:#3a3d44"><li>✓ Pórticos de aluminio 6082 T6 de 240 × 110 mm cada 5 m</li><li>✓ Membrana de PVC blanco y laterales transparentes</li><li>✓ Uniones de acero galvanizado en caliente y tornillería M16 clase 8.8</li></ul></div>
+<div class="rv">{svg_planta_4pistas()}<p style="font-size:.8rem;color:var(--mut);margin-top:6px">Esquema orientativo de la planta: cuatro pistas de 20 × 10 m bajo una única cubierta.</p></div>
+</div></section>
 <section id="modelos-cubierta"><div class="w">
 <span class="eb">Modelos</span><h2>Line para pistas en línea, <em>Arena para pistas en paralelo</em></h2>
 <p class="lead">Los modelos <b>Line</b> cubren una pista o varias colocadas una tras otra: el Club cubre solo el área de juego y el Competition también los pasillos de circulación y acceso. Los modelos <b>Arena</b> cubren dos o más pistas en paralelo y pueden incluir pasillos, zonas de ocio, bar, vestuarios o zonas técnicas.</p>

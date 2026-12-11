@@ -1,0 +1,7 @@
+# Nunca versionar credenciales
+api/odoo-config.php
+**/odoo-config.php
+# Regenerables
+*.zip
+web-preview/
+__pycache__/

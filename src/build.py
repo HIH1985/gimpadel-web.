@@ -1,0 +1,975 @@
+#!/usr/bin/env python3
+"""
+Generador de la web de Gimpadel (HTML estático, sin dependencias).
+
+    python3 src/build.py            -> web/          (producción, URLs limpias /pistas/berilio-pro/)
+    python3 src/build.py --preview  -> web-preview/  (abre con doble clic, enlaces a index.html)
+
+Todo el contenido está en este archivo: cambia un texto aquí y vuelve a generar.
+CSS crítico en línea, imágenes AVIF/WebP responsive, fuentes propias, 3D bajo demanda,
+datos estructurados schema.org en cada página. Cero peticiones a terceros.
+"""
+import json, os, re, shutil, sys, html
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PREVIEW = '--preview' in sys.argv
+OUT = os.path.join(ROOT, 'web-preview' if PREVIEW else 'web')
+SRC_ASSETS = os.path.join(ROOT, 'web', 'assets')
+SITE = 'https://www.gimpadel.com'
+TODAY = date.today().isoformat()
+IMG = {m[0]: m for m in json.load(open(os.path.join(SRC_ASSETS, 'img', 'manifest.json')))}
+def _webp_w(p):
+    b = open(p, 'rb').read(64)
+    if b[12:16] == b'VP8X': return int.from_bytes(b[24:27], 'little') + 1, int.from_bytes(b[27:30], 'little') + 1
+    if b[12:16] == b'VP8 ': return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
+    return 300, 60
+CW, CH = _webp_w(os.path.join(SRC_ASSETS, 'img', 'cluster-internacional-padel.webp'))
+
+# ------------------------------------------------------------------ DATOS DE EMPRESA (dossier comercial)
+EMPRESA = {
+    'nombre': 'GIMPADEL',
+    'nombre_certificado': 'GIMPADEL',  # ← poner la razón social EXACTA tal como figura en el certificado ADOK
+    'eslogan': 'Top padel courts for top padel clubs',
+    'direccion': 'C/ Hospicio 4 Bajo', 'cp': '24003', 'ciudad': 'León', 'pais': 'España',
+    'email': 'sales@gimpadel.com', 'tel': '+34 747 74 94 60', 'tel_link': '34747749460',
+    'instagram': 'https://www.instagram.com/gim.padel/', 'linkedin': 'https://www.linkedin.com/company/gimpadel/',
+    'youtube': 'https://www.youtube.com/@gimpadel8142', 'facebook': 'https://www.facebook.com/gimpadel/',
+}
+CIFRAS = [('+30', 'años de experiencia'), ('+20', 'países'), ('+1.800', 'proyectos e intervenciones'),
+          ('+1.000', 'clientes'), ('+350', 'profesionales'), ('6.000 m²', 'de producción propia')]
+
+MODELOS = {
+    'pro': dict(slug='berilio-pro', nombre='Berilio Pro', tag='La mejor relación calidad-precio', img='berilio-pro', img2='berilio-pro-negro',
+        corto='Diseñada para economizar tu inversión con una calidad y un diseño excelentes. Versátil, personalizable y perfecta para la exportación.',
+        largo='El modelo GIMPADEL Berilio Pro es un innovador tipo de pista diseñado para economizar tu inversión sin renunciar a una calidad y un diseño excelentes. Con diseño personalizable y una gran versatilidad, está dirigido a todo tipo de instalaciones y es perfecto para la exportación.',
+        notas={'Solidez': 7, 'Estética': 9, 'Rebotes': 9, 'Ritmo de juego': 7},
+        rasgos=['Estructura de acero con montantes cada 2 m', 'Focos LED dobles sobre báculo recto', 'Cualquier color de la carta RAL', 'Interior y exterior'],
+        ideal='Clubes que amplían pistas, polideportivos municipales, urbanizaciones, hoteles y proyectos de exportación.',
+        estructura='Montantes cada 2 m en todo el perímetro', vis='Buena, con montantes entre cristales', uso='Clubes, polideportivos, hoteles y exportación',
+        meta='Pista de pádel Berilio Pro de GIMPADEL: estructura de acero con montantes cada 2 m, vidrio templado de 10 o 12 mm y cualquier color RAL. Ficha y presupuesto.', ilum='LED tipo proyector (150 W o 200 W) sobre báculo recto'),
+    'panoramic': dict(slug='berilio-panoramic', nombre='Berilio Panoramic', tag='Precisión milimétrica', img='berilio-panoramic', img2='berilio-panoramic-negro',
+        corto='Una pista de pádel única, diseñada con precisión milimétrica. Perfecta para jugadores y organizaciones que buscan una pista premium.',
+        largo='El modelo GIMPADEL Berilio Panoramic es un tipo de pista de pádel único, diseñado con precisión milimétrica. Sus cristales sin montantes, enmarcados por una viga perimetral, ofrecen una visión panorámica limpia para jugadores y público. Perfecta para jugadores y organizaciones que buscan una pista premium.',
+        notas={'Solidez': 9, 'Estética': 10, 'Rebotes': 9, 'Ritmo de juego': 8},
+        rasgos=['Cristal panorámico sin montantes', 'Viga perimetral y pilares en las 4 esquinas', 'Báculos curvos con proyector LED', 'Interior y exterior'],
+        ideal='Clubes premium, pistas de exhibición y organizaciones que buscan la mejor experiencia de juego y de público.',
+        estructura='Cristal sin montantes, viga perimetral y pilares en las 4 esquinas', vis='Panorámica, sin montantes en los cristales', uso='Clubes premium y pistas de exhibición',
+        meta='Pista de pádel panorámica Berilio Panoramic de GIMPADEL: cristal sin montantes, viga perimetral y LED. Interior o exterior, cualquier color RAL. Ficha técnica.', ilum='LED tipo proyector (150 W o 200 W) sobre báculo curvo'),
+    'full': dict(slug='berilio-full-panoramic', nombre='Berilio Full Panoramic', tag='La mejor pista del mercado', img='berilio-full-panoramic', img2='berilio-full-panoramic-frontal',
+        corto='Diseño minimalista que elimina por completo los pilares de las esquinas: visión panorámica de 360° sin obstáculos. Perfecta para torneos y exhibiciones.',
+        largo='El modelo GIMPADEL Berilio Full Panoramic (antes Super Panoramic) es nuestra pista de referencia. Su diseño minimalista elimina por completo los pilares de las esquinas, proporcionando una visión panorámica de 360 grados sin obstáculos visuales. Es la pista elegida para torneos, exhibiciones y pistas centrales, como las de Padel Arena Perugia o Padelprix León.',
+        notas={'Solidez': 10, 'Estética': 10, 'Rebotes': 10, 'Ritmo de juego': 10},
+        rasgos=['Sin pilares en las esquinas: visión 360°', 'Aletas de esquina aerodinámicas con tu logo', '2 luminarias LED lineales de 240 W por báculo', 'Interior y exterior'],
+        ideal='Pistas centrales, torneos, exhibiciones, clubes de referencia y eventos con público.',
+        estructura='Sin pilares en las esquinas, aletas aerodinámicas superiores', vis='Total 360°, sin pilares en las esquinas', uso='Pistas centrales, torneos y exhibiciones',
+        meta='Pista de pádel Berilio Full Panoramic (antes Super Panoramic): sin pilares en las esquinas, visión 360° y LED lineal. La pista para torneos de GIMPADEL.', ilum='LED lineal: 2 luminarias de 240 W asimétricas por báculo en Z, 8 por pista (o proyector 150/200 W)'),
+}
+
+PROYECTOS = [
+    ('proyecto-misano-world-circuit', 'Misano World Circuit', 'Misano, Italia', 'Pista de exhibición en el circuito de MotoGP.'),
+    ('proyecto-olama-leon', 'OLAMA', 'León, España', 'Club indoor de alto rendimiento.'),
+    ('proyecto-colors-play-district', 'Colors Play District', 'Montesilvano, Italia', 'Instalación de 8 pistas cubiertas.'),
+    ('proyecto-sport-house-baroni', 'Club Sport House Baroni', 'Penne, Pescara, Italia', 'Pistas bajo cubierta de madera laminada.'),
+    ('proyecto-padelta-thun', 'Padelta Thun', 'Dierikon, Lucerna, Suiza', 'Centro indoor multipista.'),
+    ('proyecto-excelsior-hasselt', 'Excelsior T.C.', 'Hasselt, Bélgica', 'Pistas exteriores en club de tenis.'),
+    ('proyecto-pistas-moviles-leon', 'Pistas móviles', 'León, España', 'Pista desmontable para eventos en el centro histórico.'),
+    ('proyecto-ludipadel', 'Ludipadel', 'Club indoor', 'Pistas cubiertas con 2 luminarias LED lineales por báculo.'),
+]
+CESPED = ['Mondo', 'Realturf', 'ACT Sport']
+TECNO = ['Smartpadel', 'Playtomic']
+def partner(pg, name, h=30):
+    # Logo oficial si existe en web/assets/partners/<slug>.svg|.webp|.png; si no, el nombre en texto
+    slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+    for ext in ('svg', 'webp', 'png'):
+        f = os.path.join(SRC_ASSETS, 'partners', f'{slug}.{ext}')
+        if os.path.exists(f):
+            w = h * 4
+            if ext == 'svg':
+                vb = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', open(f, encoding='utf-8').read(2000))
+                if vb: w = round(h * float(vb.group(1)) / float(vb.group(2)))
+            if ext != 'svg':
+                b = open(f, 'rb').read(32)
+                if ext == 'png': w = round(h * int.from_bytes(b[16:20], 'big') / int.from_bytes(b[20:24], 'big'))
+                else: w = round(h * _webp_w(f)[0] / _webp_w(f)[1])
+            return f'<span class="b lg"><img src="{pg.a(f"partners/{slug}.{ext}")}" alt="{esc(name)}" width="{w}" height="{h}" loading="lazy"></span>'
+    return f'<span class="b">{esc(name)}</span>'
+CLUBES = ['Padel Arena Perugia', 'Padel Club Village Napoli', 'ABD Padel', 'Anxa Sport Sintra', 'Roca Llisa',
+          'Treseizero Indoor Padel Club', 'Fabs Padel Center', 'Quadrifoglio Padel Center', 'Passione Paddle', 'Padelprix León']
+
+# Normativa de referencia (VALIDAR con el departamento técnico antes de publicar)
+NORMAS = [
+    ('Reglamento de Juego FIP / FEP', 'Medidas, cerramientos, red y accesos de la pista'),
+    ('UNE-EN 12150-1', 'Vidrio templado térmicamente de seguridad'),
+    ('UNE 41958 IN', 'Pavimentos deportivos: planeidad, pendientes y comportamiento'),
+    ('UNE-EN 15330-1', 'Superficies deportivas de césped artificial'),
+    ('UNE-EN 12193', 'Iluminación de instalaciones deportivas'),
+    ('UNE-EN 1090-1/-2', 'Ejecución de estructuras de acero y marcado CE'),
+]
+
+FAQ_HOME = [
+    ('¿Cuánto cuesta una pista de pádel?', 'Depende del modelo (Berilio Pro, Berilio Panoramic o Berilio Full Panoramic), del vidrio de 10 o 12 mm, del tipo de césped, de la iluminación y de si necesita cubierta u obra civil. Diseña tu pista en el configurador 3D y te enviamos un presupuesto cerrado en 24 horas.'),
+    ('¿Qué diferencia hay entre una pista panorámica y una full panorámica?', 'La Berilio Panoramic elimina los montantes de los cristales y los enmarca con una viga perimetral. La Berilio Full Panoramic elimina además por completo los pilares de las esquinas, ofreciendo una visión de 360 grados sin obstáculos, ideal para torneos y exhibiciones.'),
+    ('¿Qué normativa debe cumplir una pista de pádel?', 'Las medidas y cerramientos los fija el Reglamento de Juego de la FIP. En Europa se toman como referencia la UNE-EN 12150-1 para el vidrio templado, el informe UNE 41958 IN para el pavimento y la UNE-EN 12193 para la iluminación. Consulta nuestra guía de normativa de pistas de pádel.'),
+    ('¿Fabricáis vosotros las pistas?', 'Sí. Diseñamos y fabricamos en nuestras propias instalaciones en España, lo que nos permite garantizar plazos de entrega y controlar la calidad de cada elemento. Nuestro sistema de gestión está certificado ISO 9001 e ISO 14001.'),
+    ('¿Instaláis pistas fuera de España?', 'Sí. Tenemos pistas en más de 20 países, como Italia, Suiza, Bélgica o Portugal. Nuestro equipo de logística e instaladores se desplaza a cualquier parte del mundo.'),
+    ('¿Cuánto mide una pista de pádel?', 'Una pista de pádel reglamentaria mide 20 × 10 m de superficie de juego. Los fondos tienen 4 m de altura (3 m de vidrio y 1 m de malla) y los laterales combinan vidrio escalonado de 3 y 2 m con malla metálica de 3 m en la zona central.'),
+    ('¿Qué césped instaláis en vuestras pistas de pádel?', 'Somos distribuidores oficiales de césped Mondo, Realturf y ACT Sport. Instalamos césped fibrilado o texturizado (WPT) en azul, verde, negro, rojo, naranja o violeta, y te recomendamos el más adecuado según el uso y si la pista es interior o exterior.'),
+    ('¿Trabajáis con Smartpadel y Playtomic?', 'Sí. GIMPADEL es partner tecnológico oficial de Smartpadel y de Playtomic, así que podemos plantear desde el proyecto la integración de sus soluciones en tu club.'),
+    ('¿Qué vidrio es mejor para una pista de pádel, 10 o 12 mm?', 'Ambos son vidrio templado de seguridad conforme a la UNE-EN 12150-1. El de 12 mm aporta más rigidez y un rebote más uniforme, por eso es el habitual en clubes de alto uso y competición; el de 10 mm es una opción válida para proyectos ajustados en presupuesto.'),
+    ('¿Qué incluye vuestro servicio?', 'Todo el proceso con un único interlocutor: diseño y conceptualización, fabricación en nuestras propias instalaciones, transporte internacional, instalación con nuestro equipo y mantenimiento posterior.'),
+    ('¿Se puede poner el logo del club en la pista?', 'Sí. Podemos incluir tu logo en la protección de la red, en la entrada de la pista y, en la Berilio Full Panoramic, en las aletas de las esquinas. Además puedes elegir cualquier color RAL para la estructura.'),
+]
+
+# ------------------------------------------------------------------ UTILIDADES
+MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+LANGS = ['es', 'en', 'de', 'fr', 'it', 'nl', 'ru']
+LANG = 'es'
+LNAME = {'es': 'Español', 'en': 'English', 'de': 'Deutsch', 'fr': 'Français', 'it': 'Italiano', 'nl': 'Nederlands', 'ru': 'Русский'}
+LOCALE = {'es': 'es_ES', 'en': 'en_GB', 'de': 'de_DE', 'fr': 'fr_FR', 'it': 'it_IT', 'nl': 'nl_NL', 'ru': 'ru_RU'}
+SLUGS = {  # ruta neutra (español) -> ruta localizada
+    'pistas/': {'en': 'padel-courts/', 'de': 'padelplaetze/', 'fr': 'terrains-padel/', 'it': 'campi-padel/', 'nl': 'padelbanen/', 'ru': 'korty-padel/'},
+    'cubiertas-pistas-padel/': {'en': 'padel-court-covers/', 'de': 'padel-ueberdachungen/', 'fr': 'couvertures-terrains-padel/', 'it': 'coperture-campi-padel/', 'nl': 'padelbaan-overkappingen/', 'ru': 'navesy-dlya-kortov-padel/'},
+    'plataforma-portatil-pista-padel/': {'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
+    'normativa-pistas-padel/': {'en': 'padel-court-regulations/', 'de': 'padelplatz-normen/', 'fr': 'normes-terrains-padel/', 'it': 'normativa-campi-padel/', 'nl': 'padelbaan-normen/', 'ru': 'normy-kortov-padel/'},
+}
+def loc(key, lang=None):
+    lang = lang or LANG
+    if lang == 'es' or key.endswith('.html'): return key
+    for k, v in SLUGS.items():
+        if key.startswith(k): key = v[lang] + key[len(k):]; break
+    return lang + '/' + key
+MESES_L = {'es': MESES, 'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    'de': ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+    'fr': ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+    'it': ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+    'nl': ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'],
+    'ru': ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']}
+def fecha_es(iso):
+    y, m, d = iso.split('-'); mm = MESES_L[LANG][int(m) - 1]; d = int(d)
+    return {'es': f'{d} de {mm} de {y}', 'en': f'{d} {mm} {y}', 'de': f'{d}. {mm} {y}', 'ru': f'{d} {mm} {y} г.'}.get(LANG, f'{d} {mm} {y}')
+def esc(s): return html.escape(str(s), quote=True)
+
+class Page:
+    def __init__(self, key):  # key (ruta neutra en español): '' (home) | 'pistas/berilio-pro/' | '404.html'
+        self.key = key
+        self.path = loc(key)
+        self.depth = self.path.count('/')
+    def alt(self, lang):
+        rel = '../' * self.depth + loc(self.key, lang)
+        if PREVIEW and (rel == '' or rel.endswith('/')): rel += 'index.html'
+        return rel or './'
+    def abs(self, lang): return SITE + '/' + loc(self.key, lang)
+    def u(self, target=''):
+        """Enlace relativo a otra página. '' = home · '#x' = ancla en home · '?q#x' = home con parámetros."""
+        anchor = query = ''
+        if '#' in target: target, anchor = target.split('#', 1); anchor = '#' + anchor
+        if target.startswith('?'): query, target = target, ''
+        if target == '' and not query and anchor and self.key == '': return anchor
+        rel = '../' * self.depth + loc(target)
+        if PREVIEW and (rel == '' or rel.endswith('/')): rel += 'index.html'
+        if rel == '': rel = './'
+        return rel + query + anchor
+    def a(self, asset): return '../' * self.depth + 'assets/' + asset
+    @property
+    def canonical(self): return SITE + '/' + self.path
+
+def picture(pg, slug, alt, sizes, eager=False, cls='', ratio=None):
+    s, w, h, ws = IMG[slug]
+    av = ', '.join(f"{pg.a(f'img/{slug}-{x}.avif')} {x}w" for x in ws)
+    wb = ', '.join(f"{pg.a(f'img/{slug}-{x}.webp')} {x}w" for x in ws)
+    mid = ws[min(1, len(ws) - 1)]
+    hh = round(mid * h / w)
+    load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<picture class="{cls}"><source type="image/avif" srcset="{av}" sizes="{sizes}">'
+            f'<source type="image/webp" srcset="{wb}" sizes="{sizes}">'
+            f'<img src="{pg.a(f"img/{slug}-{mid}.webp")}" alt="{esc(alt)}" width="{mid}" height="{hh}" {load}></picture>')
+
+def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '</script>'
+
+ORG = {
+    '@type': ['Organization', 'LocalBusiness'], '@id': SITE + '/#org', 'name': 'GIMPADEL', 'url': SITE + '/',
+    'logo': SITE + '/assets/brand/icon-512.png', 'image': SITE + '/assets/img/hero-full-panoramic-og.jpg',
+    'slogan': EMPRESA['eslogan'], 'email': EMPRESA['email'], 'telephone': EMPRESA['tel'],
+    'description': 'Fabricante de pistas de pádel: diseño, fabricación, instalación y mantenimiento en todo el mundo.',
+    'address': {'@type': 'PostalAddress', 'streetAddress': EMPRESA['direccion'], 'postalCode': EMPRESA['cp'],
+                'addressLocality': EMPRESA['ciudad'], 'addressCountry': 'ES'},
+    'areaServed': 'Worldwide', 'alternateName': 'GIMPADEL Pistas de Pádel',
+    'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'email': EMPRESA['email'], 'telephone': EMPRESA['tel'], 'availableLanguage': ['es', 'en', 'de', 'fr', 'it', 'nl', 'ru', 'cs']},
+    'award': 'Italian Padel Awards – Best Padel Club in Italy (Padel Arena Perugia, pistas GIMPADEL)', 'knowsAbout': ['Pistas de pádel', 'Pistas de pádel panorámicas', 'Fabricación de pistas de pádel', 'Instalación de pistas de pádel', 'Mantenimiento de pistas de pádel', 'Normativa de pistas de pádel', 'Iluminación LED para pádel', 'Césped artificial para pádel', 'Césped Mondo', 'Césped Realturf', 'Césped ACT Sport', 'Smartpadel', 'Playtomic'],
+    'memberOf': {'@type': 'Organization', 'name': 'Clúster Internacional de Pádel', 'url': 'https://www.clusterpadel.com/'},
+    'hasCertification': [
+        {'@type': 'Certification', 'name': 'ISO 9001 – Sistema de gestión de la calidad', 'issuedBy': {'@type': 'Organization', 'name': 'ADOK Certificación'}},
+        {'@type': 'Certification', 'name': 'ISO 14001 – Sistema de gestión ambiental', 'issuedBy': {'@type': 'Organization', 'name': 'ADOK Certificación'}}],
+    'sameAs': [EMPRESA['instagram'], EMPRESA['linkedin'], EMPRESA['youtube'], EMPRESA['facebook'], 'https://www.gimpadel.cz/'],
+}
+
+# ------------------------------------------------------------------ CSS (en línea en cada página)
+CSS = r"""
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url(%(f1)s) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url(%(f2)s) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Montserrat;font-style:italic;font-weight:100 900;font-display:swap;src:url(%(f3)s) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url(%(f4)s) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:MontFallback;src:local('Arial');size-adjust:112%%;ascent-override:85%%;descent-override:22%%}
+:root{--k:#0a0a0b;--k2:#141518;--k3:#1d1f23;--ink:#17181b;--g:#444242;--mut:#5f6570;--line:#e5e8ec;--bg:#f4f5f7;--steel:#4A72B2;--steel-d:#3a5d96;--cyan:#009BDB;--grad:linear-gradient(100deg,#009BDB 0%%,#4A72B2 100%%);--r:16px;--max:1280px;--f:Montserrat,MontFallback,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%%}
+body{font-family:var(--f);color:var(--ink);background:#fff;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}img,svg{display:block;max-width:100%%;height:auto}picture{display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;z-index:999;border-radius:8px}.skip:focus{left:8px}
+.w{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eb{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#3b62a1}
+.dark .eb,.ph-hero .eb{color:var(--cyan)}.ph-hero .lead{color:#b6bcc6}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;font-weight:800}
+h2{font-size:clamp(2rem,3.6vw,3.1rem);margin:.5rem 0 1.1rem}
+h2 em,h1 em{font-style:italic;font-weight:300;color:var(--steel)}.dark h2 em,.dark h1 em{color:#9fb6dc}
+.lead{font-size:1.12rem;color:var(--mut);max-width:680px}.dark .lead{color:#b6bcc6}
+section{padding:110px 0}.dark{background:var(--k);color:#fff}.soft{background:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:700;font-size:.98rem;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.b1{background:var(--steel);color:#fff}.b1:hover{background:var(--steel-d)}
+.b2{background:#fff;color:var(--k)}.b2:hover{background:#e9eef6}
+.b3{border-color:rgba(255,255,255,.4);color:#fff}.b3:hover{border-color:#fff}
+.b4{border-color:var(--line);background:#fff;color:var(--ink)}.b4:hover{border-color:var(--steel)}
+.sm{padding:.65rem 1.1rem;font-size:.9rem}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s,box-shadow .3s}
+.hd.solid,.hd.always{background:rgba(10,10,11,.94);backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo img{height:38px;width:auto}
+.nav{display:flex;gap:30px;list-style:none;font-weight:600;font-size:.92rem}.nav a{opacity:.82;transition:opacity .2s}.nav a:hover,.nav a[aria-current]{opacity:1;color:#9fd8f3}
+.hr{display:flex;align-items:center;gap:16px}
+.lgm{position:relative;font-size:.8rem;font-weight:700;letter-spacing:.05em}.lgm summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:.45rem .6rem;border:1px solid rgba(255,255,255,.25);border-radius:6px}.lgm summary::-webkit-details-marker{display:none}.lgm summary svg{width:16px;height:16px}.lgm summary:hover{border-color:#9fd8f3}
+.lgm ul{position:absolute;right:0;top:calc(100%% + 8px);list-style:none;margin:0;padding:6px;background:#111214;border:1px solid #26282d;border-radius:8px;min-width:170px;z-index:60;box-shadow:0 12px 30px rgba(0,0,0,.4)}.lgm li a{display:flex;gap:10px;padding:.5rem .7rem;border-radius:5px;font-weight:500;letter-spacing:0;color:#e9ebee}.lgm li a b{width:24px;color:#9fd8f3}.lgm li a:hover,.lgm li a[aria-current]{background:#1d1f23}
+.mb{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:8px}
+@media(max-width:1060px){.nav{display:none}.mb{display:block}.hd .btn{display:none}
+ .hd.open{background:var(--k)}.hd.open .nav{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--k);padding:12px 24px 28px;gap:0}.hd.open .nav a{display:block;padding:14px 0;border-bottom:1px solid #222;font-size:1.05rem}}
+/* hero */
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;color:#fff;background:var(--k);overflow:hidden}
+.hero picture,.hero img{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.9) 0%%,rgba(10,10,11,.62) 48%%,rgba(10,10,11,.1) 100%%),linear-gradient(0deg,rgba(10,10,11,.85) 0%%,transparent 45%%)}
+.hero .w{position:relative;z-index:2;padding-top:140px;padding-bottom:72px;width:100%%}
+.hero h1{font-size:clamp(2.5rem,6vw,5.2rem);max-width:900px;margin:.9rem 0 1.3rem}
+.hero h1 em{color:#a9c3ea}
+.hero p.sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:#d5dae2;max-width:600px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin:2.2rem 0 0}
+.hero .cap{position:absolute;right:24px;bottom:20px;z-index:2;font-size:.75rem;color:#aab2bd}
+/* cifras */
+.cif{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #26282d}
+.cif div{padding:34px 18px;border-right:1px solid #26282d}.cif div:last-child{border-right:0}
+.cif b{display:block;white-space:nowrap;font-size:clamp(1.5rem,2.4vw,2.3rem);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.cif span{font-size:.86rem;color:#b6bcc6}
+@media(max-width:900px){.cif{grid-template-columns:repeat(3,1fr)}.cif div:nth-child(3){border-right:0}.cif div{border-bottom:1px solid #26282d}}
+@media(max-width:520px){.cif{grid-template-columns:repeat(2,1fr)}.cif div{border-right:1px solid #26282d!important}.cif div:nth-child(2n){border-right:0!important}}
+/* trust */
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trust .w{display:flex;gap:18px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;font-size:.86rem;font-weight:600;color:var(--g)}
+.trust .ti{display:flex;align-items:center;gap:10px;line-height:1.3}.trust img{height:38px;width:auto}
+.trust .dot{width:8px;height:8px;border-radius:50%%;background:var(--grad)}
+/* grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:960px){.g2,.g3{grid-template-columns:1fr;gap:32px}}
+.pill{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;margin-top:36px}
+.pill h3{font-size:1.02rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}.pill h3:before{content:"";display:block;width:28px;height:3px;background:var(--grad);margin-bottom:12px;border-radius:2px}
+.pill p{font-size:.95rem;color:var(--mut)}.dark .pill p{color:#b6bcc6}
+@media(max-width:600px){.pill{grid-template-columns:1fr}}
+.ph{border-radius:22px;overflow:hidden;position:relative}.ph img{width:100%%;height:100%%;object-fit:cover}
+/* modelos */
+.mc{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
+.mc:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(10,20,40,.12)}
+.mc .im{aspect-ratio:3/2;background:#fff;position:relative;overflow:hidden}.mc .im img{width:100%%;height:100%%;object-fit:contain;padding:6px}
+.mc .sw{position:absolute;left:16px;bottom:14px;display:flex;gap:8px}
+.mc .sw button{width:24px;height:24px;border-radius:50%%;border:2px solid #fff;box-shadow:0 0 0 1px #c9ced6;cursor:pointer}
+.mc .bd{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.mc h3{font-size:1.55rem}.mc .tg{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--steel);margin:.2rem 0 .8rem}
+.mc p{font-size:.95rem;color:var(--mut)}
+.bars{display:grid;gap:9px;margin:20px 0 24px}
+.bar{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:10px;font-size:.82rem;font-weight:600}
+.bar i{display:block;height:6px;border-radius:6px;background:#e7eaf0;position:relative;overflow:hidden}.bar i:after{content:"";position:absolute;inset:0;width:var(--v);background:var(--grad);border-radius:6px}
+.bar span{text-align:right;color:var(--mut)}
+.mc .ac{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.cmp th,.cmp td{padding:15px 18px;text-align:center;border-bottom:1px solid var(--line)}.cmp th{background:var(--k);color:#fff;font-weight:700}
+.cmp td:first-child,.cmp th:first-child{text-align:left;font-weight:600}.cmp .y{color:var(--steel);font-weight:800}.cmp .n{color:#b9bec6}
+.sx{overflow-x:auto}
+/* configurador */
+.cfg{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;margin-top:44px;align-items:start}
+@media(max-width:1060px){.cfg{grid-template-columns:1fr}}
+.vw{position:relative;border-radius:22px;overflow:hidden;background:#eef1f5;aspect-ratio:16/10}
+.vw canvas{display:block;cursor:grab;touch-action:none}.vw canvas:active{cursor:grabbing}
+.vw .vs{position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.vw .vs button{background:rgba(255,255,255,.94);border:1px solid #dfe3e9;color:var(--k);font-weight:700;font-size:.78rem;padding:.42rem .8rem;border-radius:999px;cursor:pointer}
+.vw .vs button:hover{background:var(--k);color:#fff}
+.vw .mn{position:absolute;top:14px;right:14px;background:var(--k);color:#fff;font-weight:800;padding:.42rem .85rem;border-radius:10px;font-size:.84rem;z-index:2}
+.vw .ht{position:absolute;bottom:12px;left:14px;font-size:.76rem;color:#5f6570;background:rgba(255,255,255,.9);padding:.25rem .6rem;border-radius:6px}
+.vw .ld{position:absolute;inset:0;display:grid;place-items:center;color:#5f6570;font-weight:600}
+.vw .ld picture,.vw .ld img{position:absolute;inset:0;width:100%%;height:100%%;object-fit:contain;opacity:.35}
+@media(max-width:700px){.vw{aspect-ratio:4/3}.vw .mn{top:auto;bottom:12px;right:12px;font-size:.74rem}.vw .ht{display:none}.vw .vs button{font-size:.72rem;padding:.35rem .6rem}}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}@media(max-width:700px){.st{grid-template-columns:1fr}}
+.sp{background:var(--k2);border:1px solid #26282d;border-radius:16px;padding:18px 18px 20px}.sp.f{grid-column:1/-1}
+.sp h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);margin-bottom:12px;font-weight:700}
+.op{display:flex;flex-wrap:wrap;gap:8px}.o{position:relative}.o input{position:absolute;opacity:0;width:1px;height:1px}
+.o label{display:block;padding:.55rem .95rem;border-radius:10px;border:1px solid #3a3d44;cursor:pointer;font-size:.88rem;transition:.15s;color:#e6e9ee}
+.o input:checked+label{background:#fff;color:var(--k);border-color:#fff;font-weight:700}.o input:focus-visible+label{outline:3px solid var(--cyan);outline-offset:2px}
+.cl .o label{width:38px;height:38px;padding:0;border-radius:10px;border:3px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.cl .o input:checked+label{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
+.cn{font-size:.8rem;color:#9aa1ab;margin-top:8px}
+.sp select,.sp input[type=text]{width:100%%;background:#0f1012;border:1px solid #3a3d44;border-radius:10px;padding:.65rem .8rem;color:#fff}
+.qt{display:flex;align-items:center;gap:14px}.qt button{width:42px;height:42px;border-radius:10px;border:1px solid #3a3d44;background:transparent;color:#fff;font-size:1.3rem;cursor:pointer}.qt output{font-size:1.7rem;font-weight:800;min-width:2ch;text-align:center}
+.sum{background:#fff;color:var(--ink);border-radius:22px;padding:26px;position:sticky;top:96px}
+.sum h3{font-size:1.3rem}.sum ul{list-style:none;font-size:.9rem;margin:14px 0 18px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}.sum li span{color:var(--mut)}.sum li b{text-align:right;font-weight:700}
+.sum form{display:grid;gap:10px}.sum input,.sum select,.sum textarea{width:100%%;padding:.8rem 1rem;border:1px solid #d6dae0;border-radius:10px;background:#fff}
+.sum textarea{min-height:72px;resize:vertical}.sum .btn{width:100%%}
+.sm2{font-size:.8rem;color:var(--mut)}.ck{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--mut)}.ck input{width:auto;margin-top:3px}.ck a{text-decoration:underline}
+.hp{position:absolute;left:-9999px}
+.msg{display:none;border-radius:10px;padding:14px;font-weight:600;font-size:.9rem}.msg.ok{display:block;background:#e3f3fb;color:#0b4d6b}.msg.err{display:block;background:#fde8e8;color:#8a1c1c}
+/* proyectos */
+.pj{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px;margin-top:48px}
+.pj a{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:#222}
+.pj a:first-child{grid-column:span 2;grid-row:span 2}.pj a:nth-child(4){grid-column:span 2}
+.pj picture,.ph picture{height:100%%}.pj img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.pj a:hover img{transform:scale(1.05)}
+.pj .tx{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent)}
+.pj h3{font-size:1.08rem}.pj p{font-size:.8rem;color:#d0d5dc}
+@media(max-width:900px){.pj{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.pj a:first-child{grid-column:span 2;grid-row:span 1}}
+@media(max-width:560px){.pj{grid-template-columns:1fr}.pj a:first-child,.pj a:nth-child(4){grid-column:span 1}}
+.clubs{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}.clubs span{border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.86rem;font-weight:600;color:var(--g)}
+/* premio */
+.aw{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.awc{background:var(--k);border-radius:22px;padding:48px;text-align:center;color:#fff}
+.awc img{margin:0 auto}.awc small{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:#b6bcc6;margin:22px 0 4px}.awc strong{display:block;font-size:1.05rem;letter-spacing:.04em;margin-bottom:22px}
+@media(max-width:900px){.aw{grid-template-columns:1fr}}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{font-weight:700;font-size:1.06rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.5rem;line-height:1;color:var(--steel);font-weight:400}details[open] summary:after{content:"–"}
+details p{margin-top:12px;color:var(--mut);max-width:820px}
+/* cta */
+.cta{background:var(--grad);color:#fff;padding:72px 0}.cta .w{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.cta h2{margin:0;max-width:720px}
+/* páginas interiores */
+.ph-hero{padding:150px 0 70px;background:var(--k);color:#fff}
+.crumb{font-size:.8rem;color:#9aa1ab;margin-bottom:18px}.crumb a:hover{color:#fff}.crumb span{margin:0 8px}
+.ph-hero h1{font-size:clamp(2.3rem,5vw,4.2rem);margin-bottom:1rem}
+.spec{width:100%%;border-collapse:collapse;font-size:.95rem}.spec th,.spec td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}.spec th{width:38%%;color:var(--mut);font-weight:600}
+.prose{max-width:820px}.prose h2{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-top:2.6rem}.prose h3{font-size:1.2rem;margin:1.8rem 0 .5rem}.prose p,.prose li{color:#3a3d44;margin-bottom:1rem}.prose ul{padding-left:1.2rem}
+.scroll{overflow-x:auto}.cmp2{width:100%%;min-width:640px;border-collapse:collapse;font-size:.93rem;margin-top:32px}.cmp2 th,.cmp2 td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}.cmp2 thead th{font-size:1rem}.cmp2 thead a{color:var(--ink)}.cmp2 tbody th{color:var(--mut);font-weight:600;width:18%%}.cmp2 .cur{background:#eef3fb}.tldr{background:var(--bg);border-left:4px solid var(--cyan);border-radius:12px;padding:20px 22px;margin:22px 0 22px;font-size:1rem;color:var(--g)}.tldr b{color:var(--ink)}.upd{font-size:.8rem;color:var(--mut);margin-top:14px}.note{background:var(--bg);border-left:4px solid var(--steel);padding:16px 20px;border-radius:8px;font-size:.92rem;color:var(--g);margin:24px 0}
+/* footer */
+.ft{background:var(--k);color:#b6bcc6;font-size:.9rem;padding:80px 0 28px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fg{grid-template-columns:1fr}}
+.ft .fh{color:#fff;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px;font-weight:700}
+.ft li{list-style:none;margin:8px 0}.ft a:hover{color:#fff}.ft .lo img{height:40px;width:auto;margin-bottom:18px}
+.soc{display:flex;gap:10px;margin-top:18px}.soc a{width:40px;height:40px;border-radius:50%%;border:1px solid #33363c;display:grid;place-items:center}.soc a:hover{border-color:#fff}.soc svg{width:18px;height:18px;fill:currentColor}
+.tb{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;margin-top:56px}@media(max-width:1000px){.tb{grid-template-columns:1fr}}
+.tc{border:1px solid #26282d;border-radius:18px;padding:24px;background:var(--k2)}
+.tc .fh{margin-bottom:14px}.tc p{font-size:.8rem;line-height:1.5}
+.isos{display:flex;gap:12px;align-items:center;margin:4px 0 14px;flex-wrap:wrap}
+.isos .gl{background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:12px;align-items:center}
+.isos .gl img.gp{height:26px;width:auto}.isos .gl img.mk{height:64px;width:auto}
+.tc .awl{background:#000;border-radius:12px;padding:14px;margin-bottom:12px}
+.tc .cl{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block;margin-bottom:12px}.tc .cl img{height:60px;width:auto}
+.pt{background:var(--bg);border-bottom:1px solid var(--line)}.pt .w{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;padding-top:20px;padding-bottom:20px}
+.pt .g{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.pt .l{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mut);margin-right:4px}
+.pt .b{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem .95rem;font-weight:800;font-size:.9rem;color:var(--k)}
+.pt .lg{padding:.35rem .9rem;display:inline-flex;align-items:center}.pt .lg img{height:30px;width:auto}
+.plg{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px}.plg .b{background:none;border:0;padding:0;color:#fff;font-size:.85rem;font-weight:800}.plg .lg{padding:0}.plg img{height:22px;width:auto;filter:brightness(0) invert(1)}
+.tc .pl{font-size:.8rem;margin-bottom:6px}.tc .pl b{color:#fff}
+.une{list-style:none;display:grid;gap:6px;font-size:.8rem}.une b{color:#fff;font-weight:700}
+.lgl{border-top:1px solid #26282d;margin-top:44px;padding-top:22px;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;border-radius:999px;width:56px;height:56px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}.wa svg{width:28px;height:28px;fill:#fff}
+.rv{opacity:1}.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+@media(max-width:1240px){.nav{gap:18px;font-size:.86rem}}
+.lgm{border:0!important;padding:0!important}.lgm summary:after{content:none!important}.nav a{white-space:nowrap}
+@media(max-width:600px){.btn{white-space:normal;text-align:center;max-width:100%%}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}.g2>*,.g3>*{min-width:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+"""
+
+ICONS = {
+ 'ig': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>',
+ 'in': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>',
+ 'yt': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg>',
+ 'fb': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg>',
+ 'wa': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5zM12 21.6c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A9.7 9.7 0 1 1 12 21.6zm5.3-7.2c-.3-.1-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.1-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1c.2.2 2.1 3.2 5 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 2-1.4s.2-1.2.2-1.4-.3-.2-.6-.3z"/></svg>',
+ 'globe': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 0c2.6 2.7 4 6.2 4 10s-1.4 7.3-4 10m0-20C9.4 4.7 8 8.2 8 12s1.4 7.3 4 10M2.5 9h19M2.5 15h19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+ 'menu': '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+}
+
+# ------------------------------------------------------------------ PLANTILLA
+def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,follow', extra=''):
+    css = CSS % {'f1': pg.a('fonts/montserrat-latin-var.woff2'), 'f2': pg.a('fonts/montserrat-latin-ext-var.woff2'), 'f3': pg.a('fonts/montserrat-latin-italic-var.woff2'), 'f4': pg.a('fonts/montserrat-cyrillic-var.woff2')}
+    hl = '' if pg.key.endswith('.html') else ''.join(f'<link rel="alternate" hreflang="{l}" href="{pg.abs(l)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{pg.abs("es")}">'
+    ogalt = ''.join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in LANGS if l != LANG)
+    pre = f'<link rel="preload" href="{pg.a("fonts/montserrat-cyrillic-var.woff2")}" as="font" type="font/woff2" crossorigin>' if LANG == 'ru' else ''
+    css = re.sub(r'\s*\n\s*', '', css)
+    return f'''<!DOCTYPE html>
+<html lang="{LANG}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{pg.canonical}">{hl}
+<meta property="og:type" content="website"><meta property="og:site_name" content="GIMPADEL"><meta property="og:locale" content="{LOCALE[LANG]}">{ogalt}
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{pg.canonical}"><meta property="og:image" content="{SITE}/assets/img/{og_img}-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="{'../' * pg.depth}favicon.ico" sizes="32x32"><link rel="icon" href="{pg.a('brand/favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{'../' * pg.depth}apple-touch-icon.png"><link rel="manifest" href="{'../' * pg.depth}site.webmanifest">
+{'' if PREVIEW else f'<link rel="preload" href="{pg.a("fonts/montserrat-latin-var.woff2")}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{pg.a("fonts/montserrat-latin-italic-var.woff2")}" as="font" type="font/woff2" crossorigin>' + pre}
+{extra}
+<style>{css}</style>
+<script>document.documentElement.classList.add('js')</script>
+{''.join(ld(s) for s in schema)}
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+'''
+
+NAV = [('pistas', 'Pistas', '#modelos'), ('configurador', 'Configurador 3D', '#configurador'), ('cubiertas', 'Cubiertas', 'cubiertas-pistas-padel/'), ('proyectos', 'Proyectos', '#proyectos'),
+       ('empresa', 'Empresa', '#empresa'), ('normativa', 'Normativa', 'normativa-pistas-padel/'), ('contacto', 'Contacto', '#configurador')]
+
+def lang_menu(pg):
+    if pg.key.endswith('.html'): return ''
+    li = ''.join(f'<li><a href="{pg.alt(l)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == LANG else ""}><b>{l.upper()}</b> {LNAME[l]}</a></li>' for l in LANGS)
+    return f'<details class="lgm"><summary aria-label="Idioma / Language">{ICONS["globe"]}<span>{LANG.upper()}</span></summary><ul>{li}</ul></details>'
+
+def header(pg, active='', solid=False):
+    items = ''.join(f'<li><a href="{pg.u(href)}"{" aria-current=\"page\"" if k == active else ""}>{t}</a></li>' for k, t, href in NAV)
+    return f'''<header class="hd{' always' if solid else ''}" id="hd">
+<div class="w">
+<a class="logo" href="{pg.u('')}" aria-label="GIMPADEL, inicio"><img src="{pg.a('brand/gimpadel-logo-horizontal-blanco.svg')}" alt="GIMPADEL" width="142" height="40"></a>
+<nav aria-label="Principal"><ul class="nav" id="nav">{items}</ul></nav>
+<div class="hr">{lang_menu(pg)}
+<a class="btn b2 sm" href="{pg.u('#configurador')}">Pedir presupuesto</a>
+<button class="mb" id="mb" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">{ICONS['menu']}</button></div>
+</div></header>
+'''
+
+def footer(pg):
+    une = ''.join(f'<li><b>{esc(n)}</b> · {esc(d)}</li>' for n, d in NORMAS)
+    pistas = ''.join(f'<li><a href="{pg.u("pistas/" + m["slug"] + "/")}">{m["nombre"]}</a></li>' for m in MODELOS.values())
+    return f'''<footer class="ft">
+<div class="w">
+<div class="fg">
+<div class="lo"><img src="{pg.a('brand/gimpadel-logo-horizontal-blanco.svg')}" alt="GIMPADEL" width="142" height="40" loading="lazy">
+<p>Diseño, fabricación, instalación y mantenimiento de pistas de pádel en todo el mundo.</p>
+<p style="margin-top:14px">{EMPRESA['direccion']}, {EMPRESA['cp']} {EMPRESA['ciudad']} ({EMPRESA['pais']})<br>
+<a href="mailto:{EMPRESA['email']}">{EMPRESA['email']}</a> · <a href="https://wa.me/{EMPRESA['tel_link']}">{EMPRESA['tel']}</a></p>
+<div class="soc"><a href="{EMPRESA['instagram']}" aria-label="Instagram" rel="noopener">{ICONS['ig']}</a><a href="{EMPRESA['linkedin']}" aria-label="LinkedIn" rel="noopener">{ICONS['in']}</a><a href="{EMPRESA['youtube']}" aria-label="YouTube" rel="noopener">{ICONS['yt']}</a><a href="{EMPRESA['facebook']}" aria-label="Facebook" rel="noopener">{ICONS['fb']}</a></div>
+</div>
+<div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
+<div><p class="fh">Empresa</p><ul><li><a href="{pg.u('#empresa')}">Quiénes somos</a></li><li><a href="{pg.u('#proyectos')}">Proyectos</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li></ul></div>
+<div><p class="fh">Contacto</p><ul><li><a href="{pg.u('#configurador')}">Pedir presupuesto</a></li><li><a href="https://wa.me/{EMPRESA['tel_link']}">WhatsApp</a></li><li><a href="mailto:{EMPRESA['email']}">Email</a></li></ul></div>
+</div>
+
+<div class="tb">
+<div class="tc"><p class="fh">Certificaciones</p>
+<div class="isos"><div class="gl"><img class="gp" src="{pg.a('brand/gimpadel-logo-horizontal.svg')}" alt="GIMPADEL" width="92" height="26" loading="lazy">
+<img class="mk" src="{pg.a('brand/adok-iso-9001.webp')}" alt="Certificado ISO 9001 ADOK Calidad" width="76" height="64" loading="lazy">
+<img class="mk" src="{pg.a('brand/adok-iso-14001.webp')}" alt="Certificado ISO 14001 ADOK Medio Ambiente" width="76" height="64" loading="lazy"></div></div>
+<p>{EMPRESA['nombre_certificado']} dispone de un sistema de gestión de la calidad certificado de acuerdo a la norma ISO 9001 y de un sistema de gestión ambiental certificado de acuerdo a la norma ISO 14001 por ADOK CERTIFICACIÓN.</p></div>
+<div class="tc"><p class="fh">Premios</p>
+<div class="awl"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards" width="180" height="47" loading="lazy"></div>
+<p><b style="color:#fff">Best Padel Club in Italy</b> · Padel Arena Perugia, club equipado con pistas GIMPADEL Berilio Full Panoramic.</p>
+<p class="fh" style="margin-top:20px">Miembro de</p>
+<a class="cl" href="https://www.clusterpadel.com/" rel="noopener" aria-label="Clúster Internacional de Pádel"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Clúster Internacional de Pádel" width="{round(CW*60/CH)}" height="60" loading="lazy"></a>
+<p class="fh" style="margin-top:8px">Partners oficiales</p>
+<p class="pl">Distribuidores oficiales de césped</p><div class="plg">{''.join(partner(pg, x, 22) for x in CESPED)}</div>
+<p class="pl">Partner tecnológico oficial</p><div class="plg">{''.join(partner(pg, x, 22) for x in TECNO)}</div></div>
+<div class="tc"><p class="fh">Normativa de referencia</p><ul class="une">{une}</ul>
+<p style="margin-top:12px"><a href="{pg.u('normativa-pistas-padel/')}" style="color:#fff;text-decoration:underline">Guía completa de normativa →</a></p></div>
+</div>
+
+<div class="lgl"><span>© {date.today().year} GIMPADEL · {EMPRESA['eslogan']}</span>
+<span><a href="https://www.gimpadel.com/aviso-legal/">Aviso legal</a> · <a href="https://www.gimpadel.com/politica-de-privacidad/">Privacidad</a> · <a href="https://www.gimpadel.com/politica-de-cookies/">Cookies</a></span></div>
+</div></footer>
+<a class="wa" href="https://wa.me/{EMPRESA['tel_link']}" aria-label="Escríbenos por WhatsApp" rel="noopener">{ICONS['wa']}</a>
+'''
+
+BASE_JS = r"""<script>
+(function(){var h=document.getElementById('hd'),mb=document.getElementById('mb');
+function s(){h.classList.toggle('solid',scrollY>40)}addEventListener('scroll',s,{passive:true});s();
+mb&&mb.addEventListener('click',function(){var o=h.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(e){document.querySelectorAll('details.lgm[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
+if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+document.querySelectorAll('.mc').forEach(function(c){var b=c.querySelectorAll('.sw button'),p=c.querySelector('picture');if(!b.length)return;var a=p.innerHTML,z=c.dataset.alt;b.forEach(function(x){x.addEventListener('click',function(){p.innerHTML=x.dataset.v==='1'?z:a})})});
+})();
+</script>"""
+
+def bars(notas):
+    return '<div class="bars">' + ''.join(f'<div class="bar"><span style="text-align:left;color:inherit">{k}</span><i style="--v:{v*10}%"></i><span>{v}/10</span></div>' for k, v in notas.items()) + '</div>'
+
+def model_card(pg, key, m, h='h3'):
+    alt_pic = picture(pg, m['img2'], f'Pista de pádel GIMPADEL {m["nombre"]}, variante', '(max-width:960px) 100vw, 400px')
+    return f'''<article class="mc rv" data-alt="{esc(alt_pic)}">
+<div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 400px')}
+<div class="sw"><button type="button" aria-label="Ver acabado 1" style="background:#2c4a7c" data-v="0"></button><button type="button" aria-label="Ver acabado 2" style="background:#111" data-v="1"></button></div></div>
+<div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p>{m['corto']}</p>{bars(m['notas'])}
+<div class="ac"><a class="btn b1 sm" href="{pg.u('?modelo=' + key + '#configurador') if pg.path else '#configurador'}" data-cfg="{key}">Configurar en 3D</a><a class="btn b4 sm" href="{pg.u('pistas/' + m['slug'] + '/')}">Ver ficha técnica</a></div></div>
+</article>'''
+
+def compare(pg, cur=None):
+    ks = list(MODELOS)
+    th = ''.join(f'<th scope="col"{" class=\"cur\"" if k == cur else ""}><a href="{pg.u("pistas/" + MODELOS[k]["slug"] + "/")}">{MODELOS[k]["nombre"]}</a></th>' for k in ks)
+    rows = [('Estructura', 'estructura'), ('Visibilidad', 'vis'), ('Iluminación de serie', 'ilum'), ('Uso recomendado', 'uso')]
+    body = ''.join(f'<tr><th scope="row">{a}</th>' + ''.join(f'<td{" class=\"cur\"" if k == cur else ""}>{esc(MODELOS[k][b])}</td>' for k in ks) + '</tr>' for a, b in rows)
+    for n in ['Solidez', 'Estética', 'Rebotes', 'Ritmo de juego']:
+        body += f'<tr><th scope="row">{n}</th>' + ''.join(f'<td{" class=\"cur\"" if k == cur else ""}>{MODELOS[k]["notas"][n]}/10</td>' for k in ks) + '</tr>'
+    common = '<tr><th scope="row">Común a los tres</th><td colspan="3">20 × 10 m reglamentaria · vidrio templado de 10 o 12 mm · cualquier color RAL · césped fibrilado o texturizado (WPT) · interior y exterior</td></tr>'
+    return f'<div class="scroll"><table class="cmp2"><caption class="hp">Comparativa de pistas de pádel Berilio Pro, Berilio Panoramic y Berilio Full Panoramic</caption><thead><tr><td></td>{th}</tr></thead><tbody>{body}{common}</tbody></table></div>'
+
+def faq_html(items):
+    return ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in items)
+
+def faq_ld(items):
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
+
+def crumbs_ld(pg, items):
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + '/' + loc(p)} for i, (n, p) in enumerate(items)]}
+
+# ------------------------------------------------------------------ CONFIGURADOR 3D
+COL_EST = [('Negro RAL 9005', '#111111'), ('Azul RAL 5010', '#22488a'), ('Gris RAL 7037', '#7f7f7f'), ('Violeta RAL 4005', '#8c67d8'), ('Naranja RAL 2003', '#ec7a10')]
+COL_CES = [('Azul', '#0050d0'), ('Verde', '#1e7531'), ('Negro', '#161616'), ('Rojo', '#e22e27'), ('Naranja', '#ec7a10'), ('Violeta', '#8c67d8')]
+ILUM = [('auto', 'Recomendada para el modelo'), ('LED 150 W ProTour Standard', 'LED 150 W ProTour Standard'), ('LED 150 W Asymmetric', 'LED 150 W Asymmetric'),
+        ('LED 200 W ProTour Standard', 'LED 200 W ProTour Standard'), ('LED 200 W Asymmetric', 'LED 200 W Asymmetric'), ('Iluminación lineal', 'LED lineal 240 W asimétrico'), ('Sin iluminación', 'Sin iluminación')]
+EXTRAS = [('Logo en la protección de la red', True), ('Logo en la entrada', False), ('Bancos', False), ('Marcadores de juego', False),
+          ('Césped exterior', False), ('Cubierta', False), ('Plataforma portátil', False), ('Pista móvil', False), ('Obra civil / solera', False), ('Instalación', True), ('Mantenimiento', False)]
+
+def radios(name, opts, checked=0, cls='op'):
+    out = []
+    for i, (lab, val) in enumerate(opts):
+        idv = f'{name}{i}'
+        if cls == 'op cl':
+            out.append(f'<div class="o"><input type="radio" name="{name}" id="{idv}" value="{esc(lab)}" data-hex="{val}"{" checked" if i == checked else ""}><label for="{idv}" style="background:{val}" title="{esc(lab)}"><span class="hp">{esc(lab)}</span></label></div>')
+        else:
+            out.append(f'<div class="o"><input type="radio" name="{name}" id="{idv}" value="{esc(val)}" data-label="{esc(lab)}"{" checked" if i == checked else ""}><label for="{idv}">{esc(lab)}</label></div>')
+    return f'<div class="{cls}">' + ''.join(out) + '</div>'
+
+TR_KEYS = ['Modelo', 'Estructura', 'Césped', 'Iluminación', 'Báculo', 'Vidrio', 'Ubicación', 'Extras', 'Nº de pistas', 'Recomendada para el modelo', 'Recomendado para el modelo',
+           'Recto', 'Curvo', 'En Z', 'Fibrilado', 'Texturizado (WPT)', 'Exterior', 'Interior', 'Exterior con cubierta', 'Vidrio templado 10 mm', 'Vidrio templado 12 mm',
+           ' (personalizado)', 'Sin iluminación', 'Iluminación lineal'] + [n for n, _ in COL_EST + COL_CES] + [t for t, _ in EXTRAS] + [t for _, t in ILUM]
+JS_STR = ['Tu navegador no admite 3D. Puedes enviar la configuración igualmente.', 'Enviando…', '¡Recibido! Un técnico de GIMPADEL te escribirá en menos de 24 h.',
+          'Solicitud enviada', 'Recibir presupuesto en 24 h', 'Modo demo: en el servidor esta solicitud se crea como lead en Odoo CRM con la imagen 3D adjunta.',
+          'No hemos podido enviar la solicitud. Escríbenos a ' + EMPRESA['email'] + ' o por WhatsApp.']
+
+def configurador(pg):
+    modelos = radios('modelo', [(m['nombre'], k) for k, m in MODELOS.items()])
+    est = radios('color', COL_EST, cls='op cl')
+    ces = radios('turf', COL_CES, cls='op cl')
+    tipo = radios('cesped', [('Fibrilado', 'Fibrilado'), ('Texturizado (WPT)', 'Texturizado (WPT)')])
+    ub = radios('ubic', [('Exterior', 'Exterior'), ('Interior', 'Interior'), ('Exterior con cubierta', 'Exterior con cubierta')])
+    vid = radios('vidrio', [('10 mm', 'Vidrio templado 10 mm'), ('12 mm', 'Vidrio templado 12 mm')], checked=1)
+    il = ''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v, t in ILUM)
+    ex = ''.join(f'<div class="o"><input type="checkbox" name="extra" id="x{i}" value="{esc(t)}"{" checked" if c else ""}><label for="x{i}">{esc(t)}</label></div>' for i, (t, c) in enumerate(EXTRAS))
+    paises = [('ES', 'España'), ('IT', 'Italia'), ('PT', 'Portugal'), ('FR', 'Francia'), ('BE', 'Bélgica'), ('CH', 'Suiza'), ('DE', 'Alemania'), ('NL', 'Países Bajos'),
+              ('GB', 'Reino Unido'), ('CZ', 'Rep. Checa'), ('SE', 'Suecia'), ('US', 'Estados Unidos'), ('MX', 'México'), ('AE', 'Emiratos Árabes'), ('', 'Otro')]
+    po = ''.join(f'<option value="{c}">{n}</option>' for c, n in paises)
+    return f'''<section id="configurador" class="dark" aria-labelledby="cfg-t">
+<div class="w">
+<span class="eb">Configurador 3D</span>
+<h2 id="cfg-t">Diseña tu pista <em>en 3D</em></h2>
+<p class="lead">Elige modelo, color RAL, césped, iluminación y personalización. Gírala, acércate y mírala desde la posición del jugador. Al enviarla, un técnico la revisa y te manda un presupuesto cerrado en 24 h.</p>
+<div class="cfg">
+<div>
+<div class="vw" id="viewer">
+<div class="ld" id="loading">{picture(pg, 'berilio-pro', '', '(max-width:1060px) 100vw, 760px')}<span style="position:relative">Cargando pista 3D…</span></div>
+<div class="vs" role="group" aria-label="Vistas de cámara"><button type="button" data-view="perspectiva">Perspectiva</button><button type="button" data-view="frontal">Fondo</button><button type="button" data-view="cenital">Cenital</button><button type="button" data-view="jugador">Vista jugador</button></div>
+<span class="mn" id="mname">Berilio Pro</span><span class="ht">Arrastra para girar · rueda o pellizca para zoom</span>
+</div>
+<div class="st" id="steps">
+<fieldset class="sp f"><legend class="hp">Modelo</legend><h3>1 · Modelo</h3>{modelos}</fieldset>
+<fieldset class="sp"><legend class="hp">Color de la estructura</legend><h3>2 · Estructura (RAL)</h3>{est}<div class="cn" id="colname">Negro RAL 9005</div>
+<input type="text" id="ralx" placeholder="¿Otro RAL? Ej.: RAL 6018" aria-label="Otro color RAL" style="margin-top:10px"></fieldset>
+<fieldset class="sp"><legend class="hp">Césped</legend><h3>3 · Césped</h3>{tipo}<div style="height:10px"></div>{ces}<div class="cn" id="turfname">Azul</div></fieldset>
+<fieldset class="sp"><legend class="hp">Iluminación</legend><h3>4 · Iluminación</h3><select id="ilum" aria-label="Iluminación">{il}</select><div style="height:10px"></div><select id="baculo" aria-label="Tipo de báculo"><option value="auto">Báculo recomendado para el modelo</option><option value="recto">Báculo recto</option><option value="curvo">Báculo curvo</option><option value="z">Báculo en Z</option></select></fieldset>
+<fieldset class="sp"><legend class="hp">Vidrio</legend><h3>5 · Vidrio templado</h3>{vid}</fieldset>
+<fieldset class="sp f"><legend class="hp">Ubicación</legend><h3>6 · Ubicación</h3>{ub}</fieldset>
+<fieldset class="sp f"><legend class="hp">Personalización y accesorios</legend><h3>7 · Personalización y accesorios</h3><div class="op">{ex}</div></fieldset>
+<fieldset class="sp f"><legend class="hp">Número de pistas</legend><h3>8 · Número de pistas</h3><div class="qt"><button type="button" id="qm" aria-label="Menos pistas">−</button><output id="qty" aria-live="polite">2</output><button type="button" id="qp" aria-label="Más pistas">+</button></div></fieldset>
+</div></div>
+<aside class="sum" aria-labelledby="sum-t">
+<h3 id="sum-t">Tu configuración</h3><p class="sm2">Adjuntamos una imagen 3D de tu pista a la solicitud.</p>
+<ul id="sum"></ul>
+<form id="lead" novalidate>
+<label class="hp" for="f-tipo">Tipo de solicitud</label><select id="f-tipo" name="tipo"><option value="Presupuesto de pistas">Presupuesto de pistas</option><option value="Quiero ser distribuidor">Quiero ser distribuidor</option><option value="Mantenimiento / reposición">Mantenimiento / reposición</option></select>
+<label class="hp" for="f-n">Nombre</label><input id="f-n" required name="nombre" placeholder="Nombre y apellidos" autocomplete="name">
+<label class="hp" for="f-e">Club o empresa</label><input id="f-e" name="empresa" placeholder="Club / empresa" autocomplete="organization">
+<label class="hp" for="f-m">Email</label><input id="f-m" required type="email" name="email" placeholder="Email" autocomplete="email">
+<label class="hp" for="f-t">Teléfono</label><input id="f-t" name="telefono" type="tel" placeholder="Teléfono / WhatsApp" autocomplete="tel">
+<label class="hp" for="f-p">País</label><select id="f-p" name="pais">{po}</select>
+<label class="hp" for="f-x">Mensaje</label><textarea id="f-x" name="mensaje" placeholder="Cuéntanos tu proyecto (opcional)"></textarea>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="ck"><input type="checkbox" name="rgpd" required><span>Acepto la <a href="https://www.gimpadel.com/politica-de-privacidad/">política de privacidad</a> y que GIMPADEL me contacte sobre esta solicitud.</span></label>
+<button class="btn b1" type="submit" id="send">Recibir presupuesto en 24 h</button>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+</form></aside>
+</div></div></section>'''
+
+CFG_JS = r"""<script>
+(function(){
+var BUNDLE='%(bundle)s',ENDPOINT='%(endpoint)s',CAD={full:'%(cadfull)s',pro:'%(cadpro)s'};
+var $=function(s){return document.querySelector(s)},val=function(n){return document.querySelector('input[name='+n+']:checked')};
+var TR=/*TR*/{},T=function(s){return TR[s]||s},D=function(v){return String(v).split(', ').map(function(x){return x.split(' · ').map(T).join(' · ')}).join(', ')};
+var qty=2,c3=null,loading=null,viewer=$('#viewer');
+var xq={cubierta:'Cubierta',plataforma:'Plataforma portátil'}[new URLSearchParams(location.search).get('extra')];if(xq){var xb=document.querySelector('input[name=extra][value="'+xq+'"]');if(xb)xb.checked=true}
+var q=new URLSearchParams(location.search).get('modelo');if(q){var r=document.querySelector('input[name=modelo][value="'+q+'"]');if(r)r.checked=true}
+function light(){var v=$('#ilum').value;if(v==='Sin iluminación')return{lights:false};return{lights:true,lightStyle:v==='auto'?'auto':(v==='Iluminación lineal'?'lineal':'proyector')}}
+function brand(){return !!document.querySelector('input[name=extra][value="Logo en la protección de la red"]:checked')||!!document.querySelector('input[name=extra][value="Logo en la entrada"]:checked')}
+function load(){return loading||(loading=new Promise(function(ok,ko){var s=document.createElement('script');s.src=BUNDLE;s.onload=ok;s.onerror=ko;document.head.appendChild(s)}))}
+function start(){if(c3)return Promise.resolve();return load().then(function(){if(c3)return;var o=light();
+ c3=GimpadelCourt3D.createConfigurator(viewer,{cad:CAD,model:val('modelo').value,frame:val('color').dataset.hex,turf:val('turf').dataset.hex,lights:o.lights,lightStyle:o.lightStyle||'auto',baculo:$('#baculo').value,branding:brand()});
+ var l=$('#loading');l&&l.remove()}).catch(function(e){$('#loading span').textContent='Tu navegador no admite 3D. Puedes enviar la configuración igualmente.'})}
+if('IntersectionObserver'in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){start();o.disconnect()}},{rootMargin:'300px'}).observe(viewer);else start();
+document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){c3&&c3.view(b.dataset.view)})});
+$('#qm').onclick=function(){qty=Math.max(1,qty-1);upd()};$('#qp').onclick=function(){qty=Math.min(60,qty+1);upd()};
+function conf(){var ex=[].map.call(document.querySelectorAll('input[name=extra]:checked'),function(e){return e.value});var ral=$('#ralx').value.trim();
+ return{'Tipo de solicitud':$('#f-tipo').value,'Modelo':val('modelo').dataset.label,'Estructura':ral?ral+' (personalizado)':val('color').value,'Césped':val('cesped').value+' · '+val('turf').value,
+ 'Iluminación':$('#ilum').value==='auto'?'Recomendada para el modelo':$('#ilum').value,'Báculo':{auto:'Recomendado para el modelo',recto:'Recto',curvo:'Curvo',z:'En Z'}[$('#baculo').value],'Vidrio':val('vidrio').value,'Ubicación':val('ubic').value,'Extras':ex.join(', ')||'—','Nº de pistas':qty}}
+function upd(e){$('#qty').textContent=qty;$('#mname').textContent=val('modelo').dataset.label;$('#colname').textContent=T(val('color').value);$('#turfname').textContent=T(val('turf').value);
+ var c=conf();$('#sum').innerHTML=Object.keys(c).filter(function(k){return k!=='Tipo de solicitud'}).map(function(k){return'<li><span>'+T(k)+'</span><b>'+D(c[k]).replace(/</g,'&lt;')+'</b></li>'}).join('');
+ if(!c3||!e)return;var t=e.target;
+ if(t.name==='modelo')c3.set({model:t.value});if(t.name==='color')c3.set({frame:t.dataset.hex});if(t.name==='turf')c3.set({turf:t.dataset.hex});
+ if(t.id==='ilum')c3.set(light());if(t.id==='baculo')c3.set({baculo:t.value});if(t.name==='extra')c3.set({branding:brand()})}
+document.querySelectorAll('#steps input,#steps select').forEach(function(i){i.addEventListener('change',upd)});$('#ralx').addEventListener('input',function(){upd()});upd();
+document.querySelectorAll('[data-cfg]').forEach(function(a){a.addEventListener('click',function(){var r=document.querySelector('input[name=modelo][value="'+a.dataset.cfg+'"]');r.checked=true;upd();start().then(function(){c3&&c3.set({model:a.dataset.cfg})})})});
+document.querySelectorAll('[data-tipo]').forEach(function(a){a.addEventListener('click',function(){$('#f-tipo').value=a.dataset.tipo;upd()})});
+$('#lead').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#msg'),b=$('#send');if(!f.checkValidity()){f.reportValidity();return}
+ m.className='msg';b.disabled=true;b.textContent='Enviando…';
+ var p=Object.fromEntries(new FormData(f));p.configuracion=conf();p.imagen=c3?c3.snapshot(1200):null;p.origen=location.href;p.idioma='%(lang)s';p.utm=Object.fromEntries(new URLSearchParams(location.search));
+ var demo=location.protocol==='file:';
+ (demo?Promise.reject({demo:1}):fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j})}))
+ .then(function(){m.className='msg ok';m.textContent='¡Recibido! Un técnico de GIMPADEL te escribirá en menos de 24 h.';b.textContent='Solicitud enviada';window.gtag&&gtag('event','generate_lead',{model:p.configuracion['Modelo'],courts:qty})})
+ .catch(function(err){b.disabled=false;b.textContent='Recibir presupuesto en 24 h';m.className=err&&err.demo?'msg ok':'msg err';
+  m.textContent=err&&err.demo?'Modo demo: en el servidor esta solicitud se crea como lead en Odoo CRM con la imagen 3D adjunta.':'No hemos podido enviar la solicitud. Escríbenos a %(email)s o por WhatsApp.'})});
+})();
+</script>"""
+
+# ------------------------------------------------------------------ PÁGINAS
+def page_home():
+    pg = Page('')
+    title = 'Fabricante de Pistas de Pádel en España | GIMPADEL'
+    desc = 'Fabricante español de pistas de pádel panorámicas: Berilio Pro, Panoramic y Full Panoramic. +1.800 proyectos en +20 países, ISO 9001 y 14001. Diséñala en 3D.'
+    items = [{'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/{loc("pistas/" + m["slug"] + "/")}', 'name': m['nombre']} for i, m in enumerate(MODELOS.values())]
+    schema = [{'@context': 'https://schema.org', '@graph': [ORG,
+               {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'GIMPADEL', 'inLanguage': LANG, 'publisher': {'@id': SITE + '/#org'}},
+               {'@type': 'ItemList', 'name': 'Pistas de pádel GIMPADEL', 'itemListElement': items}]}, faq_ld(FAQ_HOME)]
+    hero_pre = f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{", ".join(f"{pg.a(f"img/hero-full-panoramic-{x}.avif")} {x}w" for x in IMG["hero-full-panoramic"][3])}" imagesizes="100vw">'
+    cif = ''.join(f'<div><b>{n}</b><span>{t}</span></div>' for n, t in CIFRAS)
+    cards = ''.join(model_card(pg, k, m) for k, m in MODELOS.items())
+    proj = ''.join(f'<a href="#proyectos" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("640px" if i in (0, 3) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(PROYECTOS))
+    clubs = ''.join(f'<span>{esc(c)}</span>' for c in CLUBES)
+    pilares = [('Producción in-house', 'Al disponer de nuestras propias instalaciones de fabricación garantizamos los mejores plazos de entrega para cualquier proyecto, por complejo que sea.'),
+               ('Envíos internacionales', 'Enviamos pistas a todo el mundo. Nuestro equipo de logística te acompaña durante todo el proceso.'),
+               ('Personalización total', 'Elige la estructura, cualquier color RAL, la iluminación, el césped o el tipo de vidrio y nosotros lo hacemos posible.'),
+               ('Instalación', 'Nuestro equipo de instaladores experimentados se desplaza a cualquier parte del mundo para montar tus pistas.'),
+               ('Innovación', 'Incorporamos los últimos avances tecnológicos en todos nuestros procesos de diseño y fabricación.'),
+               ('Mantenimiento', 'Ofrecemos mantenimiento de todas nuestras pistas para que sigan como el primer día.')]
+    pil = ''.join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in pilares)
+    body = f'''{header(pg)}
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+{picture(pg, 'hero-full-panoramic', 'Pista de pádel GIMPADEL Berilio Full Panoramic bajo cubierta', '100vw', eager=True)}
+<div class="w">
+<span class="eb" style="color:#9fd8f3">{EMPRESA['eslogan']}</span>
+<h1 id="h1">Fabricante de pistas de pádel <em>para clubes de primera</em></h1>
+<p class="sub">Diseñamos, fabricamos e instalamos pistas de pádel extraordinarias en cualquier parte del mundo. Producción propia en España, cualquier color RAL y un único partner desde el proyecto hasta el mantenimiento.</p>
+<div class="ctas"><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a><a class="btn b3" href="#modelos">Ver modelos</a></div>
+</div><span class="cap">Berilio Full Panoramic con cubierta</span>
+</section>
+
+<section class="dark" style="padding:0" aria-label="GIMPADEL en cifras"><div class="w"><div class="cif">{cif}</div></div></section>
+
+<div class="trust" aria-label="Garantías"><div class="w">
+<span class="ti"><img src="{pg.a('brand/adok-iso-9001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 9001<br>Calidad</span>
+<span class="ti"><img src="{pg.a('brand/adok-iso-14001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 14001<br>Medio ambiente</span>
+<span class="ti"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Miembro del Clúster Internacional de Pádel" width="{round(CW*52/CH)}" height="52" style="height:52px"></span>
+<span class="ti"><i class="dot"></i>Italian Padel Awards<br>Best Padel Club in Italy</span>
+<span class="ti"><i class="dot"></i>Fabricación propia<br>en España</span>
+</div></div>
+<div class="pt" aria-label="Partners oficiales"><div class="w">
+<div class="g"><span class="l">Distribuidores oficiales de césped</span>{''.join(partner(pg, x) for x in CESPED)}</div>
+<div class="g"><span class="l">Partner tecnológico oficial</span>{''.join(partner(pg, x) for x in TECNO)}</div>
+</div></div>
+
+<section id="empresa" aria-labelledby="emp-t">
+<div class="w g2">
+<div><span class="eb">Quiénes somos</span>
+<h2 id="emp-t">Un único partner <em>en todo el proceso</em></h2>
+<p class="lead">Desde la conceptualización, el diseño y la creación de prototipos hasta la fabricación, la instalación y el mantenimiento. Sin intermediarios: tratas con quien diseña, suelda, pinta y monta tu pista.</p>
+<div class="pill">{pil}</div></div>
+<div class="ph rv" style="aspect-ratio:3/4">{picture(pg, 'fabrica-detalle', 'Detalle de fabricación de una pista de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}</div>
+</div></section>
+
+<section id="modelos" class="soft" aria-labelledby="mod-t">
+<div class="w">
+<span class="eb">Modelos de pistas GIMPADEL</span>
+<h2 id="mod-t">Pistas <em>totalmente</em> configurables</h2>
+<p class="lead">Tres modelos sobre la misma ingeniería Berilio. Uno de nuestros mayores puntos fuertes es la flexibilidad para adaptar el catálogo a los requisitos de cada proyecto.</p>
+<div class="g3" style="margin-top:48px">{cards}</div>
+<div class="sx"><table class="cmp"><caption class="hp">Comparativa de modelos de pistas de pádel GIMPADEL</caption>
+<thead><tr><th scope="col">Característica</th><th scope="col">Berilio Pro</th><th scope="col">Berilio Panoramic</th><th scope="col">Berilio Full Panoramic</th></tr></thead><tbody>
+<tr><td>Medidas reglamentarias 20 × 10 m</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Cristal sin montantes</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Sin pilares en las esquinas (360°)</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+<tr><td>Vidrio templado 10 o 12 mm</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Iluminación</td><td>Proyector LED</td><td>Proyector LED</td><td>LED lineal o proyector</td></tr>
+<tr><td>Ideal para</td><td>Clubes y exportación</td><td>Clubes premium</td><td>Torneos y pistas centrales</td></tr>
+</tbody></table></div>
+</div></section>
+
+{configurador(pg)}
+
+{home_soluciones(pg)}
+<section id="proyectos" aria-labelledby="pro-t">
+<div class="w">
+<span class="eb">Trabajos seleccionados</span>
+<h2 id="pro-t">Clubes que juegan <em>en primera</em></h2>
+<p class="lead">De un circuito de MotoGP a centros indoor en Suiza o pistas desmontables en el centro histórico de León. Algunos de nuestros proyectos en Europa.</p>
+<div class="pj">{proj}</div>
+<h3 style="margin-top:56px;font-size:1.1rem">Clubes internacionales que confían en GIMPADEL</h3>
+<div class="clubs">{clubs}</div>
+</div></section>
+
+<section class="soft" aria-labelledby="aw-t">
+<div class="w aw">
+<div><span class="eb">Premios</span><h2 id="aw-t">El mejor club de pádel de Italia <em>juega en GIMPADEL</em></h2>
+<p class="lead">Padel Arena Perugia, con 7 pistas indoor y 2 outdoor Berilio Full Panoramic de GIMPADEL, recibió el premio al mejor club de pádel de Italia en los Italian Padel Awards.</p></div>
+<div class="awc rv"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards" width="300" height="78" loading="lazy">
+<small>Award to</small><strong>THE BEST PADEL CLUB IN ITALY</strong>
+<span style="font-size:1.5rem;font-weight:800;letter-spacing:-.01em">Padel Arena <em style="font-weight:300;color:#9fb6dc">Perugia</em></span><small style="margin-top:10px">7 pistas indoor + 2 outdoor · Berilio Full Panoramic</small></div>
+</div></section>
+
+<section id="sostenibilidad" class="dark" aria-labelledby="sos-t">
+<div class="w g2">
+<div class="ph rv" style="aspect-ratio:4/3">{picture(pg, 'vista-aerea-pistas', 'Vista aérea de pistas de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}</div>
+<div><span class="eb">Compromiso sostenible</span><h2 id="sos-t">Calidad certificada, <em>huella mínima</em></h2>
+<p class="lead">Nuestra certificación ISO 14001 de sistemas de gestión ambiental demuestra nuestro compromiso con la protección del medio ambiente, y la ISO 9001 de gestión de la calidad garantiza procesos y productos de máxima calidad.</p>
+<p class="lead" style="margin-top:14px">Trabajamos con proveedores españoles para reducir al máximo nuestra huella de carbono.</p></div>
+</div></section>
+
+<section aria-labelledby="nor-t">
+<div class="w g2">
+<div><span class="eb">Normativa</span><h2 id="nor-t">Pistas conformes <em>a reglamento</em></h2>
+<p class="lead">Medidas oficiales de 20 × 10 m, cerramientos de 4 m en los fondos, vidrio templado de seguridad, pavimento e iluminación según las normas de referencia del sector.</p>
+<p style="margin-top:24px"><a class="btn b1" href="{pg.u('normativa-pistas-padel/')}">Guía de normativa de pistas de pádel</a></p></div>
+<div class="ph rv" style="aspect-ratio:4/3">{picture(pg, 'detalle-red-gimpadel', 'Red de pista de pádel con protección personalizada GIMPADEL', '(max-width:960px) 100vw, 600px')}</div>
+</div></section>
+
+<section id="distribuidores" class="soft" aria-labelledby="dis-t">
+<div class="w g2">
+<div><span class="eb">Distribuidores</span><h2 id="dis-t">¿Quieres distribuir <em>nuestras pistas?</em></h2>
+<p class="lead">Buscamos profesionales para nuestra red de distribución. Ofrecemos formación continua con visitas a fábrica, información técnica de producto y argumentarios de venta, productos diferenciales a precios competitivos y una relación win to win.</p>
+<p style="margin-top:24px"><a class="btn b1" href="#configurador" data-tipo="Quiero ser distribuidor">Quiero ser distribuidor</a></p></div>
+<div class="ph rv" style="aspect-ratio:4/3">{picture(pg, 'proyecto-pistas-moviles-leon', 'Pista de pádel móvil GIMPADEL en León', '(max-width:960px) 100vw, 600px')}</div>
+</div></section>
+
+<section aria-labelledby="faq-t"><div class="w" style="max-width:920px">
+<span class="eb">Preguntas frecuentes</span><h2 id="faq-t">Antes de construir <em>tu pista</em></h2>{faq_html(FAQ_HOME)}
+</div></section>
+
+<div class="cta"><div class="w"><h2>¿Tienes un proyecto de pádel? Hablemos.</h2><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a></div></div>
+</main>
+{footer(pg)}
+{BASE_JS}
+{CFG_JS % {'bundle': pg.a('js/configurador3d.bundle.js'), 'endpoint': '/api/odoo-lead.php', 'email': EMPRESA['email'], 'cadfull': pg.a('models/berilio-full-panoramic.glb'), 'cadpro': pg.a('models/berilio-pro.glb'), 'lang': LANG}}
+</body></html>'''
+    return pg, head(pg, title, desc, schema, extra=hero_pre) + body
+
+def page_model(key):
+    m = MODELOS[key]
+    pg = Page(f'pistas/{m["slug"]}/')
+    title = f'Pista de Pádel {m["nombre"]}: Ficha Técnica | GIMPADEL'
+    if len(title) > 60: title = f'Pista de Pádel {m["nombre"]} | GIMPADEL'
+    desc = m['meta']
+    faq = [(f'¿Para qué tipo de instalación es la {m["nombre"]}?', m['ideal']),
+           (f'¿Qué vidrio lleva la {m["nombre"]}?', 'Vidrio templado de seguridad de 10 o 12 mm de espesor, a elegir según el uso de la pista.'),
+           (f'¿Puedo elegir el color de la {m["nombre"]}?', 'Sí: la estructura se fabrica en cualquier color de la carta RAL, y el césped está disponible en azul, verde, negro, rojo, naranja y violeta.'),
+           (f'¿Cuánto tarda la instalación de una {m["nombre"]}?', 'Al fabricar en nuestras propias instalaciones controlamos los plazos de entrega. Te confirmamos el plazo exacto de fabricación, transporte y montaje en el presupuesto.'),
+           (f'¿La {m["nombre"]} es una pista reglamentaria?', 'Sí. Tiene las medidas oficiales de 20 × 10 m y los cerramientos que fija el Reglamento de Juego de la FIP: fondos de 4 m (3 m de vidrio y 1 m de malla) y laterales escalonados de vidrio con malla central.'),
+           (f'¿Se puede instalar la {m["nombre"]} en exterior?', 'Sí. Se fabrica para interior, exterior y exterior con cubierta. Para exterior recomendamos la iluminación y el césped adecuados a la climatología de cada zona; te asesoramos en el presupuesto.'),
+           (f'¿Qué precio tiene una pista de pádel {m["nombre"]}?', 'El precio depende del espesor del vidrio, el césped, la iluminación, los accesorios, el número de pistas, el transporte y la instalación. Configúrala en nuestro configurador 3D y te enviamos un presupuesto cerrado en 24 horas.'),
+           (f'¿Ofrecéis mantenimiento para la {m["nombre"]}?', 'Sí. Ofrecemos servicio de mantenimiento para que tu pista siga como el primer día, además de la instalación con nuestro propio equipo en cualquier país.')]
+    product = lambda spec: {'@context': 'https://schema.org', '@type': 'Product', 'name': f'Pista de pádel {m["nombre"]}', 'brand': {'@type': 'Brand', 'name': 'GIMPADEL'},
+               'manufacturer': {'@id': SITE + '/#org'}, 'description': m['largo'], 'category': 'Pistas de pádel',
+               'image': [f'{SITE}/assets/img/{m["img"]}-og.jpg', f'{SITE}/assets/img/{m["img2"]}-og.jpg'],
+               'additionalProperty': [{'@type': 'PropertyValue', 'name': k, 'value': f'{v}/10'} for k, v in m['notas'].items()] + [{'@type': 'PropertyValue', 'name': a, 'value': b} for a, b in spec],
+               'countryOfOrigin': {'@type': 'Country', 'name': 'España'}, 'model': m['nombre'], 'audience': {'@type': 'BusinessAudience', 'name': m['uso']},
+               'url': pg.canonical}
+    others = ''.join(model_card(pg, k, o) for k, o in MODELOS.items() if k != key)
+    spec = [('Dimensiones de juego', '20 × 10 m (medidas reglamentarias)'), ('Fondos', '4 m de altura: 3 m de vidrio + 1 m de malla'),
+            ('Laterales', 'Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central'),
+            ('Estructura', m['estructura']), ('Color', 'Cualquier color de la carta RAL'), ('Vidrio', 'Templado de seguridad de 10 mm o 12 mm'),
+            ('Césped artificial', 'Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, rojo, naranja o violeta'),
+            ('Iluminación', m['ilum'] + '. Opciones: LED 150 W o 200 W ProTour Standard / Asymmetric, o lineal de 240 W'),
+            ('LED lineal 240 W', '240 W · 40.800 lm · 170 lm/W · 5.000 K · IRC > 80 · IP66 · IK08 · 50.000 h · driver regulable 0-10 V · sin parpadeo'),
+            ('Personalización', 'Logo en la protección de la red y en la entrada' + (', y en las aletas de las esquinas' if key == 'full' else '')),
+            ('Accesorios', 'Bancos, marcadores de juego, césped exterior e interior'), ('Soluciones técnicas', 'Pistas móviles para eventos'),
+            ('Instalación', 'Interior y exterior, en cualquier país')]
+    spec_html = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in spec)
+    body = f'''{header(pg, 'pistas', solid=True)}
+<main id="main">
+<section class="ph-hero"><div class="w g2">
+<div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span><a href="{pg.u('#modelos')}">Pistas</a><span>/</span>{m['nombre']}</nav>
+<span class="eb">{m['tag']}</span><h1>Pista de pádel <em>{m['nombre']}</em></h1>
+<p class="lead">{m['corto']}</p>
+<div class="ctas"><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Configurar en 3D</a><a class="btn b3" href="https://wa.me/{EMPRESA['tel_link']}?text={esc('Hola, quiero información sobre la pista ' + m['nombre'])}">Consultar por WhatsApp</a></div></div>
+<div class="ph" style="background:#fff;aspect-ratio:3/2">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 620px', eager=True)}</div>
+</div></section>
+
+<section><div class="w g2" style="align-items:start">
+<div><span class="eb">Descripción</span><h2>Así es la {m['nombre']}</h2>
+<p class="tldr"><b>En resumen:</b> la {m['nombre']} es una pista de pádel reglamentaria de 20 × 10 m diseñada y fabricada en España por GIMPADEL. {m['estructura']}, vidrio templado de seguridad de 10 o 12 mm, {m['ilum'].replace('LED tipo', 'iluminación LED tipo').replace('LED lineal', 'iluminación LED lineal')} y estructura en cualquier color RAL. Recomendada para: {m['uso'][0].lower() + m['uso'][1:]}.</p>
+<p class="lead">{m['largo']}</p>
+<ul class="pill" style="list-style:none">{''.join(f'<li><h3>{esc(r)}</h3></li>' for r in m['rasgos'])}</ul>
+<h3 style="margin:40px 0 4px">Valoración técnica</h3>{bars(m['notas'])}
+<p class="sm2"><b>Ideal para:</b> {m['ideal']}</p></div>
+<div><span class="eb">Ficha técnica</span><h2>Especificaciones</h2><table class="spec"><caption class="hp">Ficha técnica {m['nombre']}</caption><tbody>{spec_html}</tbody></table>
+<div class="ph" style="margin-top:32px;background:#fff;aspect-ratio:3/2">{picture(pg, m['img2'], f'Pista de pádel GIMPADEL {m["nombre"]}, vista alternativa', '(max-width:960px) 100vw, 620px')}</div></div>
+</div></section>
+
+<section class="soft"><div class="w" style="max-width:920px"><span class="eb">Preguntas frecuentes</span><h2>Sobre la {m['nombre']}</h2>{faq_html(faq)}</div></section>
+<section aria-labelledby="cmp-t"><div class="w"><span class="eb">Comparativa</span><h2 id="cmp-t">{m['nombre']} frente a los otros <em>modelos Berilio</em></h2>{compare(pg, key)}</div></section>
+<section style="padding-top:0"><div class="w"><h2 class="hp">Otros modelos Berilio</h2><div class="g3" style="grid-template-columns:repeat(2,1fr);margin-top:40px">{others}</div></div></section>
+<div class="cta"><div class="w"><h2>Diseña tu {m['nombre']} en 3D y recibe presupuesto en 24 h</h2><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Abrir configurador →</a></div></div>
+</main>
+{footer(pg)}
+{BASE_JS}
+</body></html>'''
+    schema = [product(spec), faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Pistas', '#modelos'), (m['nombre'], pg.path)])]
+    return pg, head(pg, title, desc, schema, og_img=m['img']) + body
+
+def page_normativa():
+    pg = Page('normativa-pistas-padel/')
+    title = 'Normativa Pistas de Pádel: Medidas y Normas UNE | GIMPADEL'
+    desc = 'Medidas de una pista de pádel (20 × 10 m), altura de cerramientos, red y normas UNE de vidrio, pavimento, césped, iluminación y estructura. Guía actualizada.'
+    faq = [('¿Cuáles son las medidas de una pista de pádel reglamentaria?', 'El área de juego es un rectángulo de 20 m de largo por 10 m de ancho, dividido por una red. Las líneas de saque están a 6,95 m de la red.'),
+           ('¿Qué altura tienen las paredes de una pista de pádel?', 'Los fondos tienen 4 m de altura: 3 m de pared o vidrio y 1 m de malla metálica. En los laterales, el cerramiento se escalona de 3 m a 2 m en los primeros metros junto a los fondos, y la zona central se cierra con malla metálica de 3 m.'),
+           ('¿Qué norma debe cumplir el vidrio de una pista de pádel?', 'En la Unión Europea el vidrio debe ser templado de seguridad conforme a la norma UNE-EN 12150-1. Los espesores habituales son 10 y 12 mm.'),
+           ('¿Qué norma regula la iluminación de una pista de pádel?', 'La referencia en Europa es la norma UNE-EN 12193 de iluminación de instalaciones deportivas, que fija niveles de iluminancia y uniformidad según la clase de competición.'),
+           ('¿Qué pendiente puede tener el suelo de una pista de pádel?', 'Según el informe UNE 41958 IN de pavimentos deportivos, en pavimentos no drenantes la pendiente transversal máxima es del 1 % y la planeidad debe ser inferior a 3 mm medidos con regla de 3 m.')]
+    rows = ''.join(f'<tr><th scope="row">{esc(n)}</th><td>{esc(d)}</td></tr>' for n, d in NORMAS)
+    body = f'''{header(pg, 'normativa', solid=True)}
+<main id="main">
+<section class="ph-hero"><div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Normativa de pistas de pádel</nav>
+<span class="eb">Guía técnica</span><h1>Normativa de pistas de pádel: <em>medidas y normas UNE</em></h1>
+<p class="lead">Todo lo que debe cumplir una pista de pádel en Europa: dimensiones oficiales, cerramientos, vidrio, pavimento, césped, iluminación y estructura.</p>
+<p class="upd" style="color:#b6bcc6">Por el equipo técnico de GIMPADEL · Actualizado el <time datetime="{TODAY}">{fecha_es(TODAY)}</time></p></div></section>
+<section><div class="w prose">
+<h2>Medidas de una pista de pádel reglamentaria</h2>
+<p>La pista es un rectángulo de <b>20 × 10 m</b> (medidas interiores), dividido por una red. Las <b>líneas de saque</b> se sitúan a <b>6,95 m</b> de la red y la línea central de saque divide en dos mitades iguales la zona entre la red y las líneas de saque.</p>
+<p>La <b>red</b> mide 10 m de largo y tiene una altura de <b>0,88 m</b> en el centro y <b>0,92 m</b> en los extremos.</p>
+<h2>Cerramientos: fondos y laterales</h2>
+<ul><li><b>Fondos:</b> 4 m de altura, con 3 m de pared o vidrio y 1 m de malla metálica en la parte superior.</li>
+<li><b>Laterales:</b> en los 2 primeros metros desde cada fondo, el vidrio alcanza 3 m de altura; en los 2 metros siguientes, 2 m. La zona central se cierra con malla metálica hasta 3 m.</li>
+<li><b>Accesos:</b> la pista dispone de accesos en ambos laterales, simétricos respecto a la red.</li></ul>
+<h2>Normas de referencia</h2>
+<table class="spec"><caption class="hp">Normas de referencia para pistas de pádel</caption><tbody>{rows}</tbody></table>
+<h3>Vidrio: UNE-EN 12150-1</h3><p>Los cerramientos de vidrio deben ser de vidrio templado térmicamente de seguridad conforme a la UNE-EN 12150-1. En GIMPADEL trabajamos con espesores de 10 y 12 mm.</p>
+<h3>Pavimento: UNE 41958 IN</h3><p>El informe UNE 41958 IN recoge las propiedades del pavimento deportivo y sus ensayos. La planeidad debe ser inferior a 3 mm medidos con regla de 3 m, y en pavimentos no drenantes la pendiente transversal no supera el 1 %.</p>
+<h3>Césped artificial: UNE-EN 15330-1</h3><p>Norma de referencia para superficies deportivas de césped artificial. Ofrecemos césped fibrilado y texturizado (WPT) en seis colores; somos distribuidores oficiales de Mondo, Realturf y ACT Sport.</p>
+<h3>Iluminación: UNE-EN 12193</h3><p>Fija los niveles de iluminancia y uniformidad según el nivel de competición. Disponemos de proyectores LED de 150 W y 200 W (ProTour Standard y Asymmetric) y de luminaria lineal LED de 240 W con óptica asimétrica (240 W · 40.800 lm · 170 lm/W · 5.000 K · IRC > 80 · IP66 · IK08 · 50.000 h · driver regulable 0-10 V · sin parpadeo), instalada en horizontal con inclinación de 0 a 10° para evitar deslumbramientos. Montamos dos luminarias por báculo, 8 por pista: en el estudio DIALux de su fabricante, esas 8 luminarias consiguen 697 lux de media con una uniformidad de 0,76 sobre la pista.</p>
+<h3>Estructura: UNE-EN 1090</h3><p>La ejecución de estructuras de acero y su marcado CE se rigen por la UNE-EN 1090-1 y UNE-EN 1090-2.</p>
+<div class="note">Esta guía es informativa. Los requisitos concretos dependen del país, del uso (club, competición oficial, uso privado) y de la normativa local. Nuestro equipo técnico te asesora en cada proyecto.</div>
+<h2>Preguntas frecuentes</h2>{faq_html(faq)}
+<p style="margin-top:32px"><a class="btn b1" href="{pg.u('#configurador')}">Diseña tu pista conforme a reglamento →</a></p>
+</div></section>
+</main>
+{footer(pg)}
+{BASE_JS}
+</body></html>'''
+    article = {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': 'Normativa de pistas de pádel: medidas y normas UNE', 'inLanguage': LANG,
+               'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}, 'dateModified': TODAY, 'mainEntityOfPage': pg.canonical,
+               'image': SITE + '/assets/img/detalle-red-gimpadel-og.jpg'}
+    schema = [article, faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Normativa de pistas de pádel', pg.path)])]
+    return pg, head(pg, title, desc, schema, og_img='detalle-red-gimpadel') + body
+
+def page_404():
+    pg = Page('404.html'); pg.depth = 0
+    body = f'''{header(pg, solid=True)}<main id="main"><section class="ph-hero" style="min-height:70vh"><div class="w"><span class="eb">Error 404</span><h1>Esta página <em>está fuera de pista</em></h1>
+<p class="lead">La página que buscas no existe o ha cambiado de dirección.</p><div class="ctas"><a class="btn b2" href="/">Ir al inicio</a><a class="btn b3" href="/#configurador">Configurador 3D</a></div></div></section></main>{footer(pg)}{BASE_JS}</body></html>'''
+    return pg, head(pg, 'Página no encontrada | GIMPADEL', 'La página que buscas no existe.', [], robots='noindex,follow') + body
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'soluciones.py'), encoding='utf-8').read())
+
+# ------------------------------------------------------------------ BUILD
+def llms_txt():
+    mod = '\n'.join(f'- [Pista de pádel {m["nombre"]}]({SITE}/pistas/{m["slug"]}/): {m["corto"]} Estructura: {m["estructura"].lower()}. Iluminación: {m["ilum"]}. Uso: {m["uso"].lower()}.' for m in MODELOS.values())
+    cif = ', '.join(f'{n} {t}' for n, t in CIFRAS)
+    faq = '\n'.join(f'- **{q}** {a}' for q, a in FAQ_HOME)
+    return f"""# GIMPADEL
+
+> GIMPADEL es un fabricante español de pistas de pádel con sede en León (España). Diseña, fabrica en sus propias instalaciones, instala y mantiene pistas de pádel en todo el mundo. Lema: "{EMPRESA['eslogan']}".
+
+Datos clave: {cif}. Sistema de gestión certificado ISO 9001 (calidad) e ISO 14001 (medio ambiente) por ADOK Certificación. Miembro del Clúster Internacional de Pádel. Distribuidor oficial de césped Mondo, Realturf y ACT Sport, y partner tecnológico oficial de Smartpadel y Playtomic. Pistas en Italia, Suiza, Bélgica, Portugal, España y otros países, entre ellas Padel Arena Perugia (Best Padel Club in Italy, Italian Padel Awards) y el Misano World Circuit.
+
+Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), estructura de acero en cualquier color RAL, césped fibrilado o texturizado (WPT) en seis colores e iluminación LED de 150 W o 200 W o lineal. Personalización con logo en la red, la entrada y, en la Full Panoramic, las aletas de las esquinas.
+
+## Modelos de pistas de pádel
+{mod}
+
+## Guías
+- [Cubiertas para pistas de pádel]({SITE}/cubiertas-pistas-padel/): modelos Line Club, Line Competition, Arena Competition y Arena Premier, de aluminio 6082 T6 con membrana de PVC ignífuga M2, calculados según Eurocódigos; de 10,70 a 23 m de ancho.
+- [Plataforma portátil para pistas de pádel]({SITE}/plataforma-portatil-pista-padel/): base modular de aluminio y paneles VIROC, sin obra civil, salva desniveles de hasta 1,50 m y se instala en 1-2 días por pista.
+- [Normativa de pistas de pádel]({SITE}/normativa-pistas-padel/): medidas reglamentarias, cerramientos, red y normas UNE de vidrio, pavimento, césped, iluminación y estructura.
+
+## Preguntas frecuentes
+{faq}
+
+## Idiomas
+La web está disponible en español ({SITE}/), inglés ({SITE}/en/), alemán ({SITE}/de/), francés ({SITE}/fr/), italiano ({SITE}/it/), neerlandés ({SITE}/nl/) y ruso ({SITE}/ru/).
+
+## Contacto
+- Presupuesto en 24 h con el configurador 3D: {SITE}/#configurador
+- Email: {EMPRESA['email']} · Teléfono y WhatsApp: {EMPRESA['tel']}
+- Dirección: {EMPRESA['direccion']}, {EMPRESA['cp']} {EMPRESA['ciudad']}, España
+"""
+
+def write(path, content):
+    full = os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as f: f.write(content)
+    return len(content.encode())
+
+def main():
+    global LANG
+    if PREVIEW:
+        if os.path.exists(OUT): shutil.rmtree(OUT)
+        shutil.copytree(os.path.join(ROOT, 'web'), OUT, ignore=shutil.ignore_patterns('*.html', 'api', 'sitemap.xml', 'robots.txt', *LANGS[1:]))
+    else:
+        for l in LANGS[1:]:
+            if os.path.isdir(os.path.join(OUT, l)): shutil.rmtree(os.path.join(OUT, l))
+    import i18n
+    keys, missing = [], {}
+    for LANG in LANGS:
+        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_normativa()]
+        if LANG == 'es': pages.append(page_404())
+        tr = None if LANG == 'es' else i18n.Translator(LANG)
+        for pg, html_ in pages:
+            if tr: html_ = tr.page(html_, TR_KEYS, JS_STR)
+            name = pg.path + 'index.html' if (pg.path == '' or pg.path.endswith('/')) else pg.path
+            size = write(name, html_)
+            if LANG in ('es', 'en'): print(f'{name:60s} {size / 1024:6.1f} KB')
+            if pg.key != '404.html' and LANG == 'es': keys.append(pg)
+        if tr: missing[LANG] = tr.missing
+    with open(os.path.join(ROOT, 'src', 'i18n', '_extra.json'), 'w', encoding='utf-8') as f: json.dump(TR_KEYS + JS_STR, f, ensure_ascii=False)
+    for l, m in missing.items():
+        if m: print(f'  [{l}] {len(m)} textos sin traducir (quedan en español)')
+    LANG = 'es'
+    if not PREVIEW:
+        def alts(pg): return ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{pg.abs(l)}"/>' for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{pg.abs("es")}"/>'
+        urls = ''.join(f'<url><loc>{pg.abs(l)}</loc><lastmod>{TODAY}</lastmod>{alts(pg)}</url>' for pg in keys for l in LANGS)
+        write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>')
+        bots = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+                'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'meta-externalagent', 'MistralAI-User', 'YandexBot']
+        rob = '# Buscadores y asistentes de IA: bienvenidos\n' + ''.join(f'User-agent: {b}\n' for b in bots) + 'Allow: /\nDisallow: /api/\n\n'
+        write('robots.txt', rob + f'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n')
+        write('llms.txt', llms_txt())
+        write('site.webmanifest', json.dumps({'name': 'GIMPADEL', 'short_name': 'GIMPADEL', 'start_url': '/', 'display': 'standalone', 'background_color': '#0a0a0b', 'theme_color': '#0a0a0b',
+               'icons': [{'src': '/assets/brand/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/brand/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}))
+
+if __name__ == '__main__':
+    main()

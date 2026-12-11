@@ -1,0 +1,287 @@
+# Cubiertas y plataforma portátil: datos e ilustraciones SVG propias (colores corporativos GIMPADEL).
+# Se incluye desde build.py con exec() para compartir plantilla, cabecera y pie.
+
+CUBIERTAS = [
+    dict(k='line-club', nombre='Line Club', familia='Line', ancho=10.70, largo=20.50, lat=6.60, cen=9.60, viga='210 × 110 × 5,5 mm', pistas=1,
+         corto='Cubre solo la zona de juego. Ideal para espacios compactos y pistas en línea.',
+         rasgos=['Para espacios compactos o pistas en línea', 'Se instala pegada a la pista', 'Cortinas laterales recogibles para ventilación natural', 'Estructura modular ampliable']),
+    dict(k='line-competition', nombre='Line Competition', familia='Line', ancho=15.00, largo=22.50, lat=6.10, cen=9.80, viga='210 × 110 × 5,5 mm', pistas=1,
+         corto='Cubre la pista y los pasillos de circulación y acceso. Permite el juego fuera de pista.',
+         rasgos=['Para pistas en línea con pasillos cubiertos', 'Espacio para juego fuera de pista', 'Cortinas laterales recogibles para ventilación natural', 'Estructura modular ampliable']),
+    dict(k='arena-competition', nombre='Arena Competition', familia='Arena', ancho=23.00, largo=25.00, lat=4.65, cen=10.10, viga='240 × 110 × 4 mm', pistas=2,
+         corto='Para dos o más pistas en paralelo, con pasillos y zonas de ocio cubiertas.',
+         rasgos=['Para clubes y academias', 'Espacio para juego fuera de pista', 'Pasillos de circulación cubiertos alrededor de las pistas', 'Cortinas laterales recogibles · estructura modular ampliable']),
+    dict(k='arena-premier', nombre='Arena Premier', familia='Arena', ancho=23.00, largo=25.00, lat=6.22, cen=10.12, viga='240 × 110 × 4 mm', pistas=2,
+         corto='La versión de mayor altura lateral: más volumen libre sobre las pistas en paralelo.',
+         rasgos=['Para clubes y academias', 'Mayor altura lateral: 6,22 m', 'Pasillos de circulación cubiertos alrededor de las pistas', 'Cortinas laterales recogibles · estructura modular ampliable']),
+]
+CUB_COMUN = [
+    ('Estructura', 'Aluminio anodizado o lacado, aleación 6082 en estado T6'),
+    ('Elementos de unión', 'Acero galvanizado en caliente de 4/5 mm'),
+    ('Membrana de cubierta', 'PVC blanco de 700 g/m² con tratamiento ignífugo M2'),
+    ('Cortinas laterales', 'PVC blanco o transparente de 700 g/m² con tratamiento ignífugo M2, recogibles'),
+    ('Arriostramiento', 'Cables de acero de 10 mm con recubrimiento de PVC transparente'),
+    ('Cálculo estructural', 'Conforme a los Eurocódigos (normas estructurales europeas)'),
+    ('Fabricación', 'Portugal'),
+]
+CUB_VENTAJAS = [('Eurocódigos', 'Estructura calculada según las normas estructurales europeas.'),
+                ('Protección', 'Alta resistencia al viento, la lluvia y la radiación UV.'),
+                ('Durabilidad', 'La pista dura más al quedar protegida de la intemperie.'),
+                ('Rentabilidad', 'Se juega los 12 meses: más ocupación y más ingresos.')]
+
+PLAT_CAPAS = [
+    ('1', 'Estructura de aluminio', ['Aleación de aluminio 6005 T6', 'Sistema modular, ampliable en cualquier momento', 'Montaje por encaje', 'Pies regulables que salvan desniveles de hasta 1,50 m']),
+    ('2', 'Sistema de fijación perimetral', ['Acero galvanizado en caliente', 'Acabado lacado en el color que elijas', 'Fijación por encaje directo a la estructura base', 'Tuercas remachables cilíndricas para anclar la pista', 'Refuerzo interior con arriostramiento de acero de 10 mm en los puntos de anclaje']),
+    ('3', 'Paneles VIROC', ['Compuesto de madera y cemento de 22 mm', 'Acabado gris cemento', 'Reacción al fuego B-s1,d0 (EN 13501-1)', 'Resistente a cargas, impactos, fuego, heladas y hongos']),
+    ('4', 'Pista de pádel', ['Estructura preparada para instalar la pista directamente, con los taladros de anclaje necesarios']),
+]
+PLAT_VENTAJAS = [('1–2 días', 'de instalación por pista'), ('Hasta 1,50 m', 'de desnivel salvado'), ('Interior o exterior', 'sin obra civil compleja'), ('100 %', 'desmontable y reutilizable')]
+
+
+def svg_cubierta(c, uid):
+    """Alzado frontal a escala: membrana, pórticos, pista(s) y cotas."""
+    s = 14; W, H, C = c['ancho'], c['lat'], c['cen']; ml, mr, mt, mb = 70, 20, 26, 46
+    vw, vh = round(23 * s) + ml + mr, round(10.6 * s) + mt + mb
+    x0 = ml + (23 - W) * s / 2; gy = mt + 10.6 * s
+    X = lambda m: x0 + m * s; Y = lambda m: gy - m * s
+    roof = [(0, H), (0.1 * W, H + 0.5 * (C - H)), (0.27 * W, H + 0.86 * (C - H)), (0.5 * W, C), (0.73 * W, H + 0.86 * (C - H)), (0.9 * W, H + 0.5 * (C - H)), (W, H)]
+    pts = ' '.join(f'{X(a):.1f},{Y(b):.1f}' for a, b in [(0, 0)] + roof + [(W, 0)])
+    ribs = ''.join(f'<line x1="{X(a):.1f}" y1="{Y(b):.1f}" x2="{X(a):.1f}" y2="{Y(0):.1f}" class="rb"/>' for a, b in roof[1:-1] if False)
+    courts = ''
+    n = c['pistas']; gap = (W - 10 * n) / (n + 1) if n > 1 else (W - 10) / 2
+    for i in range(n):
+        cx = gap + i * (10 + gap)
+        courts += (f'<rect x="{X(cx):.1f}" y="{Y(3):.1f}" width="{10 * s:.1f}" height="{3 * s:.1f}" class="gl"/>'
+                   f'<rect x="{X(cx):.1f}" y="{Y(4):.1f}" width="{10 * s:.1f}" height="{s:.1f}" fill="url(#m{uid})" class="mf"/>'
+                   + ''.join(f'<line x1="{X(cx + k):.1f}" y1="{Y(4):.1f}" x2="{X(cx + k):.1f}" y2="{Y(0):.1f}" class="po"/>' for k in (0, 10))
+                   + f'<rect x="{X(cx):.1f}" y="{Y(0) - 3:.1f}" width="{10 * s:.1f}" height="3" class="tf"/>')
+    dim = lambda x1, y1, x2, y2, t, tx, ty, a='middle': (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" class="dm" marker-start="url(#a{uid})" marker-end="url(#a{uid})"/>'
+                                                          f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{a}">{t}</text>')
+    f = lambda v: f'{v:.2f}'.replace('.', ',') + ' m'
+    return (f'<svg viewBox="0 0 {vw} {vh}" role="img" aria-label="Alzado de la cubierta {c["nombre"]}: {f(W)} de ancho, {f(H)} de altura lateral y {f(C)} en el centro" class="dw">'
+            f'<defs><pattern id="m{uid}" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5M0 0V5" stroke="#9aa3b0" stroke-width=".6"/></pattern>'
+            f'<marker id="a{uid}" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L7 4L0 7" fill="none" stroke="#4A72B2" stroke-width="1.2"/></marker></defs>'
+            f'<line x1="10" y1="{gy:.1f}" x2="{vw - 10}" y2="{gy:.1f}" class="gr"/>'
+            f'<polygon points="{pts}" class="mb"/>{ribs}{courts}'
+            f'<polyline points="{" ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in [(0, 0)] + roof + [(W, 0)])}" class="fr"/>'
+            + dim(X(0), gy + 22, X(W), gy + 22, f(W), X(W / 2), gy + 38)
+            + dim(X(0) - 16, Y(0), X(0) - 16, Y(H), f(H), X(0) - 22, Y(H / 2) + 4, 'end')
+            + dim(X(W / 2), Y(0), X(W / 2), Y(C), f(C), X(W / 2) + 8, Y(C * 0.62), 'start')
+            + '</svg>')
+
+
+def svg_plataforma():
+    """Despiece isométrico de la plataforma: 1 estructura, 2 marco, 3 paneles, 4 pista."""
+    c30, s30 = 0.866, 0.5; k = 15
+    def P(x, y, z): return (170 + (x - y) * c30 * k, 268 + (x + y) * s30 * k - z * k)
+    def poly(pts, cls): return '<polygon points="' + ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" class="{cls}"/>'
+    def line(p, q, cls): return f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}" class="{cls}"/>'
+    L, Wd = 20, 10
+    rect = lambda z: [P(0, 0, z), P(L, 0, z), P(L, Wd, z), P(0, Wd, z)]
+    out = []
+    # 1 · estructura de aluminio (retícula y pies)
+    z = 0
+    for x in range(0, L + 1, 2): out.append(line(P(x, 0, z), P(x, Wd, z), 'al'))
+    for y in range(0, Wd + 1, 2): out.append(line(P(0, y, z), P(L, y, z), 'al'))
+    for x in (0, 10, 20):
+        for y in (0, 10): out.append(line(P(x, y, z), P(x, y, z - 1.2), 'ft'))
+    # 2 · marco perimetral
+    z = 4.4; out.append(poly(rect(z), 'pf'))
+    out.append(poly([P(.5, .5, z), P(L - .5, .5, z), P(L - .5, Wd - .5, z), P(.5, Wd - .5, z)], 'hole'))
+    # 3 · paneles VIROC
+    z = 8.8; out.append(poly(rect(z), 'vi'))
+    for x in range(2, L, 2): out.append(line(P(x, 0, z), P(x, Wd, z), 'vl'))
+    for y in (2.5, 5, 7.5): out.append(line(P(0, y, z), P(L, y, z), 'vl'))
+    # 4 · pista (césped, líneas, vidrio de fondo y malla)
+    z = 13.2; out.append(poly(rect(z), 'tu'))
+    for x in (3.05, 10, 16.95): out.append(line(P(x, 0, z), P(x, Wd, z), 'ln'))
+    out.append(line(P(3.05, 5, z), P(16.95, 5, z), 'ln'))
+    for x0 in (0, L):
+        out.append(poly([P(x0, 0, z), P(x0, Wd, z), P(x0, Wd, z + 3), P(x0, 0, z + 3)], 'gw'))
+    out.append(poly([P(0, 0, z), P(L, 0, z), P(L, 0, z + 3), P(0, 0, z + 3)], 'gw2'))
+    for x in range(0, L + 1, 2): out.append(line(P(x, 0, z), P(x, 0, z + 3), 'po'))
+    labels = [(0, 'Estructura de aluminio'), (4.4, 'Fijación perimetral'), (8.8, 'Paneles VIROC 22 mm'), (13.2, 'Pista de pádel')]
+    lab = ''
+    for i, (z, t) in enumerate(labels):
+        a = P(L, Wd / 2, z); bx = 560
+        lab += (line(a, (bx - 14, a[1]), 'ld') + f'<circle cx="{bx}" cy="{a[1]:.1f}" r="12" class="nc"/>'
+                f'<text x="{bx}" y="{a[1] + 4.5:.1f}" text-anchor="middle" class="nn">{i + 1}</text>'
+                f'<text x="{bx + 20}" y="{a[1] + 4.5:.1f}" class="lt">{t}</text>')
+    return ('<svg viewBox="0 0 780 530" role="img" aria-label="Despiece de la plataforma portátil: 1 estructura de aluminio, 2 sistema de fijación perimetral, 3 paneles VIROC y 4 pista de pádel" class="dw">'
+            + ''.join(out) + lab + '</svg>')
+
+
+SOL_CSS = """
+.dw{width:100%%;height:auto;font-family:var(--f)}.dw text{font-size:12px;font-weight:700;fill:#17181b}
+.dw .gr{stroke:#c9ced6;stroke-width:2}.dw .mb{fill:#f4f7fb;stroke:none}.dw .fr{fill:none;stroke:#4A72B2;stroke-width:3;stroke-linejoin:round}
+.dw .gl{fill:#d7ecf7;stroke:#009BDB;stroke-width:1}.dw .mf{stroke:#17181b;stroke-width:.8}.dw .po{stroke:#17181b;stroke-width:2.2}.dw .tf{fill:#0050d0}
+.dw .dm{stroke:#4A72B2;stroke-width:1.2}
+.dw .al{stroke:#9aa3b0;stroke-width:2}.dw .ft{stroke:#5f6570;stroke-width:3}.dw .pf{fill:#17181b}.dw .hole{fill:#fff}
+.dw .vi{fill:#b9bec6;stroke:#8d939c;stroke-width:1}.dw .vl{stroke:#9aa1ab;stroke-width:.8}
+.dw .tu{fill:#0050d0}.dw .ln{stroke:#fff;stroke-width:1.4}.dw .gw{fill:rgba(0,155,219,.18);stroke:#009BDB;stroke-width:1.2}.dw .gw2{fill:rgba(0,155,219,.1);stroke:#009BDB;stroke-width:1}
+.dw .ld{stroke:#4A72B2;stroke-width:1;stroke-dasharray:3 3}.dw .nc{fill:#4A72B2}.dw .nn{fill:#fff;font-size:12px}.dw .lt{font-size:15px}
+.cb{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.cb .fam{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}.cb h3{font-size:1.45rem}.cb p{color:var(--mut);font-size:.95rem}
+.cb ul{list-style:none;display:grid;gap:6px;font-size:.9rem}.cb li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%%;background:var(--grad);margin-right:10px;vertical-align:middle}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.kv div{background:var(--bg);border-radius:12px;padding:10px 12px}.kv b{display:block;font-size:1.05rem}.kv span{font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.g2c{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:860px){.g2c,.kv{grid-template-columns:1fr}}
+.vt4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}.vt4 div{border-top:3px solid var(--cyan);padding-top:16px}.vt4 b{display:block;font-size:1.25rem;margin-bottom:4px}.vt4 p{color:var(--mut);font-size:.92rem}
+.dark .vt4 p{color:#b6bcc6}@media(max-width:860px){.vt4{grid-template-columns:1fr 1fr}}
+.capa{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.capa i{width:36px;height:36px;border-radius:50%%;background:var(--steel);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.capa h3{font-size:1.1rem;margin-bottom:6px}.capa ul{padding-left:1.1rem;color:#3a3d44;font-size:.94rem}
+.shero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}.shi{border-radius:20px;overflow:hidden;aspect-ratio:16/10}.shi img{width:100%%;height:100%%;object-fit:cover}
+@media(max-width:960px){.shero{grid-template-columns:1fr}}
+.cph{border-radius:14px;overflow:hidden;aspect-ratio:16/9}.cph img{width:100%%;height:100%%;object-fit:cover}
+.gal2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}.gal3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 28px}
+.gal2 figure,.gal3 figure{margin:0}.gal2 img,.gal3 img{width:100%%;border-radius:14px;object-fit:cover}.gal2 img{aspect-ratio:16/9}.gal3 img{aspect-ratio:3/4}
+figcaption{font-size:.84rem;color:var(--mut);margin-top:8px}.gal1{display:grid;gap:16px}.gal1 img{width:100%%;border-radius:18px;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:860px){.gal2,.gal3{grid-template-columns:1fr}}
+.solh{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}.solh a{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .3s,transform .3s}
+.solh a:hover{box-shadow:0 18px 40px rgba(10,10,11,.08);transform:translateY(-3px)}.solh h3{font-size:1.5rem}.solh p{color:var(--mut);font-size:.95rem}.solh .go{margin-top:auto;font-weight:700;color:var(--steel)}
+@media(max-width:860px){.solh{grid-template-columns:1fr}}
+"""
+
+CSS += SOL_CSS
+
+
+def cub_card(pg, c, i):
+    f = lambda v: f'{v:.2f}'.replace('.', ',')
+    li = ''.join(f'<li>{esc(r)}</li>' for r in c['rasgos'])
+    foto = picture(pg, 'cubierta-' + c['k'], f'Cubierta {c["nombre"]} sobre pista de pádel', '(max-width:860px) 100vw, 600px', cls='cph')
+    return (f'<article class="cb" id="{c["k"]}">{foto}<span class="fam">Modelos {c["familia"]}</span><h3>Cubierta {c["nombre"]}</h3>{svg_cubierta(c, i)}'
+            f'<p>{esc(c["corto"])}</p><div class="kv"><div><span>Ancho</span><b>{f(c["ancho"])} m</b></div><div><span>Altura lateral</span><b>{f(c["lat"])} m</b></div>'
+            f'<div><span>Altura central</span><b>{f(c["cen"])} m</b></div></div><ul>{li}</ul></article>')
+
+
+def page_cubiertas():
+    pg = Page('cubiertas-pistas-padel/')
+    title = 'Cubiertas para Pistas de Pádel: Modelos y Medidas | GIMPADEL'
+    desc = 'Cubiertas de aluminio para pistas de pádel: modelos Line y Arena para una o varias pistas, calculadas según Eurocódigos. Medidas, ficha técnica y presupuesto.'
+    f = lambda v: f'{v:.2f}'.replace('.', ',') + ' m'
+    cards = ''.join(cub_card(pg, c, i) for i, c in enumerate(CUBIERTAS))
+    head_r = ''.join(f'<th scope="col">{c["nombre"]}</th>' for c in CUBIERTAS)
+    rows = [('Uso', [('1 pista o pistas en línea' if c['familia'] == 'Line' else '2 o más pistas en paralelo') for c in CUBIERTAS]),
+            ('Cubre pasillos', ['No, solo la pista' if c['k'] == 'line-club' else 'Sí' for c in CUBIERTAS]),
+            ('Ancho', [f(c['ancho']) for c in CUBIERTAS]), ('Largo', ['desde ' + f(c['largo']) for c in CUBIERTAS]),
+            ('Altura lateral', [f(c['lat']) for c in CUBIERTAS]), ('Altura central', [f(c['cen']) for c in CUBIERTAS]),
+            ('Viga principal', [c['viga'] for c in CUBIERTAS])]
+    tb = ''.join(f'<tr><th scope="row">{esc(n)}</th>' + ''.join(f'<td>{esc(v)}</td>' for v in vs) + '</tr>' for n, vs in rows)
+    comun = ''.join(f'<tr><th scope="row">{esc(n)}</th><td>{esc(d)}</td></tr>' for n, d in CUB_COMUN)
+    vent = ''.join(f'<div><b>{esc(t)}</b><p>{esc(d)}</p></div>' for t, d in CUB_VENTAJAS)
+    faq = [('¿Qué cubierta necesito para una sola pista de pádel?', 'La Line Club, de 10,70 m de ancho, cubre solo la zona de juego y se instala pegada a la pista. Si quieres cubrir también los pasillos de acceso y tener espacio para el juego fuera de pista, la opción es la Line Competition, de 15 m de ancho.'),
+           ('¿Qué cubierta es mejor para varias pistas?', 'Si las pistas están en línea, una tras otra, los modelos Line son modulares y se alargan según el número de pistas. Si están en paralelo, una junto a otra, los modelos Arena, de 23 m de ancho, cubren dos o más pistas junto con pasillos, zonas de ocio, bar o vestuarios.'),
+           ('¿Qué altura tiene una cubierta para pista de pádel?', 'Según el modelo, la altura central va de 9,60 m (Line Club) a 10,12 m (Arena Premier), y la altura lateral de 4,65 m a 6,60 m. El reglamento de pádel recomienda una altura libre mínima de 6 m sobre la zona de juego.'),
+           ('¿De qué material es la cubierta?', 'La estructura es de aluminio anodizado o lacado (aleación 6082 T6), con uniones de acero galvanizado en caliente, membrana de PVC blanco de 700 g/m² con tratamiento ignífugo M2 y arriostramiento con cables de acero de 10 mm.'),
+           ('¿Se pueden abrir los laterales?', 'Sí. Las cortinas laterales son recogibles y pueden ser de PVC blanco o transparente, para ventilar de forma natural en los meses de calor y cerrar en invierno.'),
+           ('¿Se puede ampliar la cubierta más adelante?', 'Sí. Todos los modelos tienen estructura modular y se pueden ampliar si el club crece y añade pistas.'),
+           ('¿La cubierta cumple la normativa?', 'La estructura se calcula y fabrica conforme a los Eurocódigos, las normas estructurales europeas, y las membranas tienen clasificación de reacción al fuego M2. En cada proyecto revisamos además la normativa local y las cargas de viento y nieve de la ubicación.')]
+    body = f'''{header(pg, 'cubiertas', solid=True)}
+<main id="main">
+<section class="ph-hero"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Cubiertas para pistas de pádel</nav>
+<span class="eb">Cubiertas</span><h1>Cubiertas para pistas de pádel: <em>juega los 12 meses</em></h1>
+<p class="lead">Cubiertas de aluminio y membrana de PVC para una pista, varias pistas en línea o clubes completos en paralelo. Te entregamos pista y cubierta en un único proyecto, con un solo interlocutor.</p>
+<div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('?extra=cubierta#configurador')}">Pedir presupuesto</a><a class="btn b3" href="#modelos-cubierta">Ver modelos</a></div></div>
+<div class="shi">{picture(pg, 'cubierta-arena-competition', 'Club de pádel con dos pistas bajo una cubierta Arena Competition', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
+<section class="dark" style="padding:64px 0"><div class="w"><div class="vt4" style="margin-top:0">{vent}</div></div></section>
+<section id="modelos-cubierta"><div class="w">
+<span class="eb">Modelos</span><h2>Line para pistas en línea, <em>Arena para pistas en paralelo</em></h2>
+<p class="lead">Los modelos <b>Line</b> cubren una pista o varias colocadas una tras otra: el Club cubre solo el área de juego y el Competition también los pasillos de circulación y acceso. Los modelos <b>Arena</b> cubren dos o más pistas en paralelo y pueden incluir pasillos, zonas de ocio, bar, vestuarios o zonas técnicas.</p>
+<div class="g2c" style="margin-top:44px">{cards}</div>
+</div></section>
+<section class="soft"><div class="w">
+<span class="eb">Comparativa</span><h2>Medidas de las <em>cubiertas</em></h2>
+<div class="scroll"><table class="cmp2"><caption class="hp">Comparativa de medidas de las cubiertas para pistas de pádel</caption><thead><tr><th scope="col">Modelo</th>{head_r}</tr></thead><tbody>{tb}</tbody></table></div>
+<h3 style="margin:48px 0 8px;font-size:1.3rem">Especificaciones comunes a todos los modelos</h3>
+<table class="spec"><caption class="hp">Especificaciones técnicas comunes de las cubiertas</caption><tbody>{comun}</tbody></table>
+<div class="gal2"><figure>{picture(pg, 'cubierta-interior', 'Interior de una cubierta Line sobre una pista de pádel', '(max-width:860px) 100vw, 600px')}<figcaption>Line: luz natural difusa a través de la membrana de PVC.</figcaption></figure>
+<figure>{picture(pg, 'cubierta-arena-interior', 'Interior de una cubierta Arena sobre dos pistas de pádel en paralelo', '(max-width:860px) 100vw, 600px')}<figcaption>Arena: varias pistas en paralelo bajo una única estructura diáfana.</figcaption></figure></div>
+</div></section>
+<section><div class="w g2" style="align-items:start;margin-bottom:56px"><div class="prose">
+<h2 style="margin-top:0">Cómo trabajamos tu cubierta</h2>
+<ol style="padding-left:1.2rem"><li><b>Proyecto.</b> Nos cuentas la ubicación, el número de pistas y cómo usarás el espacio; estudiamos el encaje de pista y cubierta.</li>
+<li><b>Personalización.</b> Eliges modelo, acabados, colores y opciones para que la instalación refleje la identidad de tu club.</li>
+<li><b>Fabricación.</b> Estructura calculada y fabricada conforme a los Eurocódigos y a los estándares internacionales de calidad y seguridad.</li>
+<li><b>Logística.</b> Embalaje profesional, protección y entrega en plazo, en España y en el extranjero.</li>
+<li><b>Instalación.</b> Montaje por equipos especializados, coordinado con la instalación de tus pistas GIMPADEL.</li></ol></div>
+<div class="gal1">{picture(pg, 'cubierta-montaje', 'Montaje de la membrana de una cubierta para pistas de pádel con plataforma elevadora', '(max-width:960px) 100vw, 600px')}{picture(pg, 'cubierta-montaje-estructura', 'Izado de los pórticos de aluminio de una cubierta para pistas de pádel', '(max-width:960px) 100vw, 600px')}</div></div>
+<div class="w prose">
+<div class="note">Las medidas son de referencia. El largo depende del número de pistas y cada cubierta se adapta a los requisitos técnicos, arquitectónicos y de uso del proyecto. ¿Prefieres no hacer obra en el suelo? Combínala con nuestra <a href="{pg.u('plataforma-portatil-pista-padel/')}" style="text-decoration:underline">plataforma portátil</a>.</div>
+<h2>Preguntas frecuentes sobre cubiertas</h2>{faq_html(faq)}
+<p style="margin-top:32px"><a class="btn b1" href="{pg.u('?extra=cubierta#configurador')}">Configura tu pista y pide la cubierta →</a></p>
+</div></section>
+</main>
+{footer(pg)}
+{BASE_JS}
+</body></html>'''
+    items = [{'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'Product', 'name': f'Cubierta para pistas de pádel {c["nombre"]}', 'description': c['corto'],
+              'brand': {'@id': SITE + '/#org'}, 'countryOfOrigin': 'PT', 'url': pg.canonical + '#' + c['k'], 'category': 'Cubiertas para pistas de pádel', 'image': f'{SITE}/assets/img/cubierta-{c["k"]}-og.jpg',
+              'additionalProperty': [{'@type': 'PropertyValue', 'name': n, 'value': v, 'unitCode': 'MTR'} for n, v in (('Ancho', c['ancho']), ('Largo mínimo', c['largo']), ('Altura lateral', c['lat']), ('Altura central', c['cen']))]
+              + [{'@type': 'PropertyValue', 'name': n, 'value': d} for n, d in CUB_COMUN[:5]]}} for i, c in enumerate(CUBIERTAS)]
+    schema = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Cubiertas para pistas de pádel', 'itemListElement': items},
+              faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Cubiertas para pistas de pádel', pg.path)])]
+    return pg, head(pg, title, desc, schema, og_img='cubierta-arena-competition') + body
+
+
+def page_plataforma():
+    pg = Page('plataforma-portatil-pista-padel/')
+    title = 'Plataforma Portátil para Pistas de Pádel | GIMPADEL'
+    desc = 'Plataforma portátil para montar una pista de pádel sin obra civil: aluminio, paneles VIROC, salva desniveles de 1,50 m y se instala en 1-2 días por pista.'
+    vent = ''.join(f'<div><b>{esc(t)}</b><p>{esc(d)}</p></div>' for t, d in PLAT_VENTAJAS)
+    capas = ''.join(f'<div class="capa"><i>{n}</i><div><h3>{esc(t)}</h3><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in li) + '</ul></div></div>' for n, t, li in PLAT_CAPAS)
+    spec = [('Instalación', '1–2 días por pista'), ('Uso', 'Interior y exterior'), ('Desnivel máximo', 'Hasta 1,50 m con pies autonivelantes'),
+            ('Estructura', 'Aluminio 6005 T6, modular, montaje por encaje'), ('Marco perimetral', 'Acero galvanizado en caliente, lacado en el color elegido'),
+            ('Tablero', 'Paneles VIROC de 22 mm, gris cemento, reacción al fuego B-s1,d0 (EN 13501-1)'), ('Sistema', 'Modular, ampliable, 100 % desmontable y reutilizable'), ('Fabricación', 'Portugal')]
+    sp = ''.join(f'<tr><th scope="row">{esc(n)}</th><td>{esc(d)}</td></tr>' for n, d in spec)
+    faq = [('¿Se puede instalar una pista de pádel sin obra civil?', 'Sí. La plataforma portátil sustituye a la solera de hormigón: se apoya sobre pies regulables, se nivela y sobre ella se ancla directamente la pista. No necesita obra civil compleja.'),
+           ('¿Cuánto se tarda en montar la plataforma?', 'Entre uno y dos días por pista. Primero se monta la estructura de aluminio y el marco perimetral, después se colocan los paneles VIROC y la plataforma queda lista para instalar la pista.'),
+           ('¿Sirve para terrenos con desnivel?', 'Sí. Los pies autonivelantes, disponibles en varios tamaños, salvan diferencias de nivel de hasta 1,50 m.'),
+           ('¿Se puede usar en exterior?', 'Sí, es apta para interior y exterior. Los paneles VIROC, de madera y cemento, resisten cargas, impactos, fuego, heladas y hongos.'),
+           ('¿Se puede trasladar a otra ubicación?', 'Sí. Es 100 % desmontable y reutilizable, y su diseño facilita el transporte y la manipulación. Es una buena solución para instalaciones temporales, eventos o espacios en los que no se quiere hacer obra.'),
+           ('¿Qué pista puedo instalar sobre la plataforma?', 'La estructura viene preparada para la instalación directa de la pista, con los taladros de anclaje necesarios. Te la entregamos coordinada con tu pista GIMPADEL Berilio Pro, Panoramic o Full Panoramic.')]
+    body = f'''{header(pg, 'cubiertas', solid=True)}
+<main id="main">
+<section class="ph-hero"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Plataforma portátil para pistas de pádel</nav>
+<span class="eb">Plataforma portátil</span><h1>Plataforma portátil para pistas de pádel: <em>tu club, casi en cualquier lugar</em></h1>
+<p class="lead">Una base robusta y rápida de instalar que sustituye a la solera: sin obra civil compleja, en interior o exterior, y lista para anclar tu pista en uno o dos días.</p>
+<div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('?extra=plataforma#configurador')}">Pedir presupuesto</a><a class="btn b3" href="#capas">Cómo funciona</a></div></div>
+<div class="shi">{picture(pg, 'plataforma-nave', 'Plataforma portátil para pista de pádel montada sobre el suelo de una nave', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
+<section class="dark" style="padding:64px 0"><div class="w"><div class="vt4" style="margin-top:0">{vent}</div></div></section>
+<section id="capas"><div class="w g2" style="align-items:start">
+<div><span class="eb">Montaje en 4 capas</span><h2>Lista para jugar <em>en muy poco tiempo</em></h2>
+<p class="lead">Una vez montadas la estructura y el marco perimetral, se colocan los paneles VIROC. La plataforma queda lista para instalar la pista y empezar a jugar.</p>
+<div style="margin-top:20px">{capas}</div></div>
+<div class="rv" style="position:sticky;top:110px">{svg_plataforma()}</div>
+</div></section>
+<section class="soft"><div class="w prose">
+<h2>Ficha técnica de la plataforma</h2>
+<table class="spec"><caption class="hp">Especificaciones de la plataforma portátil para pistas de pádel</caption><tbody>{sp}</tbody></table>
+<h2>Detalles del sistema</h2>
+<div class="gal3"><figure>{picture(pg, 'plataforma-detalle-marco', 'Marco perimetral de la plataforma portátil con los pies autonivelantes', '(max-width:860px) 100vw, 260px')}<figcaption>Marco perimetral sobre pies autonivelantes, disponibles en varios tamaños.</figcaption></figure>
+<figure>{picture(pg, 'plataforma-detalle-paneles', 'Paneles VIROC de 22 mm en gris cemento montados sobre la plataforma', '(max-width:860px) 100vw, 260px')}<figcaption>Paneles VIROC de 22 mm en gris cemento.</figcaption></figure>
+<figure>{picture(pg, 'plataforma-detalle-anclaje', 'Anclaje del pilar de la pista de pádel al marco perimetral de la plataforma', '(max-width:860px) 100vw, 260px')}<figcaption>Anclaje de la pista al marco perimetral, con conexión por encaje.</figcaption></figure></div>
+<p>Diseñada para transportarse, manipularse e instalarse con facilidad, y para desmontarse y reutilizarse por completo. Es la base ideal para nuestras <a href="{pg.u('#proyectos')}" style="text-decoration:underline">pistas móviles para eventos</a>, para naves y ubicaciones temporales o para terrenos con desnivel. Si además quieres jugar a cubierto, consulta nuestras <a href="{pg.u('cubiertas-pistas-padel/')}" style="text-decoration:underline">cubiertas para pistas de pádel</a>.</p>
+<h2>Preguntas frecuentes sobre la plataforma</h2>{faq_html(faq)}
+<p style="margin-top:32px"><a class="btn b1" href="{pg.u('?extra=plataforma#configurador')}">Configura tu pista con plataforma →</a></p>
+</div></section>
+</main>
+{footer(pg)}
+{BASE_JS}
+</body></html>'''
+    prod = {'@context': 'https://schema.org', '@type': 'Product', 'name': 'Plataforma portátil para pistas de pádel', 'description': desc, 'brand': {'@id': SITE + '/#org'},
+            'countryOfOrigin': 'PT', 'category': 'Plataformas para pistas de pádel', 'url': pg.canonical, 'image': SITE + '/assets/img/plataforma-nave-og.jpg',
+            'additionalProperty': [{'@type': 'PropertyValue', 'name': n, 'value': d} for n, d in spec[:-1]]}
+    schema = [prod, faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Plataforma portátil para pistas de pádel', pg.path)])]
+    return pg, head(pg, title, desc, schema, og_img='plataforma-nave') + body
+
+
+def home_soluciones(pg):
+    mini = CUBIERTAS[1]
+    return f'''<section id="cubiertas" aria-labelledby="sol-t"><div class="w">
+<span class="eb">Más allá de la pista</span>
+<h2 id="sol-t">Cubiertas y plataformas <em>para tu proyecto completo</em></h2>
+<p class="lead">Pista, cubierta y base en un único proyecto y con un solo interlocutor. Juega todo el año y monta tu club casi en cualquier lugar, sin obra civil compleja.</p>
+<div class="solh">
+<a href="{pg.u('cubiertas-pistas-padel/')}"><span class="eb">Cubiertas</span><h3>Cubiertas para pistas de pádel</h3>{picture(pg, 'cubierta-line-competition', 'Cubierta Line Competition sobre una pista de pádel', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Modelos Line para pistas en línea y Arena para pistas en paralelo. Aluminio 6082 T6, membrana de PVC ignífuga M2 y cálculo según Eurocódigos.</p><span class="go">Ver modelos y medidas →</span></a>
+<a href="{pg.u('plataforma-portatil-pista-padel/')}"><span class="eb">Plataforma portátil</span><h3>Plataforma portátil para pistas</h3>{picture(pg, 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Base modular de aluminio y paneles VIROC que salva desniveles de hasta 1,50 m. Se instala en 1–2 días por pista y es 100 % reutilizable.</p><span class="go">Ver cómo funciona →</span></a>
+</div></div></section>
+'''

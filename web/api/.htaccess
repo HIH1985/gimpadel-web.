@@ -1,0 +1,7 @@
+# Impide descargar la configuración con credenciales
+<Files "odoo-config.php">
+  Require all denied
+</Files>
+<Files "odoo-config.sample.php">
+  Require all denied
+</Files>

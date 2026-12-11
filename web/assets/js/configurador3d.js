@@ -1,0 +1,485 @@
+/* Gimpadel · Configurador 3D de pistas (Berilio Pro, Berilio Panoramic, Berilio Full Panoramic)
+ * Three.js r170, sin dependencias externas. Ejes: X = largo (20 m), Z = ancho (10 m), Y = alto.
+ * Geometría reglamentaria: fondos 10 × 4 m (3 m cristal + 1 m malla); laterales: 2 m de cristal a 3 m + malla
+ * hasta 4 m, 2 m de cristal a 2 m + malla hasta 3 m, tramo central de 12 m de malla a 3 m con dos accesos por lado.
+ */
+import * as THREE from './vendor/three.module.min.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { GLTFLoader } from './vendor/GLTFLoader.js';
+import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
+
+const L = 20, W = 10, HL = L / 2, HW = W / 2;
+
+export function createConfigurator(container, opts = {}) {
+  const state = { cad: {}, model: 'pro', frame: '#111111', turf: '#0050d0', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, autoRotate: true, ...opts };
+
+  // ---------- Renderer / escena ----------
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  container.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#eef1f5');
+  scene.fog = new THREE.Fog('#eef2f6', 45, 90);
+
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+  camera.position.set(-19, 13, 21);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 1.2, 0);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 3;
+  controls.maxDistance = 55;
+  controls.maxPolarAngle = Math.PI / 2.05;
+  controls.autoRotate = state.autoRotate;
+  controls.autoRotateSpeed = 0.6;
+  controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+  // Luces
+  scene.add(new THREE.HemisphereLight('#ffffff', '#b9c4cf', 1.6));
+  const sun = new THREE.DirectionalLight('#ffffff', 2.4);
+  sun.position.set(-14, 24, 12);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 14, bottom: -14, near: 1, far: 60 });
+  sun.shadow.bias = -0.0004;
+  scene.add(sun);
+
+  // Suelo
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: '#dfe5eb', roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.02;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // ---------- Materiales ----------
+  const mats = {
+    frame: new THREE.MeshStandardMaterial({ color: state.frame, metalness: 0.55, roughness: 0.45 }),
+    glass: new THREE.MeshPhysicalMaterial({ color: '#dff1f7', metalness: 0, roughness: 0.05, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }),
+    glassEdge: new THREE.LineBasicMaterial({ color: '#9fc3d1', transparent: true, opacity: 0.6 }),
+    mesh: new THREE.MeshStandardMaterial({ map: meshTexture(), transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide, color: state.frame, metalness: 0.3, roughness: 0.6 }),
+    turf: new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95 }),
+    pad: new THREE.MeshStandardMaterial({ color: state.turf, roughness: 0.95 }),
+    net: new THREE.MeshStandardMaterial({ map: netTexture(), transparent: true, alphaTest: 0.2, side: THREE.DoubleSide, color: '#222' }),
+    lamp: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 1.2 }),
+    lampRed: new THREE.MeshStandardMaterial({ color: '#d6283b', emissive: '#d6283b', emissiveIntensity: 0.4 }),
+  };
+  mats.turf.map = turfTexture(state.turf);
+  // Materiales para los modelos de fabricación (CAD sin normales: sombreado plano, aristas nítidas)
+  mats.cadFrame = mats.frame.clone(); mats.cadFrame.flatShading = true;
+  mats.cadGlass = mats.glass.clone(); mats.cadGlass.flatShading = true; mats.cadGlass.opacity = 0.1;
+
+  // Césped de juego
+  const turf = new THREE.Mesh(new THREE.PlaneGeometry(L, W), mats.turf);
+  turf.rotation.x = -Math.PI / 2;
+  turf.receiveShadow = true;
+  scene.add(turf);
+
+  let court = new THREE.Group();
+  scene.add(court);
+
+  // ---------- Helpers de geometría ----------
+  function box(g, w, h, d, x, y, z, m = mats.frame) {
+    const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+    o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; g.add(o); return o;
+  }
+  // Panel vertical a lo largo de X (lado) o de Z (fondo)
+  function panel(g, axis, a0, a1, fixed, y0, y1, m) {
+    const len = a1 - a0, h = y1 - y0, c = (a0 + a1) / 2;
+    const geo = new THREE.PlaneGeometry(len, h);
+    const o = new THREE.Mesh(geo, m);
+    if (axis === 'x') { o.position.set(c, (y0 + y1) / 2, fixed); }
+    else { o.rotation.y = Math.PI / 2; o.position.set(fixed, (y0 + y1) / 2, c); }
+    if (m === mats.mesh) { const t = m.map.clone(); t.needsUpdate = true; t.repeat.set(len / 0.2, h / 0.2); o.material = m.clone(); o.material.map = t; o.material.userData.isMesh = true; }
+    g.add(o);
+    if (m === mats.glass) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), mats.glassEdge); e.position.copy(o.position); e.rotation.copy(o.rotation); g.add(e); }
+    return o;
+  }
+  function post(g, x, z, h, s = 0.08) { return box(g, s, h, s, x, h / 2, z); }
+  function railX(g, x0, x1, y, z, s = 0.06) { return box(g, x1 - x0, s, s, (x0 + x1) / 2, y, z); }
+  function railZ(g, z0, z1, y, x, s = 0.06) { return box(g, s, s, z1 - z0, x, y, (z0 + z1) / 2); }
+
+  // Recorre los 4 cuadrantes (signos de X y Z)
+  const Q = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+
+  // ---------- Elementos comunes ----------
+  function common(g) { enclosure(g); netAndPads(g); }
+  function enclosure(g) {
+    // Cristales
+    for (const sx of [1, -1]) panel(g, 'z', -HW, HW, sx * HL, 0, 3, mats.glass);           // fondos 10 × 3
+    for (const [sx, sz] of Q) {
+      const a = sx > 0 ? [HL - 2, HL] : [-HL, -HL + 2], b = sx > 0 ? [HL - 4, HL - 2] : [-HL + 2, -HL + 4];
+      panel(g, 'x', a[0], a[1], sz * HW, 0, 3, mats.glass);                               // lateral 2 m × 3 m
+      panel(g, 'x', b[0], b[1], sz * HW, 0, 2, mats.glass);                               // lateral 2 m × 2 m
+      panel(g, 'x', a[0], a[1], sz * HW, 3, 4, mats.mesh);                                // malla sobre cristal 3 m
+      panel(g, 'x', b[0], b[1], sz * HW, 2, 3, mats.mesh);                                // malla sobre cristal 2 m
+    }
+    for (const sx of [1, -1]) panel(g, 'z', -HW, HW, sx * HL, 3, 4, mats.mesh);            // malla superior fondos
+    // Tramo central de malla con 2 accesos por lado (huecos en ±3…±4 m)
+    for (const sz of [1, -1]) {
+      for (const [a, b] of [[-6, -4], [-3, 3], [4, 6]]) panel(g, 'x', a, b, sz * HW, 0, 3, mats.mesh);
+    }
+  }
+  function netAndPads(g) {
+    // Zonas exteriores de acceso (césped fuera de pista)
+    for (const sz of [1, -1]) {
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(8, 1.6), mats.pad);
+      p.rotation.x = -Math.PI / 2; p.position.set(0, 0.005, sz * (HW + 0.8)); p.receiveShadow = true; g.add(p);
+    }
+    // Red y postes de red
+    const net = new THREE.Mesh(new THREE.PlaneGeometry(W, 0.88), mats.net);
+    net.rotation.y = Math.PI / 2; net.position.set(0, 0.44, 0); g.add(net);
+    box(g, 0.02, 0.05, W, 0, 0.9, 0, new THREE.MeshStandardMaterial({ color: '#f2f2f2' }));
+    for (const sz of [1, -1]) post(g, 0, sz * (HW - 0.06), 0.92, 0.07);
+  }
+
+  // Postes y barandillas del tramo de malla (comunes a los 3 modelos, cambia el grosor)
+  function meshFrame(g, s) {
+    for (const sz of [1, -1]) {
+      for (const x of [-6, -4, -3, 3, 4, 6]) post(g, x, sz * HW, 3, s);
+      for (const x of [-2, 0, 2]) post(g, x, sz * HW, 3, s * 0.8);
+      railX(g, -6, 6, 3, sz * HW, s * 0.7);
+      railX(g, -6, 6, 1.0, sz * HW, s * 0.4);
+    }
+  }
+
+  // ---------- Modelo: Berilio Pro (postes cada 2 m, focos dobles en báculo recto) ----------
+  function buildPro(g) {
+    common(g); meshFrame(g, 0.09);
+    for (const sx of [1, -1]) {
+      for (let z = -HW; z <= HW + 0.01; z += 2) post(g, sx * HL, z, 4, 0.09);               // postes en fondo
+      railZ(g, -HW, HW, 4, sx * HL, 0.07); railZ(g, -HW, HW, 3, sx * HL, 0.06);
+      for (const sz of [1, -1]) {
+        post(g, sx * (HL - 2), sz * HW, 4, 0.09); post(g, sx * (HL - 4), sz * HW, 3, 0.09);
+        railX(g, Math.min(sx * HL, sx * (HL - 2)), Math.max(sx * HL, sx * (HL - 2)), 4, sz * HW, 0.07);
+        railX(g, Math.min(sx * (HL - 2), sx * (HL - 4)), Math.max(sx * (HL - 2), sx * (HL - 4)), 3, sz * HW, 0.06);
+      }
+    }
+    if (state.lights) for (const [sx, sz] of Q) pickLight('pro')(g, sx * 5, sz * (HW + 0.15), sz);
+  }
+  function lightPro(g, x, z, sz) {
+    post(g, x, z, 6.2, 0.1);
+    for (const dx of [-0.25, 0.25]) {
+      const head = box(g, 0.42, 0.3, 0.12, x + dx, 6.3, z - sz * 0.1);
+      head.rotation.x = sz * 0.6;
+      const lens = box(g, 0.34, 0.22, 0.02, x + dx, 6.27, z - sz * 0.17, mats.lamp); lens.rotation.x = sz * 0.6;
+    }
+  }
+
+  // ---------- Modelo: Berilio Panoramic (cristal sin postes, viga perimetral, báculo acodado) ----------
+  function buildPanoramic(g) {
+    common(g); meshFrame(g, 0.09);
+    for (const sx of [1, -1]) {
+      railZ(g, -HW, HW, 3, sx * HL, 0.12); railZ(g, -HW, HW, 0.03, sx * HL, 0.06);          // viga 3 m + perfil inferior
+      railZ(g, -HW, HW, 4, sx * HL, 0.05);
+      for (const z of [-HW, -HW / 2 - 0.5, 0, HW / 2 + 0.5, HW]) post(g, sx * HL, z, 1, 0.05).position.y = 3.5; // montantes malla superior
+      for (const sz of [1, -1]) {
+        post(g, sx * HL, sz * HW, 4, 0.12);                                                    // pilar de esquina
+        const x0 = Math.min(sx * HL, sx * (HL - 2)), x1 = Math.max(sx * HL, sx * (HL - 2));
+        railX(g, x0, x1, 3, sz * HW, 0.12); railX(g, x0, x1, 4, sz * HW, 0.05);
+        post(g, sx * (HL - 2), sz * HW, 1, 0.05).position.y = 3.5;
+        railX(g, Math.min(sx * (HL - 2), sx * (HL - 4)), Math.max(sx * (HL - 2), sx * (HL - 4)), 3, sz * HW, 0.05);
+        railX(g, Math.min(sx * HL, sx * (HL - 4)), Math.max(sx * HL, sx * (HL - 4)), 0.03, sz * HW, 0.06);
+      }
+    }
+    if (state.lights) for (const [sx, sz] of Q) pickLight('panoramic')(g, sx * 5, sz * (HW + 0.15), sz);
+  }
+  function lightCranked(g, x, z, sz) {
+    const pts = [[0, 0, 0], [0, 3.6, 0], [0, 4.9, 1.0], [0, 6.2, 0.2]].map(p => new THREE.Vector3(x, p[1], z + sz * p[2]));
+    tube(g, pts, 0.06, false);
+    const head = box(g, 0.6, 0.06, 0.32, x, 6.25, z + sz * 0.1); head.rotation.x = -sz * 0.35;
+    const lens = box(g, 0.52, 0.01, 0.26, x, 6.21, z + sz * 0.1, mats.lamp); lens.rotation.x = -sz * 0.35;
+  }
+
+  // ---------- Modelo: Berilio Full Panoramic (cristal sin postes, aletas aerodinámicas, báculo curvo con barra LED) ----------
+  function buildFull(g) {
+    common(g); meshFrame(g, 0.07);
+    for (const sx of [1, -1]) {
+      railZ(g, -HW, HW, 3, sx * HL, 0.07); railZ(g, -HW, HW, 4, sx * HL, 0.045);
+      for (const z of [-HW / 2 - 0.5, 0, HW / 2 + 0.5]) post(g, sx * HL, z, 1, 0.04).position.y = 3.5;
+      for (const sz of [1, -1]) {
+        const x0 = Math.min(sx * HL, sx * (HL - 2)), x1 = Math.max(sx * HL, sx * (HL - 2));
+        railX(g, x0, x1, 3, sz * HW, 0.07); railX(g, x0, x1, 4, sz * HW, 0.045);
+        railX(g, Math.min(sx * (HL - 2), sx * (HL - 4)), Math.max(sx * (HL - 2), sx * (HL - 4)), 3, sz * HW, 0.045);
+        fin(g, sx * HL, sz * HW, 3, 4, sx, sz);                                             // aleta de esquina con logo
+        fin(g, sx * (HL - 2), sz * HW, 2, 4, sx, sz, true);                                   // aleta en el escalón
+      }
+    }
+    if (state.lights) for (const [sx, sz] of Q) pickLight('full')(g, sx * 5, sz * (HW + 0.15), sz);
+  }
+  function fin(g, x, z, y0, y1, sx, sz, small = false) {
+    const h = y1 - y0, w = small ? 0.22 : 0.3;
+    const shape = new THREE.Shape();
+    shape.moveTo(0, 0); shape.quadraticCurveTo(w * 1.2, h * 0.5, 0, h); shape.lineTo(-0.05, h); shape.quadraticCurveTo(w * 0.6, h * 0.5, -0.05, 0); shape.closePath();
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.08, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 2 });
+    const o = new THREE.Mesh(geo, mats.frame);
+    o.position.set(x, y0, z); o.rotation.y = Math.atan2(-sz, sx) + Math.PI / 4; o.castShadow = true; g.add(o);
+    if (!small) {
+      const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.6), new THREE.MeshBasicMaterial({ map: logoTexture(), transparent: true }));
+      tag.position.set(0.06, h / 2, 0.1); tag.rotation.z = Math.PI / 2; o.add(tag);
+    }
+  }
+  function lightCurved(g, x, z, sz) {
+    const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push(new THREE.Vector3(x, t * 6.4, z + sz * (Math.sin(t * Math.PI) * 0.9 - t * 0.6))); }
+    tube(g, pts, 0.055, true);
+    const arm = box(g, 0.75, 0.07, 0.1, x, 6.4, z - sz * 0.6);           // brazo horizontal
+    ledPair(g, x, 6.435, z - sz * 0.6, sz);
+    return arm;
+  }
+  // ---------- Modelos de fabricación (GLB generado desde el CAD de GIMPADEL) ----------
+  const cad = {};
+  // La Berilio Panoramic usa el CAD de la Full Panoramic con 4 pilares en las esquinas
+  const cadSrc = m => (m === 'panoramic' ? 'full' : m);
+  function loadCad(name) {
+    const model = cadSrc(name);
+    const url = state.cad[model]; if (!url || cad[model]) return;
+    cad[model] = 'loading';
+    const fail = () => { cad[model] = 'error'; };
+    const done = (gl) => { cad[model] = gl; if (cadSrc(state.model) === model) { rebuild(); renderer.render(scene, camera); } if (opts.onCad) opts.onCad(model); };
+    const viaScript = () => new Promise((res, rej) => {               // file:// no permite fetch: copia en base64
+      const s = document.createElement('script'); s.src = url + '.js';
+      s.onload = () => { const b = atob(window.__gimpadelGLB[model]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); res(a.buffer); };
+      s.onerror = rej; document.head.appendChild(s);
+    });
+    (location.protocol === 'file:' ? viaScript() : fetch(url).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(viaScript))
+      .then(buf => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buf, '', done, fail)).catch(fail);
+  }
+  // Báculos: recto (Berilio Pro), curvo (Berilio Panoramic, plano FC.PT.C0.1000) y en Z (Full Panoramic, el del CAD).
+  // El mástil arranca a 3 m sobre el pilar; el CAD trae su báculo propio (extras.baculo) y se sustituye si se elige otro.
+  const BAC_DEF = { pro: 'recto', panoramic: 'curvo', full: 'z' };
+  const bacType = () => (state.baculo && state.baculo !== 'auto' ? state.baculo : BAC_DEF[state.model]);
+  function mast(g, type, x, z, sz) {                                  // devuelve la z del extremo superior
+    const m = mats.cadFrame, y0 = 3.03, yT = 5.955;
+    box(g, 0.046, 0.75, 0.096, x, 2.68, z, m);                           // casquillo de unión mástil-pilar
+    let zT = z;
+    if (type === 'recto') box(g, 0.05, yT - y0, 0.1, x, (y0 + yT) / 2, z, m);
+    else {
+      let pts;
+      if (type === 'curvo') {                                           // arco 50 × 50, R int. 2326 mm, flecha ≈ 0,53 m hacia fuera
+        const R = 2.351, h = (yT - y0) / 2, ym = (y0 + yT) / 2, sag = R - Math.sqrt(R * R - h * h);
+        pts = []; for (let i = 0; i <= 16; i++) { const y = y0 + (yT - y0) * i / 16; pts.push(new THREE.Vector3(x, y, z + sz * (Math.sqrt(R * R - (y - ym) ** 2) - (R - sag)))); }
+      } else {                                                          // en Z (medido en el CAD de la Full): sale 0,45 m hacia fuera a 4,24 m y vuelve al eje
+        pts = [[y0, 0.04], [4.2, 0.44], [4.24, 0.45], [4.28, 0.44], [yT, 0]].map(([y, d]) => new THREE.Vector3(x, y, z + sz * d));
+      }
+      const o = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.05), 64, 0.032, 4), m);
+      o.rotation.set(0, 0, 0); o.castShadow = true; g.add(o);
+    }
+    box(g, 0.14, 0.008, 0.14, x, yT + 0.004, zT, m);                    // placa de unión mástil-brazo
+    box(g, 0.745, 0.04, 0.1, x, 5.984, zT, m);                           // brazo portaluminarias
+    return zT;
+  }
+  function buildCad(g, gl) {
+    netAndPads(g);
+    const bt = bacType(), own = bt === (gl.scene.userData.baculo || 'z');   // el CAD de la Pro trae el recto; el de la Full, el báculo en Z
+    gl.scene.traverse(o => {
+      if (!o.isMesh) return;
+      const n = o.name + ' ' + (o.parent ? o.parent.name : '');
+      const isGlass = /glass/.test(n), isLight = /light/.test(n);
+      if (isLight && (!state.lights || !own)) return;
+      const m = new THREE.Mesh(o.geometry, isGlass ? mats.cadGlass : mats.cadFrame);
+      o.updateWorldMatrix(true, false); m.matrix.copy(o.matrixWorld); m.matrixAutoUpdate = false;   // escala de la cuantización meshopt
+      m.castShadow = !isGlass; m.receiveShadow = true; g.add(m);
+    });
+    for (const p of gl.scene.userData.panels || []) {               // mallas electrosoldadas 50 × 50 mm como paneles con textura
+      const d = p.max.map((v, i) => v - p.min[i]), c = p.max.map((v, i) => (v + p.min[i]) / 2);
+      const alongZ = d[0] < d[2], len = alongZ ? d[2] : d[0];
+      const o = new THREE.Mesh(new THREE.PlaneGeometry(len, d[1]), mats.mesh.clone());
+      const t = mats.mesh.map.clone(); t.needsUpdate = true; t.repeat.set(len / 0.1, d[1] / 0.1);
+      o.material.map = t; o.material.userData.isMesh = true;
+      if (alongZ) o.rotation.y = Math.PI / 2;
+      o.position.set(c[0], c[1], c[2]); g.add(o);
+    }
+    const L = gl.scene.userData.lights || { x: 6.02, z: 5.07 };       // eje de los báculos de cada modelo
+    if (state.lights) for (const [sx, sz] of Q) {                    // luminarias sobre el brazo de cada báculo
+      const x = sx * L.x, z0 = sz * L.z, z = own ? z0 : mast(g, bt, x, z0, sz);
+      if (state.lightStyle === 'proyector') {
+        const h = box(g, 0.5, 0.07, 0.3, x, 5.86, z - sz * 0.05); h.rotation.x = sz * 0.45;
+        const l = box(g, 0.44, 0.01, 0.24, x, 5.82, z - sz * 0.05, mats.lamp); l.rotation.x = sz * 0.45;
+      } else ledPair(g, x, 6.004, z, sz);
+    }
+    if (state.model === 'panoramic') for (const [sx, sz] of Q) {       // pilares de esquina de 0 a 3 m, bajo el montante de la malla
+      const p = box(g, 0.08, 3.0, 0.08, sx * 10.001, 1.5, sz * 5.011, mats.cadFrame); p.castShadow = true;
+    }
+  }
+  // Luminaria lineal LED 240 W asimétrica (3 módulos, driver encima, lira de montaje), paralela al lateral
+  // e inclinada hacia la pista dentro del rango 0–10° de la ficha técnica.
+  const LIN = { L: 1.15, W: 0.13, H: 0.05 };
+  let linTex = null;
+  function linearTexture() {
+    if (linTex) return linTex;
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 116; const x = c.getContext('2d');
+    x.fillStyle = '#0d0d0d'; x.fillRect(0, 0, c.width, c.height);
+    const mw = (c.width - 4 * 10) / 3;
+    for (let m = 0; m < 3; m++) {
+      const x0 = 10 + m * (mw + 10);
+      x.fillStyle = '#1c2024'; x.fillRect(x0, 8, mw, c.height - 16);
+      x.fillStyle = '#9aa3ab'; x.fillRect(x0 + mw / 2 - 14, 10, 28, c.height - 20);             // reflector central del módulo
+      for (const half of [0, 1]) {
+        const hx = x0 + 8 + half * (mw / 2 + 10), hw = mw / 2 - 26;
+        for (let i = 0; i < 12; i++) for (let j = 0; j < 7; j++) {
+          const cx = hx + 6 + i * (hw - 12) / 11, cy = 18 + j * (c.height - 36) / 6;
+          const gr = x.createRadialGradient(cx, cy, 0, cx, cy, 5); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, 'rgba(235,242,255,0.15)');
+          x.fillStyle = gr; x.beginPath(); x.arc(cx, cy, 4.6, 0, Math.PI * 2); x.fill();
+        }
+      }
+    }
+    linTex = new THREE.CanvasTexture(c); linTex.colorSpace = THREE.SRGBColorSpace; linTex.anisotropy = 8; return linTex;
+  }
+  let glowTex = null;
+  function glowTexture() {
+    if (glowTex) return glowTex;
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
+    const gr = x.createRadialGradient(128, 32, 4, 128, 32, 120); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.35, 'rgba(235,244,255,0.35)'); gr.addColorStop(1, 'rgba(235,244,255,0)');
+    x.setTransform(1, 0, 0, 0.27, 0, 23); x.fillStyle = gr; x.fillRect(0, -100, 256, 300);
+    glowTex = new THREE.CanvasTexture(c); return glowTex;
+  }
+  const black = new THREE.MeshStandardMaterial({ color: '#141414', metalness: 0.4, roughness: 0.5 });
+  function ledLinear(g, x, y, z, sz, tiltDeg = 8, lira = true) {
+    const f = new THREE.Group(); f.position.set(x, y, z); f.rotation.x = sz * THREE.MathUtils.degToRad(tiltDeg); g.add(f);
+    const add = (geo, m, px, py, pz) => { const o = new THREE.Mesh(geo, m); o.position.set(px, py, pz); o.castShadow = true; f.add(o); return o; };
+    add(new THREE.BoxGeometry(LIN.L, LIN.H, LIN.W), black, 0, 0, 0);                                    // carcasa / disipador
+    const face = add(new THREE.PlaneGeometry(LIN.L - 0.02, LIN.W - 0.012),
+      new THREE.MeshStandardMaterial({ map: linearTexture(), emissive: '#ffffff', emissiveMap: linearTexture(), emissiveIntensity: state.lights ? 1.6 : 0, roughness: 0.3 }), 0, -LIN.H / 2 - 0.001, 0);
+    face.rotation.x = Math.PI / 2;
+    add(new THREE.BoxGeometry(0.34, 0.075, 0.1), black, 0.02, LIN.H / 2 + 0.04, 0);                     // caja del driver
+    add(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 16), new THREE.MeshStandardMaterial({ color: '#b8bec4', metalness: 0.8, roughness: 0.3 }), 0.2, LIN.H / 2 + 0.05, 0).rotation.x = Math.PI / 2;
+    if (lira) { for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.012, 0.16, 0.06), black, s * 0.23, LIN.H / 2 + 0.07, 0);   // lira de montaje
+      add(new THREE.BoxGeometry(0.47, 0.012, 0.06), black, 0, LIN.H / 2 + 0.15, 0); }
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(LIN.L * 2.2, LIN.W * 4.5), new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55 }));
+    glow.rotation.x = Math.PI / 2; glow.position.y = -LIN.H / 2 - 0.004; f.add(glow);
+    return f;
+  }
+  // Dos luminarias por báculo, en línea a lo largo del lateral y apoyadas sobre la cara superior del brazo
+  function ledPair(g, x, yTop, z, sz) {
+    const off = LIN.L / 2 + 0.012, y = yTop + 0.012 + LIN.H / 2 + 0.03;
+    for (const s of [-1, 1]) {
+      ledLinear(g, x + s * off, y, z, sz, 8, false);
+      for (const bx of [0.12, 0.33]) {                                   // soportes atornillados al brazo
+        box(g, 0.05, 0.008, 0.17, x + s * bx, yTop + 0.004, z, black);
+        for (const t of [-1, 1]) box(g, 0.05, 0.075, 0.008, x + s * bx, yTop + 0.04, z + t * 0.082, black);
+      }
+    }
+  }
+  function pickLight(model) {
+    if (state.lightStyle === 'lineal') return lightCurved;
+    if (state.lightStyle === 'proyector') return model === 'pro' ? lightPro : lightCranked;
+    return { pro: lightPro, panoramic: lightCranked, full: lightCurved }[model];
+  }
+  // Logo del club: protección de la red y rótulo en los accesos
+  function branding(g, xs = [-3.5, 3.5], y = 2.55) {
+    const tex = brandTexture();
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(W, 0.16), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: 0.8 }));
+    band.rotation.y = Math.PI / 2; band.position.set(0, 0.86, 0); g.add(band);
+    for (const sz of [1, -1]) for (const x of xs) {
+      const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.28), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide }));
+      sign.position.set(x, y, sz * (HW + 0.03)); g.add(sign);
+    }
+  }
+  function brandTexture() {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 64; const x = c.getContext('2d');
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, 1024, 64);
+    x.fillStyle = '#4A72B2'; x.font = 'bold 40px Montserrat, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    for (const cx of [170, 512, 854]) x.fillText('TU LOGO', cx, 34);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  function tube(g, pts, r, smooth) {
+    const curve = smooth ? new THREE.CatmullRomCurve3(pts) : new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.05);
+    const o = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, r, 10), mats.frame); o.castShadow = true; g.add(o); return o;
+  }
+
+  // ---------- Texturas generadas ----------
+  function meshTexture() {
+    const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+    x.strokeStyle = '#fff'; x.lineWidth = 8; x.strokeRect(0, 0, 64, 64);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+  }
+  function netTexture() {
+    const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d');
+    x.strokeStyle = '#fff'; x.lineWidth = 2; x.strokeRect(0, 0, 32, 32);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(100, 9); return t;
+  }
+  function turfTexture(color) {
+    const k = 60, c = document.createElement('canvas'); c.width = L * k; c.height = W * k; const x = c.getContext('2d');
+    x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+    // grano del césped
+    for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(0,0,0,${Math.random() * 0.05})`; x.fillRect(Math.random() * c.width, Math.random() * c.height, 2, 2); }
+    x.strokeStyle = '#ffffff'; x.lineWidth = 0.05 * k;
+    const sx = (m) => (m + HL) * k, sz = (m) => (m + HW) * k;
+    x.beginPath();
+    for (const d of [-6.95, 6.95]) { x.moveTo(sx(d), sz(-HW)); x.lineTo(sx(d), sz(HW)); }  // líneas de saque
+    x.moveTo(sx(-6.95), sz(0)); x.lineTo(sx(6.95), sz(0));                                 // línea central
+    x.stroke();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
+  function logoTexture() {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
+    x.fillStyle = '#ffffff'; x.font = 'bold 40px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('GIMPADEL', 128, 34);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+
+  // ---------- API pública ----------
+  function rebuild() {
+    scene.remove(court);
+    court.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+    court = new THREE.Group();
+    const c = cad[cadSrc(state.model)];
+    if (c && typeof c === 'object') buildCad(court, c);
+    else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); loadCad(state.model); }
+    if (state.branding) { if (c && typeof c === 'object' && c.scene.userData.signs) branding(court, c.scene.userData.signs.x, c.scene.userData.signs.y); else branding(court); }
+    scene.add(court);
+  }
+  function set(patch) {
+    const prev = { ...state }; Object.assign(state, patch);
+    if (patch.frame) { mats.frame.color.set(state.frame); mats.cadFrame.color.set(state.frame); court.traverse(o => { if (o.material && o.material.userData.isMesh) o.material.color.set(state.frame); }); mats.mesh.color.set(state.frame); }
+    if (patch.turf && patch.turf !== prev.turf) { mats.turf.map.dispose(); mats.turf.map = turfTexture(state.turf); mats.turf.needsUpdate = true; mats.pad.color.set(state.turf); }
+    if (patch.model !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined) rebuild();
+    renderer.render(scene, camera); // repinta aunque el visor esté fuera de pantalla
+  }
+  const views = {
+    perspectiva: [[-19, 13, 21], [0, 1.2, 0]],
+    frontal: [[-27, 4.5, 0], [0, 2, 0]],
+    cenital: [[0, 30, 0.01], [0, 0, 0]],
+    jugador: [[-8.5, 1.7, 2.5], [4, 1.4, -1]],
+  };
+  let tween = null;
+  function view(name) {
+    const [p, t] = views[name]; controls.autoRotate = false;
+    tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p), t1: new THREE.Vector3(...t), k: 0 };
+  }
+  function snapshot(maxW = 1200) {
+    renderer.render(scene, camera);
+    const src = renderer.domElement, s = Math.min(1, maxW / src.width);
+    const c = document.createElement('canvas'); c.width = src.width * s; c.height = src.height * s;
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82);
+  }
+
+  function resize() {
+    const w = container.clientWidth, h = container.clientHeight || w * 0.62;
+    renderer.setSize(w, h, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(container);
+  resize();
+
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) renderer.render(scene, camera); }).observe(container);
+  renderer.setAnimationLoop(() => {
+    if (!visible) return;
+    if (tween) {
+      tween.k = Math.min(1, tween.k + 0.04); const e = 1 - Math.pow(1 - tween.k, 3);
+      camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e);
+      if (tween.k >= 1) tween = null;
+    }
+    controls.update(); renderer.render(scene, camera);
+  });
+
+  rebuild();
+  return { set, view, snapshot, get state() { return { ...state }; }, get cadLoaded() { return typeof cad[cadSrc(state.model)] === 'object'; } };
+}

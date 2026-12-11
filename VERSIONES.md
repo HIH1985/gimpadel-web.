@@ -7,6 +7,8 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 |---|---|---|---|
 | v1-7-idiomas | 11/12/2026 | Web completa en ES, EN, DE, FR, IT, NL y RU con selector de idioma | 1796998570-078a |
 | v2-menu-minimalista | 11/12/2026 | Menú de 4 productos (Pistas de pádel, Cubiertas, Plataforma, Accesorios) + nueva página de Accesorios en 7 idiomas | 1797000746-bb7e |
+| v3-menu-productos | 11/12/2026 | Menú profesional: «Productos» con panel (pistas y soluciones) + Configurador 3D, Proyectos, Empresa, Normativa, Contacto | 1797001048-0a2e |
+| v4-cubiertas-obra-real | 11/12/2026 | Cubiertas: fotos reales de una obra Line Club (cabecera, obra realizada, montaje) y en la portada | 1797001360-eab3 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

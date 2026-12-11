@@ -383,6 +383,20 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 .lgl{border-top:1px solid #26282d;margin-top:44px;padding-top:22px;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;border-radius:999px;width:56px;height:56px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}.wa svg{width:28px;height:28px;fill:#fff}
 .rv{opacity:1}.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+.hd .w{position:relative}.dd{position:static}
+.ddb{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;opacity:.82;padding:0;white-space:nowrap}.ddb svg{width:11px;height:11px;transition:transform .2s}
+.ddb:hover,.dd.on .ddb,.dd.op .ddb{opacity:1;color:#9fd8f3}.dd.op .ddb svg{transform:rotate(180deg)}
+.mega{display:none;position:absolute;top:76px;left:50%%;transform:translateX(-50%%);width:min(940px,calc(100%% - 48px));background:#111214;border:1px solid #26282d;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:22px}
+.mega:before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px}.dd.op .mega{display:block}
+.mg{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:18px}.mh{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#7d838d;font-weight:700;margin:4px 12px 8px}
+.mega a{display:block;padding:10px 12px;border-radius:10px;opacity:1}.mega a:hover,.mega a[aria-current]{background:#1b1d21;color:#fff}
+.mega a b{display:block;font-size:.95rem;color:#fff}.mega a span{display:block;font-size:.8rem;font-weight:500;color:#9aa1ab;white-space:normal;margin-top:2px}
+.mega .mcta{background:var(--grad);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:20px;min-height:100%%}.mega .mcta .mh{color:rgba(255,255,255,.8);margin:0 0 auto}.mega .mcta b{font-size:1.25rem}
+.mega .mcta span{color:rgba(255,255,255,.88)}.mega .mcta i{font-style:normal;font-weight:700;margin-top:8px}.mega .mcta:hover{background:var(--grad);filter:brightness(1.08)}
+@media(hover:hover) and (min-width:1061px){.dd:hover .mega{display:block}.dd:hover .ddb svg{transform:rotate(180deg)}}
+@media(max-width:1060px){.hd.open .nav{max-height:calc(100vh - 76px);overflow:auto}.hd.open .ddb{width:100%%;justify-content:space-between;padding:14px 0;border-bottom:1px solid #222;font-size:1.05rem;opacity:1}
+ .mega{position:static;transform:none;width:auto;background:none;border:0;box-shadow:none;padding:4px 0 10px}.mg{grid-template-columns:1fr;gap:4px}.mega .mcta,.mega a span{display:none}
+ .hd.open .mega a{padding:9px 12px;border:0;font-size:.98rem}.hd.open .mega .mcta{display:none}.mega a b{font-weight:600}.mh{margin:10px 12px 4px}}
 @media(max-width:1240px){.nav{gap:18px;font-size:.86rem}}
 .lgm{border:0!important;padding:0!important}.lgm summary:after{content:none!important}.nav a{white-space:nowrap}
 @media(max-width:600px){.btn{white-space:normal;text-align:center;max-width:100%%}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}.g2>*,.g3>*{min-width:0}}
@@ -432,8 +446,23 @@ def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,fo
 <a class="skip" href="#main">Saltar al contenido</a>
 '''
 
-NAV = [('pistas', 'Pistas de pádel', '#modelos'), ('cubiertas', 'Cubiertas', 'cubiertas-pistas-padel/'),
-       ('plataforma', 'Plataforma', 'plataforma-portatil-pista-padel/'), ('accesorios', 'Accesorios', 'accesorios-pistas-padel/')]
+# Menú principal: «Productos» abre un panel con toda la gama; el resto, enlaces directos
+NAV = [('configurador', 'Configurador 3D', '#configurador'), ('proyectos', 'Proyectos', '#proyectos'), ('empresa', 'Empresa', '#empresa'),
+       ('normativa', 'Normativa', 'normativa-pistas-padel/'), ('contacto', 'Contacto', '#configurador')]
+SOLUCIONES_NAV = [('cubiertas', 'Cubiertas', 'Juega todo el año, con lluvia o sol', 'cubiertas-pistas-padel/'),
+                  ('plataforma', 'Plataforma portátil', 'Tu pista sin obra civil', 'plataforma-portatil-pista-padel/'),
+                  ('accesorios', 'Accesorios personalizados', 'Protecciones con logo, bancos y papeleras', 'accesorios-pistas-padel/')]
+PRODUCTOS = {'pistas', 'cubiertas', 'plataforma', 'accesorios'}
+
+def mega(pg, active):
+    cur = lambda c: ' aria-current="page"' if c else ''
+    here = pg.path
+    pistas = ''.join(f'<a href="{pg.u("pistas/" + m["slug"] + "/")}"{cur(here == "pistas/" + m["slug"] + "/")}><b>{m["nombre"]}</b><span>{esc(m["tag"])}</span></a>' for m in MODELOS.values())
+    sol = ''.join(f'<a href="{pg.u(h)}"{cur(k == active)}><b>{t}</b><span>{d}</span></a>' for k, t, d, h in SOLUCIONES_NAV)
+    return (f'<li class="dd{" on" if active in PRODUCTOS else ""}"><button class="ddb" type="button" aria-expanded="false" aria-controls="mega">Productos'
+            f'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+            f'<div class="mega" id="mega"><div class="mg"><div><p class="mh">Pistas de pádel</p>{pistas}</div><div><p class="mh">Soluciones</p>{sol}</div>'
+            f'<a class="mcta" href="{pg.u("#configurador")}"><span class="mh">Configurador 3D</span><b>Diseña tu pista en 3D</b><span>Elige modelo, color e iluminación y recibe tu presupuesto en 24 h.</span><i>Empezar →</i></a></div></div></li>')
 
 def lang_menu(pg):
     if pg.key.endswith('.html') or len(LANGS) == 1: return ''
@@ -441,7 +470,7 @@ def lang_menu(pg):
     return f'<details class="lgm"><summary aria-label="Idioma / Language">{ICONS["globe"]}<span>{LANG.upper()}</span></summary><ul>{li}</ul></details>'
 
 def header(pg, active='', solid=False):
-    items = ''.join(f'<li><a href="{pg.u(href)}"{" aria-current=\"page\"" if k == active else ""}>{t}</a></li>' for k, t, href in NAV)
+    items = mega(pg, active) + ''.join(f'<li><a href="{pg.u(href)}"{" aria-current=\"page\"" if k == active else ""}>{t}</a></li>' for k, t, href in NAV)
     return f'''<header class="hd{' always' if solid else ''}" id="hd">
 <div class="w">
 <a class="logo" href="{pg.u('')}" aria-label="GIMPADEL, inicio"><img src="{pg.a('brand/gimpadel-logo-horizontal-blanco.svg')}" alt="GIMPADEL" width="142" height="40"></a>
@@ -499,6 +528,9 @@ function s(){h.classList.toggle('solid',scrollY>40)}addEventListener('scroll',s,
 mb&&mb.addEventListener('click',function(){var o=h.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 document.addEventListener('click',function(e){document.querySelectorAll('details.lgm[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
 document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
+var dd=h.querySelector('.dd'),db=dd&&dd.querySelector('.ddb');function dc(o){dd.classList.toggle('op',o);db.setAttribute('aria-expanded',o)}
+if(db){db.addEventListener('click',function(e){e.stopPropagation();dc(!dd.classList.contains('op'))});document.addEventListener('click',function(e){if(!dd.contains(e.target))dc(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('op')){dc(false);db.focus()}});dd.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dc(false)})})}
 if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
 document.querySelectorAll('.mc').forEach(function(c){var b=c.querySelectorAll('.sw button'),p=c.querySelector('picture');if(!b.length)return;var a=p.innerHTML,z=c.dataset.alt;b.forEach(function(x){x.addEventListener('click',function(){p.innerHTML=x.dataset.v==='1'?z:a})})});
 })();

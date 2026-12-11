@@ -16,6 +16,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v9-led-distribuidores | 11/12/2026 | Be One Boadilla con ficha técnica y alzado; iluminación LED perimetral (configurador, Accesorios, portada); escaparate en claro; nuevo bloque de distribuidores | 1797002495-dfd7 |
 | v10-tabla-sin-iluminacion | 11/12/2026 | Tabla comparativa de portada sin la fila Iluminación | 1797002537-18e0 |
 | v11-led-fotos | 11/12/2026 | Iluminación LED perimetral con fotos reales (sin logos de terceros) y textos corregidos | 1797003036-d374 |
+| v12-led-ilustracion | 11/12/2026 | Luz perimetral: vuelve el diseño ilustrado (rectángulo LED suspendido) con los textos corregidos | 1797003136-7bcd |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -185,13 +185,13 @@ def page_cubiertas():
 <span class="eb">Cubiertas</span><h1>Cubiertas para pistas de pádel: <em>juega los 12 meses</em></h1>
 <p class="lead">Cubiertas de aluminio y membrana de PVC para una pista, varias pistas en línea o clubes completos en paralelo. Te entregamos pista y cubierta en un único proyecto, con un solo interlocutor.</p>
 <div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('?extra=cubierta#configurador')}">Pedir presupuesto</a><a class="btn b3" href="#modelos-cubierta">Ver modelos</a></div></div>
-<div class="shi">{picture(pg, 'cubierta-obra-exterior', 'Cubierta Line Club de GIMPADEL sobre una pista de pádel, con las cortinas laterales recogidas', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
+<div class="shi">{picture(pg, 'cubierta-la-milla-panoramica', 'Interior de la cubierta Line Club de GIMPADEL en La Milla del Río (León): pórticos de aluminio y membrana blanca sobre la pista de pádel', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
 <section class="dark" style="padding:64px 0"><div class="w"><div class="vt4" style="margin-top:0">{vent}</div></div></section>
 <section id="obra-cubierta"><div class="w">
-<span class="eb">Obra realizada</span><h2>Cubierta Line Club, <em>de la grúa al primer partido</em></h2>
+<span class="eb">Obra realizada · La Milla del Río (León)</span><h2>Cubierta Line Club, <em>de la grúa al primer partido</em></h2>
 <p class="lead">Una pista ya construida que pasa a jugarse todo el año: pórticos de aluminio izados con grúa, membrana de PVC blanco y cortinas laterales transparentes que se recogen para ventilar.</p>
 <div class="obra">
-<figure class="oa">{picture(pg, 'cubierta-obra-aerea', 'Vista aérea de una cubierta Line Club sobre una pista de pádel junto a un parque', '(max-width:860px) 100vw, 760px')}<figcaption>La cubierta terminada, integrada junto al parque.</figcaption></figure>
+<figure class="oa">{picture(pg, 'cubierta-obra-aerea', 'Vista aérea de la cubierta Line Club sobre la pista de pádel de La Milla del Río, León', '(max-width:860px) 100vw, 760px')}<figcaption>La cubierta terminada, junto al parque de La Milla del Río.</figcaption></figure>
 <figure class="ob">{picture(pg, 'cubierta-obra-interior', 'Interior de la cubierta Line Club: pórticos de aluminio y membrana blanca sobre la pista', '(max-width:860px) 100vw, 420px')}<figcaption>Por dentro: luz natural difusa y altura libre para jugar.</figcaption></figure>
 </div></div></section>
 <section id="modelos-cubierta"><div class="w">
@@ -230,7 +230,7 @@ def page_cubiertas():
               + [{'@type': 'PropertyValue', 'name': n, 'value': d} for n, d in CUB_COMUN[:5]]}} for i, c in enumerate(CUBIERTAS)]
     schema = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Cubiertas para pistas de pádel', 'itemListElement': items},
               faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Cubiertas para pistas de pádel', pg.path)])]
-    return pg, head(pg, title, desc, schema, og_img='cubierta-obra-exterior') + body
+    return pg, head(pg, title, desc, schema, og_img='cubierta-la-milla-panoramica') + body
 
 
 def page_plataforma():
@@ -350,7 +350,7 @@ def home_soluciones(pg):
 <h2 id="sol-t">Cubiertas, plataformas y accesorios <em>para tu proyecto completo</em></h2>
 <p class="lead">Pista, cubierta y base en un único proyecto y con un solo interlocutor. Juega todo el año y monta tu club casi en cualquier lugar, sin obra civil compleja.</p>
 <div class="solh">
-<a href="{pg.u('cubiertas-pistas-padel/')}"><span class="eb">Cubiertas</span><h3>Cubiertas para pistas de pádel</h3>{picture(pg, 'cubierta-obra-exterior', 'Cubierta Line Club de GIMPADEL sobre una pista de pádel', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Modelos Line para pistas en línea y Arena para pistas en paralelo. Aluminio 6082 T6, membrana de PVC ignífuga M2 y cálculo según Eurocódigos.</p><span class="go">Ver modelos y medidas →</span></a>
+<a href="{pg.u('cubiertas-pistas-padel/')}"><span class="eb">Cubiertas</span><h3>Cubiertas para pistas de pádel</h3>{picture(pg, 'cubierta-la-milla-panoramica', 'Cubierta Line Club de GIMPADEL sobre una pista de pádel en La Milla del Río (León)', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Modelos Line para pistas en línea y Arena para pistas en paralelo. Aluminio 6082 T6, membrana de PVC ignífuga M2 y cálculo según Eurocódigos.</p><span class="go">Ver modelos y medidas →</span></a>
 <a href="{pg.u('plataforma-portatil-pista-padel/')}"><span class="eb">Plataforma portátil</span><h3>Plataforma portátil para pistas</h3>{picture(pg, 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Base modular de aluminio y paneles VIROC que salva desniveles de hasta 1,50 m. Se instala en 1–2 días por pista y es 100 % reutilizable.</p><span class="go">Ver cómo funciona →</span></a>
 <a href="{pg.u('accesorios-pistas-padel/')}"><span class="eb">Accesorios</span><h3>Accesorios personalizados</h3>{picture(pg, 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Protecciones con el logo de tu club, rótulos de entrada, bancos, papeleras y marcadores, a juego con tu pista.</p><span class="go">Ver accesorios →</span></a>
 </div></div></section>

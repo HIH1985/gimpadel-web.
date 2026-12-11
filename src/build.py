@@ -130,6 +130,7 @@ LOCALE = {'es': 'es_ES', 'en': 'en_GB', 'de': 'de_DE', 'fr': 'fr_FR', 'it': 'it_
 SLUGS = {  # ruta neutra (español) -> ruta localizada
     'pistas/': {'en': 'padel-courts/', 'de': 'padelplaetze/', 'fr': 'terrains-padel/', 'it': 'campi-padel/', 'nl': 'padelbanen/', 'ru': 'korty-padel/'},
     'cubiertas-pistas-padel/': {'en': 'padel-court-covers/', 'de': 'padel-ueberdachungen/', 'fr': 'couvertures-terrains-padel/', 'it': 'coperture-campi-padel/', 'nl': 'padelbaan-overkappingen/', 'ru': 'navesy-dlya-kortov-padel/'},
+    'accesorios-pistas-padel/': {'en': 'padel-court-accessories/', 'de': 'padelplatz-zubehoer/', 'fr': 'accessoires-terrains-padel/', 'it': 'accessori-campi-padel/', 'nl': 'padelbaan-accessoires/', 'ru': 'aksessuary-dlya-kortov-padel/'},
     'plataforma-portatil-pista-padel/': {'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
     'normativa-pistas-padel/': {'en': 'padel-court-regulations/', 'de': 'padelplatz-normen/', 'fr': 'normes-terrains-padel/', 'it': 'normativa-campi-padel/', 'nl': 'padelbaan-normen/', 'ru': 'normy-kortov-padel/'},
 }
@@ -428,8 +429,8 @@ def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,fo
 <a class="skip" href="#main">Saltar al contenido</a>
 '''
 
-NAV = [('pistas', 'Pistas', '#modelos'), ('configurador', 'Configurador 3D', '#configurador'), ('cubiertas', 'Cubiertas', 'cubiertas-pistas-padel/'), ('proyectos', 'Proyectos', '#proyectos'),
-       ('empresa', 'Empresa', '#empresa'), ('normativa', 'Normativa', 'normativa-pistas-padel/'), ('contacto', 'Contacto', '#configurador')]
+NAV = [('pistas', 'Pistas de pádel', '#modelos'), ('cubiertas', 'Cubiertas', 'cubiertas-pistas-padel/'),
+       ('plataforma', 'Plataforma', 'plataforma-portatil-pista-padel/'), ('accesorios', 'Accesorios', 'accesorios-pistas-padel/')]
 
 def lang_menu(pg):
     if pg.key.endswith('.html'): return ''
@@ -460,7 +461,7 @@ def footer(pg):
 <a href="mailto:{EMPRESA['email']}">{EMPRESA['email']}</a> · <a href="https://wa.me/{EMPRESA['tel_link']}">{EMPRESA['tel']}</a></p>
 <div class="soc"><a href="{EMPRESA['instagram']}" aria-label="Instagram" rel="noopener">{ICONS['ig']}</a><a href="{EMPRESA['linkedin']}" aria-label="LinkedIn" rel="noopener">{ICONS['in']}</a><a href="{EMPRESA['youtube']}" aria-label="YouTube" rel="noopener">{ICONS['yt']}</a><a href="{EMPRESA['facebook']}" aria-label="Facebook" rel="noopener">{ICONS['fb']}</a></div>
 </div>
-<div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
+<div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('accesorios-pistas-padel/')}">Accesorios personalizados</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
 <div><p class="fh">Empresa</p><ul><li><a href="{pg.u('#empresa')}">Quiénes somos</a></li><li><a href="{pg.u('#proyectos')}">Proyectos</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li></ul></div>
 <div><p class="fh">Contacto</p><ul><li><a href="{pg.u('#configurador')}">Pedir presupuesto</a></li><li><a href="https://wa.me/{EMPRESA['tel_link']}">WhatsApp</a></li><li><a href="mailto:{EMPRESA['email']}">Email</a></li></ul></div>
 </div>
@@ -536,7 +537,7 @@ COL_EST = [('Negro RAL 9005', '#111111'), ('Azul RAL 5010', '#22488a'), ('Gris R
 COL_CES = [('Azul', '#0050d0'), ('Verde', '#1e7531'), ('Negro', '#161616'), ('Rojo', '#e22e27'), ('Naranja', '#ec7a10'), ('Violeta', '#8c67d8')]
 ILUM = [('auto', 'Recomendada para el modelo'), ('LED 150 W ProTour Standard', 'LED 150 W ProTour Standard'), ('LED 150 W Asymmetric', 'LED 150 W Asymmetric'),
         ('LED 200 W ProTour Standard', 'LED 200 W ProTour Standard'), ('LED 200 W Asymmetric', 'LED 200 W Asymmetric'), ('Iluminación lineal', 'LED lineal 240 W asimétrico'), ('Sin iluminación', 'Sin iluminación')]
-EXTRAS = [('Logo en la protección de la red', True), ('Logo en la entrada', False), ('Bancos', False), ('Marcadores de juego', False),
+EXTRAS = [('Logo en la protección de la red', True), ('Logo en la entrada', False), ('Bancos', False), ('Papeleras', False), ('Marcadores de juego', False),
           ('Césped exterior', False), ('Cubierta', False), ('Plataforma portátil', False), ('Pista móvil', False), ('Obra civil / solera', False), ('Instalación', True), ('Mantenimiento', False)]
 
 def radios(name, opts, checked=0, cls='op'):
@@ -615,7 +616,7 @@ var BUNDLE='%(bundle)s',ENDPOINT='%(endpoint)s',CAD={full:'%(cadfull)s',pro:'%(c
 var $=function(s){return document.querySelector(s)},val=function(n){return document.querySelector('input[name='+n+']:checked')};
 var TR=/*TR*/{},T=function(s){return TR[s]||s},D=function(v){return String(v).split(', ').map(function(x){return x.split(' · ').map(T).join(' · ')}).join(', ')};
 var qty=2,c3=null,loading=null,viewer=$('#viewer');
-var xq={cubierta:'Cubierta',plataforma:'Plataforma portátil'}[new URLSearchParams(location.search).get('extra')];if(xq){var xb=document.querySelector('input[name=extra][value="'+xq+'"]');if(xb)xb.checked=true}
+(new URLSearchParams(location.search).get('extra')||'').split(',').forEach(function(k){var xq={cubierta:'Cubierta',plataforma:'Plataforma portátil',red:'Logo en la protección de la red',entrada:'Logo en la entrada',bancos:'Bancos',papeleras:'Papeleras',marcadores:'Marcadores de juego'}[k];if(xq){var xb=document.querySelector('input[name=extra][value="'+xq+'"]');if(xb)xb.checked=true}});
 var q=new URLSearchParams(location.search).get('modelo');if(q){var r=document.querySelector('input[name=modelo][value="'+q+'"]');if(r)r.checked=true}
 function light(){var v=$('#ilum').value;if(v==='Sin iluminación')return{lights:false};return{lights:true,lightStyle:v==='auto'?'auto':(v==='Iluminación lineal'?'lineal':'proyector')}}
 function brand(){return !!document.querySelector('input[name=extra][value="Logo en la protección de la red"]:checked')||!!document.querySelector('input[name=extra][value="Logo en la entrada"]:checked')}
@@ -914,6 +915,7 @@ Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de segurid
 ## Guías
 - [Cubiertas para pistas de pádel]({SITE}/cubiertas-pistas-padel/): modelos Line Club, Line Competition, Arena Competition y Arena Premier, de aluminio 6082 T6 con membrana de PVC ignífuga M2, calculados según Eurocódigos; de 10,70 a 23 m de ancho.
 - [Plataforma portátil para pistas de pádel]({SITE}/plataforma-portatil-pista-padel/): base modular de aluminio y paneles VIROC, sin obra civil, salva desniveles de hasta 1,50 m y se instala en 1-2 días por pista.
+- [Accesorios para pistas de pádel]({SITE}/accesorios-pistas-padel/): protecciones de red personalizadas con logo, rótulo de entrada, bancos, papeleras y marcadores de juego, a juego con el color de la pista.
 - [Normativa de pistas de pádel]({SITE}/normativa-pistas-padel/): medidas reglamentarias, cerramientos, red y normas UNE de vidrio, pavimento, césped, iluminación y estructura.
 
 ## Preguntas frecuentes
@@ -945,7 +947,7 @@ def main():
     import i18n
     keys, missing = [], {}
     for LANG in LANGS:
-        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_normativa()]
+        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_accesorios(), page_normativa()]
         if LANG == 'es': pages.append(page_404())
         tr = None if LANG == 'es' else i18n.Translator(LANG)
         for pg, html_ in pages:

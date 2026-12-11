@@ -134,11 +134,13 @@ SOL_CSS = """
 .cph{border-radius:14px;overflow:hidden;aspect-ratio:16/9}.cph img{width:100%%;height:100%%;object-fit:cover}
 .gal2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}.gal3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 28px}
 .gal2 figure,.gal3 figure{margin:0}.gal2 img,.gal3 img{width:100%%;border-radius:14px;object-fit:cover}.gal2 img{aspect-ratio:16/9}.gal3 img{aspect-ratio:3/4}
+.acg{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}.acc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.acc svg{width:64px;height:64px;color:var(--steel)}.acc h3{font-size:1.35rem}.acc p{color:var(--mut);font-size:.95rem}.acc .go{margin-top:auto;font-weight:700;color:var(--steel)}@media(max-width:760px){.acg{grid-template-columns:1fr}}
 figcaption{font-size:.84rem;color:var(--mut);margin-top:8px}.gal1{display:grid;gap:16px}.gal1 img{width:100%%;border-radius:18px;aspect-ratio:3/2;object-fit:cover}
 @media(max-width:860px){.gal2,.gal3{grid-template-columns:1fr}}
-.solh{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}.solh a{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .3s,transform .3s}
+.solh{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}.solh a{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .3s,transform .3s}
 .solh a:hover{box-shadow:0 18px 40px rgba(10,10,11,.08);transform:translateY(-3px)}.solh h3{font-size:1.5rem}.solh p{color:var(--mut);font-size:.95rem}.solh .go{margin-top:auto;font-weight:700;color:var(--steel)}
-@media(max-width:860px){.solh{grid-template-columns:1fr}}
+@media(max-width:1100px){.solh{grid-template-columns:1fr 1fr}}@media(max-width:700px){.solh{grid-template-columns:1fr}}
 """
 
 CSS += SOL_CSS
@@ -238,7 +240,7 @@ def page_plataforma():
            ('¿Se puede usar en exterior?', 'Sí, es apta para interior y exterior. Los paneles VIROC, de madera y cemento, resisten cargas, impactos, fuego, heladas y hongos.'),
            ('¿Se puede trasladar a otra ubicación?', 'Sí. Es 100 % desmontable y reutilizable, y su diseño facilita el transporte y la manipulación. Es una buena solución para instalaciones temporales, eventos o espacios en los que no se quiere hacer obra.'),
            ('¿Qué pista puedo instalar sobre la plataforma?', 'La estructura viene preparada para la instalación directa de la pista, con los taladros de anclaje necesarios. Te la entregamos coordinada con tu pista GIMPADEL Berilio Pro, Panoramic o Full Panoramic.')]
-    body = f'''{header(pg, 'cubiertas', solid=True)}
+    body = f'''{header(pg, 'plataforma', solid=True)}
 <main id="main">
 <section class="ph-hero"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Plataforma portátil para pistas de pádel</nav>
 <span class="eb">Plataforma portátil</span><h1>Plataforma portátil para pistas de pádel: <em>tu club, casi en cualquier lugar</em></h1>
@@ -274,14 +276,73 @@ def page_plataforma():
     return pg, head(pg, title, desc, schema, og_img='plataforma-nave') + body
 
 
+def _ic(d):
+    return f'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+
+ACC_IC = {
+    'entrada': _ic('<rect x="10" y="8" width="44" height="48" rx="2"/><path d="M10 20h44"/><rect x="18" y="11" width="28" height="6" rx="1" fill="currentColor" stroke="none" opacity=".35"/><path d="M32 20v36"/>'),
+    'bancos': _ic('<path d="M8 30h48M8 38h48"/><path d="M12 38v14M52 38v14M12 30V20h40v10"/><path d="M8 46h48"/>'),
+    'papeleras': _ic('<path d="M16 18h32l-3 38H19z"/><path d="M12 18h40M26 18v-6h12v6"/><path d="M26 28v20M38 28v20"/>'),
+    'marcadores': _ic('<rect x="8" y="14" width="48" height="32" rx="3"/><path d="M32 14v32"/><path d="M17 24h6v12h-6zM41 24h6v12h-6z"/><path d="M24 46l-4 8M40 46l4 8"/>'),
+}
+
+ACCESORIOS = [
+    ('entrada', 'Logo en la entrada', 'Rótulo personalizado en la puerta de acceso a la pista, con la imagen de tu club o de tu patrocinador. Integrado en la estructura y en el color de la pista.', 'entrada'),
+    ('bancos', 'Bancos para pistas de pádel', 'Bancos para el descanso de los jugadores entre juegos, a juego con la pista. Preparados para interior y exterior.', 'bancos'),
+    ('papeleras', 'Papeleras', 'Papeleras para pista y zonas comunes del club, coordinadas con el color de la pista para mantener una imagen limpia y cuidada.', 'papeleras'),
+    ('marcadores', 'Marcadores de juego', 'Marcadores para seguir el resultado del partido desde la pista. Ideales para clubes, torneos y ligas.', 'marcadores'),
+]
+
+
+def page_accesorios():
+    pg = Page('accesorios-pistas-padel/')
+    title = 'Accesorios Personalizados para Pistas de Pádel | GIMPADEL'
+    desc = 'Accesorios personalizados para pistas de pádel: protecciones con el logo de tu club, rótulos de entrada, bancos, papeleras y marcadores, a juego con tu pista.'
+    cards = ''.join(f'<article class="acc" id="{k}">{ACC_IC[k]}<h3>{esc(t)}</h3><p>{esc(d)}</p><a class="go" href="{pg.u("?extra=" + q + "#configurador")}">Añadir al presupuesto →</a></article>' for k, t, d, q in ACCESORIOS)
+    faq = [('¿Puedo poner el logo de mi club en la pista?', 'Sí. La protección de la red y el rótulo de la entrada se personalizan con el logo de tu club, de tu patrocinador o de tu marca. Puedes verlo en el configurador 3D antes de pedir presupuesto.'),
+           ('¿Los accesorios van a juego con la pista?', 'Sí. Coordinamos los accesorios con el color RAL de la estructura para que pista, bancos, papeleras y rótulos formen un conjunto.'),
+           ('¿Puedo pedir solo accesorios para una pista que ya tengo?', 'Sí. Cuéntanos qué pista tienes y qué necesitas y te preparamos una propuesta.'),
+           ('¿Cómo pido presupuesto de accesorios?', 'Márcalos en el paso «Personalización y accesorios» del configurador 3D o escríbenos por WhatsApp. Te respondemos en menos de 24 h.')]
+    body = f"""{header(pg, 'accesorios', solid=True)}
+<main id="main">
+<section class="ph-hero"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Accesorios para pistas de pádel</nav>
+<span class="eb">Accesorios personalizados</span><h1>Accesorios para pistas de pádel: <em>tu marca en cada detalle</em></h1>
+<p class="lead">Protecciones con tu logo, rótulos de entrada, bancos, papeleras y marcadores. Todo a juego con tu pista y en un único presupuesto.</p>
+<div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('?extra=red#configurador')}">Pedir presupuesto</a><a class="btn b3" href="#catalogo">Ver accesorios</a></div></div>
+<div class="shi">{picture(pg, 'detalle-red-gimpadel', 'Protección de la red de una pista de pádel personalizada con logo', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
+<section id="protecciones"><div class="w g2" style="align-items:center">
+<div><span class="eb">Protecciones personalizadas</span><h2>Protecciones con el logo <em>de tu club</em></h2>
+<p class="lead">La protección de la red es el elemento más visible de la pista en fotos, vídeos y retransmisiones. Personalízala con tu logo o el de tu patrocinador.</p>
+<p style="margin-top:16px"><a class="btn b1" href="{pg.u('?extra=red#configurador')}">Pruébalo en el configurador 3D →</a></p></div>
+<div class="cb"><span class="fam">Qué puedes personalizar</span><ul><li>Logo del club o del patrocinador en la protección de la red</li><li>Colores de la protección a juego con tu imagen</li><li>Rótulo con tu logo en la puerta de acceso</li><li>Estructura en cualquier color RAL</li></ul></div>
+</div></section>
+<section class="soft" id="catalogo"><div class="w">
+<span class="eb">Equipamiento</span><h2>Equipa tu pista <em>y tu club</em></h2>
+<div class="acg">{cards}</div></div></section>
+<section><div class="w prose">
+<h2>Preguntas frecuentes sobre los accesorios</h2>{faq_html(faq)}
+<p style="margin-top:32px"><a class="btn b1" href="{pg.u('?extra=red,bancos,papeleras#configurador')}">Configura tu pista con accesorios →</a></p>
+</div></section>
+</main>
+{footer(pg)}
+{BASE_JS}
+</body></html>"""
+    items = [{'@type': 'ListItem', 'position': 1, 'item': {'@type': 'Product', 'name': 'Protección de red personalizada con logo', 'brand': {'@id': SITE + '/#org'}, 'image': SITE + '/assets/img/detalle-red-gimpadel-og.jpg'}}]
+    items += [{'@type': 'ListItem', 'position': i + 2, 'item': {'@type': 'Product', 'name': t, 'description': d, 'brand': {'@id': SITE + '/#org'}}} for i, (k, t, d, q) in enumerate(ACCESORIOS)]
+    il = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Accesorios para pistas de pádel', 'url': pg.canonical, 'itemListElement': items}
+    schema = [il, faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Accesorios para pistas de pádel', pg.path)])]
+    return pg, head(pg, title, desc, schema, og_img='detalle-red-gimpadel') + body
+
+
 def home_soluciones(pg):
     mini = CUBIERTAS[1]
     return f'''<section id="cubiertas" aria-labelledby="sol-t"><div class="w">
 <span class="eb">Más allá de la pista</span>
-<h2 id="sol-t">Cubiertas y plataformas <em>para tu proyecto completo</em></h2>
+<h2 id="sol-t">Cubiertas, plataformas y accesorios <em>para tu proyecto completo</em></h2>
 <p class="lead">Pista, cubierta y base en un único proyecto y con un solo interlocutor. Juega todo el año y monta tu club casi en cualquier lugar, sin obra civil compleja.</p>
 <div class="solh">
 <a href="{pg.u('cubiertas-pistas-padel/')}"><span class="eb">Cubiertas</span><h3>Cubiertas para pistas de pádel</h3>{picture(pg, 'cubierta-line-competition', 'Cubierta Line Competition sobre una pista de pádel', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Modelos Line para pistas en línea y Arena para pistas en paralelo. Aluminio 6082 T6, membrana de PVC ignífuga M2 y cálculo según Eurocódigos.</p><span class="go">Ver modelos y medidas →</span></a>
 <a href="{pg.u('plataforma-portatil-pista-padel/')}"><span class="eb">Plataforma portátil</span><h3>Plataforma portátil para pistas</h3>{picture(pg, 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Base modular de aluminio y paneles VIROC que salva desniveles de hasta 1,50 m. Se instala en 1–2 días por pista y es 100 % reutilizable.</p><span class="go">Ver cómo funciona →</span></a>
+<a href="{pg.u('accesorios-pistas-padel/')}"><span class="eb">Accesorios</span><h3>Accesorios personalizados</h3>{picture(pg, 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel', '(max-width:860px) 100vw, 600px', cls='cph')}<p>Protecciones con el logo de tu club, rótulos de entrada, bancos, papeleras y marcadores, a juego con tu pista.</p><span class="go">Ver accesorios →</span></a>
 </div></div></section>
 '''

@@ -1,0 +1,33 @@
+# GIMPADEL – Estado y pendientes (actualizado 14/12/2026)
+
+## Dónde está todo
+- **Código y web:** GitHub privado `HIH1985/gimpadel-web.` (rama `main`). Cada envío a `main` publica solo en https://pruebas.gimpadel.com (GitHub Actions → FTP, credenciales en *Settings → Secrets → Actions*: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD).
+- **Vista previa en Claude:** artifact «GIMPADEL – vista previa nueva web».
+- **Historial de versiones:** `VERSIONES.md` (v1 … v38). Las etiquetas git (vNN-…) están en la copia local; en GitHub va el historial completo de commits.
+- **Generador:** `python3 src/build.py` → `web/` (producción) · `--preview` → `web-preview/` · `--idiomas` → los 7 idiomas.
+- **Clave de Odoo:** NUNCA en git. Va solo en el servidor, en `api/odoo-config.php` (plantilla: `web/api/odoo-config.sample.php`).
+
+## Servidor de pruebas (en curso)
+- [x] Subdominio `pruebas.gimpadel.com` creado en Plesk (VPS Arxanet 5.175.47.253, Plesk Obsidian, AlmaLinux).
+- [x] Registro DNS A `pruebas → 5.175.47.253` en el panel de Arxanet (propagando; TTL 7200).
+- [x] Usuario FTP `webpruebas` limitado a `/pruebas.gimpadel.com` y claves en GitHub. Primera subida OK (381 archivos).
+- [ ] Certificado Let's Encrypt en Plesk (pruebas.gimpadel.com → Certificados SSL/TLS → Instalar gratuito) cuando el DNS termine de propagar.
+- [ ] Medir velocidad real (PageSpeed) en pruebas y comparar con la web actual (actual: 67 móvil / 71 PC).
+- [ ] Subir una vez `api/odoo-config.php` con la API key por el gestor de archivos de Plesk y probar el formulario → CRM.
+- [ ] Probar el vídeo de YouTube en pruebas (error 153 corregido en v36).
+
+## Pendientes de decisión / información
+- [ ] Revisión de los textos legales por el asesor.
+- [ ] Certificado ISO (ADOK): ¿a nombre de GIMPADEL o de ARHAM SOLUCIONES Y PROYECTOS S.L.?
+- [ ] Google Tag Manager de la web actual (GTM-PHR38JFB): revisar qué contiene (Ads, píxel de Meta, conversiones…) antes del lanzamiento. Ahora la web nueva solo carga GA4 G-YDD6137NQ5 tras aceptar cookies.
+- [ ] Renders/archivos de la iluminación LED lineal para Pro y Panoramic.
+- [ ] Fecha y descripción del vídeo de fabricación (datos estructurados VideoObject).
+- [ ] Lista real de países (cifras «+20 países») y frases de detalle de las cifras.
+- [ ] Rangos de precio para un artículo «¿Cuánto cuesta una pista de pádel?».
+- [ ] ¿Se puede nombrar Be One (Boadilla)?
+- [ ] Antiguos: datos del sistema LED / marca onCourt, membrana 650 vs 700 g/m², diferencias de ficha de Line Club, fotos de banco/papelera/marcador, revisión nativa de alemán y ruso.
+
+## Antes de lanzar
+- [ ] Ejecutar `--idiomas` y traducir lo nuevo (blog, contacto, legales, cookies, cifras, pilares).
+- [ ] Redirigir los posts antiguos en EN/IT/FR.
+- [ ] Datos de contacto confirmados: WhatsApp +34 747 74 94 60 · sales@gimpadel.com (también email de privacidad).

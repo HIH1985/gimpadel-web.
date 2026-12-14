@@ -624,7 +624,7 @@ function ga(){if(window.gpGA||!/(^|\.)gimpadel\.com$/.test(location.hostname)||/
 function wipe(){d.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n)){[location.hostname,'.gimpadel.com',''].forEach(function(h){d.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(h?';domain='+h:'')})}})}
 var b;function close(){if(b){b.classList.remove('on');setTimeout(function(){b&&b.remove();b=null},300)}}
 function open(){if(b)return;var pol=(d.querySelector('a[href*="politica-de-cookies"]')||{}).href||'#';b=d.createElement('div');b.className='gck';b.setAttribute('role','dialog');b.setAttribute('aria-label','Preferencias de cookies');
-b.innerHTML='<p><b>Cookies de analítica</b>Usamos Google Analytics para saber cómo se usa la web y mejorarla. Solo se activan si las aceptas. <a href="'+pol+'">Política de cookies</a></p><div><button type="button" class="btn b1 sm" data-a="0">Rechazar</button><button type="button" class="btn b1 sm" data-a="1">Aceptar</button></div>';
+b.innerHTML='<p><b>Cookies</b>Usamos solo cookies esenciales y, si las aceptas, de Google Analytics para medir las visitas. <a href="'+pol+'">Más información</a></p><div><button type="button" class="btn b1 sm" data-a="0">Solo esenciales</button><button type="button" class="btn b1 sm" data-a="1">Aceptar todas</button></div>';
 b.addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(a===null)return;a=a==='1';save(a);if(a)ga();else wipe();close()});d.body.appendChild(b);requestAnimationFrame(function(){b.classList.add('on')})}
 var c=get();if(c===true)ga();else if(c===null)setTimeout(open,1200);
 d.querySelectorAll('[data-ck]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();open()})})})();

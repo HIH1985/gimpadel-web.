@@ -29,6 +29,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v22-ficha-plano | 2026-12-14 | Botón «Ver ficha técnica»: icono de plano de pista y efecto de plano técnico (cuadrícula azul, cota discontinua, líneas que se dibujan) al pasar el ratón | 1797254114-bef3 |
 | v23-cta-foto | 2026-12-14 | CTA final «¿Tienes un proyecto de pádel?»: foto de club indoor con LED en lugar del degradado, botón Contactar | 1797254168-886f |
 | v24-botones-3d | 2026-12-14 | Efecto «Configurar en 3D» (cubo que gira, brillo, halo) en todos los botones que llevan al configurador, incluido «Pedir presupuesto» del menú | 1797254212-2b5f |
+| v25-boton-3d-relieve | 2026-12-14 | Botones al configurador con relieve 3D (borde inferior tipo tecla), inclinación que sigue al ratón, reflejo de luz y efecto de pulsado | 1797254290-048e |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

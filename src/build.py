@@ -735,7 +735,7 @@ def page_home():
 <span class="ti"><img src="{pg.a('brand/adok-iso-9001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 9001<br>Calidad</span>
 <span class="ti"><img src="{pg.a('brand/adok-iso-14001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 14001<br>Medio ambiente</span>
 <span class="ti"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Miembro del Clúster Internacional de Pádel" width="{round(CW*52/CH)}" height="52" style="height:52px"></span>
-<span class="ti"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards" width="140" height="36" style="height:36px;box-sizing:content-box;padding:5px 12px;background:#0a0a0b;border-radius:8px">Best Padel Club<br>in Italy</span>
+<span class="ti"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards: Best Padel Club in Italy" width="140" height="36" style="height:36px;box-sizing:content-box;padding:5px 12px;background:#0a0a0b;border-radius:8px"></span>
 <span class="ti"><i class="dot"></i>Fabricación propia<br>en España</span>
 </div></div>
 <div class="pt" aria-label="Partners oficiales"><div class="w">

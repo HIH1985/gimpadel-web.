@@ -397,7 +397,7 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 .isos .gl img.gp{height:26px;width:auto}.isos .gl img.mk{height:64px;width:auto}
 .tc .awl{background:#000;border-radius:12px;padding:14px;margin-bottom:12px}
 .tc .cl{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block;margin-bottom:12px}.tc .cl img{height:60px;width:auto}
-.pt{background:var(--bg);border-bottom:1px solid var(--line)}.pt .w{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;padding-top:20px;padding-bottom:20px}
+.pt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.pt .w{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center;justify-content:center;padding-top:30px;padding-bottom:30px}
 .pt .g{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.pt .l{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mut);margin-right:4px}
 .pt .b{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem .95rem;font-weight:800;font-size:.9rem;color:var(--k)}
 .pt .lg{padding:.35rem .9rem;display:inline-flex;align-items:center}.pt .lg img{height:30px;width:auto}
@@ -756,10 +756,6 @@ def page_home():
 <span class="ti"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards: Best Padel Club in Italy" width="140" height="36" style="height:36px;box-sizing:content-box;padding:5px 12px;background:#0a0a0b;border-radius:8px"></span>
 <span class="ti"><img src="{pg.a('img/made-in-spain.webp')}" alt="Made in Spain" width="64" height="47" style="height:47px">Fabricación<br>propia</span>
 </div></div>
-<div class="pt" aria-label="Partners oficiales"><div class="w">
-<div class="g"><span class="l">Distribuidores oficiales de césped</span>{''.join(partner(pg, x) for x in CESPED)}</div>
-<div class="g"><span class="l">Partner tecnológico oficial</span>{''.join(partner(pg, x) for x in TECNO)}</div>
-</div></div>
 
 <section id="empresa" aria-labelledby="emp-t">
 <div class="w g2">
@@ -769,6 +765,11 @@ def page_home():
 <div class="pill">{pil}</div></div>
 <div class="ph rv vfab" style="aspect-ratio:3/4"><button class="vplay" type="button" data-yt="DXo9iw3jCbQ" aria-label="Ver el vídeo: así fabricamos nuestras pistas de pádel">{picture(pg, 'fabrica-detalle', 'Detalle de fabricación de una pista de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}<span class="vpi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vpt"><b>Así fabricamos tus pistas</b>Vídeo · Fábrica GIMPADEL</span></button></div>
 </div></section>
+
+<div class="pt" aria-label="Partners oficiales"><div class="w">
+<div class="g"><span class="l">Distribuidores oficiales de césped</span>{''.join(partner(pg, x) for x in CESPED)}</div>
+<div class="g"><span class="l">Partner tecnológico oficial</span>{''.join(partner(pg, x) for x in TECNO)}</div>
+</div></div>
 
 <section id="modelos" class="soft" aria-labelledby="mod-t">
 <div class="w">

@@ -34,6 +34,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v27-blog | 2026-12-14 | Blog en /blog-pistas-de-padel/ (misma URL que la web anterior): índice + 8 artículos (4 migrados y actualizados, 4 guías nuevas) con resumen, índice, FAQ y schema BlogPosting; redirecciones 301 en .htaccess; enlace en el pie y en llms.txt | 1797254745-2355 |
 | v28-botones-sobrios | 2026-12-14 | Botones al configurador sobrios: negro sobre fondo claro y blanco sobre oscuro, cubo azul que gira al pasar el ratón; Pro y Panoramic: iluminación «proyector o LED lineal 240 W» | 1797254846-b9c3 |
 | v29-video-fabricacion | 2026-12-14 | Vídeo de fabricación (YouTube, carga al pulsar) en «Quiénes somos»; foto de fondo del CTA final en alta (OLAMA León); botón «Ficha técnica» sin desbordarse en tarjetas estrechas | 1797255256-a0e6 |
+| v30-partners-separador | 2026-12-14 | Franja de partners movida entre «Quiénes somos» y «Modelos», centrada y en blanco como separador | 1797255320-f568 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -287,8 +287,6 @@ section{padding:110px 0}.dark{background:var(--k);color:#fff}.soft{background:va
 .mc{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
 .mc:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(10,20,40,.12)}
 .mc .im{aspect-ratio:3/2;background:#fff;position:relative;overflow:hidden}.mc .im img{width:100%%;height:100%%;object-fit:contain;padding:6px}
-.mc .sw{position:absolute;left:16px;bottom:14px;display:flex;gap:8px}
-.mc .sw button{width:24px;height:24px;border-radius:50%%;border:2px solid #fff;box-shadow:0 0 0 1px #c9ced6;cursor:pointer}
 .mc .bd{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
 .mc h3{font-size:1.55rem}.mc .tg{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--steel);margin:.2rem 0 .8rem}
 .mc p{font-size:.95rem;color:var(--mut)}
@@ -544,7 +542,6 @@ var dd=h.querySelector('.dd'),db=dd&&dd.querySelector('.ddb');function dc(o){dd.
 if(db){db.addEventListener('click',function(e){e.stopPropagation();dc(!dd.classList.contains('op'))});document.addEventListener('click',function(e){if(!dd.contains(e.target))dc(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('op')){dc(false);db.focus()}});dd.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dc(false)})})}
 if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
-document.querySelectorAll('.mc').forEach(function(c){var b=c.querySelectorAll('.sw button'),p=c.querySelector('picture');if(!b.length)return;var a=p.innerHTML,z=c.dataset.alt;b.forEach(function(x){x.addEventListener('click',function(){p.innerHTML=x.dataset.v==='1'?z:a})})});
 })();
 </script>"""
 
@@ -552,10 +549,8 @@ def bars(notas):
     return '<div class="bars">' + ''.join(f'<div class="bar"><span style="text-align:left;color:inherit">{k}</span><i style="--v:{v*10}%"></i><span>{v}/10</span></div>' for k, v in notas.items()) + '</div>'
 
 def model_card(pg, key, m, h='h3'):
-    alt_pic = picture(pg, m['img2'], f'Pista de pádel GIMPADEL {m["nombre"]}, variante', '(max-width:960px) 100vw, 400px')
-    return f'''<article class="mc rv" data-alt="{esc(alt_pic)}">
-<div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 400px')}
-<div class="sw"><button type="button" aria-label="Ver acabado 1" style="background:#2c4a7c" data-v="0"></button><button type="button" aria-label="Ver acabado 2" style="background:#111" data-v="1"></button></div></div>
+    return f'''<article class="mc rv">
+<div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 400px')}</div>
 <div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p>{m['corto']}</p>{bars(m['notas'])}
 <div class="ac"><a class="btn b1 sm" href="{pg.u('?modelo=' + key + '#configurador') if pg.path else '#configurador'}" data-cfg="{key}">Configurar en 3D</a><a class="btn b4 sm" href="{pg.u('pistas/' + m['slug'] + '/')}">Ver ficha técnica</a></div></div>
 </article>'''

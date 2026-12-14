@@ -392,6 +392,21 @@ ErrorDocument 404 /404.html
 
 # Blog: URL de la web anterior → nuevas
 {r}
+
+# Caché del navegador: fuentes, imágenes, modelos 3D y scripts muchos días; HTML siempre fresco
+<IfModule mod_headers.c>
+<FilesMatch "\.(woff2|avif|webp|jpg|jpeg|png|svg|ico|glb)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.(js|css|json)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+<FilesMatch "\.(html|php|xml|txt)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
 """
 
 def blog_llms():

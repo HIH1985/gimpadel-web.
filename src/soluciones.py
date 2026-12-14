@@ -540,9 +540,10 @@ def page_contacto():
 <div class="full"><label class="l" for="c-p">País</label><select id="c-p" name="pais">{po}</select></div>
 <div class="full"><label class="l" for="c-x">Mensaje *</label><textarea id="c-x" name="mensaje" required placeholder="Cuéntanos qué necesitas: número de pistas, ubicación, plazos…"></textarea></div>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="ck full"><input type="checkbox" name="rgpd" required><span>Acepto la <a href="https://www.gimpadel.com/politica-de-privacidad/">política de privacidad</a> y que GIMPADEL me contacte sobre esta consulta.</span></label>
+<label class="ck full"><input type="checkbox" name="rgpd" required><span>Acepto la <a href="{pg.u('politica-de-privacidad/')}">política de privacidad</a> y que GIMPADEL me contacte sobre esta consulta.</span></label>
 <button class="btn b1 full" type="submit" id="csend">Enviar mensaje</button>
 <div class="msg full" id="cmsg" role="status" aria-live="polite"></div>
+<div class="full">{rgpd_capa(pg)}</div>
 </form></div>
 </div></section>
 </main>

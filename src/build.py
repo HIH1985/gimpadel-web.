@@ -137,6 +137,9 @@ SLUGS = {  # ruta neutra (español) -> ruta localizada
     'pistas/': {'en': 'padel-courts/', 'de': 'padelplaetze/', 'fr': 'terrains-padel/', 'it': 'campi-padel/', 'nl': 'padelbanen/', 'ru': 'korty-padel/'},
     'cubiertas-pistas-padel/': {'en': 'padel-court-covers/', 'de': 'padel-ueberdachungen/', 'fr': 'couvertures-terrains-padel/', 'it': 'coperture-campi-padel/', 'nl': 'padelbaan-overkappingen/', 'ru': 'navesy-dlya-kortov-padel/'},
     'blog-pistas-de-padel/': {'en': 'padel-court-blog/', 'de': 'padelplatz-blog/', 'fr': 'blog-terrains-padel/', 'it': 'blog-campi-padel/', 'nl': 'padelbaan-blog/', 'ru': 'blog-korty-padel/'},
+    'aviso-legal/': {'en': 'legal-notice/', 'de': 'impressum/', 'fr': 'mentions-legales/', 'it': 'note-legali/', 'nl': 'juridische-kennisgeving/', 'ru': 'pravovaya-informaciya/'},
+    'politica-de-privacidad/': {'en': 'privacy-policy/', 'de': 'datenschutz/', 'fr': 'politique-de-confidentialite/', 'it': 'privacy-policy/', 'nl': 'privacybeleid/', 'ru': 'politika-konfidencialnosti/'},
+    'politica-de-cookies/': {'en': 'cookie-policy/', 'de': 'cookie-richtlinie/', 'fr': 'politique-de-cookies/', 'it': 'cookie-policy/', 'nl': 'cookiebeleid/', 'ru': 'politika-cookie/'},
     'contacto/': {'en': 'contact/', 'de': 'kontakt/', 'fr': 'contact/', 'it': 'contatti/', 'nl': 'contact/', 'ru': 'kontakty/'},
     'accesorios-pistas-padel/': {'en': 'padel-court-accessories/', 'de': 'padelplatz-zubehoer/', 'fr': 'accessoires-terrains-padel/', 'it': 'accessori-campi-padel/', 'nl': 'padelbaan-accessoires/', 'ru': 'aksessuary-dlya-kortov-padel/'},
     'plataforma-portatil-pista-padel/': {'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
@@ -552,7 +555,7 @@ def footer(pg):
 </div>
 
 <div class="lgl"><span>© {date.today().year} GIMPADEL · {EMPRESA['eslogan']}</span>
-<span><a href="https://www.gimpadel.com/aviso-legal/">Aviso legal</a> · <a href="https://www.gimpadel.com/politica-de-privacidad/">Privacidad</a> · <a href="https://www.gimpadel.com/politica-de-cookies/">Cookies</a></span></div>
+<span><a href="{pg.u('aviso-legal/')}">Aviso legal</a> · <a href="{pg.u('politica-de-privacidad/')}">Privacidad</a> · <a href="{pg.u('politica-de-cookies/')}">Cookies</a></span></div>
 </div></footer>
 <a class="wa" href="https://wa.me/{EMPRESA['tel_link']}" aria-label="Escríbenos por WhatsApp" rel="noopener">{ICONS['wa']}</a>
 '''
@@ -568,7 +571,7 @@ if(db){db.addEventListener('click',function(e){e.stopPropagation();dc(!dd.classL
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('op')){dc(false);db.focus()}});dd.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dc(false)})})}
 if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
 document.querySelectorAll('.vplay').forEach(function(v){v.addEventListener('click',function(){var id=v.dataset.yt,m=document.createElement('div');m.className='vmod';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Vídeo: así fabricamos nuestras pistas de pádel');
-m.innerHTML='<div class="vbox"><button class="vx" type="button" aria-label="Cerrar vídeo">×</button><div class="vfr"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1" title="Vídeo: así fabricamos nuestras pistas de pádel" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vyt" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">¿No se reproduce? Ver en YouTube ↗</a></div>';
+m.innerHTML='<div class="vbox"><button class="vx" type="button" aria-label="Cerrar vídeo">×</button><div class="vfr"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1" title="Vídeo: así fabricamos nuestras pistas de pádel" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vyt" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">¿No se reproduce? Ver en YouTube ↗</a><p class="vnote">Vídeo de YouTube en modo de privacidad mejorada. Al reproducirlo, YouTube puede guardar datos en tu navegador.</p></div>';
 function c(){m.remove();document.removeEventListener('keydown',k);v.focus()}function k(e){if(e.key==='Escape')c()}m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('vx'))c()});document.addEventListener('keydown',k);document.body.appendChild(m);m.querySelector('.vx').focus()})});
 })();
 </script>"""
@@ -674,9 +677,10 @@ def configurador(pg):
 <label class="hp" for="f-p">País</label><select id="f-p" name="pais">{po}</select>
 <label class="hp" for="f-x">Mensaje</label><textarea id="f-x" name="mensaje" placeholder="Cuéntanos tu proyecto (opcional)"></textarea>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="ck"><input type="checkbox" name="rgpd" required><span>Acepto la <a href="https://www.gimpadel.com/politica-de-privacidad/">política de privacidad</a> y que GIMPADEL me contacte sobre esta solicitud.</span></label>
+<label class="ck"><input type="checkbox" name="rgpd" required><span>Acepto la <a href="{pg.u('politica-de-privacidad/')}">política de privacidad</a> y que GIMPADEL me contacte sobre esta solicitud.</span></label>
 <button class="btn b1" type="submit" id="send">Recibir presupuesto en 24 h</button>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
+{rgpd_capa(pg)}
 </form></aside>
 </div></div></section>'''
 
@@ -966,6 +970,7 @@ def page_404():
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'soluciones.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blog.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'legal.py'), encoding='utf-8').read())
 
 # ------------------------------------------------------------------ BUILD
 def llms_txt():
@@ -1030,7 +1035,7 @@ def main():
     import i18n
     keys, missing = [], {}
     for LANG in LANGS:
-        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_accesorios(), page_normativa(), page_contacto()] + blog_pages()
+        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_accesorios(), page_normativa(), page_contacto()] + blog_pages() + legal_pages()
         if LANG == 'es': pages.append(page_404())
         tr = None if LANG == 'es' else i18n.Translator(LANG)
         for pg, html_ in pages:

@@ -39,6 +39,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v32-legal | 2026-12-14 | Páginas propias de aviso legal, política de privacidad y política de cookies (datos de ARHAM SOLUCIONES Y PROYECTOS S.L.); primera capa RGPD bajo los formularios; enlaces legales internos; aviso de YouTube en el vídeo | 1797256062-3aaf |
 | v33-cifras | 2026-12-14 | Cifras interactivas (contador animado, detalle al pasar el ratón, enlaces) y hero más compacto bajo el menú | 1797256676-34cc |
 | v34-pilares | 2026-12-14 | Quiénes somos: iconos lineales, numeración, aparición escalonada y efecto al pasar el ratón; versión compacta en móvil | 1797256801-d9c6 |
+| v35-pilares-compacto | 2026-12-14 | Quiénes somos: icono junto al título, bloque compacto y foto alineada con el texto | 1797256967-3e50 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

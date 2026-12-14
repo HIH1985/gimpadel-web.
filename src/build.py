@@ -300,19 +300,17 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 @media(max-width:960px){.g2,.g3{grid-template-columns:1fr;gap:32px}}
-.pill{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:28px -18px 0}
-.pill>div{position:relative;padding:18px;border-radius:14px;transition:background .35s,box-shadow .35s,transform .35s}
+.pill{display:grid;grid-template-columns:1fr 1fr;gap:12px 12px;margin:22px -14px 0}
+.pill>div{position:relative;padding:12px 14px;border-radius:14px;transition:background .35s,box-shadow .35s,transform .35s}
 .pill>div:hover{background:#fff;box-shadow:0 18px 40px -22px rgba(10,10,11,.35);transform:translateY(-3px)}
-.pill .pi{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);color:var(--k);margin-bottom:14px;background:#fff;transition:background .35s,color .35s,border-color .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.pill .pi svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pill .pi{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);color:var(--k);background:#fff;transition:background .35s,color .35s,border-color .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pill .pi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pill .pi svg *{stroke-dasharray:80;stroke-dashoffset:0}
 .pill>div:hover .pi{background:var(--grad);color:#fff;border-color:transparent;transform:rotate(-6deg) scale(1.06)}
 .pill>div:hover .pi svg *{animation:pdraw .9s ease forwards}
 @keyframes pdraw{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
-.pill .pn{position:absolute;top:20px;right:18px;font-style:normal;font-size:.78rem;font-weight:700;letter-spacing:.08em;color:#c3c9d2;transition:color .35s}
-.pill>div:hover .pn{color:var(--cyan)}
-.pill h3{font-size:1.02rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;position:relative;padding-bottom:12px}
-.pill h3:after{content:"";position:absolute;left:0;bottom:0;width:28px;height:3px;background:var(--grad);border-radius:2px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.pill h3{font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;line-height:1.2;display:flex;align-items:center;gap:12px;margin-bottom:8px;position:relative;padding-bottom:10px}
+.pill h3:after{content:"";position:absolute;left:46px;bottom:0;width:28px;height:3px;background:var(--grad);border-radius:2px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .pill>div:hover h3:after{width:64px}
 .js .pill.rv{opacity:1;transform:none}
 .js .pill.rv>div{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s,background .35s,box-shadow .35s}
@@ -320,7 +318,8 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .js .pill.rv.in>div:hover{transform:translateY(-3px)}
 .js .pill.rv>div:nth-child(1){transition-delay:0.00s,0.00s,0s,0s}.js .pill.rv>div:nth-child(2){transition-delay:0.09s,0.09s,0s,0s}.js .pill.rv>div:nth-child(3){transition-delay:0.18s,0.18s,0s,0s}.js .pill.rv>div:nth-child(4){transition-delay:0.27s,0.27s,0s,0s}.js .pill.rv>div:nth-child(5){transition-delay:0.36s,0.36s,0s,0s}.js .pill.rv>div:nth-child(6){transition-delay:0.45s,0.45s,0s,0s}
 .js .pill.rv.in>div:hover{transition-delay:0s}
-@media(max-width:560px){.pill{grid-template-columns:1fr;gap:4px;margin:22px -12px 0}.pill>div{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:12px}.pill .pi{grid-row:1/3;width:44px;height:44px;margin:0}.pill .pn{display:none}.pill h3{padding-bottom:9px}}
+@media(min-width:961px){#empresa .g2{align-items:stretch}#empresa .vfab{aspect-ratio:auto!important;min-height:100%%}}
+@media(max-width:560px){.pill{grid-template-columns:1fr;gap:4px;margin:22px -12px 0}.pill>div{padding:10px 12px}}
 .pill p{font-size:.95rem;color:var(--mut)}.dark .pill p{color:#b6bcc6}
 @media(max-width:600px){.pill{grid-template-columns:1fr}}
 .ph{border-radius:22px;overflow:hidden;position:relative}.ph img{width:100%%;height:100%%;object-fit:cover}
@@ -792,7 +791,7 @@ def page_home():
               '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
               '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
               '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>']
-    pil = ''.join(f'<div><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true">{PIL_IC[i]}</svg></span><i class="pn">{i + 1:02d}</i><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(pilares))
+    pil = ''.join(f'<div><h3><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true">{PIL_IC[i]}</svg></span>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(pilares))
     body = f'''{header(pg)}
 <main id="main">
 <section class="hero" aria-labelledby="h1">

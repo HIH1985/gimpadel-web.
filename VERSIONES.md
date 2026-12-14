@@ -44,6 +44,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v37-cookies | 2026-12-14 | Aviso de cookies (Aceptar/Rechazar al mismo nivel, 12 meses, «Configurar cookies» en el pie) y Google Analytics 4 G-YDD6137NQ5 solo tras aceptar y solo en gimpadel.com; política de cookies y privacidad actualizadas | 1797262732-ad8b |
 | v38-cookies-esenciales | 2026-12-14 | Aviso de cookies: botones «Solo esenciales» y «Aceptar todas», texto más corto | 1797262841-1f19 |
 | v39-cookies-3botones | 2026-12-14 | Aviso de cookies profesional: Rechazar / Aceptar todas (mismo nivel) + Configurar con interruptores (Técnicas siempre activas, Análisis) y Guardar selección | 1797263160-e31c |
+| v40-cookies-compacto | 2026-12-14 | Aviso de cookies compacto y discreto: una frase, Configurar · Rechazar · Aceptar en una línea; panel de configuración más pequeño | 1797263228-8c65 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

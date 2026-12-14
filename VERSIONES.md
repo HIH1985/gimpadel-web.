@@ -17,6 +17,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v10-tabla-sin-iluminacion | 11/12/2026 | Tabla comparativa de portada sin la fila Iluminación | 1797002537-18e0 |
 | v11-led-fotos | 11/12/2026 | Iluminación LED perimetral con fotos reales (sin logos de terceros) y textos corregidos | 1797003036-d374 |
 | v12-led-ilustracion | 11/12/2026 | Luz perimetral: vuelve el diseño ilustrado (rectángulo LED suspendido) con los textos corregidos | 1797003136-7bcd |
+| v13-logos-partners | 14/12/2026 | Logos oficiales de Mondo, ACT Sports y Smart Padel (franja de partners y pie) | 1797252950-305e |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

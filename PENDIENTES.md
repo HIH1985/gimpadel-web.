@@ -9,10 +9,10 @@
 
 ## Servidor de pruebas (en curso)
 - [x] Subdominio `pruebas.gimpadel.com` creado en Plesk (VPS Arxanet 5.175.47.253, Plesk Obsidian, AlmaLinux).
-- [x] Registro DNS A `pruebas → 5.175.47.253` en el panel de Arxanet (propagando; TTL 7200).
+- [x] Registro DNS A `pruebas → 5.175.47.253` en el panel de Arxanet (ya resuelve, 14/12 16:37).
 - [x] Usuario FTP `webpruebas` limitado a `/pruebas.gimpadel.com` y claves en GitHub. Primera subida OK (381 archivos).
 - [ ] Certificado Let's Encrypt en Plesk (pruebas.gimpadel.com → Certificados SSL/TLS → Instalar gratuito) cuando el DNS termine de propagar.
-- [ ] Medir velocidad real (PageSpeed) en pruebas y comparar con la web actual (actual: 67 móvil / 71 PC).
+- [x] Velocidad medida en pruebas (Lighthouse): móvil 89–96, PC 100, LCP móvil 1,7 s, 274 KB (actual: 68 móvil, LCP 8,1 s, 872 KB). Caché del navegador activa (v41).
 - [ ] Subir una vez `api/odoo-config.php` con la API key por el gestor de archivos de Plesk y probar el formulario → CRM.
 - [ ] Probar el vídeo de YouTube en pruebas (error 153 corregido en v36).
 

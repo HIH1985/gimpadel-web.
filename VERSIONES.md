@@ -31,6 +31,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v24-botones-3d | 2026-12-14 | Efecto «Configurar en 3D» (cubo que gira, brillo, halo) en todos los botones que llevan al configurador, incluido «Pedir presupuesto» del menú | 1797254212-2b5f |
 | v25-boton-3d-relieve | 2026-12-14 | Botones al configurador con relieve 3D (borde inferior tipo tecla), inclinación que sigue al ratón, reflejo de luz y efecto de pulsado | 1797254290-048e |
 | v26-botones-sencillos | 2026-12-14 | Botones al configurador más sencillos: degradado azul fijo y cubo; al pasar el ratón se elevan, el cubo gira y pasa un brillo (sin inclinación ni animación continua) | 1797254411-2f0b |
+| v27-blog | 2026-12-14 | Blog en /blog-pistas-de-padel/ (misma URL que la web anterior): índice + 8 artículos (4 migrados y actualizados, 4 guías nuevas) con resumen, índice, FAQ y schema BlogPosting; redirecciones 301 en .htaccess; enlace en el pie y en llms.txt | 1797254745-2355 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

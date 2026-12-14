@@ -136,6 +136,7 @@ LOCALE = {'es': 'es_ES', 'en': 'en_GB', 'de': 'de_DE', 'fr': 'fr_FR', 'it': 'it_
 SLUGS = {  # ruta neutra (español) -> ruta localizada
     'pistas/': {'en': 'padel-courts/', 'de': 'padelplaetze/', 'fr': 'terrains-padel/', 'it': 'campi-padel/', 'nl': 'padelbanen/', 'ru': 'korty-padel/'},
     'cubiertas-pistas-padel/': {'en': 'padel-court-covers/', 'de': 'padel-ueberdachungen/', 'fr': 'couvertures-terrains-padel/', 'it': 'coperture-campi-padel/', 'nl': 'padelbaan-overkappingen/', 'ru': 'navesy-dlya-kortov-padel/'},
+    'blog-pistas-de-padel/': {'en': 'padel-court-blog/', 'de': 'padelplatz-blog/', 'fr': 'blog-terrains-padel/', 'it': 'blog-campi-padel/', 'nl': 'padelbaan-blog/', 'ru': 'blog-korty-padel/'},
     'contacto/': {'en': 'contact/', 'de': 'kontakt/', 'fr': 'contact/', 'it': 'contatti/', 'nl': 'contact/', 'ru': 'kontakty/'},
     'accesorios-pistas-padel/': {'en': 'padel-court-accessories/', 'de': 'padelplatz-zubehoer/', 'fr': 'accessoires-terrains-padel/', 'it': 'accessori-campi-padel/', 'nl': 'padelbaan-accessoires/', 'ru': 'aksessuary-dlya-kortov-padel/'},
     'plataforma-portatil-pista-padel/': {'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
@@ -521,7 +522,7 @@ def footer(pg):
 <div class="soc"><a href="{EMPRESA['instagram']}" aria-label="Instagram" rel="noopener">{ICONS['ig']}</a><a href="{EMPRESA['linkedin']}" aria-label="LinkedIn" rel="noopener">{ICONS['in']}</a><a href="{EMPRESA['youtube']}" aria-label="YouTube" rel="noopener">{ICONS['yt']}</a><a href="{EMPRESA['facebook']}" aria-label="Facebook" rel="noopener">{ICONS['fb']}</a></div>
 </div>
 <div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('accesorios-pistas-padel/')}">Accesorios personalizados</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
-<div><p class="fh">Empresa</p><ul><li><a href="{pg.u('#empresa')}">Quiénes somos</a></li><li><a href="{pg.u('#proyectos')}">Proyectos</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li></ul></div>
+<div><p class="fh">Empresa</p><ul><li><a href="{pg.u('#empresa')}">Quiénes somos</a></li><li><a href="{pg.u('#proyectos')}">Proyectos</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li><li><a href="{pg.u('blog-pistas-de-padel/')}">Blog</a></li></ul></div>
 <div><p class="fh">Contacto</p><ul><li><a href="{pg.u('contacto/')}">Contacto</a></li><li><a href="{pg.u('#configurador')}">Pedir presupuesto</a></li><li><a href="https://wa.me/{EMPRESA['tel_link']}">WhatsApp</a></li><li><a href="mailto:{EMPRESA['email']}">Email</a></li></ul></div>
 </div>
 
@@ -953,6 +954,7 @@ def page_404():
     return pg, head(pg, 'Página no encontrada | GIMPADEL', 'La página que buscas no existe.', [], robots='noindex,follow') + body
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'soluciones.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blog.py'), encoding='utf-8').read())
 
 # ------------------------------------------------------------------ BUILD
 def llms_txt():
@@ -975,6 +977,7 @@ Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de segurid
 - [Plataforma portátil para pistas de pádel]({SITE}/plataforma-portatil-pista-padel/): base modular de aluminio y paneles VIROC, sin obra civil, salva desniveles de hasta 1,50 m y se instala en 1-2 días por pista.
 - [Accesorios para pistas de pádel]({SITE}/accesorios-pistas-padel/): protecciones de red personalizadas con logo, iluminación LED perimetral, rótulo de entrada, bancos, papeleras y marcadores de juego, a juego con el color de la pista.
 - [Normativa de pistas de pádel]({SITE}/normativa-pistas-padel/): medidas reglamentarias, cerramientos, red y normas UNE de vidrio, pavimento, césped, iluminación y estructura.
+{blog_llms()}
 
 ## Preguntas frecuentes
 {faq}
@@ -1016,7 +1019,7 @@ def main():
     import i18n
     keys, missing = [], {}
     for LANG in LANGS:
-        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_accesorios(), page_normativa(), page_contacto()]
+        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_accesorios(), page_normativa(), page_contacto()] + blog_pages()
         if LANG == 'es': pages.append(page_404())
         tr = None if LANG == 'es' else i18n.Translator(LANG)
         for pg, html_ in pages:
@@ -1038,6 +1041,7 @@ def main():
                 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'meta-externalagent', 'MistralAI-User', 'YandexBot']
         rob = '# Buscadores y asistentes de IA: bienvenidos\n' + ''.join(f'User-agent: {b}\n' for b in bots) + 'Allow: /\nDisallow: /api/\n\n'
         write('robots.txt', rob + f'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n')
+        if not PREVIEW: write('.htaccess', htaccess())
         write('llms.txt', llms_txt())
         write('site.webmanifest', json.dumps({'name': 'GIMPADEL', 'short_name': 'GIMPADEL', 'start_url': '/', 'display': 'standalone', 'background_color': '#0a0a0b', 'theme_color': '#0a0a0b',
                'icons': [{'src': '/assets/brand/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/brand/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}))

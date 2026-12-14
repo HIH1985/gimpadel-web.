@@ -1,0 +1,8 @@
+# GIMPADEL · generado por src/build.py — no editar a mano
+ErrorDocument 404 /404.html
+
+# Blog: URL de la web anterior → nuevas
+Redirect 301 /pistas-de-padel/fabricacion-de-pista-de-padel/ /blog-pistas-de-padel/como-se-fabrica-una-pista-de-padel/
+Redirect 301 /pistas-de-padel/errores-mas-comunes-al-elegir-tu-pista-de-padel/ /blog-pistas-de-padel/errores-al-elegir-pista-de-padel/
+Redirect 301 /padel-en-el-mundo/exportacion-pistas-de-padel-a-paises-internacionales/ /blog-pistas-de-padel/exportacion-pistas-de-padel/
+Redirect 301 /padel-en-el-mundo/world-padel-tour-y-la-internacionalizacion-del-padel/ /blog-pistas-de-padel/internacionalizacion-del-padel/

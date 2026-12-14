@@ -1,0 +1,36 @@
+# Publica la web en el subdominio de pruebas (pruebas.gimpadel.com) por FTP.
+# Se ejecuta con cada envío a la rama "main" o a mano desde la pestaña Actions.
+# Los datos del FTP NO están aquí: se guardan en GitHub > Settings > Secrets and variables > Actions
+#   FTP_SERVER    (ej. 5.175.47.253 o ftp.gimpadel.com)
+#   FTP_USERNAME  (usuario FTP limitado a la carpeta del subdominio)
+#   FTP_PASSWORD
+#   FTP_DIR       (opcional; carpeta remota, por defecto "/")
+name: Publicar en pruebas
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: pruebas
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar copia de pruebas (no indexable)
+        run: |
+          rm -rf dist && cp -r web dist
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          printf '\n<IfModule mod_headers.c>\nHeader set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> dist/.htaccess
+      - name: Subir por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_DIR || '/' }}
+          protocol: ftps
+          exclude: |
+            **/.git*
+            **/.git*/**
+            api/odoo-config.php

@@ -366,7 +366,10 @@ summary{font-weight:700;font-size:1.06rem;cursor:pointer;list-style:none;display
 summary:after{content:"+";font-size:1.5rem;line-height:1;color:var(--steel);font-weight:400}details[open] summary:after{content:"–"}
 details p{margin-top:12px;color:var(--mut);max-width:820px}
 /* cta */
-.cta{background:var(--grad);color:#fff;padding:72px 0}.cta .w{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.cta h2{margin:0;max-width:720px}
+.cta{position:relative;overflow:hidden;background:var(--k);color:#fff;padding:clamp(84px,10vw,140px) 0}.cta .w{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.ctab{position:absolute;inset:0}.ctab picture{display:block;height:100%%}.ctab img{width:100%%;height:100%%;object-fit:cover;object-position:60%% 30%%}.ctab::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.9) 0%%,rgba(10,10,11,.6) 45%%,rgba(10,10,11,.15) 100%%),linear-gradient(0deg,rgba(10,10,11,.55),transparent 60%%)}
+@media(max-width:700px){.ctab::after{background:linear-gradient(0deg,rgba(10,10,11,.92) 15%%,rgba(10,10,11,.55) 100%%)}}
+.cta .eb{color:var(--cyan)}.cta h2 em{color:var(--cyan)}.cta h2{margin:0;max-width:720px}
 /* páginas interiores */
 .ph-hero{padding:150px 0 70px;background:var(--k);color:#fff}
 .crumb{font-size:.8rem;color:#9aa1ab;margin-bottom:18px}.crumb a:hover{color:#fff}.crumb span{margin:0 8px}
@@ -826,7 +829,7 @@ def page_home():
 <span class="eb">Preguntas frecuentes</span><h2 id="faq-t">Antes de construir <em>tu pista</em></h2>{faq_html(FAQ_HOME)}
 </div></section>
 
-<div class="cta"><div class="w"><h2>¿Tienes un proyecto de pádel? Hablemos.</h2><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a></div></div>
+<div class="cta"><div class="ctab">{picture(pg, 'led-perimetral-pistas', '', '100vw')}</div><div class="w"><div><span class="eb">Club indoor con pistas GIMPADEL</span><h2>¿Tienes un proyecto de pádel? <em>Hablemos.</em></h2></div><div class="ctas" style="margin:0"><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a><a class="btn b3" href="{pg.u('contacto/')}">Contactar</a></div></div></div>
 </main>
 {footer(pg)}
 {BASE_JS}

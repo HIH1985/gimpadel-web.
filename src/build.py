@@ -47,7 +47,7 @@ MODELOS = {
         rasgos=['Estructura de acero con montantes cada 2 m', 'Focos LED dobles sobre báculo recto', 'Cualquier color de la carta RAL', 'Interior y exterior'],
         ideal='Clubes que amplían pistas, polideportivos municipales, urbanizaciones, hoteles y proyectos de exportación.',
         estructura='Montantes cada 2 m en todo el perímetro', vis='Buena, con montantes entre cristales', uso='Clubes, polideportivos, hoteles y exportación',
-        meta='Pista de pádel Berilio Pro de GIMPADEL: estructura de acero con montantes cada 2 m, vidrio templado de 10 o 12 mm y cualquier color RAL. Ficha y presupuesto.', ilum='LED tipo proyector (150 W o 200 W) sobre báculo recto'),
+        meta='Pista de pádel Berilio Pro de GIMPADEL: estructura de acero con montantes cada 2 m, vidrio templado de 10 o 12 mm y cualquier color RAL. Ficha y presupuesto.', ilum='LED tipo proyector (150 W o 200 W) sobre báculo recto, o LED lineal de 240 W'),
     'panoramic': dict(slug='berilio-panoramic', nombre='Berilio Panoramic', tag='Precisión milimétrica', img='berilio-panoramic', img2='berilio-panoramic-negro',
         corto='Una pista de pádel única, diseñada con precisión milimétrica. Perfecta para jugadores y organizaciones que buscan una pista premium.',
         largo='El modelo GIMPADEL Berilio Panoramic es un tipo de pista de pádel único, diseñado con precisión milimétrica. Sus cristales sin montantes, enmarcados por una viga perimetral, ofrecen una visión panorámica limpia para jugadores y público. Perfecta para jugadores y organizaciones que buscan una pista premium.',
@@ -55,7 +55,7 @@ MODELOS = {
         rasgos=['Cristal panorámico sin montantes', 'Viga perimetral y pilares en las 4 esquinas', 'Báculos curvos con proyector LED', 'Interior y exterior'],
         ideal='Clubes premium, pistas de exhibición y organizaciones que buscan la mejor experiencia de juego y de público.',
         estructura='Cristal sin montantes, viga perimetral y pilares en las 4 esquinas', vis='Panorámica, sin montantes en los cristales', uso='Clubes premium y pistas de exhibición',
-        meta='Pista de pádel panorámica Berilio Panoramic de GIMPADEL: cristal sin montantes, viga perimetral y LED. Interior o exterior, cualquier color RAL. Ficha técnica.', ilum='LED tipo proyector (150 W o 200 W) sobre báculo curvo'),
+        meta='Pista de pádel panorámica Berilio Panoramic de GIMPADEL: cristal sin montantes, viga perimetral y LED. Interior o exterior, cualquier color RAL. Ficha técnica.', ilum='LED tipo proyector (150 W o 200 W) sobre báculo curvo, o LED lineal de 240 W'),
     'full': dict(slug='berilio-full-panoramic', nombre='Berilio Full Panoramic', tag='La mejor pista del mercado', img='berilio-full-panoramic', img2='berilio-full-panoramic-frontal',
         corto='Diseño minimalista que elimina por completo los pilares de las esquinas: visión panorámica de 360° sin obstáculos. Perfecta para torneos y exhibiciones.',
         largo='El modelo GIMPADEL Berilio Full Panoramic (antes Super Panoramic) es nuestra pista de referencia. Su diseño minimalista elimina por completo los pilares de las esquinas, proporcionando una visión panorámica de 360 grados sin obstáculos visuales. Es la pista elegida para torneos, exhibiciones y pistas centrales, como las de Padel Arena Perugia o Padelprix León.',
@@ -304,12 +304,10 @@ section{padding:clamp(56px,6.5vw,84px) 0}.dark{background:var(--k);color:#fff}.s
 .fdt:hover,.fdt:focus-visible{color:#fff;border-color:#123a6e;box-shadow:0 10px 24px -10px rgba(18,58,110,.7)}.fdt:hover::before,.fdt:focus-visible::before{opacity:1;animation:fdg 6s linear infinite}
 .fdt:hover::after,.fdt:focus-visible::after{opacity:1;transform:none}.fdt:hover .pl,.fdt:focus-visible .pl{animation:fdd 1.1s ease-out both;stroke:#7fd3ff}
 @keyframes fdd{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}@keyframes fdg{to{background-position:16px 16px,16px 16px,32px 32px,32px 32px,0 0}}
-.btn.c3d,.btn.c3d:hover{background:linear-gradient(100deg,#009BDB,#4A72B2 60%%,#3a5d96);color:#fff;border-color:transparent}
-.c3d{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 6px 16px -8px rgba(0,155,219,.6);transition:transform .2s,box-shadow .2s}
-.c3d::after{content:"";position:absolute;inset:0 auto 0 -70%%;width:50%%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-22deg);z-index:-1;opacity:0}
-.c3d .cu{width:17px;height:17px;flex:none;transition:transform .6s ease}
-.c3d:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(0,155,219,.75)}.c3d:hover .cu{transform:perspective(80px) rotateY(180deg)}.c3d:hover::after{opacity:1;animation:c3s .8s ease-out}
-@keyframes c3s{from{left:-70%%}to{left:130%%}}
+.btn.c3d{background:var(--k);color:#fff;border-color:var(--k)}.btn.c3d:hover{background:#000;border-color:#000}
+.btn.b2.c3d{background:#fff;color:var(--k);border-color:#fff}.btn.b2.c3d:hover{background:#fff;border-color:#fff}
+.c3d{transition:transform .2s,box-shadow .2s}.c3d .cu{width:17px;height:17px;flex:none;color:var(--cyan);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.c3d:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(10,10,11,.55)}.c3d:hover .cu{transform:perspective(80px) rotateY(180deg)}
 @media(max-width:600px){.mc .ac .btn{white-space:nowrap;padding:.66rem .6rem;font-size:.82rem}}
 table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .cmp th,.cmp td{padding:15px 18px;text-align:center;border-bottom:1px solid var(--line)}.cmp th{background:var(--k);color:#fff;font-weight:700}

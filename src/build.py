@@ -79,6 +79,7 @@ PROYECTOS = [
 ]
 CESPED = ['Mondo', 'Realturf', 'ACT Sport']
 TECNO = ['Smartpadel', 'Playtomic']
+ALTO_LOGO = {'smartpadel': 1.9, 'mondo': 0.72, 'act-sport': 1.3}  # tamaño óptico: equilibra logos muy anchos, compactos o apilados
 def partner(pg, name, h=30):
     # Logo oficial si existe en web/assets/partners/<slug>.svg|.webp|.png; si no, el nombre en texto
     slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
@@ -93,7 +94,8 @@ def partner(pg, name, h=30):
                 b = open(f, 'rb').read(32)
                 if ext == 'png': w = round(h * int.from_bytes(b[16:20], 'big') / int.from_bytes(b[20:24], 'big'))
                 else: w = round(h * _webp_w(f)[0] / _webp_w(f)[1])
-            return f'<span class="b lg"><img src="{pg.a(f"partners/{slug}.{ext}")}" alt="{esc(name)}" width="{w}" height="{h}" loading="lazy"></span>'
+            k = ALTO_LOGO.get(slug, 1)
+            return f'<span class="b lg"><img src="{pg.a(f"partners/{slug}.{ext}")}" alt="{esc(name)}" width="{round(w * k)}" height="{round(h * k)}"{f' style="height:{round(h * k)}px"' if k != 1 else ''} loading="lazy"></span>'
     return f'<span class="b">{esc(name)}</span>'
 CLUBES = ['Padel Arena Perugia', 'Padel Club Village Napoli', 'ABD Padel', 'Anxa Sport Sintra', 'Roca Llisa',
           'Treseizero Indoor Padel Club', 'Fabs Padel Center', 'Quadrifoglio Padel Center', 'Passione Paddle', 'Padelprix León']

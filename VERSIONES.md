@@ -21,6 +21,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v14-logos-horizontales | 14/12/2026 | Smart Padel en horizontal y ACT sin «Sports» | 1797253129-c3f8 |
 | v15-playtomic | 14/12/2026 | Logo oficial de Playtomic (franja de partners y pie) | 1797253217-8d01 |
 | v16-logo-premio | 14/12/2026 | Logo de los Italian Padel Awards en la franja de garantías | 1797253312-cc9b |
+| v17-premio-sin-texto | 14/12/2026 | Franja de garantías: solo el logo del premio, sin texto | 1797253348-4030 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -24,6 +24,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v17-premio-sin-texto | 14/12/2026 | Franja de garantías: solo el logo del premio, sin texto | 1797253348-4030 |
 | v18-made-in-spain | 14/12/2026 | Franja de garantías: logo Made in Spain con «Fabricación propia» | 1797253416-4fe1 |
 | v19-sin-selector-acabado | 14/12/2026 | Tarjetas de los 3 modelos sin el selector de acabado | 1797253531-38b6 |
+| v20-renders-igualados | 14/12/2026 | Renders Berilio Pro y Panoramic con el color y la luminosidad de la Full Panoramic | 1797253666-8093 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

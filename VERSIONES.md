@@ -19,6 +19,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v12-led-ilustracion | 11/12/2026 | Luz perimetral: vuelve el diseño ilustrado (rectángulo LED suspendido) con los textos corregidos | 1797003136-7bcd |
 | v13-logos-partners | 14/12/2026 | Logos oficiales de Mondo, ACT Sports y Smart Padel (franja de partners y pie) | 1797252950-305e |
 | v14-logos-horizontales | 14/12/2026 | Smart Padel en horizontal y ACT sin «Sports» | 1797253129-c3f8 |
+| v15-playtomic | 14/12/2026 | Logo oficial de Playtomic (franja de partners y pie) | 1797253217-8d01 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

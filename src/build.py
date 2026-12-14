@@ -303,13 +303,12 @@ section{padding:clamp(56px,6.5vw,84px) 0}.dark{background:var(--k);color:#fff}.s
 .fdt:hover,.fdt:focus-visible{color:#fff;border-color:#123a6e;box-shadow:0 10px 24px -10px rgba(18,58,110,.7)}.fdt:hover::before,.fdt:focus-visible::before{opacity:1;animation:fdg 6s linear infinite}
 .fdt:hover::after,.fdt:focus-visible::after{opacity:1;transform:none}.fdt:hover .pl,.fdt:focus-visible .pl{animation:fdd 1.1s ease-out both;stroke:#7fd3ff}
 @keyframes fdd{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}@keyframes fdg{to{background-position:16px 16px,16px 16px,32px 32px,32px 32px,0 0}}
-.btn.c3d,.btn.c3d:hover{background:radial-gradient(circle at var(--mx,50%%) var(--my,0%%),rgba(255,255,255,.38),transparent 55%%),linear-gradient(100deg,#009BDB,#4A72B2 55%%,#3a5d96);color:#fff;border-color:transparent}
-.c3d{position:relative;overflow:hidden;isolation:isolate;--rx:0deg;--ry:0deg;transform:perspective(500px) rotateX(var(--rx)) rotateY(var(--ry));box-shadow:0 5px 0 #1d3b6b,0 12px 22px -8px rgba(0,155,219,.6);transition:transform .18s ease-out,box-shadow .2s}
-.c3d::after{content:"";position:absolute;inset:0 auto 0 -70%%;width:50%%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);animation:c3s 3.6s ease-in-out infinite;z-index:-1}
-.c3d .cu{width:17px;height:17px;flex:none;animation:c3r 5s linear infinite;transform-style:preserve-3d}
-.c3d:hover{transform:perspective(500px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px);box-shadow:0 8px 0 #1d3b6b,0 22px 34px -10px rgba(0,155,219,.85)}
-.c3d:active{transform:perspective(500px) translateY(3px);box-shadow:0 2px 0 #1d3b6b,0 6px 12px -6px rgba(0,155,219,.6);transition-duration:.06s}.c3d:hover .cu{animation-duration:1.2s}.c3d:hover::after{animation-duration:1.1s}
-@keyframes c3s{0%%,55%%{left:-70%%}100%%{left:130%%}}@keyframes c3r{to{transform:perspective(80px) rotateY(360deg)}}
+.btn.c3d,.btn.c3d:hover{background:linear-gradient(100deg,#009BDB,#4A72B2 60%%,#3a5d96);color:#fff;border-color:transparent}
+.c3d{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 6px 16px -8px rgba(0,155,219,.6);transition:transform .2s,box-shadow .2s}
+.c3d::after{content:"";position:absolute;inset:0 auto 0 -70%%;width:50%%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-22deg);z-index:-1;opacity:0}
+.c3d .cu{width:17px;height:17px;flex:none;transition:transform .6s ease}
+.c3d:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(0,155,219,.75)}.c3d:hover .cu{transform:perspective(80px) rotateY(180deg)}.c3d:hover::after{opacity:1;animation:c3s .8s ease-out}
+@keyframes c3s{from{left:-70%%}to{left:130%%}}
 @media(max-width:600px){.mc .ac .btn{white-space:nowrap;padding:.66rem .6rem;font-size:.82rem}}
 table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .cmp th,.cmp td{padding:15px 18px;text-align:center;border-bottom:1px solid var(--line)}.cmp th{background:var(--k);color:#fff;font-weight:700}
@@ -997,10 +996,7 @@ def fx_cfg(html_):
         if 'c3d' in cls or 'data-tipo' in rest: return m.group(0)
         return f'<a class="{cls} c3d"{rest}>' + CUBO
     html_ = re.sub(r'<a class="(btn[^"]*)"([^>]*href="[^"]*#configurador"[^>]*)>', r, html_)
-    if 'c3d' in html_ and '</body>' in html_: html_ = html_.replace('</body>', TILT_JS + '</body>', 1)
     return html_
-# Inclinación 3D del botón siguiendo el ratón (solo con puntero fino y sin «reducir movimiento»)
-TILT_JS = '<script>matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches&&document.querySelectorAll(".c3d").forEach(function(b){b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;b.style.setProperty("--ry",(x-.5)*22+"deg");b.style.setProperty("--rx",(.5-y)*26+"deg");b.style.setProperty("--mx",x*100+"%");b.style.setProperty("--my",y*100+"%")});b.addEventListener("pointerleave",function(){["--rx","--ry","--mx","--my"].forEach(function(p){b.style.removeProperty(p)})})})</script>'
 
 def write(path, content):
     if path.endswith('.html'): content = fx_cfg(content)

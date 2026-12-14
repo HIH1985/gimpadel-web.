@@ -38,6 +38,13 @@ EMPRESA = {
 }
 CIFRAS = [('+30', 'años de experiencia'), ('+20', 'países'), ('+1.800', 'proyectos e intervenciones'),
           ('+1.000', 'clientes'), ('+350', 'profesionales'), ('6.000 m²', 'de producción propia')]
+# detalle que aparece al pasar el ratón / enfocar cada cifra, y a dónde lleva
+CIFRAS_DET = [('Tres décadas de oficio industrial detrás de cada pista.', '#empresa'),
+              ('Europa, Oriente Medio y América. Preparadas para exportar.', 'blog-pistas-de-padel/exportacion-pistas-de-padel/'),
+              ('Pistas nuevas, cubiertas, reformas y mantenimiento.', '#proyectos'),
+              ('Clubes, ayuntamientos, hoteles y particulares.', '#proyectos'),
+              ('Ingeniería, fabricación, montaje y postventa.', '#empresa'),
+              ('Fabricación propia: control total de plazos y calidad.', 'blog-pistas-de-padel/como-se-fabrica-una-pista-de-padel/')]
 
 MODELOS = {
     'pro': dict(slug='berilio-pro', nombre='Berilio Pro', tag='La mejor relación calidad-precio', img='berilio-pro', img2='berilio-pro-negro',
@@ -258,10 +265,10 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 @media(max-width:1060px){.nav{display:none}.mb{display:block}.hd .btn{display:none}
  .hd.open{background:var(--k)}.hd.open .nav{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--k);padding:12px 24px 28px;gap:0}.hd.open .nav a{display:block;padding:14px 0;border-bottom:1px solid #222;font-size:1.05rem}}
 /* hero */
-.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;color:#fff;background:var(--k);overflow:hidden}
+.hero{position:relative;min-height:min(86svh,760px);display:flex;align-items:center;color:#fff;background:var(--k);overflow:hidden}
 .hero picture,.hero img{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.9) 0%%,rgba(10,10,11,.62) 48%%,rgba(10,10,11,.1) 100%%),linear-gradient(0deg,rgba(10,10,11,.85) 0%%,transparent 45%%)}
-.hero .w{position:relative;z-index:2;padding-top:140px;padding-bottom:72px;width:100%%}
+.hero .w{position:relative;z-index:2;padding-top:104px;padding-bottom:64px;width:100%%}
 .hero h1{font-size:clamp(2.5rem,6vw,5.2rem);max-width:900px;margin:.9rem 0 1.3rem}
 .hero h1 em{color:#a9c3ea}
 .hero p.sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:#d5dae2;max-width:600px}
@@ -269,11 +276,21 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .hero .cap{position:absolute;right:24px;bottom:20px;z-index:2;font-size:.75rem;color:#aab2bd}
 /* cifras */
 .cif{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #26282d}
-.cif div{padding:34px 18px;border-right:1px solid #26282d}.cif div:last-child{border-right:0}
-.cif b{display:block;white-space:nowrap;font-size:clamp(1.5rem,2.4vw,2.3rem);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
-.cif span{font-size:.86rem;color:#b6bcc6}
-@media(max-width:900px){.cif{grid-template-columns:repeat(3,1fr)}.cif div:nth-child(3){border-right:0}.cif div{border-bottom:1px solid #26282d}}
-@media(max-width:520px){.cif{grid-template-columns:repeat(2,1fr)}.cif div{border-right:1px solid #26282d!important}.cif div:nth-child(2n){border-right:0!important}}
+.cif a{position:relative;display:block;padding:34px 18px;border-right:1px solid #26282d;color:inherit;text-decoration:none;overflow:hidden;transition:background .35s}
+.cif a:last-child{border-right:0}
+.cif a::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cif b{display:block;white-space:nowrap;font-size:clamp(1.5rem,2.4vw,2.3rem);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cif span{display:block;font-size:.86rem;color:#b6bcc6;transition:color .35s}
+.cif small{display:block;font-size:.8rem;line-height:1.45;color:#dfe4ea;max-height:0;opacity:0;transform:translateY(6px);transition:max-height .4s,opacity .3s,transform .4s,margin .4s}
+.cif small i{font-style:normal;color:var(--cyan)}
+.cif a:hover,.cif a:focus-visible{background:#15171b}
+.cif a:hover::before,.cif a:focus-visible::before{transform:scaleX(1)}
+.cif a:hover b,.cif a:focus-visible b{transform:translateY(-3px)}
+.cif a:hover span,.cif a:focus-visible span{color:#fff}
+.cif a:hover small,.cif a:focus-visible small{max-height:5em;opacity:1;transform:none;margin-top:8px}
+@media(hover:none){.cif small{max-height:none;opacity:.75;transform:none;margin-top:6px;font-size:.76rem}.cif small i{display:none}}
+@media(max-width:900px){.cif{grid-template-columns:repeat(3,1fr)}.cif a:nth-child(3){border-right:0}.cif a{border-bottom:1px solid #26282d}}
+@media(max-width:520px){.cif{grid-template-columns:repeat(2,1fr)}.cif a{padding:26px 14px;border-right:1px solid #26282d!important}.cif a:nth-child(2n){border-right:0!important}}
 /* trust */
 .trust{background:#fff;border-bottom:1px solid var(--line)}
 .trust .w{display:flex;gap:18px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;font-size:.86rem;font-weight:600;color:var(--g)}
@@ -570,6 +587,10 @@ var dd=h.querySelector('.dd'),db=dd&&dd.querySelector('.ddb');function dc(o){dd.
 if(db){db.addEventListener('click',function(e){e.stopPropagation();dc(!dd.classList.contains('op'))});document.addEventListener('click',function(e){if(!dd.contains(e.target))dc(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('op')){dc(false);db.focus()}});dd.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dc(false)})})}
 if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+(function(){var bs=document.querySelectorAll('.cif b[data-n]');if(!bs.length||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function f(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function run(b){var n=+b.dataset.n,p=b.dataset.p,s=b.dataset.s,t0=null,d=1400;function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);b.textContent=p+f(Math.round(n*e))+s;if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);var i=[].indexOf.call(bs,e.target);setTimeout(function(){run(e.target)},i*90)}})},{threshold:.6});bs.forEach(function(b){o.observe(b)})})();
 document.querySelectorAll('.vplay').forEach(function(v){v.addEventListener('click',function(){var id=v.dataset.yt,m=document.createElement('div');m.className='vmod';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Vídeo: así fabricamos nuestras pistas de pádel');
 m.innerHTML='<div class="vbox"><button class="vx" type="button" aria-label="Cerrar vídeo">×</button><div class="vfr"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1" title="Vídeo: así fabricamos nuestras pistas de pádel" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vyt" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">¿No se reproduce? Ver en YouTube ↗</a><p class="vnote">Vídeo de YouTube en modo de privacidad mejorada. Al reproducirlo, YouTube puede guardar datos en tu navegador.</p></div>';
 function c(){m.remove();document.removeEventListener('keydown',k);v.focus()}function k(e){if(e.key==='Escape')c()}m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('vx'))c()});document.addEventListener('keydown',k);document.body.appendChild(m);m.querySelector('.vx').focus()})});
@@ -733,7 +754,10 @@ def page_home():
                {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'GIMPADEL', 'inLanguage': LANG, 'publisher': {'@id': SITE + '/#org'}},
                {'@type': 'ItemList', 'name': 'Pistas de pádel GIMPADEL', 'itemListElement': items}]}, faq_ld(FAQ_HOME)]
     hero_pre = f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{", ".join(f"{pg.a(f"img/hero-full-panoramic-{x}.avif")} {x}w" for x in IMG["hero-full-panoramic"][3])}" imagesizes="100vw">'
-    cif = ''.join(f'<div><b>{n}</b><span>{t}</span></div>' for n, t in CIFRAS)
+    def _num(n):
+        m = re.match(r'(\+?)([\d.]+)(.*)', n)
+        return f'<b data-n="{m.group(2).replace(".", "")}" data-p="{m.group(1)}" data-s="{esc(m.group(3))}">{n}</b>' if m else f'<b>{n}</b>'
+    cif = ''.join(f'<a href="{pg.u(h)}">{_num(n)}<span>{t}</span><small>{d} <i>→</i></small></a>' for (n, t), (d, h) in zip(CIFRAS, CIFRAS_DET))
     cards = ''.join(model_card(pg, k, m) for k, m in MODELOS.items())
     proj = ''.join(f'<a href="#proyectos" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("640px" if i in (0, 3, 6) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(PROYECTOS))
     clubs = ''.join(f'<span>{esc(c)}</span>' for c in CLUBES)

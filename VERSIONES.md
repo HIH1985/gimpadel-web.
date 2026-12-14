@@ -37,6 +37,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v30-partners-separador | 2026-12-14 | Franja de partners movida entre «Quiénes somos» y «Modelos», centrada y en blanco como separador | 1797255320-f568 |
 | v31-video-modal | 2026-12-14 | Vídeo de fabricación en ventana grande (modal, Esc para cerrar, enlace a YouTube si no se reproduce); espacio entre secciones reducido otra vez (68 px escritorio, 48 px móvil) | 1797255425-574f |
 | v32-legal | 2026-12-14 | Páginas propias de aviso legal, política de privacidad y política de cookies (datos de ARHAM SOLUCIONES Y PROYECTOS S.L.); primera capa RGPD bajo los formularios; enlaces legales internos; aviso de YouTube en el vídeo | 1797256062-3aaf |
+| v33-cifras | 2026-12-14 | Cifras interactivas (contador animado, detalle al pasar el ratón, enlaces) y hero más compacto bajo el menú | 1797256676-34cc |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

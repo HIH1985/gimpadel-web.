@@ -295,7 +295,14 @@ section{padding:clamp(56px,6.5vw,84px) 0}.dark{background:var(--k);color:#fff}.s
 .bar{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:10px;font-size:.82rem;font-weight:600}
 .bar i{display:block;height:6px;border-radius:6px;background:#e7eaf0;position:relative;overflow:hidden}.bar i:after{content:"";position:absolute;inset:0;width:var(--v);background:var(--grad);border-radius:6px}
 .bar span{text-align:right;color:var(--mut)}
-.mc .ac{margin-top:auto;display:flex;gap:8px}.mc .ac .btn{flex:1 1 auto;padding:.68rem .85rem;font-size:.86rem;white-space:nowrap}
+.mc .ac{margin-top:auto;display:flex;gap:8px}.mc .ac .btn{flex:1 1 auto;padding:.68rem .8rem;font-size:.86rem;white-space:nowrap;gap:.45rem}
+.fdt{position:relative;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .25s,box-shadow .3s}
+.fdt::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) 0 0/32px 32px,#123a6e}
+.fdt::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(255,255,255,.55);border-radius:inherit;opacity:0;transform:scale(1.08);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.fdt .pl{width:21px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-dasharray:90;stroke-dashoffset:0}
+.fdt:hover,.fdt:focus-visible{color:#fff;border-color:#123a6e;box-shadow:0 10px 24px -10px rgba(18,58,110,.7)}.fdt:hover::before,.fdt:focus-visible::before{opacity:1;animation:fdg 6s linear infinite}
+.fdt:hover::after,.fdt:focus-visible::after{opacity:1;transform:none}.fdt:hover .pl,.fdt:focus-visible .pl{animation:fdd 1.1s ease-out both;stroke:#7fd3ff}
+@keyframes fdd{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}@keyframes fdg{to{background-position:16px 16px,16px 16px,32px 32px,32px 32px,0 0}}
 .c3d{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#009BDB,#4A72B2 55%%,#3a5d96);box-shadow:0 6px 18px -6px rgba(0,155,219,.55);transition:transform .25s,box-shadow .25s}
 .c3d::after{content:"";position:absolute;inset:0 auto 0 -70%%;width:50%%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);animation:c3s 3.6s ease-in-out infinite;z-index:-1}
 .c3d .cu{width:17px;height:17px;flex:none;animation:c3r 5s linear infinite;transform-style:preserve-3d}
@@ -558,7 +565,7 @@ def model_card(pg, key, m, h='h3'):
     return f'''<article class="mc rv">
 <div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 400px')}</div>
 <div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p>{m['corto']}</p>{bars(m['notas'])}
-<div class="ac"><a class="btn b1 sm c3d" href="{pg.u('?modelo=' + key + '#configurador') if pg.path else '#configurador'}" data-cfg="{key}"><svg class="cu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z M3.5 7.3L12 12l8.5-4.7M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Configurar en 3D</a><a class="btn b4 sm" href="{pg.u('pistas/' + m['slug'] + '/')}">Ver ficha técnica</a></div></div>
+<div class="ac"><a class="btn b1 sm c3d" href="{pg.u('?modelo=' + key + '#configurador') if pg.path else '#configurador'}" data-cfg="{key}"><svg class="cu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z M3.5 7.3L12 12l8.5-4.7M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Configurar en 3D</a><a class="btn b4 sm fdt" href="{pg.u('pistas/' + m['slug'] + '/')}"><svg class="pl" viewBox="0 0 26 16" aria-hidden="true"><rect x="1" y="1" width="24" height="14" rx=".5"/><path d="M13 1v14M6.2 1v14M19.8 1v14M6.2 8h13.6"/></svg>Ver ficha técnica</a></div></div>
 </article>'''
 
 def compare(pg, cur=None):

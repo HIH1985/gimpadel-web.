@@ -234,7 +234,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.025em;font-weight:800}
 h2{font-size:clamp(2rem,3.6vw,3.1rem);margin:.5rem 0 1.1rem}
 h2 em,h1 em{font-style:italic;font-weight:300;color:var(--steel)}.dark h2 em,.dark h1 em{color:#9fb6dc}
 .lead{font-size:1.12rem;color:var(--mut);max-width:680px}.dark .lead{color:#b6bcc6}
-section{padding:clamp(56px,6.5vw,84px) 0}.dark{background:var(--k);color:#fff}.soft{background:var(--bg)}
+section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.soft{background:var(--bg)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:700;font-size:.98rem;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
 .b1{background:var(--steel);color:#fff}.b1:hover{background:var(--steel-d)}
@@ -286,7 +286,10 @@ section{padding:clamp(56px,6.5vw,84px) 0}.dark{background:var(--k);color:#fff}.s
 @media(max-width:600px){.pill{grid-template-columns:1fr}}
 .ph{border-radius:22px;overflow:hidden;position:relative}.ph img{width:100%%;height:100%%;object-fit:cover}
 /* modelos */
-.vfab{position:relative;transition:aspect-ratio .4s}.vfab.on{aspect-ratio:16/9!important;background:#000}.vfab iframe{position:absolute;inset:0;width:100%%;height:100%%;border:0}
+.vfab{position:relative}.vmod{position:fixed;inset:0;z-index:200;background:rgba(10,10,11,.88);display:grid;place-items:center;padding:24px;animation:vfi .25s ease}
+.vbox{position:relative;width:min(1200px,100%%,calc((100vh - 140px)*16/9))}.vfr{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}.vfr iframe{position:absolute;inset:0;width:100%%;height:100%%;border:0}
+.vx{position:absolute;right:0;top:-48px;width:40px;height:40px;border-radius:50%%;border:0;background:#fff;color:var(--k);font-size:1.6rem;line-height:1;cursor:pointer}
+.vyt{display:inline-block;margin-top:12px;color:#c3c9d2;font-size:.85rem;text-decoration:underline}@keyframes vfi{from{opacity:0}}
 .vplay{all:unset;cursor:pointer;position:absolute;inset:0;display:block}.vplay img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.vplay:hover img{transform:scale(1.03)}
 .vplay::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,11,.75),rgba(10,10,11,0) 55%%)}
 .vpi{position:absolute;left:50%%;top:50%%;z-index:1;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%%;background:#fff;color:var(--k);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.22);transition:transform .25s,box-shadow .25s}
@@ -421,7 +424,7 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 @media(max-width:1060px){.hd.open .nav{max-height:calc(100vh - 76px);overflow:auto}.hd.open .ddb{width:100%%;justify-content:space-between;padding:14px 0;border-bottom:1px solid #222;font-size:1.05rem;opacity:1}
  .mega{position:static;transform:none;width:auto;background:none;border:0;box-shadow:none;padding:4px 0 10px}.mg{grid-template-columns:1fr;gap:4px}.mega .mcta,.mega a span{display:none}
  .hd.open .mega a{padding:9px 12px;border:0;font-size:.98rem}.hd.open .mega .mcta{display:none}.mega a b{font-weight:600}.mh{margin:10px 12px 4px}}
-.dsw{position:relative;overflow:hidden;color:#fff;padding:clamp(60px,7vw,92px) 0;background:radial-gradient(90%% 120%% at 100%% 0%%,#1d4f9a 0%%,rgba(29,79,154,0) 60%%),radial-gradient(70%% 90%% at 0%% 100%%,#0a3a7a 0%%,rgba(10,58,122,0) 55%%),#0a0a0b}
+.dsw{position:relative;overflow:hidden;color:#fff;padding:clamp(52px,5.5vw,76px) 0;background:radial-gradient(90%% 120%% at 100%% 0%%,#1d4f9a 0%%,rgba(29,79,154,0) 60%%),radial-gradient(70%% 90%% at 0%% 100%%,#0a3a7a 0%%,rgba(10,58,122,0) 55%%),#0a0a0b}
 .dsw:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000 60%%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%%);pointer-events:none}
 .dsg{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}.dsw h2{color:#fff}.dsw .lead{color:#c3c9d2}.dsw .eb{color:#7fd3f7}
 .dsl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -564,7 +567,9 @@ var dd=h.querySelector('.dd'),db=dd&&dd.querySelector('.ddb');function dc(o){dd.
 if(db){db.addEventListener('click',function(e){e.stopPropagation();dc(!dd.classList.contains('op'))});document.addEventListener('click',function(e){if(!dd.contains(e.target))dc(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('op')){dc(false);db.focus()}});dd.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dc(false)})})}
 if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
-document.querySelectorAll('.vplay').forEach(function(v){v.addEventListener('click',function(){var w=v.parentNode,f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&modestbranding=1';f.title='Vídeo: así fabricamos nuestras pistas de pádel';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;w.classList.add('on');w.replaceChildren(f)})});
+document.querySelectorAll('.vplay').forEach(function(v){v.addEventListener('click',function(){var id=v.dataset.yt,m=document.createElement('div');m.className='vmod';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Vídeo: así fabricamos nuestras pistas de pádel');
+m.innerHTML='<div class="vbox"><button class="vx" type="button" aria-label="Cerrar vídeo">×</button><div class="vfr"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1" title="Vídeo: así fabricamos nuestras pistas de pádel" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vyt" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">¿No se reproduce? Ver en YouTube ↗</a></div>';
+function c(){m.remove();document.removeEventListener('keydown',k);v.focus()}function k(e){if(e.key==='Escape')c()}m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('vx'))c()});document.addEventListener('keydown',k);document.body.appendChild(m);m.querySelector('.vx').focus()})});
 })();
 </script>"""
 
@@ -776,7 +781,7 @@ def page_home():
 <span class="eb">Modelos de pistas GIMPADEL</span>
 <h2 id="mod-t">Pistas <em>totalmente</em> configurables</h2>
 <p class="lead">Tres modelos sobre la misma ingeniería Berilio. Uno de nuestros mayores puntos fuertes es la flexibilidad para adaptar el catálogo a los requisitos de cada proyecto.</p>
-<div class="g3" style="margin-top:48px">{cards}</div>
+<div class="g3" style="margin-top:36px">{cards}</div>
 <div class="sx"><table class="cmp"><caption class="hp">Comparativa de modelos de pistas de pádel GIMPADEL</caption>
 <thead><tr><th scope="col">Característica</th><th scope="col">Berilio Pro</th><th scope="col">Berilio Panoramic</th><th scope="col">Berilio Full Panoramic</th></tr></thead><tbody>
 <tr><td>Medidas reglamentarias 20 × 10 m</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>

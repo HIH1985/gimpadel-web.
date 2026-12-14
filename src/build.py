@@ -303,6 +303,7 @@ section{padding:clamp(56px,6.5vw,84px) 0}.dark{background:var(--k);color:#fff}.s
 .fdt:hover,.fdt:focus-visible{color:#fff;border-color:#123a6e;box-shadow:0 10px 24px -10px rgba(18,58,110,.7)}.fdt:hover::before,.fdt:focus-visible::before{opacity:1;animation:fdg 6s linear infinite}
 .fdt:hover::after,.fdt:focus-visible::after{opacity:1;transform:none}.fdt:hover .pl,.fdt:focus-visible .pl{animation:fdd 1.1s ease-out both;stroke:#7fd3ff}
 @keyframes fdd{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}@keyframes fdg{to{background-position:16px 16px,16px 16px,32px 32px,32px 32px,0 0}}
+.btn.c3d,.btn.c3d:hover{background:linear-gradient(100deg,#009BDB,#4A72B2 55%%,#3a5d96);color:#fff;border-color:transparent}
 .c3d{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#009BDB,#4A72B2 55%%,#3a5d96);box-shadow:0 6px 18px -6px rgba(0,155,219,.55);transition:transform .25s,box-shadow .25s}
 .c3d::after{content:"";position:absolute;inset:0 auto 0 -70%%;width:50%%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);animation:c3s 3.6s ease-in-out infinite;z-index:-1}
 .c3d .cu{width:17px;height:17px;flex:none;animation:c3r 5s linear infinite;transform-style:preserve-3d}
@@ -987,7 +988,17 @@ Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de segurid
 - Dirección: {EMPRESA['direccion']}, {EMPRESA['cp']} {EMPRESA['ciudad']}, España
 """
 
+CUBO = '<svg class="cu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z M3.5 7.3L12 12l8.5-4.7M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+def fx_cfg(html_):
+    # Todos los botones que llevan al configurador 3D comparten el efecto «c3d» (cubo que gira + brillo)
+    def r(m):
+        cls, rest = m.group(1), m.group(2)
+        if 'c3d' in cls or 'data-tipo' in rest: return m.group(0)
+        return f'<a class="{cls} c3d"{rest}>' + CUBO
+    return re.sub(r'<a class="(btn[^"]*)"([^>]*href="[^"]*#configurador"[^>]*)>', r, html_)
+
 def write(path, content):
+    if path.endswith('.html'): content = fx_cfg(content)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w', encoding='utf-8') as f: f.write(content)

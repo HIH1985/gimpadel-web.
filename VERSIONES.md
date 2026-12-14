@@ -25,6 +25,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v18-made-in-spain | 14/12/2026 | Franja de garantías: logo Made in Spain con «Fabricación propia» | 1797253416-4fe1 |
 | v19-sin-selector-acabado | 14/12/2026 | Tarjetas de los 3 modelos sin el selector de acabado | 1797253531-38b6 |
 | v20-renders-igualados | 14/12/2026 | Renders Berilio Pro y Panoramic con el color y la luminosidad de la Full Panoramic | 1797253666-8093 |
+| v21-menu-contacto | 2026-12-14 | Menú sin Normativa/Contacto (pasan al pie); nueva página /contacto/ con formulario a Odoo (etiqueta «Formulario de contacto»); botones de modelo en una línea con efecto en «Configurar en 3D»; menos espacio entre secciones | 1797254017-0995 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -138,7 +138,7 @@ SOL_CSS = """
 .acc svg{width:64px;height:64px;color:var(--steel)}.acc h3{font-size:1.35rem}.acc p{color:var(--mut);font-size:.95rem}.acc .go{margin-top:auto;font-weight:700;color:var(--steel)}@media(max-width:760px){.acg{grid-template-columns:1fr}}
 .obra{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:36px}.obra figure{margin:0;display:flex;flex-direction:column}.obra picture{display:block;flex:1;min-height:0}.obra img{width:100%%;height:100%%;object-fit:cover;border-radius:14px}.obra .oa picture{aspect-ratio:4/3}
 @media(max-width:860px){.obra{grid-template-columns:1fr}.obra .ob picture{aspect-ratio:3/4}}
-.sxw{background:var(--bg);color:var(--k);padding:110px 0;border-top:1px solid var(--line)}.sxw .lead{color:var(--mut)}.sxh{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:48px}.shw{box-shadow:0 24px 60px -30px rgba(10,10,11,.55)}
+.sxw{background:var(--bg);color:var(--k);padding:clamp(56px,6.5vw,84px) 0;border-top:1px solid var(--line)}.sxw .lead{color:var(--mut)}.sxh{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:48px}.shw{box-shadow:0 24px 60px -30px rgba(10,10,11,.55)}
 .shled{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px;background:radial-gradient(120%% 140%% at 80%% 60%%,#0d2b52 0%%,#0a0a0b 62%%);color:#fff;border-radius:22px;padding:36px 44px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(10,10,11,.55)}
 .shled h3{font-size:clamp(1.6rem,2.6vw,2.3rem);margin:6px 0 8px;color:#fff}.shled em{color:#7fd3f7}.shled p{color:#c3c9d2;max-width:460px}.shled .eb{color:#7fd3f7}.led{width:100%%;height:auto;display:block}.ledh{max-height:240px}
 .lgl{animation:lgl 3.2s ease-in-out infinite}@keyframes lgl{50%%{opacity:.55}}@media(prefers-reduced-motion:reduce){.lgl{animation:none}}.shled:hover .sxg{background:#fff;color:#0a0a0b}
@@ -153,7 +153,7 @@ SOL_CSS = """
 .sxs span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#aeb4bd;font-weight:700}
 .sxg{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:700;padding:.7rem 1.2rem;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);transition:background .3s}
 .sxg i{font-style:normal;transition:transform .3s}.shw:hover .sxg{background:#fff;color:#0a0a0b}.shw:hover .sxg i{transform:translateX(4px)}
-@media(max-width:960px){.sxh{grid-template-columns:1fr;gap:16px}.sxg3{grid-template-columns:1fr;grid-template-rows:auto}.shw1{grid-row:auto}.shw{min-height:440px}.shw1{min-height:520px}.sxt,.shw1 .sxt{padding:26px}.sxw{padding:80px 0}.shw2 .sxt p,.shw3 .sxt p{display:block}.sxs{gap:18px;flex-wrap:wrap}.shw1 .sxs b{font-size:1.5rem}.sxs span{font-size:.64rem}}
+@media(max-width:960px){.sxh{grid-template-columns:1fr;gap:16px}.sxg3{grid-template-columns:1fr;grid-template-rows:auto}.shw1{grid-row:auto}.shw{min-height:440px}.shw1{min-height:520px}.sxt,.shw1 .sxt{padding:26px}.sxw{padding:56px 0}.shw2 .sxt p,.shw3 .sxt p{display:block}.sxs{gap:18px;flex-wrap:wrap}.shw1 .sxs b{font-size:1.5rem}.sxs span{font-size:.64rem}}
 figcaption{font-size:.84rem;color:var(--mut);margin-top:8px}.gal1{display:grid;gap:16px}.gal1 img{width:100%%;border-radius:18px;aspect-ratio:3/2;object-fit:cover}
 @media(max-width:860px){.gal2,.gal3{grid-template-columns:1fr}}
 .solh{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}.solh a{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .3s,transform .3s}
@@ -462,3 +462,97 @@ def home_soluciones(pg):
 <a class="shled" href="{pg.u('accesorios-pistas-padel/#iluminacion-perimetral')}"><div class="sxt2"><span class="eb">Nuevo · Iluminación LED perimetral</span><h3>Cada pista, <em>dibujada con luz</em></h3><p>Líneas LED suspendidas que marcan el contorno de cada pista. La imagen premium que hace que tu club se recuerde.</p><span class="sxg">Descúbrela <i aria-hidden="true">→</i></span></div>{svg_led('led ledh')}</a>
 </div></div></section>
 '''
+
+# ------------------------------------------------------------------ CONTACTO
+CON_CSS = """
+.cog{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
+.coc{display:grid;gap:14px}.coc a,.coc div.ci{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:box-shadow .25s,transform .25s,border-color .25s}
+.coc a:hover{box-shadow:0 16px 36px rgba(10,10,11,.08);transform:translateY(-2px);border-color:var(--steel)}
+.coc .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:#fff}.coc .ic svg{width:24px;height:24px;fill:currentColor}
+.coc b{display:block;font-size:1.02rem}.coc span{color:var(--mut);font-size:.9rem}.coc i{font-style:normal;margin-left:auto;color:var(--steel);font-weight:700}
+.cfm{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 24px 60px rgba(10,10,11,.06)}
+.cfm form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cfm .full{grid-column:1/-1}
+.cfm label.l{display:block;font-size:.8rem;font-weight:700;margin-bottom:5px;color:var(--ink)}
+.cfm input,.cfm select,.cfm textarea{width:100%%;padding:.8rem 1rem;border:1px solid #d6dae0;border-radius:10px;background:#fff;font:inherit}
+.cfm input:focus,.cfm select:focus,.cfm textarea:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
+.cfm textarea{min-height:130px;resize:vertical}.cfm .btn{width:100%%}.cfm .ck input{width:auto}
+.cot{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.cot label{cursor:pointer}.cot input{position:absolute;opacity:0;width:1px;height:1px}
+.cot span{display:inline-block;padding:.5rem .95rem;border:1px solid var(--line);border-radius:999px;font-size:.85rem;font-weight:600;transition:all .2s}
+.cot input:checked+span{background:var(--k);border-color:var(--k);color:#fff}.cot input:focus-visible+span{outline:2px solid var(--cyan)}
+.cop{margin-top:22px;padding:22px;border-radius:18px;background:var(--k);color:#fff;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cop p{color:#b6bcc6;font-size:.9rem;margin:0}.cop b{font-size:1.05rem}
+@media(max-width:960px){.cog{grid-template-columns:1fr}}@media(max-width:600px){.cfm{padding:22px}.cfm form{grid-template-columns:1fr}}
+"""
+CSS += CON_CSS
+
+CON_PAISES = [('ES', 'España'), ('IT', 'Italia'), ('PT', 'Portugal'), ('FR', 'Francia'), ('BE', 'Bélgica'), ('CH', 'Suiza'), ('DE', 'Alemania'), ('NL', 'Países Bajos'),
+              ('GB', 'Reino Unido'), ('CZ', 'Rep. Checa'), ('SE', 'Suecia'), ('US', 'Estados Unidos'), ('MX', 'México'), ('AE', 'Emiratos Árabes'), ('', 'Otro')]
+CON_TIPOS = ['Presupuesto de pistas', 'Cubiertas o plataforma', 'Quiero ser distribuidor', 'Postventa y mantenimiento', 'Otra consulta']
+CON_IC = {
+    'mail': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg>',
+    'pin': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5z"/></svg>',
+    'clock': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm1 3v4.6l3.4 2-1 1.7L11 12.7V7h2z"/></svg>',
+}
+CON_JS = r"""<script>
+(function(){var f=document.getElementById('cf');if(!f)return;var m=document.getElementById('cmsg'),b=document.getElementById('csend'),lb=b.textContent;
+var q=new URLSearchParams(location.search).get('tipo');if(q){var r=f.querySelector('input[name=tipo][value="'+q+'"]');if(r)r.checked=true}
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
+m.className='msg';b.disabled=true;b.textContent='Enviando…';
+var d=Object.fromEntries(new FormData(f));d.canal='contacto';d.configuracion={'Tipo de consulta':d.tipo,'Modelo':'Consulta web'};d.origen=location.href;d.idioma='es';d.utm=Object.fromEntries(new URLSearchParams(location.search));
+var demo=location.protocol==='file:';
+(demo?Promise.reject({demo:1}):fetch('/api/odoo-lead.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j})}))
+.then(function(){m.className='msg ok';m.textContent='¡Gracias! Te respondemos en menos de 24 h laborables.';b.textContent='Mensaje enviado';window.gtag&&gtag('event','generate_lead',{form:'contacto'})})
+.catch(function(err){b.disabled=false;b.textContent=lb;m.className=err&&err.demo?'msg ok':'msg err';
+m.textContent=err&&err.demo?'Modo demo: en el servidor este mensaje se crea como lead en Odoo CRM con la etiqueta «Formulario de contacto».':'No hemos podido enviar el mensaje. Escríbenos a EMAILX o por WhatsApp.'})})})();
+</script>"""
+
+def page_contacto():
+    pg = Page('contacto/')
+    title = 'Contacto | GIMPADEL, fabricante de pistas de pádel en León'
+    desc = 'Contacta con GIMPADEL: WhatsApp +34 747 74 94 60, email sales@gimpadel.com y oficinas en León (España). Presupuestos, distribución, cubiertas y postventa. Respuesta en menos de 24 h.'
+    E = EMPRESA
+    wa = 'https://wa.me/' + E['tel_link'] + '?text=' + 'Hola%20GIMPADEL%2C%20quiero%20informaci%C3%B3n%20sobre%20vuestras%20pistas%20de%20p%C3%A1del'
+    maps = 'https://www.google.com/maps/search/?api=1&amp;query=' + 'GIMPADEL%20C%2F%20Hospicio%204%2C%2024003%20Le%C3%B3n'
+    tipos = ''.join(f'<label><input type="radio" name="tipo" value="{esc(t)}"{" checked" if i == 0 else ""}><span>{esc(t)}</span></label>' for i, t in enumerate(CON_TIPOS))
+    po = ''.join(f'<option value="{c}"{" selected" if c == "ES" else ""}>{n}</option>' for c, n in CON_PAISES)
+    body = f"""{header(pg, 'contacto', solid=True)}
+<main id="main">
+<section class="ph-hero" style="padding-bottom:56px"><div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Contacto</nav>
+<span class="eb">Contacto</span><h1>Hablemos de <em>tu proyecto</em></h1>
+<p class="lead" style="max-width:640px">Presupuestos, distribución, cubiertas o postventa: te atiende directamente el equipo técnico de fábrica. Respondemos en menos de 24 h laborables.</p></div></section>
+<section class="soft"><div class="w cog">
+<div>
+<div class="coc">
+<a href="{wa}" rel="noopener"><span class="ic">{ICONS['wa']}</span><span><b>WhatsApp y teléfono</b><span>{E['tel']} · la vía más rápida</span></span><i>→</i></a>
+<a href="mailto:{E['email']}"><span class="ic">{CON_IC['mail']}</span><span><b>Email</b><span>{E['email']}</span></span><i>→</i></a>
+<a href="{maps}" rel="noopener"><span class="ic">{CON_IC['pin']}</span><span><b>Oficinas en León</b><span>{E['direccion']}, {E['cp']} {E['ciudad']} (España) · Cómo llegar</span></span><i>→</i></a>
+<div class="ci"><span class="ic">{CON_IC['clock']}</span><span><b>Horario</b><span>Lunes a viernes · respuesta en menos de 24 h laborables</span></span></div>
+</div>
+<div class="cop"><div><b>¿Buscas presupuesto de pistas?</b><p>Diseña tu pista en el configurador 3D y recibe el precio con tu configuración.</p></div><a class="btn b2 sm" href="{pg.u('#configurador')}">Ir al configurador 3D →</a></div>
+</div>
+<div class="cfm"><h2 style="font-size:1.6rem;margin-bottom:6px">Escríbenos</h2><p class="sm2" style="margin-bottom:18px">Los campos con * son obligatorios.</p>
+<form id="cf" novalidate>
+<fieldset class="full" style="border:0;padding:0;margin:0"><legend class="l" style="font-size:.8rem;font-weight:700;margin-bottom:8px">¿Sobre qué nos escribes?</legend><div class="cot">{tipos}</div></fieldset>
+<div><label class="l" for="c-n">Nombre *</label><input id="c-n" name="nombre" required autocomplete="name"></div>
+<div><label class="l" for="c-e">Club o empresa</label><input id="c-e" name="empresa" autocomplete="organization"></div>
+<div><label class="l" for="c-m">Email *</label><input id="c-m" name="email" type="email" required autocomplete="email"></div>
+<div><label class="l" for="c-t">Teléfono / WhatsApp</label><input id="c-t" name="telefono" type="tel" autocomplete="tel"></div>
+<div class="full"><label class="l" for="c-p">País</label><select id="c-p" name="pais">{po}</select></div>
+<div class="full"><label class="l" for="c-x">Mensaje *</label><textarea id="c-x" name="mensaje" required placeholder="Cuéntanos qué necesitas: número de pistas, ubicación, plazos…"></textarea></div>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="ck full"><input type="checkbox" name="rgpd" required><span>Acepto la <a href="https://www.gimpadel.com/politica-de-privacidad/">política de privacidad</a> y que GIMPADEL me contacte sobre esta consulta.</span></label>
+<button class="btn b1 full" type="submit" id="csend">Enviar mensaje</button>
+<div class="msg full" id="cmsg" role="status" aria-live="polite"></div>
+</form></div>
+</div></section>
+</main>
+{footer(pg)}
+{BASE_JS}
+{CON_JS.replace('EMAILX', E['email'])}
+</body></html>"""
+    cp = {'@context': 'https://schema.org', '@type': 'ContactPage', 'name': 'Contacto GIMPADEL', 'url': pg.canonical, 'about': {'@id': SITE + '/#org'},
+          'mainEntity': {'@id': SITE + '/#org'}}
+    org = {'@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org', 'name': 'GIMPADEL', 'email': E['email'], 'telephone': E['tel'],
+           'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': E['tel'], 'email': E['email'], 'availableLanguage': ['es', 'en', 'it', 'fr', 'pt']}]}
+    schema = [cp, org, crumbs_ld(pg, [('Inicio', ''), ('Contacto', pg.path)])]
+    return pg, head(pg, title, desc, schema) + body

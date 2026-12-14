@@ -51,6 +51,7 @@ $conf    = is_array($in['configuracion'] ?? null) ? $in['configuracion'] : [];
 $utm     = is_array($in['utm'] ?? null) ? $in['utm'] : [];
 $origen  = clean($in['origen'] ?? '', 300);
 $idioma  = clean($in['idioma'] ?? 'es', 5);
+$contacto = (($in['canal'] ?? '') === 'contacto');   // formulario de la página Contacto
 
 if ($nombre === '' || !$email) { fail(422, 'Nombre y email son obligatorios'); }
 if (empty($in['rgpd'])) { fail(422, 'Falta aceptar la política de privacidad'); }
@@ -63,7 +64,7 @@ $rows = '';
 foreach ($conf as $k => $v) {
     $rows .= '<tr><td><b>' . h((string)$k) . '</b></td><td>' . h(is_scalar($v) ? (string)$v : json_encode($v)) . '</td></tr>';
 }
-$description = '<p><b>Solicitud desde el configurador 3D de la web</b></p>'
+$description = '<p><b>' . ($contacto ? 'Consulta desde el formulario de contacto de la web' : 'Solicitud desde el configurador 3D de la web') . '</b></p>'
     . '<table border="1" cellpadding="4" style="border-collapse:collapse">' . $rows . '</table>'
     . ($mensaje !== '' ? '<p><b>Mensaje:</b><br>' . nl2br(h($mensaje)) . '</p>' : '')
     . '<p style="color:#888">Página: ' . h($origen) . ' · Idioma: ' . h($idioma)
@@ -73,7 +74,9 @@ try {
     $odoo = new OdooClient($cfg);
 
     $vals = [
-        'name'         => sprintf('%s × %d – %s', $modelo, $pistas, $empresa ?: $nombre),
+        'name'         => $contacto
+                            ? sprintf('%s – %s', clean((string)($conf['Tipo de consulta'] ?? 'Consulta web'), 80), $empresa ?: $nombre)
+                            : sprintf('%s × %d – %s', $modelo, $pistas, $empresa ?: $nombre),
         'type'         => $cfg['lead_type'] ?? 'lead',          // 'lead' u 'opportunity'
         'contact_name' => $nombre,
         'partner_name' => $empresa,
@@ -88,7 +91,7 @@ try {
 
     // Etiquetas: "Configurador 3D" + modelo (se crean si no existen)
     $tags = [];
-    foreach (['Configurador 3D', $modelo] as $t) { $tags[] = $odoo->findOrCreate('crm.tag', 'name', $t); }
+    foreach (($contacto ? ['Formulario de contacto'] : ['Configurador 3D', $modelo]) as $t) { $tags[] = $odoo->findOrCreate('crm.tag', 'name', $t); }
     $vals['tag_ids'] = [[6, 0, $tags]];
 
     // UTM: origen "Web gimpadel.com", medio y campaña si llegan en la URL

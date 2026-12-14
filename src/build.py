@@ -136,6 +136,7 @@ LOCALE = {'es': 'es_ES', 'en': 'en_GB', 'de': 'de_DE', 'fr': 'fr_FR', 'it': 'it_
 SLUGS = {  # ruta neutra (español) -> ruta localizada
     'pistas/': {'en': 'padel-courts/', 'de': 'padelplaetze/', 'fr': 'terrains-padel/', 'it': 'campi-padel/', 'nl': 'padelbanen/', 'ru': 'korty-padel/'},
     'cubiertas-pistas-padel/': {'en': 'padel-court-covers/', 'de': 'padel-ueberdachungen/', 'fr': 'couvertures-terrains-padel/', 'it': 'coperture-campi-padel/', 'nl': 'padelbaan-overkappingen/', 'ru': 'navesy-dlya-kortov-padel/'},
+    'contacto/': {'en': 'contact/', 'de': 'kontakt/', 'fr': 'contact/', 'it': 'contatti/', 'nl': 'contact/', 'ru': 'kontakty/'},
     'accesorios-pistas-padel/': {'en': 'padel-court-accessories/', 'de': 'padelplatz-zubehoer/', 'fr': 'accessoires-terrains-padel/', 'it': 'accessori-campi-padel/', 'nl': 'padelbaan-accessoires/', 'ru': 'aksessuary-dlya-kortov-padel/'},
     'plataforma-portatil-pista-padel/': {'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
     'normativa-pistas-padel/': {'en': 'padel-court-regulations/', 'de': 'padelplatz-normen/', 'fr': 'normes-terrains-padel/', 'it': 'normativa-campi-padel/', 'nl': 'padelbaan-normen/', 'ru': 'normy-kortov-padel/'},
@@ -232,7 +233,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.025em;font-weight:800}
 h2{font-size:clamp(2rem,3.6vw,3.1rem);margin:.5rem 0 1.1rem}
 h2 em,h1 em{font-style:italic;font-weight:300;color:var(--steel)}.dark h2 em,.dark h1 em{color:#9fb6dc}
 .lead{font-size:1.12rem;color:var(--mut);max-width:680px}.dark .lead{color:#b6bcc6}
-section{padding:110px 0}.dark{background:var(--k);color:#fff}.soft{background:var(--bg)}
+section{padding:clamp(56px,6.5vw,84px) 0}.dark{background:var(--k);color:#fff}.soft{background:var(--bg)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:700;font-size:.98rem;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
 .b1{background:var(--steel);color:#fff}.b1:hover{background:var(--steel-d)}
@@ -294,7 +295,13 @@ section{padding:110px 0}.dark{background:var(--k);color:#fff}.soft{background:va
 .bar{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:10px;font-size:.82rem;font-weight:600}
 .bar i{display:block;height:6px;border-radius:6px;background:#e7eaf0;position:relative;overflow:hidden}.bar i:after{content:"";position:absolute;inset:0;width:var(--v);background:var(--grad);border-radius:6px}
 .bar span{text-align:right;color:var(--mut)}
-.mc .ac{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.mc .ac{margin-top:auto;display:flex;gap:8px}.mc .ac .btn{flex:1 1 auto;padding:.68rem .85rem;font-size:.86rem;white-space:nowrap}
+.c3d{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#009BDB,#4A72B2 55%%,#3a5d96);box-shadow:0 6px 18px -6px rgba(0,155,219,.55);transition:transform .25s,box-shadow .25s}
+.c3d::after{content:"";position:absolute;inset:0 auto 0 -70%%;width:50%%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);animation:c3s 3.6s ease-in-out infinite;z-index:-1}
+.c3d .cu{width:17px;height:17px;flex:none;animation:c3r 5s linear infinite;transform-style:preserve-3d}
+.c3d:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 28px -8px rgba(0,155,219,.8)}.c3d:hover .cu{animation-duration:1.2s}.c3d:hover::after{animation-duration:1.1s}
+@keyframes c3s{0%%,55%%{left:-70%%}100%%{left:130%%}}@keyframes c3r{to{transform:perspective(80px) rotateY(360deg)}}
+@media(max-width:600px){.mc .ac .btn{white-space:nowrap;padding:.66rem .6rem;font-size:.82rem}}
 table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .cmp th,.cmp td{padding:15px 18px;text-align:center;border-bottom:1px solid var(--line)}.cmp th{background:var(--k);color:#fff;font-weight:700}
 .cmp td:first-child,.cmp th:first-child{text-align:left;font-weight:600}.cmp .y{color:var(--steel);font-weight:800}.cmp .n{color:#b9bec6}
@@ -398,7 +405,7 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 @media(max-width:1060px){.hd.open .nav{max-height:calc(100vh - 76px);overflow:auto}.hd.open .ddb{width:100%%;justify-content:space-between;padding:14px 0;border-bottom:1px solid #222;font-size:1.05rem;opacity:1}
  .mega{position:static;transform:none;width:auto;background:none;border:0;box-shadow:none;padding:4px 0 10px}.mg{grid-template-columns:1fr;gap:4px}.mega .mcta,.mega a span{display:none}
  .hd.open .mega a{padding:9px 12px;border:0;font-size:.98rem}.hd.open .mega .mcta{display:none}.mega a b{font-weight:600}.mh{margin:10px 12px 4px}}
-.dsw{position:relative;overflow:hidden;color:#fff;padding:120px 0;background:radial-gradient(90%% 120%% at 100%% 0%%,#1d4f9a 0%%,rgba(29,79,154,0) 60%%),radial-gradient(70%% 90%% at 0%% 100%%,#0a3a7a 0%%,rgba(10,58,122,0) 55%%),#0a0a0b}
+.dsw{position:relative;overflow:hidden;color:#fff;padding:clamp(60px,7vw,92px) 0;background:radial-gradient(90%% 120%% at 100%% 0%%,#1d4f9a 0%%,rgba(29,79,154,0) 60%%),radial-gradient(70%% 90%% at 0%% 100%%,#0a3a7a 0%%,rgba(10,58,122,0) 55%%),#0a0a0b}
 .dsw:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000 60%%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%%);pointer-events:none}
 .dsg{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}.dsw h2{color:#fff}.dsw .lead{color:#c3c9d2}.dsw .eb{color:#7fd3f7}
 .dsl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -406,7 +413,7 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 .dsc:hover{transform:translateY(-4px);background:rgba(255,255,255,.1);border-color:rgba(127,211,247,.5)}
 .dsc svg{width:40px;height:40px;color:#7fd3f7;display:block;margin-bottom:16px}.dsc h3{font-size:1.12rem;color:#fff;margin:0 0 6px}.dsc p{color:#aeb4bd;font-size:.92rem;margin:0}
 .dsn{position:absolute;top:22px;right:24px;font-size:.8rem;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.3)}
-@media(max-width:960px){.dsg{grid-template-columns:1fr;gap:40px}.dsw{padding:84px 0}}@media(max-width:560px){.dsl{grid-template-columns:1fr}}
+@media(max-width:960px){.dsg{grid-template-columns:1fr;gap:40px}.dsw{padding:60px 0}}@media(max-width:560px){.dsl{grid-template-columns:1fr}}
 @media(max-width:1240px){.nav{gap:18px;font-size:.86rem}}
 .lgm{border:0!important;padding:0!important}.lgm summary:after{content:none!important}.nav a{white-space:nowrap}
 @media(max-width:600px){.btn{white-space:normal;text-align:center;max-width:100%%}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}.g2>*,.g3>*{min-width:0}}
@@ -457,8 +464,7 @@ def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,fo
 '''
 
 # Menú principal: «Productos» abre un panel con toda la gama; el resto, enlaces directos
-NAV = [('configurador', 'Configurador 3D', '#configurador'), ('proyectos', 'Proyectos', '#proyectos'), ('empresa', 'Empresa', '#empresa'),
-       ('normativa', 'Normativa', 'normativa-pistas-padel/'), ('contacto', 'Contacto', '#configurador')]
+NAV = [('configurador', 'Configurador 3D', '#configurador'), ('proyectos', 'Proyectos', '#proyectos'), ('empresa', 'Empresa', '#empresa')]
 SOLUCIONES_NAV = [('cubiertas', 'Cubiertas', 'Juega todo el año, con lluvia o sol', 'cubiertas-pistas-padel/'),
                   ('plataforma', 'Plataforma portátil', 'Tu pista sin obra civil', 'plataforma-portatil-pista-padel/'),
                   ('accesorios', 'Accesorios personalizados', 'Protecciones con logo, bancos y papeleras', 'accesorios-pistas-padel/')]
@@ -505,7 +511,7 @@ def footer(pg):
 </div>
 <div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('accesorios-pistas-padel/')}">Accesorios personalizados</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
 <div><p class="fh">Empresa</p><ul><li><a href="{pg.u('#empresa')}">Quiénes somos</a></li><li><a href="{pg.u('#proyectos')}">Proyectos</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li></ul></div>
-<div><p class="fh">Contacto</p><ul><li><a href="{pg.u('#configurador')}">Pedir presupuesto</a></li><li><a href="https://wa.me/{EMPRESA['tel_link']}">WhatsApp</a></li><li><a href="mailto:{EMPRESA['email']}">Email</a></li></ul></div>
+<div><p class="fh">Contacto</p><ul><li><a href="{pg.u('contacto/')}">Contacto</a></li><li><a href="{pg.u('#configurador')}">Pedir presupuesto</a></li><li><a href="https://wa.me/{EMPRESA['tel_link']}">WhatsApp</a></li><li><a href="mailto:{EMPRESA['email']}">Email</a></li></ul></div>
 </div>
 
 <div class="tb">
@@ -552,7 +558,7 @@ def model_card(pg, key, m, h='h3'):
     return f'''<article class="mc rv">
 <div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 400px')}</div>
 <div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p>{m['corto']}</p>{bars(m['notas'])}
-<div class="ac"><a class="btn b1 sm" href="{pg.u('?modelo=' + key + '#configurador') if pg.path else '#configurador'}" data-cfg="{key}">Configurar en 3D</a><a class="btn b4 sm" href="{pg.u('pistas/' + m['slug'] + '/')}">Ver ficha técnica</a></div></div>
+<div class="ac"><a class="btn b1 sm c3d" href="{pg.u('?modelo=' + key + '#configurador') if pg.path else '#configurador'}" data-cfg="{key}"><svg class="cu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z M3.5 7.3L12 12l8.5-4.7M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Configurar en 3D</a><a class="btn b4 sm" href="{pg.u('pistas/' + m['slug'] + '/')}">Ver ficha técnica</a></div></div>
 </article>'''
 
 def compare(pg, cur=None):
@@ -988,7 +994,7 @@ def main():
     import i18n
     keys, missing = [], {}
     for LANG in LANGS:
-        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_accesorios(), page_normativa()]
+        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_accesorios(), page_normativa(), page_contacto()]
         if LANG == 'es': pages.append(page_404())
         tr = None if LANG == 'es' else i18n.Translator(LANG)
         for pg, html_ in pages:

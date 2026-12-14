@@ -79,7 +79,7 @@ PROYECTOS = [
 ]
 CESPED = ['Mondo', 'Realturf', 'ACT Sport']
 TECNO = ['Smartpadel', 'Playtomic']
-ALTO_LOGO = {'mondo': 0.72, 'smartpadel': 1.0, 'act-sport': 0.9}  # tamaño óptico: equilibra logos muy anchos o compactos
+ALTO_LOGO = {'mondo': 0.72, 'smartpadel': 1.0, 'act-sport': 0.9, 'playtomic': 0.9}  # tamaño óptico: equilibra logos muy anchos o compactos
 def partner(pg, name, h=30):
     # Logo oficial si existe en web/assets/partners/<slug>.svg|.webp|.png; si no, el nombre en texto
     slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')

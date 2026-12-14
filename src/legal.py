@@ -7,7 +7,7 @@ TITULAR = {
     'razon': 'ARHAM SOLUCIONES Y PROYECTOS S.L.', 'cif': 'B24674590',
     'domicilio': 'C/ Hospicio, 4 Bajo – 24003 León (España)',
     'registro': 'Registro Mercantil de León, Tomo 1284, Folio 185, Inscripción 1.ª, Hoja LE-23275',
-    'email_rgpd': 'sales@gimpadel.com',   # ← confirmar el email para ejercer derechos (en el aviso antiguo figura info@arham.es)
+    'email_rgpd': 'sales@gimpadel.com',   # confirmado por GIMPADEL (llega al CRM de Odoo)
 }
 
 # Primera capa informativa (AEPD) que se muestra junto a cada formulario

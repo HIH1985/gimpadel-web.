@@ -17,6 +17,7 @@ PREVIEW = '--preview' in sys.argv
 OUT = os.path.join(ROOT, 'web-preview' if PREVIEW else 'web')
 SRC_ASSETS = os.path.join(ROOT, 'web', 'assets')
 SITE = 'https://www.gimpadel.com'
+GA_ID = 'G-YDD6137NQ5'   # Google Analytics 4 (el mismo de la web actual); solo se carga si el usuario acepta
 TODAY = date.today().isoformat()
 IMG = {m[0]: m for m in json.load(open(os.path.join(SRC_ASSETS, 'img', 'manifest.json')))}
 def _webp_w(p):
@@ -291,6 +292,10 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 @media(hover:none){.cif small{max-height:none;opacity:.75;transform:none;margin-top:6px;font-size:.76rem}.cif small i{display:none}}
 @media(max-width:900px){.cif{grid-template-columns:repeat(3,1fr)}.cif a:nth-child(3){border-right:0}.cif a{border-bottom:1px solid #26282d}}
 @media(max-width:520px){.cif{grid-template-columns:repeat(2,1fr)}.cif a{padding:26px 14px;border-right:1px solid #26282d!important}.cif a:nth-child(2n){border-right:0!important}}
+.gck{position:fixed;left:16px;bottom:16px;z-index:90;max-width:440px;background:#fff;color:var(--k);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px rgba(10,10,11,.45);padding:18px 18px 16px;font-size:.86rem;line-height:1.5;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}
+.gck.on{opacity:1;transform:none}.gck b{display:block;font-size:.95rem;margin-bottom:4px}.gck p{margin:0 0 14px;color:var(--mut)}.gck p a{color:var(--k);text-decoration:underline}
+.gck div{display:flex;gap:8px}.gck .btn{flex:1;justify-content:center}
+@media(max-width:560px){.gck{left:10px;right:10px;bottom:10px;max-width:none}}
 /* trust */
 .trust{background:#fff;border-bottom:1px solid var(--line)}
 .trust .w{display:flex;gap:18px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;font-size:.86rem;font-weight:600;color:var(--g)}
@@ -590,7 +595,7 @@ def footer(pg):
 </div>
 
 <div class="lgl"><span>© {date.today().year} GIMPADEL · {EMPRESA['eslogan']}</span>
-<span><a href="{pg.u('aviso-legal/')}">Aviso legal</a> · <a href="{pg.u('politica-de-privacidad/')}">Privacidad</a> · <a href="{pg.u('politica-de-cookies/')}">Cookies</a></span></div>
+<span><a href="{pg.u('aviso-legal/')}">Aviso legal</a> · <a href="{pg.u('politica-de-privacidad/')}">Privacidad</a> · <a href="{pg.u('politica-de-cookies/')}">Cookies</a> · <a href="{pg.u('politica-de-cookies/')}" data-ck>Configurar cookies</a></span></div>
 </div></footer>
 <a class="wa" href="https://wa.me/{EMPRESA['tel_link']}" aria-label="Escríbenos por WhatsApp" rel="noopener">{ICONS['wa']}</a>
 '''
@@ -612,6 +617,17 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 document.querySelectorAll('.vplay').forEach(function(v){v.addEventListener('click',function(){var id=v.dataset.yt,og=location.origin;if(!/^https?:/.test(location.protocol)||!og||og==='null'){window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');return}var m=document.createElement('div');m.className='vmod';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Vídeo: así fabricamos nuestras pistas de pádel');
 m.innerHTML='<div class="vbox"><button class="vx" type="button" aria-label="Cerrar vídeo">×</button><div class="vfr"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&origin='+encodeURIComponent(og)+'" referrerpolicy="strict-origin-when-cross-origin" title="Vídeo: así fabricamos nuestras pistas de pádel" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vyt" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">¿No se reproduce? Ver en YouTube ↗</a><p class="vnote">Vídeo de YouTube en modo de privacidad mejorada. Al reproducirlo, YouTube puede guardar datos en tu navegador.</p></div>';
 function c(){m.remove();document.removeEventListener('keydown',k);v.focus()}function k(e){if(e.key==='Escape')c()}m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('vx'))c()});document.addEventListener('keydown',k);document.body.appendChild(m);m.querySelector('.vx').focus()})});
+(function(){var K='gp_ck',GA='G-YDD6137NQ5',d=document,ls;try{ls=localStorage}catch(e){}
+function get(){try{var v=JSON.parse(ls.getItem(K));if(v&&Date.now()-v.t<31536e6)return v.a}catch(e){}return null}
+function save(a){try{ls.setItem(K,JSON.stringify({a:a,t:Date.now()}))}catch(e){}}
+function ga(){if(window.gpGA||!/(^|\.)gimpadel\.com$/.test(location.hostname)||/^pruebas\./.test(location.hostname))return;window.gpGA=1;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA,{anonymize_ip:true});var sc=d.createElement('script');sc.async=1;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA;d.head.appendChild(sc)}
+function wipe(){d.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n)){[location.hostname,'.gimpadel.com',''].forEach(function(h){d.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(h?';domain='+h:'')})}})}
+var b;function close(){if(b){b.classList.remove('on');setTimeout(function(){b&&b.remove();b=null},300)}}
+function open(){if(b)return;var pol=(d.querySelector('a[href*="politica-de-cookies"]')||{}).href||'#';b=d.createElement('div');b.className='gck';b.setAttribute('role','dialog');b.setAttribute('aria-label','Preferencias de cookies');
+b.innerHTML='<p><b>Cookies de analítica</b>Usamos Google Analytics para saber cómo se usa la web y mejorarla. Solo se activan si las aceptas. <a href="'+pol+'">Política de cookies</a></p><div><button type="button" class="btn b1 sm" data-a="0">Rechazar</button><button type="button" class="btn b1 sm" data-a="1">Aceptar</button></div>';
+b.addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(a===null)return;a=a==='1';save(a);if(a)ga();else wipe();close()});d.body.appendChild(b);requestAnimationFrame(function(){b.classList.add('on')})}
+var c=get();if(c===true)ga();else if(c===null)setTimeout(open,1200);
+d.querySelectorAll('[data-ck]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();open()})})})();
 })();
 </script>"""
 

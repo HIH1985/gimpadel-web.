@@ -41,6 +41,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v34-pilares | 2026-12-14 | Quiénes somos: iconos lineales, numeración, aparición escalonada y efecto al pasar el ratón; versión compacta en móvil | 1797256801-d9c6 |
 | v35-pilares-compacto | 2026-12-14 | Quiénes somos: icono junto al título, bloque compacto y foto alineada con el texto | 1797256967-3e50 |
 | v36-video | 2026-12-14 | Vídeo: corrige error 153 de YouTube (referrerpolicy + origin); si no hay origen web válido abre YouTube en pestaña nueva | 1797257327-47f0 |
+| v37-cookies | 2026-12-14 | Aviso de cookies (Aceptar/Rechazar al mismo nivel, 12 meses, «Configurar cookies» en el pie) y Google Analytics 4 G-YDD6137NQ5 solo tras aceptar y solo en gimpadel.com; política de cookies y privacidad actualizadas | 1797262732-ad8b |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

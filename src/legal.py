@@ -83,7 +83,7 @@ def page_privacidad():
 <p>Conservamos los datos de las solicitudes el tiempo necesario para atenderlas y, si no llegan a convertirse en un proyecto, como máximo 2 años desde el último contacto. Los datos de clientes se conservan mientras dure la relación y, después, durante los plazos legales de prescripción.</p>
 <h2>5. Destinatarios</h2>
 <p>No cedemos tus datos a terceros, salvo obligación legal. Para prestar el servicio contamos con proveedores que actúan como encargados del tratamiento, con contrato conforme al art. 28 RGPD:</p>
-<ul><li><b>CRM (Odoo):</b> gestión de solicitudes y clientes.</li><li><b>Alojamiento web</b> del sitio y de los formularios.</li>
+<ul><li><b>CRM (Odoo):</b> gestión de solicitudes y clientes.</li><li><b>Alojamiento web</b> del sitio y de los formularios.</li><li><b>Google Analytics (Google Ireland Ltd.):</b> estadísticas de uso de la web, solo si aceptas las cookies de analítica.</li>
 <li><b>Distribuidores oficiales de GIMPADEL</b> en tu país, solo si tu solicitud procede de su zona y es necesario para atenderla.</li></ul>
 <p>Si contactas por <b>WhatsApp</b>, la comunicación pasa por los servidores de WhatsApp (Meta), sujetos a su propia política de privacidad.</p>
 <h2>6. Tus derechos</h2>
@@ -97,18 +97,23 @@ def page_cookies():
 <h2>1. ¿Qué son las cookies?</h2>
 <p>Son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita.</p>
 <h2>2. Cookies que usa este sitio</h2>
-<p><b>Este sitio no instala cookies propias ni de terceros con fines analíticos, publicitarios o de seguimiento.</b> Por eso no te mostramos un aviso de consentimiento. Las fuentes tipográficas, las imágenes y el configurador 3D se sirven desde nuestro propio servidor.</p>
+<p>Las fuentes tipográficas, las imágenes y el configurador 3D se sirven desde nuestro propio servidor y no instalan cookies. Solo usamos <b>cookies de analítica de Google Analytics</b>, y únicamente si las aceptas en el aviso que aparece en tu primera visita. Si las rechazas o no respondes, no se instalan.</p>
+<table><thead><tr><th>Cookie</th><th>Titular</th><th>Finalidad</th><th>Duración</th></tr></thead><tbody>
+<tr><td>_ga</td><td>Google (Google Analytics 4)</td><td>Distinguir visitantes de forma anónima para obtener estadísticas de uso</td><td>2 años</td></tr>
+<tr><td>_ga_&lt;id&gt;</td><td>Google (Google Analytics 4)</td><td>Mantener el estado de la sesión para las estadísticas</td><td>2 años</td></tr>
+</tbody></table>
+<p>La IP se anonimiza. Google puede tratar estos datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (Marco de Privacidad de Datos UE-EE. UU.). Tu elección se guarda en tu navegador (almacenamiento local, sin cookie) durante 12 meses; después te lo volveremos a preguntar.</p>
 <h2>3. Contenidos de terceros que solo se cargan si tú lo pides</h2>
 <table><thead><tr><th>Servicio</th><th>Cuándo se carga</th><th>Más información</th></tr></thead><tbody>
 <tr><td>YouTube (modo de privacidad mejorada, youtube-nocookie.com)</td><td>Solo al pulsar el botón de reproducir un vídeo</td><td>Política de privacidad de Google</td></tr>
 <tr><td>WhatsApp</td><td>Solo al pulsar un botón de WhatsApp (se abre la aplicación o web de WhatsApp)</td><td>Política de privacidad de WhatsApp</td></tr>
 </tbody></table>
 <p>Al reproducir un vídeo, YouTube puede almacenar información en tu navegador conforme a su propia política. Si no lo deseas, no reproduzcas el vídeo.</p>
-<h2>4. Cómo gestionar las cookies</h2>
-<p>Puedes ver, bloquear o eliminar las cookies desde la configuración de tu navegador (Chrome, Safari, Firefox, Edge).</p>
+<h2>4. Cómo cambiar tu elección</h2>
+<p>Puedes cambiar o retirar tu consentimiento en cualquier momento desde el enlace <a href="#" data-ck>Configurar cookies</a> (también en el pie de todas las páginas). Si las rechazas, eliminamos las cookies de Google Analytics de tu navegador. También puedes bloquearlas o borrarlas desde la configuración de tu navegador (Chrome, Safari, Firefox, Edge).</p>
 <h2>5. Cambios</h2>
-<p>Si en el futuro incorporamos herramientas de analítica u otras cookies no técnicas, actualizaremos esta política y te pediremos el consentimiento antes de instalarlas.</p>"""
-    return _legal_page('politica-de-cookies/', 'Política de cookies', 'Política de cookies | GIMPADEL', 'Política de cookies de GIMPADEL: este sitio no usa cookies analíticas ni publicitarias. Información sobre YouTube y WhatsApp.', 'Política de cookies', c)
+<p>Si incorporamos nuevas herramientas, actualizaremos esta política y te pediremos el consentimiento antes de instalarlas.</p>"""
+    return _legal_page('politica-de-cookies/', 'Política de cookies', 'Política de cookies | GIMPADEL', 'Política de cookies de GIMPADEL: solo usamos Google Analytics si lo aceptas. Cómo cambiar tu elección e información sobre YouTube y WhatsApp.', 'Política de cookies', c)
 
 def legal_pages():
     return [page_aviso_legal(), page_privacidad(), page_cookies()]

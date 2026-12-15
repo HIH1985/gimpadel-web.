@@ -114,22 +114,25 @@ try {
 
     $leadId = $odoo->create('crm.lead', $vals);
 
-    // Imagen 3D de la configuración como adjunto del lead
+    // Imagen 3D de la configuración como adjunto del lead (si falla, el lead ya está creado)
+    $adjErr = null;
     if (!empty($in['imagen']) && preg_match('#^data:image/(jpeg|png);base64,([A-Za-z0-9+/=]+)$#', (string)$in['imagen'], $m)) {
         $bin = base64_decode($m[2], true);
         if ($bin !== false && strlen($bin) < 2.5 * 1024 * 1024 && @getimagesizefromstring($bin)) {
-            $odoo->create('ir.attachment', [
-                'name'      => 'configuracion-3d-' . $leadId . '.' . ($m[1] === 'png' ? 'png' : 'jpg'),
-                'type'      => 'binary',
-                'datas'     => base64_encode($bin),
-                'res_model' => 'crm.lead',
-                'res_id'    => $leadId,
-                'mimetype'  => 'image/' . $m[1],
-            ]);
+            try {
+                $odoo->create('ir.attachment', [
+                    'name'      => 'configuracion-3d-' . $leadId . '.' . ($m[1] === 'png' ? 'png' : 'jpg'),
+                    'datas'     => base64_encode($bin),
+                    'res_model' => 'crm.lead',
+                    'res_id'    => $leadId,
+                ]);
+            } catch (Throwable $e) { error_log('[gimpadel-odoo] adjunto: ' . $e->getMessage()); $adjErr = $e->getMessage(); }
         }
     }
 
-    echo json_encode(['ok' => true, 'id' => $leadId]);
+    echo json_encode(['ok' => true, 'id' => $leadId] + ($adjErr && !empty($in['_diag']) ? ['adjunto' => $adjErr] : []));
+    exit;
+
 } catch (Throwable $e) {
     error_log('[gimpadel-odoo] ' . $e->getMessage());
     // Respaldo: si Odoo no responde, que el lead no se pierda

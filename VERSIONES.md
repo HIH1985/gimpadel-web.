@@ -48,6 +48,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v41-cache | 2026-12-14 | .htaccess: caché del navegador (imágenes/fuentes 30 días, JS/CSS 7 días, HTML sin caché) y cabeceras de seguridad | — (solo servidor) |
 | v42-pagespeed | 2026-12-15 | Ajustes del informe PageSpeed: logos de partners e ISO redimensionados (−45 %), «Ficha técnica» con el modelo para lectores de pantalla | — (solo servidor) |
 | v43-redirecciones | 2026-12-15 | Mapa completo de redirecciones 301: las 113 URL de la web anterior (ES/EN/FR/IT, fichas, proyectos, legales, blog) → equivalente nueva; si un idioma aún no está publicado, a la versión española | — (solo servidor) |
+| v44-odoo | 2026-12-15 | Odoo conectado (arhamsyp.odoo.com, JSON-2): vincula el cliente si el email ya existe, idioma, prioridad por nº de pistas, etiqueta del tipo de solicitud, medio Website; imagen 3D adjunta compatible con Odoo 19.3 (campo raw); si falla el adjunto el lead no se pierde | — (solo servidor) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

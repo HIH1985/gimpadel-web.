@@ -127,8 +127,8 @@ SOL_CSS = """
 .g2c{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:860px){.g2c,.kv{grid-template-columns:1fr}}
 .vt4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}.vt4 div{border-top:3px solid var(--cyan);padding-top:16px}.vt4 b{display:block;font-size:1.25rem;margin-bottom:4px}.vt4 p{color:var(--mut);font-size:.92rem}
 .dark .vt4 p{color:#b6bcc6}@media(max-width:860px){.vt4{grid-template-columns:1fr 1fr}}
-.flt{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:330px 300px;gap:14px;margin-top:40px}.flt figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#111}.flt picture,.flt img{width:100%%;height:100%%;object-fit:cover;display:block}.flt .f1{grid-row:span 2}.flt .f1 img{object-position:50%% 62%%}.flt figure:nth-child(2){grid-column:span 2}.flt figcaption{position:absolute;inset:auto 0 0 0;padding:28px 16px 12px;font-size:.8rem;color:#e6e9ee;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}.flt img{transition:transform .6s}.flt figure:hover img{transform:scale(1.04)}
-@media(max-width:860px){.flt{grid-template-columns:1fr 1fr;grid-template-rows:auto}.flt .f1{grid-row:auto;grid-column:span 2;height:560px}.flt figure:nth-child(2){height:260px}.flt figure:nth-child(3),.flt figure:nth-child(4){height:200px}}
+.flt{display:grid;grid-template-columns:.8fr 1fr 1fr;grid-template-rows:300px 260px;gap:14px;margin-top:40px}.flt figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#111}.flt picture,.flt img{width:100%%;height:100%%;object-fit:cover;display:block}.flt .f1{grid-row:span 2}.flt figure:nth-child(2){grid-column:span 2}.flt figcaption{position:absolute;inset:auto 0 0 0;padding:28px 16px 12px;font-size:.8rem;color:#e6e9ee;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}.flt img{transition:transform .6s}.flt figure:hover img{transform:scale(1.04)}
+@media(max-width:860px){.flt{grid-template-columns:1fr 1fr;grid-template-rows:auto}.flt .f1{grid-row:auto;grid-column:span 2;height:460px}.flt figure:nth-child(2){height:260px}.flt figure:nth-child(3),.flt figure:nth-child(4){height:200px}}
 .capa{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.capa i{width:36px;height:36px;border-radius:50%%;background:var(--steel);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
 .capa h3{font-size:1.1rem;margin-bottom:6px}.capa ul{padding-left:1.1rem;color:#3a3d44;font-size:.94rem}
 .shero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}.shi{border-radius:20px;overflow:hidden;aspect-ratio:16/10}.shi img{width:100%%;height:100%%;object-fit:cover}
@@ -332,7 +332,7 @@ def page_cubiertas():
 def page_plataforma():
     pg = Page('plataforma-portatil-pista-padel/')
     title = 'Plataforma Portátil para Pistas de Pádel | GIMPADEL'
-    desc = 'Plataforma portátil para montar una pista de pádel sin obra civil: aluminio, paneles VIROC, salva desniveles de 1,50 m y se instala en 1-2 días por pista. También en versión flotante sobre el agua.'
+    desc = 'Plataforma portátil para montar una pista de pádel sin obra civil: aluminio, paneles VIROC, salva desniveles de 1,50 m y se instala en 1-2 días por pista.'
     vent = ''.join(f'<div><b>{esc(t)}</b><p>{esc(d)}</p></div>' for t, d in PLAT_VENTAJAS)
     capas = ''.join(f'<div class="capa"><i>{n}</i><div><h3>{esc(t)}</h3><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in li) + '</ul></div></div>' for n, t, li in PLAT_CAPAS)
     spec = [('Instalación', '1–2 días por pista'), ('Uso', 'Interior y exterior'), ('Desnivel máximo', 'Hasta 1,50 m con pies autonivelantes'),
@@ -344,7 +344,6 @@ def page_plataforma():
            ('¿Sirve para terrenos con desnivel?', 'Sí. Los pies autonivelantes, disponibles en varios tamaños, salvan diferencias de nivel de hasta 1,50 m.'),
            ('¿Se puede usar en exterior?', 'Sí, es apta para interior y exterior. Los paneles VIROC, de madera y cemento, resisten cargas, impactos, fuego, heladas y hongos.'),
            ('¿Se puede trasladar a otra ubicación?', 'Sí. Es 100 % desmontable y reutilizable, y su diseño facilita el transporte y la manipulación. Es una buena solución para instalaciones temporales, eventos o espacios en los que no se quiere hacer obra.'),
-           ('¿Se puede instalar una pista de pádel sobre el agua?', 'Sí. GIMPADEL diseña, fabrica e instala plataformas flotantes para pistas de pádel. En 2025 instalamos una Berilio Full Panoramic sobre el lago de Arosa (Suiza), anclada al fondo y con pasarela de acceso desde la orilla. Cada proyecto se estudia a medida: ubicación, profundidad, anclaje, acceso y permisos.'),
            ('¿Qué pista puedo instalar sobre la plataforma?', 'La estructura viene preparada para la instalación directa de la pista, con los taladros de anclaje necesarios. Te la entregamos coordinada con tu pista GIMPADEL Berilio Pro, Panoramic o Full Panoramic.')]
     body = f'''{header(pg, 'plataforma', solid=True)}
 <main id="main">
@@ -359,17 +358,6 @@ def page_plataforma():
 <p class="lead">Una vez montadas la estructura y el marco perimetral, se colocan los paneles VIROC. La plataforma queda lista para instalar la pista y empezar a jugar.</p>
 <div style="margin-top:20px">{capas}</div></div>
 <div class="rv" style="position:sticky;top:110px">{svg_plataforma()}</div>
-</div></section>
-<section class="dark" id="flotante"><div class="w">
-<div class="g2" style="align-items:end;gap:32px"><div><span class="eb">Plataforma flotante GIMPADEL</span><h2>Una pista de pádel <em>sobre un lago de los Alpes</em></h2></div>
-<p class="lead" style="color:#d5d9df">En 2025 instalamos en el lago de Arosa (Suiza) una <a href="{pg.u('pistas/berilio-full-panoramic/')}" style="color:#fff;text-decoration:underline">Berilio Full Panoramic</a> sobre nuestra plataforma flotante, anclada al fondo y con pasarela de acceso desde la orilla. Un proyecto promovido por Padelta junto a Emmi Energy Milk y Nivea Sun. Diseñamos, fabricamos e instalamos plataforma y pista: la solución para eventos, hoteles, resorts y destinos que quieren algo que nadie más tiene.</p></div>
-<div class="flt">
-<figure class="f1">{picture(pg, 'flotante-arosa-amanecer', 'Pista de pádel Berilio Full Panoramic de GIMPADEL sobre una plataforma flotante en el lago de Arosa, Suiza, al amanecer', '(max-width:860px) 100vw, 520px')}</figure>
-<figure>{picture(pg, 'flotante-arosa-juego', 'Partido en la pista de pádel flotante de Arosa con pasarela de acceso desde la orilla', '(max-width:860px) 100vw, 560px')}<figcaption>Partidos con público en la orilla y acceso por pasarela.</figcaption></figure>
-<figure>{picture(pg, 'flotante-arosa-bosque', 'Pista de pádel Berilio Full Panoramic flotante en el lago de Arosa rodeada de bosque', '(max-width:860px) 50vw, 280px')}<figcaption>Full Panoramic: sin pilares en las esquinas, el lago entra en el juego.</figcaption></figure>
-<figure>{picture(pg, 'flotante-arosa-montaje', 'Montaje de la plataforma flotante para la pista de pádel en el lago de Arosa', '(max-width:860px) 50vw, 280px')}<figcaption>Montaje modular de la plataforma GIMPADEL sobre el agua.</figcaption></figure>
-</div>
-<p style="margin-top:28px"><a class="btn b2" href="{pg.u('contacto/')}">Pide tu plataforma flotante →</a></p>
 </div></section>
 <section class="soft"><div class="w prose">
 <h2>Ficha técnica de la plataforma</h2>
@@ -391,6 +379,63 @@ def page_plataforma():
             'additionalProperty': [{'@type': 'PropertyValue', 'name': n, 'value': d} for n, d in spec[:-1]]}
     schema = [prod, faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Plataforma portátil para pistas de pádel', pg.path)])]
     return pg, head(pg, title, desc, schema, og_img='plataforma-nave') + body
+
+
+def page_flotante():
+    pg = Page('plataforma-flotante-pista-padel/')
+    title = 'Plataforma Flotante para Pistas de Pádel | GIMPADEL'
+    desc = 'Plataforma flotante GIMPADEL para instalar una pista de pádel sobre el agua: lagos, puertos, hoteles y eventos. Proyecto Berilio Full Panoramic en el lago de Arosa (Suiza), 2025.'
+    para = [('Eventos y exhibiciones', 'Una pista sobre el agua convierte cualquier torneo o activación de marca en una imagen que se comparte sola.'),
+            ('Hoteles y resorts', 'Una experiencia única para los huéspedes, integrada en el paisaje del lago, la playa o el puerto deportivo.'),
+            ('Destinos y ayuntamientos', 'Un reclamo turístico y deportivo que pone el destino en el mapa durante la temporada.'),
+            ('Clubes junto al agua', 'Más pistas sin ocupar terreno: el club crece sobre el lago, el pantano o la dársena.')]
+    pv = ''.join(f'<div><b>{esc(t)}</b><p>{esc(d)}</p></div>' for t, d in para)
+    pasos = [('Estudio del emplazamiento', ['Ubicación, profundidad y accesos', 'Permisos y requisitos del lugar']),
+             ('Diseño y fabricación', ['Plataforma flotante GIMPADEL a medida', 'Pista Berilio en el modelo y color elegidos']),
+             ('Anclaje y pasarela', ['Anclaje de la plataforma al fondo', 'Pasarela de acceso desde la orilla']),
+             ('Instalación', ['Montaje modular sobre el agua', 'Pista lista para jugar'])]
+    capas = ''.join(f'<div class="capa"><i>{n + 1}</i><div><h3>{esc(t)}</h3><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in li) + '</ul></div></div>' for n, (t, li) in enumerate(pasos))
+    faq = [('¿Se puede instalar una pista de pádel sobre el agua?', 'Sí. GIMPADEL diseña, fabrica e instala plataformas flotantes para pistas de pádel. En 2025 instalamos una Berilio Full Panoramic sobre el lago de Arosa (Suiza), anclada al fondo y con pasarela de acceso desde la orilla.'),
+           ('¿Qué pista se puede montar sobre la plataforma flotante?', 'En Arosa instalamos una Berilio Full Panoramic: sin pilares en las esquinas, el lago y la montaña forman parte del juego. Cada proyecto se estudia para elegir el modelo más adecuado.'),
+           ('¿Es el mismo sistema que la plataforma portátil?', 'No. La plataforma portátil es una base para instalar la pista en tierra sin obra civil. La plataforma flotante es un sistema distinto, diseñado para trabajar sobre el agua.'),
+           ('¿Dónde se puede instalar?', 'En lagos, embalses, puertos deportivos o dársenas. Cada emplazamiento se estudia a medida: profundidad, anclaje, accesos y permisos.'),
+           ('¿Cómo pido presupuesto?', 'Cuéntanos dónde quieres instalarla y qué uso le vas a dar desde la página de contacto o por WhatsApp. Te respondemos en menos de 24 h.')]
+    body = f'''{header(pg, 'flotante', solid=True)}
+<main id="main">
+<section class="ph-hero"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Plataforma flotante para pistas de pádel</nav>
+<span class="eb">Plataforma flotante GIMPADEL</span><h1>Plataforma flotante para pistas de pádel: <em>juega sobre el agua</em></h1>
+<p class="lead">Diseñamos, fabricamos e instalamos la plataforma y la pista. Para eventos, hoteles, resorts y destinos que quieren algo que nadie más tiene.</p>
+<div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('contacto/')}">Pide tu plataforma flotante</a><a class="btn b3" href="#arosa">Ver el proyecto de Arosa</a></div></div>
+<div class="shi">{picture(pg, 'proyecto-arosa-lago-flotante', 'Pista de pádel Berilio Full Panoramic de GIMPADEL sobre una plataforma flotante en el lago de Arosa, Suiza', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
+<section class="dark" id="arosa"><div class="w">
+<div class="g2" style="align-items:end;gap:32px"><div><span class="eb">Proyecto · Arosa, Suiza · 2025</span><h2>Una pista de pádel <em>sobre un lago de los Alpes</em></h2></div>
+<p class="lead" style="color:#d5d9df">En 2025 instalamos en el lago de Arosa una <a href="{pg.u('pistas/berilio-full-panoramic/')}" style="color:#fff;text-decoration:underline">Berilio Full Panoramic</a> sobre nuestra plataforma flotante, anclada al fondo y con pasarela de acceso desde la orilla. Un proyecto promovido por Padelta junto a Emmi Energy Milk y Nivea Sun.</p></div>
+<div class="flt">
+<figure class="f1">{picture(pg, 'flotante-arosa-amanecer', 'Pista de pádel Berilio Full Panoramic de GIMPADEL sobre una plataforma flotante en el lago de Arosa, Suiza, al amanecer', '(max-width:860px) 100vw, 420px')}</figure>
+<figure>{picture(pg, 'flotante-arosa-juego', 'Partido en la pista de pádel flotante de Arosa con pasarela de acceso desde la orilla', '(max-width:860px) 100vw, 560px')}<figcaption>Partidos con público en la orilla y acceso por pasarela.</figcaption></figure>
+<figure>{picture(pg, 'flotante-arosa-bosque', 'Pista de pádel Berilio Full Panoramic flotante en el lago de Arosa rodeada de bosque', '(max-width:860px) 50vw, 280px')}<figcaption>Full Panoramic: sin pilares en las esquinas, el lago entra en el juego.</figcaption></figure>
+<figure>{picture(pg, 'flotante-arosa-montaje', 'Montaje de la plataforma flotante para la pista de pádel en el lago de Arosa', '(max-width:860px) 50vw, 280px')}<figcaption>Montaje modular de la plataforma GIMPADEL sobre el agua.</figcaption></figure>
+</div>
+</div></section>
+<section class="soft"><div class="w"><span class="eb">Para quién</span><h2>Pensada para <em>sorprender</em></h2><div class="vt4">{pv}</div></div></section>
+<section><div class="w g2" style="align-items:start">
+<div><span class="eb">Cómo trabajamos</span><h2>Un único interlocutor, <em>de la orilla a la pista</em></h2>
+<p class="lead">Cada plataforma flotante es un proyecto a medida. Nos ocupamos de todo el proceso.</p></div>
+<div>{capas}</div>
+</div></section>
+<section class="soft"><div class="w prose">
+<h2>Preguntas frecuentes sobre la plataforma flotante</h2>{faq_html(faq)}
+<p style="margin-top:32px"><a class="btn b1" href="{pg.u('contacto/')}">Cuéntanos tu proyecto →</a></p>
+<p style="margin-top:20px">¿Buscas instalar la pista en tierra sin obra civil? Mira nuestra <a href="{pg.u('plataforma-portatil-pista-padel/')}" style="text-decoration:underline">plataforma portátil</a>.</p>
+</div></section>
+</main>
+{footer(pg)}
+{BASE_JS}
+</body></html>'''
+    prod = {'@context': 'https://schema.org', '@type': 'Product', 'name': 'Plataforma flotante para pistas de pádel', 'description': desc, 'brand': {'@id': SITE + '/#org'},
+            'category': 'Plataformas para pistas de pádel', 'url': pg.canonical, 'image': SITE + '/assets/img/proyecto-arosa-lago-flotante-og.jpg'}
+    schema = [prod, faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Plataforma flotante para pistas de pádel', pg.path)])]
+    return pg, head(pg, title, desc, schema, og_img='proyecto-arosa-lago-flotante') + body
 
 
 def _ic(d):
@@ -471,7 +516,7 @@ def home_soluciones(pg):
 <p class="lead">Pista, cubierta, base y equipamiento en un único proyecto y con un solo interlocutor. Juega los 12 meses y monta tu club casi en cualquier lugar.</p></div>
 <div class="sxg3">
 {card('shw1', 'cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'Aluminio 6082 T6 y membrana de PVC para una pista o un club entero, calculadas según Eurocódigos.', [('23 m', 'de luz libre'), ('4 pistas', 'bajo una estructura'), ('10 m', 'de altura central')], 'cubierta-obra-exterior', 'Cubierta GIMPADEL de aluminio y membrana blanca sobre una pista de pádel en La Milla del Río', '(max-width:960px) 100vw, 1000px', 'Ver cubiertas')}
-{card('shw2', 'plataforma-portatil-pista-padel/', 'Plataforma portátil', 'Tu pista, sin obra', 'Base modular de aluminio y VIROC que se monta en días y se reutiliza. Y también en versión flotante, sobre el agua.', [('1–2 días', 'por pista'), ('1,50 m', 'de desnivel')], 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:960px) 100vw, 640px', 'Cómo funciona')}
+{card('shw2', 'plataforma-portatil-pista-padel/', 'Plataforma portátil', 'Tu pista, sin obra', 'Base modular de aluminio y VIROC que se monta en días y se reutiliza.', [('1–2 días', 'por pista'), ('1,50 m', 'de desnivel')], 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:960px) 100vw, 640px', 'Cómo funciona')}
 {card('shw3', 'accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'Protecciones con tu logo, bancos, papeleras y marcadores a juego con la pista.', [('Tu logo', 'en la red'), ('RAL', 'a elegir')], 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel', '(max-width:960px) 100vw, 640px', 'Ver accesorios')}
 <a class="shled" href="{pg.u('accesorios-pistas-padel/#iluminacion-perimetral')}"><div class="sxt2"><span class="eb">Nuevo · Iluminación LED perimetral</span><h3>Cada pista, <em>dibujada con luz</em></h3><p>Líneas LED suspendidas que marcan el contorno de cada pista. La imagen premium que hace que tu club se recuerde.</p><span class="sxg">Descúbrela <i aria-hidden="true">→</i></span></div>{svg_led('led ledh')}</a>
 </div></div></section>

@@ -84,7 +84,7 @@ PROYECTOS = [
     ('proyecto-la-milla-del-rio', 'La Milla del Río', 'León, España', 'Pista con cubierta Line Club.'),
     ('proyecto-pistas-moviles-leon', 'Pistas móviles', 'León, España', 'Pista desmontable para eventos en el centro histórico.'),
     ('proyecto-ludipadel', 'Ludipadel', 'Club indoor', 'Pistas cubiertas con 2 luminarias LED lineales por báculo.'),
-    ('proyecto-arosa-amanecer', 'Padelta Arosa', 'Arosa, Suiza', 'Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).'),
+    ('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Arosa, Suiza', 'Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).'),
 ]
 CESPED = ['Mondo', 'Realturf', 'ACT Sport']
 TECNO = ['Smartpadel', 'Playtomic']
@@ -152,6 +152,7 @@ SLUGS = {  # ruta neutra (español) -> ruta localizada
     'contacto/': {'en': 'contact/', 'de': 'kontakt/', 'fr': 'contact/', 'it': 'contatti/', 'nl': 'contact/', 'ru': 'kontakty/'},
     'accesorios-pistas-padel/': {'en': 'padel-court-accessories/', 'de': 'padelplatz-zubehoer/', 'fr': 'accessoires-terrains-padel/', 'it': 'accessori-campi-padel/', 'nl': 'padelbaan-accessoires/', 'ru': 'aksessuary-dlya-kortov-padel/'},
     'plataforma-portatil-pista-padel/': {'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
+    'plataforma-flotante-pista-padel/': {'en': 'floating-padel-court-platform/', 'de': 'schwimmende-padel-plattform/', 'fr': 'plateforme-flottante-terrain-padel/', 'it': 'piattaforma-galleggiante-campo-padel/', 'nl': 'drijvend-padelplatform/', 'ru': 'plavuchaya-platforma-dlya-korta-padel/'},
     'normativa-pistas-padel/': {'en': 'padel-court-regulations/', 'de': 'padelplatz-normen/', 'fr': 'normes-terrains-padel/', 'it': 'normativa-campi-padel/', 'nl': 'padelbaan-normen/', 'ru': 'normy-kortov-padel/'},
 }
 def loc(key, lang=None):
@@ -405,7 +406,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 /* proyectos */
 .pj{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px;margin-top:48px}
 .pj a{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:#222}
-.pj a:first-child{grid-column:span 2;grid-row:span 2}.pj a:nth-child(4){grid-column:span 2}.pj a:nth-child(7){grid-column:span 2;grid-row:span 2}.pj a:nth-child(10){grid-column:span 4;grid-row:span 2}.pj a:nth-child(10) img{object-position:50%% 35%%}
+.pj a:first-child{grid-column:span 2;grid-row:span 2}.pj a:nth-child(4){grid-column:span 2}.pj a:nth-child(7){grid-column:span 2;grid-row:span 2}.pj a:nth-child(10){grid-column:span 4;grid-row:span 2}
 .pj picture,.ph picture{height:100%%}.pj img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.pj a:hover img{transform:scale(1.05)}
 .pj .tx{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent)}
 .pj h3{font-size:1.08rem}.pj p{font-size:.8rem;color:#d0d5dc}
@@ -535,8 +536,9 @@ def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,fo
 NAV = [('configurador', 'Configurador 3D', '#configurador'), ('proyectos', 'Proyectos', '#proyectos'), ('empresa', 'Empresa', '#empresa')]
 SOLUCIONES_NAV = [('cubiertas', 'Cubiertas', 'Juega todo el año, con lluvia o sol', 'cubiertas-pistas-padel/'),
                   ('plataforma', 'Plataforma portátil', 'Tu pista sin obra civil', 'plataforma-portatil-pista-padel/'),
+                  ('flotante', 'Plataforma flotante', 'Tu pista sobre el agua', 'plataforma-flotante-pista-padel/'),
                   ('accesorios', 'Accesorios personalizados', 'Protecciones con logo, bancos y papeleras', 'accesorios-pistas-padel/')]
-PRODUCTOS = {'pistas', 'cubiertas', 'plataforma', 'accesorios'}
+PRODUCTOS = {'pistas', 'cubiertas', 'plataforma', 'flotante', 'accesorios'}
 
 def mega(pg, active):
     cur = lambda c: ' aria-current="page"' if c else ''
@@ -577,7 +579,7 @@ def footer(pg):
 <a href="mailto:{EMPRESA['email']}">{EMPRESA['email']}</a> · <a href="https://wa.me/{EMPRESA['tel_link']}">{EMPRESA['tel']}</a></p>
 <div class="soc"><a href="{EMPRESA['instagram']}" aria-label="Instagram" rel="noopener">{ICONS['ig']}</a><a href="{EMPRESA['linkedin']}" aria-label="LinkedIn" rel="noopener">{ICONS['in']}</a><a href="{EMPRESA['youtube']}" aria-label="YouTube" rel="noopener">{ICONS['yt']}</a><a href="{EMPRESA['facebook']}" aria-label="Facebook" rel="noopener">{ICONS['fb']}</a></div>
 </div>
-<div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('accesorios-pistas-padel/')}">Accesorios personalizados</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
+<div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('plataforma-flotante-pista-padel/')}">Plataforma flotante</a></li><li><a href="{pg.u('accesorios-pistas-padel/')}">Accesorios personalizados</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
 <div><p class="fh">Empresa</p><ul><li><a href="{pg.u('#empresa')}">Quiénes somos</a></li><li><a href="{pg.u('#proyectos')}">Proyectos</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li><li><a href="{pg.u('blog-pistas-de-padel/')}">Blog</a></li></ul></div>
 <div><p class="fh">Contacto</p><ul><li><a href="{pg.u('contacto/')}">Contacto</a></li><li><a href="{pg.u('#configurador')}">Pedir presupuesto</a></li><li><a href="https://wa.me/{EMPRESA['tel_link']}">WhatsApp</a></li><li><a href="mailto:{EMPRESA['email']}">Email</a></li></ul></div>
 </div>
@@ -803,7 +805,7 @@ def page_home():
         return f'<b data-n="{m.group(2).replace(".", "")}" data-p="{m.group(1)}" data-s="{esc(m.group(3))}">{n}</b>' if m else f'<b>{n}</b>'
     cif = ''.join(f'<a href="{pg.u(h)}">{_num(n)}<span>{t}</span><small>{d} <i>→</i></small></a>' for (n, t), (d, h) in zip(CIFRAS, CIFRAS_DET))
     cards = ''.join(model_card(pg, k, m) for k, m in MODELOS.items())
-    proj = ''.join(f'<a href="{pg.u("plataforma-portatil-pista-padel/#flotante") if "flotante" in s else "#proyectos"}" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("1300px" if i == 9 else "640px" if i in (0, 3, 6) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(PROYECTOS))
+    proj = ''.join(f'<a href="{pg.u("plataforma-flotante-pista-padel/") if "flotante" in s else "#proyectos"}" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("1300px" if i == 9 else "640px" if i in (0, 3, 6) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(PROYECTOS))
     clubs = ''.join(f'<span>{esc(c)}</span>' for c in CLUBES)
     def _mq_row(items, rev=False):
         one = ''.join(items)
@@ -1085,6 +1087,7 @@ Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de segurid
 ## Guías
 - [Cubiertas para pistas de pádel]({SITE}/cubiertas-pistas-padel/): modelos Line Club, Line Competition, Arena Competition y Arena Premier, de aluminio 6082 T6 con membrana de PVC ignífuga M2, calculados según Eurocódigos; de 10,70 a 23 m de ancho.
 - [Plataforma portátil para pistas de pádel]({SITE}/plataforma-portatil-pista-padel/): base modular de aluminio y paneles VIROC, sin obra civil, salva desniveles de hasta 1,50 m y se instala en 1-2 días por pista.
+- [Plataforma flotante para pistas de pádel]({SITE}/plataforma-flotante-pista-padel/): sistema GIMPADEL para instalar una pista sobre el agua (lagos, puertos, eventos); proyecto Berilio Full Panoramic en el lago de Arosa, Suiza, 2025.
 - [Accesorios para pistas de pádel]({SITE}/accesorios-pistas-padel/): protecciones de red personalizadas con logo, iluminación LED perimetral, rótulo de entrada, bancos, papeleras y marcadores de juego, a juego con el color de la pista.
 - [Normativa de pistas de pádel]({SITE}/normativa-pistas-padel/): medidas reglamentarias, cerramientos, red y normas UNE de vidrio, pavimento, césped, iluminación y estructura.
 {blog_llms()}
@@ -1129,7 +1132,7 @@ def main():
     import i18n
     keys, missing = [], {}
     for LANG in LANGS:
-        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_accesorios(), page_normativa(), page_contacto()] + blog_pages() + legal_pages()
+        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_flotante(), page_accesorios(), page_normativa(), page_contacto()] + blog_pages() + legal_pages()
         if LANG == 'es': pages.append(page_404())
         tr = None if LANG == 'es' else i18n.Translator(LANG)
         for pg, html_ in pages:

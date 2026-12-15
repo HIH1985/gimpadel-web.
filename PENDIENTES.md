@@ -28,6 +28,11 @@
 - [ ] Antiguos: datos del sistema LED / marca onCourt, membrana 650 vs 700 g/m², diferencias de ficha de Line Club, fotos de banco/papelera/marcador, revisión nativa de alemán y ruso.
 
 ## Antes de lanzar
+- [x] Redirecciones 301 de las 113 URL de la web anterior (v43, comprobadas una a una).
+- [ ] Acceso a Google Search Console de gimpadel.com (ver qué páginas y búsquedas traen tráfico) y exportar las 1.000 URL con más clics.
+- [ ] Decidir si crear páginas propias de proyectos (la web anterior tenía 10 fichas de proyecto; ahora redirigen a la portada).
+- [ ] Día del lanzamiento: quitar noindex, enviar sitemap en Search Console, comprobar redirecciones en el servidor real y vigilar errores 404 durante 4–6 semanas.
+- [ ] Firmas de Navidad (/firmas-navidad/): borrar después de las fiestas (página noindex, no estorba).
 - [ ] Ejecutar `--idiomas` y traducir lo nuevo (blog, contacto, legales, cookies, cifras, pilares).
 - [ ] Redirigir los posts antiguos en EN/IT/FR.
 - [ ] Datos de contacto confirmados: WhatsApp +34 747 74 94 60 · sales@gimpadel.com (también email de privacidad).

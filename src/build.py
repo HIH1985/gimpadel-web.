@@ -411,6 +411,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .pj h3{font-size:1.08rem}.pj p{font-size:.8rem;color:#d0d5dc}
 @media(max-width:900px){.pj{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.pj a:first-child,.pj a:nth-child(7),.pj a:nth-child(10){grid-column:span 2;grid-row:span 1}}
 @media(max-width:560px){.pj{grid-template-columns:1fr}.pj a:first-child,.pj a:nth-child(4),.pj a:nth-child(7),.pj a:nth-child(10){grid-column:span 1}}
+.mq{position:relative;margin-top:30px;padding-bottom:34px}.mqv{display:grid;gap:30px;padding:8px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%%,#000 93%%,transparent);mask:linear-gradient(90deg,transparent,#000 7%%,#000 93%%,transparent)}.mq .tr{display:flex;width:max-content;animation:mq 60s linear infinite}.mq .tr.r{animation-direction:reverse;animation-duration:70s}.mq .it{display:flex;align-items:center;gap:64px;padding-right:64px}.mq:hover .tr,.mq.p .tr{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%%)}}.mq .wm{white-space:nowrap;color:#8b919a;font-size:1.45rem;line-height:1;transition:color .3s}.mq .wm:hover{color:var(--k)}.mq .w0{font-weight:800;letter-spacing:-.03em}.mq .w1{font-weight:300;font-style:italic}.mq .w2{font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:1.05rem}.mq .w3{font-weight:600;letter-spacing:-.01em}.mq .ml .b{background:none;border:0;padding:0}.mq .ml img{height:30px;width:auto;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}.mq .ml img:hover{filter:none;opacity:1}.mqp{position:absolute;right:6px;bottom:0;z-index:2;width:30px;height:30px;border-radius:50%%;border:0;background:var(--k);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.7;transition:opacity .2s}.mqp:hover{opacity:1}.mqp svg{width:14px;height:14px;fill:currentColor}@media(max-width:560px){.mq .wm{font-size:1.15rem}.mq .w2{font-size:.9rem}.mq .it{gap:40px;padding-right:40px}}.tbn{position:relative;overflow:hidden;background:#04060a;color:#fff;text-align:center;padding:170px 0}.tbn:before,.tbn:after{content:'';position:absolute;inset:-10%% -5%%;pointer-events:none}.tbn:before{background:radial-gradient(75%% 52%% at 50%% 0,#8ee8ff 0%%,#19b8f0 14%%,#009BDB 30%%,#3f6fbf 52%%,transparent 80%%),radial-gradient(75%% 52%% at 50%% 100%%,#8ee8ff 0%%,#19b8f0 14%%,#009BDB 30%%,#3f6fbf 52%%,transparent 80%%);-webkit-mask:radial-gradient(circle,#000 1.6px,transparent 2.1px) 0 0/6px 6px;mask:radial-gradient(circle,#000 1.6px,transparent 2.1px) 0 0/6px 6px;animation:tbn 7s ease-in-out infinite alternate}.tbn:after{background:radial-gradient(30%% 20%% at 50%% 0,rgba(150,165,255,.9),transparent 70%%),radial-gradient(30%% 20%% at 50%% 100%%,rgba(150,165,255,.9),transparent 70%%),radial-gradient(70%% 40%% at 50%% 0,rgba(0,155,219,.35),transparent 75%%),radial-gradient(70%% 40%% at 50%% 100%%,rgba(0,155,219,.35),transparent 75%%);filter:blur(24px);opacity:.8;animation:tbn 7s ease-in-out infinite alternate-reverse}@keyframes tbn{from{transform:scaleX(1) scaleY(.94);opacity:.85}to{transform:scaleX(1.08) scaleY(1.03);opacity:1}}.tbn .w{position:relative;z-index:1;max-width:860px}.tbn .tbs{font-size:.85rem;color:#b9c3d1;letter-spacing:.02em}.tbn h2{color:#fff;font-weight:400;font-size:clamp(1.9rem,4.2vw,3.2rem);margin:14px 0}.tbn h2 em{color:#9fe3ff}.tbn .tbl{color:#c9d1dc;max-width:560px;margin:0 auto 30px}@media(max-width:560px){.tbn{padding:110px 0}}@media(prefers-reduced-motion:reduce){.mq .tr,.tbn:before,.tbn:after{animation:none}.mq .tr{width:auto}.mqv{-webkit-mask:none;mask:none}.mq .it[aria-hidden]{display:none}.mq .it{flex-wrap:wrap;gap:24px 40px}.mqp{display:none}}
 .clubs{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}.clubs span{border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.86rem;font-weight:600;color:var(--g)}
 /* premio */
 .aw{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -636,6 +637,7 @@ b.addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(
 if(a==='s')a=b.querySelector('#gck-an').checked;else a=a==='1';save(a);if(a)ga();else wipe();close()});d.body.appendChild(b);requestAnimationFrame(function(){b.classList.add('on')})}
 var c=get();if(c===true)ga();else if(c===null)setTimeout(open,1200);
 d.querySelectorAll('[data-ck]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();open()})})})();
+var mq=document.getElementById('mq');if(mq){var mb2=mq.querySelector('.mqp');mb2.addEventListener('click',function(){var p=mq.classList.toggle('p');mb2.setAttribute('aria-pressed',p);mb2.setAttribute('aria-label',p?'Reanudar el carrusel':'Pausar el carrusel');mb2.querySelector('path').setAttribute('d',p?'M8 5l11 7-11 7z':'M8 5h3v14H8zM13 5h3v14h-3z')})}
 })();
 </script>"""
 
@@ -803,6 +805,18 @@ def page_home():
     cards = ''.join(model_card(pg, k, m) for k, m in MODELOS.items())
     proj = ''.join(f'<a href="{pg.u("plataforma-portatil-pista-padel/#flotante") if "flotante" in s else "#proyectos"}" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("1300px" if i == 9 else "640px" if i in (0, 3, 6) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(PROYECTOS))
     clubs = ''.join(f'<span>{esc(c)}</span>' for c in CLUBES)
+    def _mq_row(items, rev=False):
+        one = ''.join(items)
+        return f'<div class="tr{" r" if rev else ""}"><div class="it">{one}</div><div class="it" aria-hidden="true">{one}</div></div>'
+    _wm = lambda i, t: f'<span class="wm w{i % 4}">{esc(t)}</span>'
+    _logos = CESPED + TECNO
+    fila1 = [_wm(i, c) for i, c in enumerate(CLUBES)]
+    fila2 = []
+    for i, (sl, t, l, d) in enumerate(PROYECTOS):
+        fila2.append(_wm(i + 1, t))
+        if i < len(_logos): fila2.append(f'<span class="ml">{partner(pg, _logos[i], 30)}</span>')
+    mq = (f'<div class="mq" id="mq"><button class="mqp" type="button" aria-label="Pausar el carrusel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button>'
+          f'<div class="mqv">{_mq_row(fila1)}{_mq_row(fila2, True)}</div></div>')
     pilares = [('Producción in-house', 'Al disponer de nuestras propias instalaciones de fabricación garantizamos los mejores plazos de entrega para cualquier proyecto, por complejo que sea.'),
                ('Envíos internacionales', 'Enviamos pistas a todo el mundo. Nuestro equipo de logística te acompaña durante todo el proceso.'),
                ('Personalización total', 'Elige la estructura, cualquier color RAL, la iluminación, el césped o el tipo de vidrio y nosotros lo hacemos posible.'),
@@ -877,8 +891,15 @@ def page_home():
 <h2 id="pro-t">Clubes que juegan <em>en primera</em></h2>
 <p class="lead">De un circuito de MotoGP a una pista flotante en un lago de los Alpes, centros indoor en Suiza o pistas desmontables en el centro histórico de León. Algunos de nuestros proyectos en Europa.</p>
 <div class="pj">{proj}</div>
-<h3 style="margin-top:56px;font-size:1.1rem">Clubes internacionales que confían en GIMPADEL</h3>
-<div class="clubs">{clubs}</div>
+<h3 style="margin-top:56px;font-size:1.1rem">Clubes, proyectos y partners que confían en GIMPADEL</h3>
+{mq}
+</div></section>
+
+<section class="tbn" aria-labelledby="tbn-t"><div class="w">
+<p class="tbs">Configurador 3D GIMPADEL · en tiempo real</p>
+<h2 id="tbn-t">Tu pista, diseñada al detalle <em>antes de fabricarla</em></h2>
+<p class="tbl">Modelo, color RAL, césped, vidrio e iluminación. Lo ves en 3D y recibes un presupuesto cerrado en 24 h.</p>
+<a class="btn b2" href="#configurador">Pruébalo ya</a>
 </div></section>
 
 <section class="soft" aria-labelledby="aw-t">

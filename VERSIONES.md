@@ -51,7 +51,8 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v44-odoo | 2026-12-15 | Odoo conectado (arhamsyp.odoo.com, JSON-2): vincula el cliente si el email ya existe, idioma, prioridad por nº de pistas, etiqueta del tipo de solicitud, medio Website; imagen 3D adjunta compatible con Odoo 19.3 (campo raw); si falla el adjunto el lead no se pierde | — (solo servidor) |
 | v45-arosa | 2026-12-15 | Proyecto Padelta Arosa (Suiza): pista panorámica sobre plataforma flotante en el lago. Tarjeta ancha al final de Proyectos (enlaza a la sección), nueva sección «Plataforma flotante» con 4 fotos y FAQ en la página de plataforma, mención en la tarjeta de soluciones de la portada | 1797350401-1ce6 |
 | v46-arosa-datos | 2026-12-15 | Arosa: Berilio Full Panoramic (2025) sobre plataforma flotante GIMPADEL; promovido por Padelta con Emmi Energy Milk y Nivea Sun; enlace a la ficha Full Panoramic; FAQ, meta y CTA «Pide tu plataforma flotante» | 1797351439-43cb |
-| v47-arosa-foto | 2026-12-15 | Foto favorita de Arosa (amanecer con pasarela) con más protagonismo: tarjeta ancha de Proyectos con recorte panorámico y foto principal más grande en la sección Plataforma flotante | (se publica con v48) |
+| v47-arosa-foto | 2026-12-15 | Foto favorita de Arosa (amanecer con pasarela) con más protagonismo: tarjeta ancha de Proyectos con recorte panorámico y foto principal más grande en la sección Plataforma flotante | 1797351649-0904 |
+| v48-carrusel-banner | 2026-12-15 | Portada: carrusel de logos en movimiento (2 filas en sentidos opuestos: clubes, proyectos y logos de partners en gris que se colorean al pasar el ratón; botón de pausa; estático si el usuario pide menos movimiento) y banner tecnológico oscuro con brillo de puntos en azules GIMPADEL que lleva al configurador 3D | 1797351649-0904 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

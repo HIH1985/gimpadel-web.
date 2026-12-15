@@ -451,6 +451,8 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 .tc .awl{background:#000;border-radius:12px;padding:14px;margin-bottom:12px}
 .tc .cl{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block;margin-bottom:12px}.tc .cl img{height:60px;width:auto}
 .pt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.pt .w{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center;justify-content:center;padding-top:30px;padding-bottom:30px}
+.pmq .mqv{padding:26px 0}.pmq .tr{display:flex;width:max-content;animation:mq 45s linear infinite}.pmq:hover .tr{animation-play-state:paused}.pmq .it{display:flex;align-items:center;gap:20px 44px;padding-right:44px}.pmq .l{white-space:nowrap}.pt.pmq .b{border:0;background:none;padding:0}.pmq .lg{padding:0}.pmq .lg img{filter:grayscale(1);opacity:.6;transition:filter .3s,opacity .3s}.pmq .lg img:hover{filter:none;opacity:1}
+@media(prefers-reduced-motion:reduce){.pmq .tr{animation:none;width:auto}.pmq .it[aria-hidden]{display:none}.pmq .it{flex-wrap:wrap;justify-content:center}.pmq .mqv{-webkit-mask:none;mask:none}}
 .pt .g{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.pt .l{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mut);margin-right:4px}
 .pt .b{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem .95rem;font-weight:800;font-size:.9rem;color:var(--k)}
 .pt .lg{padding:.35rem .9rem;display:inline-flex;align-items:center}.pt .lg img{height:30px;width:auto}
@@ -816,7 +818,6 @@ def page_home():
     fila2 = []
     for i, (sl, t, l, d) in enumerate(PROYECTOS):
         fila2.append(_wm(i + 1, t))
-        if i < len(_logos): fila2.append(f'<span class="ml">{partner(pg, _logos[i], 30)}</span>')
     mq = (f'<div class="mq" id="mq"><button class="mqp" type="button" aria-label="Pausar el carrusel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button>'
           f'<div class="mqv">{_mq_row(fila1)}{_mq_row(fila2, True)}</div></div>')
     pilares = [('Producción in-house', 'Al disponer de nuestras propias instalaciones de fabricación garantizamos los mejores plazos de entrega para cualquier proyecto, por complejo que sea.'),
@@ -863,10 +864,7 @@ def page_home():
 <div class="ph rv vfab" style="aspect-ratio:3/4"><button class="vplay" type="button" data-yt="DXo9iw3jCbQ" aria-label="Ver el vídeo: así fabricamos nuestras pistas de pádel">{picture(pg, 'fabrica-detalle', 'Detalle de fabricación de una pista de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}<span class="vpi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vpt"><b>Así fabricamos tus pistas</b>Vídeo · Fábrica GIMPADEL</span></button></div>
 </div></section>
 
-<div class="pt" aria-label="Partners oficiales"><div class="w">
-<div class="g"><span class="l">Distribuidores oficiales de césped</span>{''.join(partner(pg, x) for x in CESPED)}</div>
-<div class="g"><span class="l">Partner tecnológico oficial</span>{''.join(partner(pg, x) for x in TECNO)}</div>
-</div></div>
+<div class="pt pmq" aria-label="Partners oficiales"><div class="mqv"><div class="tr">{''.join(f'<div class="it"{"" if k == 0 else " aria-hidden=\"true\""}><span class="l">Distribuidores oficiales de césped</span>{"".join(partner(pg, x) for x in CESPED)}<span class="l">Partner tecnológico oficial</span>{"".join(partner(pg, x) for x in TECNO)}</div>' for k in range(4))}</div></div></div>
 
 <section id="modelos" class="soft" aria-labelledby="mod-t">
 <div class="w">
@@ -893,7 +891,7 @@ def page_home():
 <h2 id="pro-t">Clubes que juegan <em>en primera</em></h2>
 <p class="lead">De un circuito de MotoGP a una pista flotante en un lago de los Alpes, centros indoor en Suiza o pistas desmontables en el centro histórico de León. Algunos de nuestros proyectos en Europa.</p>
 <div class="pj">{proj}</div>
-<h3 style="margin-top:56px;font-size:1.1rem">Clubes, proyectos y partners que confían en GIMPADEL</h3>
+<h3 style="margin-top:56px;font-size:1.1rem">Clubes y proyectos que confían en GIMPADEL</h3>
 {mq}
 </div></section>
 

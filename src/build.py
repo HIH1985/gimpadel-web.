@@ -84,7 +84,7 @@ PROYECTOS = [
     ('proyecto-la-milla-del-rio', 'La Milla del Río', 'León, España', 'Pista con cubierta Line Club.'),
     ('proyecto-pistas-moviles-leon', 'Pistas móviles', 'León, España', 'Pista desmontable para eventos en el centro histórico.'),
     ('proyecto-ludipadel', 'Ludipadel', 'Club indoor', 'Pistas cubiertas con 2 luminarias LED lineales por báculo.'),
-    ('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Arosa, Suiza', 'Pista panorámica sobre una plataforma flotante en el lago, en plenos Alpes.'),
+    ('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Arosa, Suiza', 'Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).'),
 ]
 CESPED = ['Mondo', 'Realturf', 'ACT Sport']
 TECNO = ['Smartpadel', 'Playtomic']

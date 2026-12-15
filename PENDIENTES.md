@@ -33,7 +33,6 @@
 - [ ] Decidir si crear páginas propias de proyectos (la web anterior tenía 10 fichas de proyecto; ahora redirigen a la portada).
 - [ ] Día del lanzamiento: quitar noindex, enviar sitemap en Search Console, comprobar redirecciones en el servidor real y vigilar errores 404 durante 4–6 semanas.
 - [ ] Día del lanzamiento: copiar `api/odoo-config.php` de pruebas.gimpadel.com/api/ a la carpeta api/ de gimpadel.com (no va en GitHub ni en la subida automática). Odoo conectado en pruebas el 15/12/2026 (JSON-2, arhamsyp.odoo.com, lead de prueba id 2750).
-- [ ] Arosa / plataforma flotante: confirmar modelo exacto de la pista (Panoramic o Full Panoramic), año del proyecto, si la plataforma flotante es solución GIMPADEL o de un socio local, y permiso para mostrar las marcas de los patrocinadores (Emmi, Nivea, Padelta) en las fotos.
 - [ ] Firmas de Navidad (/firmas-navidad/): borrar después de las fiestas (página noindex, no estorba).
 - [ ] Ejecutar `--idiomas` y traducir lo nuevo (blog, contacto, legales, cookies, cifras, pilares).
 - [ ] Redirigir los posts antiguos en EN/IT/FR.

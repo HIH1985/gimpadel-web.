@@ -25,7 +25,7 @@ return [
     'utm_source' => 'Web gimpadel.com',
 
     // Dominios desde los que se acepta el formulario
-    'allowed_origins' => ['https://www.gimpadel.com', 'https://gimpadel.com', 'https://www.gimpadel.cz'],
+    'allowed_origins' => ['https://www.gimpadel.com', 'https://gimpadel.com', 'https://pruebas.gimpadel.com', 'https://www.gimpadel.cz'],
 
     // Si Odoo no responde, el lead se envía por email para no perderlo
     'fallback_email' => 'sales@gimpadel.com',

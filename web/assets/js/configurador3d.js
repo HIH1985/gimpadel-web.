@@ -11,7 +11,7 @@ import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
 const L = 20, W = 10, HL = L / 2, HW = W / 2;
 
 export function createConfigurator(container, opts = {}) {
-  const state = { cad: {}, model: 'pro', frame: '#111111', turf: '#0050d0', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, autoRotate: true, ...opts };
+  const state = { cad: {}, model: 'pro', frame: '#111111', turf: '#0050d0', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, autoRotate: true, ...opts };
 
   // ---------- Renderer / escena ----------
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
@@ -370,22 +370,38 @@ export function createConfigurator(container, opts = {}) {
     if (state.lightStyle === 'proyector') return model === 'pro' ? lightPro : lightCranked;
     return { pro: lightPro, panoramic: lightCranked, full: lightCurved }[model];
   }
-  // Logo del club: protección de la red y rótulo en los accesos
-  function branding(g, xs = [-3.5, 3.5], y = 2.55) {
+  // Protección de la red con el logo GIMPADEL (y «TU LOGO» si el cliente añade su logo en la red)
+  let logoImg = null;
+  function branding(g) {
     const tex = brandTexture();
-    const band = new THREE.Mesh(new THREE.PlaneGeometry(W, 0.16), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: 0.8 }));
-    band.rotation.y = Math.PI / 2; band.position.set(0, 0.86, 0); g.add(band);
-    for (const sz of [1, -1]) for (const x of xs) {
-      const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.28), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide }));
-      sign.position.set(x, y, sz * (HW + 0.03)); g.add(sign);
+    for (const sx of [1, -1]) {   // una cara a cada lado de la red, para que el logo no se vea al revés
+      const band = new THREE.Mesh(new THREE.PlaneGeometry(W, 0.22), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }));
+      band.rotation.y = sx * Math.PI / 2; band.position.set(sx * 0.012, 0.78, 0); g.add(band);
     }
   }
   function brandTexture() {
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 64; const x = c.getContext('2d');
-    x.fillStyle = '#ffffff'; x.fillRect(0, 0, 1024, 64);
-    x.fillStyle = '#4A72B2'; x.font = 'bold 40px Montserrat, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    for (const cx of [170, 512, 854]) x.fillText('TU LOGO', cx, 34);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    const c = document.createElement('canvas'); c.width = 3750; c.height = 82; const x = c.getContext('2d');
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const slots = [375, 1125, 1875, 2625, 3375];
+    const draw = () => {
+      x.fillStyle = '#0c0d10'; x.fillRect(0, 0, c.width, c.height);
+      slots.forEach((cx, i) => {
+        if (state.branding && i % 2 === 1) {
+          x.fillStyle = '#ffffff'; x.font = 'bold 46px Montserrat, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TU LOGO', cx, 43);
+        } else if (logoImg && logoImg.complete && logoImg.naturalWidth) {
+          const h = 62, w = h * (logoImg.naturalWidth / logoImg.naturalHeight); x.drawImage(logoImg, cx - w / 2, 10, w, h);
+        } else {
+          x.fillStyle = '#ffffff'; x.font = 'bold 46px Montserrat, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('GIMPADEL', cx, 43);
+        }
+      });
+      t.needsUpdate = true;
+    };
+    draw();
+    if (state.logo && !(logoImg && logoImg.complete)) {
+      if (!logoImg) { logoImg = new Image(); logoImg.src = state.logo; }
+      logoImg.addEventListener('load', draw, { once: true });
+    }
+    return t;
   }
   function tube(g, pts, r, smooth) {
     const curve = smooth ? new THREE.CatmullRomCurve3(pts) : new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.05);
@@ -431,7 +447,7 @@ export function createConfigurator(container, opts = {}) {
     const c = cad[cadSrc(state.model)];
     if (c && typeof c === 'object') buildCad(court, c);
     else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); loadCad(state.model); }
-    if (state.branding) { if (c && typeof c === 'object' && c.scene.userData.signs) branding(court, c.scene.userData.signs.x, c.scene.userData.signs.y); else branding(court); }
+    branding(court);
     scene.add(court);
   }
   function set(patch) {

@@ -19,6 +19,7 @@ SRC_ASSETS = os.path.join(ROOT, 'web', 'assets')
 SITE = 'https://www.gimpadel.com'
 GA_ID = 'G-YDD6137NQ5'   # Google Analytics 4 (el mismo de la web actual); solo se carga si el usuario acepta
 TODAY = date.today().isoformat()
+LOGO_RED = 'data:image/svg+xml;base64,' + __import__('base64').b64encode(open(os.path.join(SRC_ASSETS, 'brand', 'gimpadel-logo-horizontal-blanco.svg'), 'rb').read()).decode()
 IMG = {m[0]: m for m in json.load(open(os.path.join(SRC_ASSETS, 'img', 'manifest.json')))}
 def _webp_w(p):
     b = open(p, 'rb').read(64)
@@ -765,7 +766,7 @@ function light(){var v=$('#ilum').value;if(v==='Sin iluminación')return{lights:
 function brand(){return !!document.querySelector('input[name=extra][value="Logo en la protección de la red"]:checked')||!!document.querySelector('input[name=extra][value="Logo en la entrada"]:checked')}
 function load(){return loading||(loading=new Promise(function(ok,ko){var s=document.createElement('script');s.src=BUNDLE;s.onload=ok;s.onerror=ko;document.head.appendChild(s)}))}
 function start(){if(c3)return Promise.resolve();return load().then(function(){if(c3)return;var o=light();
- c3=GimpadelCourt3D.createConfigurator(viewer,{cad:CAD,model:val('modelo').value,frame:val('color').dataset.hex,turf:val('turf').dataset.hex,lights:o.lights,lightStyle:o.lightStyle||'auto',baculo:$('#baculo').value,branding:brand()});
+ c3=GimpadelCourt3D.createConfigurator(viewer,{cad:CAD,model:val('modelo').value,frame:val('color').dataset.hex,turf:val('turf').dataset.hex,lights:o.lights,lightStyle:o.lightStyle||'auto',baculo:$('#baculo').value,branding:brand(),logo:'%(logo)s'});
  var l=$('#loading');l&&l.remove()}).catch(function(e){$('#loading span').textContent='Tu navegador no admite 3D. Puedes enviar la configuración igualmente.'})}
 if('IntersectionObserver'in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){start();o.disconnect()}},{rootMargin:'300px'}).observe(viewer);else start();
 document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){c3&&c3.view(b.dataset.view)})});
@@ -943,7 +944,7 @@ def page_home():
 </main>
 {footer(pg)}
 {BASE_JS}
-{CFG_JS % {'bundle': pg.a('js/configurador3d.bundle.js'), 'endpoint': '/api/odoo-lead.php', 'email': EMPRESA['email'], 'cadfull': pg.a('models/berilio-full-panoramic.glb'), 'cadpro': pg.a('models/berilio-pro.glb'), 'lang': LANG}}
+{CFG_JS % {'logo': LOGO_RED, 'bundle': pg.a('js/configurador3d.bundle.js'), 'endpoint': '/api/odoo-lead.php', 'email': EMPRESA['email'], 'cadfull': pg.a('models/berilio-full-panoramic.glb'), 'cadpro': pg.a('models/berilio-pro.glb'), 'lang': LANG}}
 </body></html>'''
     return pg, head(pg, title, desc, schema, extra=hero_pre) + body
 

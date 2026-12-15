@@ -1042,6 +1042,7 @@ def page_404():
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'soluciones.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blog.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'legal.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'redirecciones.py'), encoding='utf-8').read())
 
 # ------------------------------------------------------------------ BUILD
 def llms_txt():

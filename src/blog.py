@@ -393,6 +393,9 @@ ErrorDocument 404 /404.html
 # Blog: URL de la web anterior → nuevas
 {r}
 
+# Resto de la web anterior (páginas, fichas, idiomas y proyectos) → equivalentes nuevas
+{redirecciones_htaccess()}
+
 # Caché del navegador: fuentes, imágenes, modelos 3D y scripts muchos días; HTML siempre fresco
 <IfModule mod_headers.c>
 <FilesMatch "\\.(woff2|avif|webp|jpg|jpeg|png|svg|ico|glb)$">

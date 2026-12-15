@@ -83,20 +83,33 @@ try {
         'email_from'   => $email,
         'phone'        => $tel,
         'description'  => $description,
-        'website'      => $origen,
     ];
+    // Lo opcional nunca impide crear el lead: si una búsqueda falla, se sigue sin ese dato
+    $opt = function (callable $f) { try { return $f(); } catch (Throwable $e) { error_log('[gimpadel-odoo] ' . $e->getMessage()); return null; } };
+
+    // Cliente: si el email ya existe como contacto en Odoo, se vincula al lead
+    if ($pid = $opt(fn() => $odoo->findId('res.partner', [['email', '=ilike', $email]]))) { $vals['partner_id'] = $pid; }
+    // Idioma del cliente (para responderle en su idioma con las plantillas de Odoo)
+    $langs = ['es' => 'es_ES', 'en' => 'en_US', 'fr' => 'fr_FR', 'it' => 'it_IT', 'de' => 'de_DE', 'pt' => 'pt_PT', 'ru' => 'ru_RU', 'cs' => 'cs_CZ'];
+    if (isset($langs[$idioma]) && ($lid = $opt(fn() => $odoo->findId('res.lang', [['code', '=', $langs[$idioma]]])))) { $vals['lang_id'] = $lid; }
+    // Prioridad (estrellas) según el número de pistas: 2-3 ★, 4-9 ★★, 10+ ★★★
+    if (!$contacto) { $vals['priority'] = $pistas >= 10 ? '3' : ($pistas >= 4 ? '2' : ($pistas >= 2 ? '1' : '0')); }
     if ($pais !== '' && ($cid = $odoo->findId('res.country', [['code', '=', $pais]]))) { $vals['country_id'] = $cid; }
     if (!empty($cfg['team_id'])) { $vals['team_id'] = (int)$cfg['team_id']; }
     if (!empty($cfg['user_id'])) { $vals['user_id'] = (int)$cfg['user_id']; }   // comercial asignado
 
     // Etiquetas: "Configurador 3D" + modelo (se crean si no existen)
     $tags = [];
-    foreach (($contacto ? ['Formulario de contacto'] : ['Configurador 3D', $modelo]) as $t) { $tags[] = $odoo->findOrCreate('crm.tag', 'name', $t); }
+    $tipo = clean((string)($conf['Tipo de consulta'] ?? $conf['Tipo de solicitud'] ?? ''), 60);
+    $tagNames = $contacto ? ['Formulario de contacto'] : ['Configurador 3D', $modelo];
+    if ($tipo !== '') { $tagNames[] = $tipo; }
+    foreach ($tagNames as $t) { if ($id = $opt(fn() => $odoo->findOrCreate('crm.tag', 'name', $t))) { $tags[] = $id; } }
     $vals['tag_ids'] = [[6, 0, $tags]];
 
     // UTM: origen "Web gimpadel.com", medio y campaña si llegan en la URL
     $vals['source_id'] = $odoo->findOrCreate('utm.source', 'name', $utm['utm_source'] ?? ($cfg['utm_source'] ?? 'Web'));
     if (!empty($utm['utm_medium']))   { $vals['medium_id']   = $odoo->findOrCreate('utm.medium', 'name', clean($utm['utm_medium'], 60)); }
+    elseif ($mid = $opt(fn() => $odoo->findId('utm.medium', [['name', 'in', ['Website', 'Sitio web', 'Web']]]))) { $vals['medium_id'] = $mid; }
     if (!empty($utm['utm_campaign'])) { $vals['campaign_id'] = $odoo->findOrCreate('utm.campaign', 'name', clean($utm['utm_campaign'], 60)); }
 
     $leadId = $odoo->create('crm.lead', $vals);

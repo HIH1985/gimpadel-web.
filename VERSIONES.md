@@ -56,6 +56,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v49-flotante-pagina | 2026-12-15 | Plataforma flotante separada de la portátil (son sistemas distintos): página propia /plataforma-flotante-pista-padel/ (hero, proyecto Arosa 2025 con galería, para quién, cómo trabajamos, FAQ, schema) y enlace en menú Productos, pie y llms.txt; la página portátil vuelve a su contenido original; la tarjeta de Arosa en Proyectos vuelve a la foto panorámica del lago y enlaza a la nueva página | 1797351771-8288 |
 | v50-partners-carrusel | 2026-12-15 | Banda de partners (césped Mondo/Realturf/ACT y Smartpadel/Playtomic) convertida en carrusel en movimiento, logos en gris que se colorean al pasar el ratón | 1797351907-39f7 |
 | v51-carrusel-clubes | 2026-12-15 | Carrusel de Proyectos solo con clubes y proyectos (sin logos de partners); título «Clubes y proyectos que confían en GIMPADEL» | 1797351915-5e0c |
+| v52-banner-fino | 2026-12-15 | Banner tecnológico más fino: puntos más pequeños y trama más densa, brillo más suave | 1797351950-681c |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

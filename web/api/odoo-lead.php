@@ -119,14 +119,13 @@ try {
     if (!empty($in['imagen']) && preg_match('#^data:image/(jpeg|png);base64,([A-Za-z0-9+/=]+)$#', (string)$in['imagen'], $m)) {
         $bin = base64_decode($m[2], true);
         if ($bin !== false && strlen($bin) < 2.5 * 1024 * 1024 && @getimagesizefromstring($bin)) {
-            try {
-                $odoo->create('ir.attachment', [
-                    'name'      => 'configuracion-3d-' . $leadId . '.' . ($m[1] === 'png' ? 'png' : 'jpg'),
-                    'datas'     => base64_encode($bin),
-                    'res_model' => 'crm.lead',
-                    'res_id'    => $leadId,
-                ]);
-            } catch (Throwable $e) { error_log('[gimpadel-odoo] adjunto: ' . $e->getMessage()); $adjErr = $e->getMessage(); }
+            $att = ['name' => 'configuracion-3d-' . $leadId . '.' . ($m[1] === 'png' ? 'png' : 'jpg'),
+                    'res_model' => 'crm.lead', 'res_id' => $leadId];
+            // Odoo 19.3+ recibe el contenido en 'raw' (base64); versiones anteriores en 'datas'
+            foreach (['raw', 'datas'] as $campo) {
+                try { $odoo->create('ir.attachment', $att + [$campo => base64_encode($bin)]); $adjErr = null; break; }
+                catch (Throwable $e) { error_log('[gimpadel-odoo] adjunto (' . $campo . '): ' . $e->getMessage()); $adjErr = $e->getMessage(); }
+            }
         }
     }
 

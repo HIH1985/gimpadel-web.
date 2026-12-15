@@ -49,6 +49,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v42-pagespeed | 2026-12-15 | Ajustes del informe PageSpeed: logos de partners e ISO redimensionados (−45 %), «Ficha técnica» con el modelo para lectores de pantalla | — (solo servidor) |
 | v43-redirecciones | 2026-12-15 | Mapa completo de redirecciones 301: las 113 URL de la web anterior (ES/EN/FR/IT, fichas, proyectos, legales, blog) → equivalente nueva; si un idioma aún no está publicado, a la versión española | — (solo servidor) |
 | v44-odoo | 2026-12-15 | Odoo conectado (arhamsyp.odoo.com, JSON-2): vincula el cliente si el email ya existe, idioma, prioridad por nº de pistas, etiqueta del tipo de solicitud, medio Website; imagen 3D adjunta compatible con Odoo 19.3 (campo raw); si falla el adjunto el lead no se pierde | — (solo servidor) |
+| v45-arosa | 2026-12-15 | Proyecto Padelta Arosa (Suiza): pista panorámica sobre plataforma flotante en el lago. Tarjeta ancha al final de Proyectos (enlaza a la sección), nueva sección «Plataforma flotante» con 4 fotos y FAQ en la página de plataforma, mención en la tarjeta de soluciones de la portada | 1797350401-1ce6 |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -84,6 +84,7 @@ PROYECTOS = [
     ('proyecto-la-milla-del-rio', 'La Milla del Río', 'León, España', 'Pista con cubierta Line Club.'),
     ('proyecto-pistas-moviles-leon', 'Pistas móviles', 'León, España', 'Pista desmontable para eventos en el centro histórico.'),
     ('proyecto-ludipadel', 'Ludipadel', 'Club indoor', 'Pistas cubiertas con 2 luminarias LED lineales por báculo.'),
+    ('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Arosa, Suiza', 'Pista panorámica sobre una plataforma flotante en el lago, en plenos Alpes.'),
 ]
 CESPED = ['Mondo', 'Realturf', 'ACT Sport']
 TECNO = ['Smartpadel', 'Playtomic']
@@ -404,12 +405,12 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 /* proyectos */
 .pj{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px;margin-top:48px}
 .pj a{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:#222}
-.pj a:first-child{grid-column:span 2;grid-row:span 2}.pj a:nth-child(4){grid-column:span 2}.pj a:nth-child(7){grid-column:span 2;grid-row:span 2}
+.pj a:first-child{grid-column:span 2;grid-row:span 2}.pj a:nth-child(4){grid-column:span 2}.pj a:nth-child(7){grid-column:span 2;grid-row:span 2}.pj a:nth-child(10){grid-column:span 4;grid-row:span 2}
 .pj picture,.ph picture{height:100%%}.pj img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.pj a:hover img{transform:scale(1.05)}
 .pj .tx{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent)}
 .pj h3{font-size:1.08rem}.pj p{font-size:.8rem;color:#d0d5dc}
-@media(max-width:900px){.pj{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.pj a:first-child,.pj a:nth-child(7){grid-column:span 2;grid-row:span 1}}
-@media(max-width:560px){.pj{grid-template-columns:1fr}.pj a:first-child,.pj a:nth-child(4),.pj a:nth-child(7){grid-column:span 1}}
+@media(max-width:900px){.pj{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.pj a:first-child,.pj a:nth-child(7),.pj a:nth-child(10){grid-column:span 2;grid-row:span 1}}
+@media(max-width:560px){.pj{grid-template-columns:1fr}.pj a:first-child,.pj a:nth-child(4),.pj a:nth-child(7),.pj a:nth-child(10){grid-column:span 1}}
 .clubs{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}.clubs span{border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.86rem;font-weight:600;color:var(--g)}
 /* premio */
 .aw{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -800,7 +801,7 @@ def page_home():
         return f'<b data-n="{m.group(2).replace(".", "")}" data-p="{m.group(1)}" data-s="{esc(m.group(3))}">{n}</b>' if m else f'<b>{n}</b>'
     cif = ''.join(f'<a href="{pg.u(h)}">{_num(n)}<span>{t}</span><small>{d} <i>→</i></small></a>' for (n, t), (d, h) in zip(CIFRAS, CIFRAS_DET))
     cards = ''.join(model_card(pg, k, m) for k, m in MODELOS.items())
-    proj = ''.join(f'<a href="#proyectos" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("640px" if i in (0, 3, 6) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(PROYECTOS))
+    proj = ''.join(f'<a href="{pg.u("plataforma-portatil-pista-padel/#flotante") if "flotante" in s else "#proyectos"}" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("1300px" if i == 9 else "640px" if i in (0, 3, 6) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(PROYECTOS))
     clubs = ''.join(f'<span>{esc(c)}</span>' for c in CLUBES)
     pilares = [('Producción in-house', 'Al disponer de nuestras propias instalaciones de fabricación garantizamos los mejores plazos de entrega para cualquier proyecto, por complejo que sea.'),
                ('Envíos internacionales', 'Enviamos pistas a todo el mundo. Nuestro equipo de logística te acompaña durante todo el proceso.'),
@@ -874,7 +875,7 @@ def page_home():
 <div class="w">
 <span class="eb">Trabajos seleccionados</span>
 <h2 id="pro-t">Clubes que juegan <em>en primera</em></h2>
-<p class="lead">De un circuito de MotoGP a centros indoor en Suiza o pistas desmontables en el centro histórico de León. Algunos de nuestros proyectos en Europa.</p>
+<p class="lead">De un circuito de MotoGP a una pista flotante en un lago de los Alpes, centros indoor en Suiza o pistas desmontables en el centro histórico de León. Algunos de nuestros proyectos en Europa.</p>
 <div class="pj">{proj}</div>
 <h3 style="margin-top:56px;font-size:1.1rem">Clubes internacionales que confían en GIMPADEL</h3>
 <div class="clubs">{clubs}</div>

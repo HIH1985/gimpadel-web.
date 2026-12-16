@@ -16,7 +16,7 @@ h3{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#9aa1ab;m
 label.tg{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600}label.tg input{width:18px;height:18px;accent-color:var(--cyan)}
 .play{margin-top:auto;border:0;border-radius:16px;padding:16px;font:inherit;font-size:1.1rem;font-weight:800;color:#0b0c0e;cursor:pointer;background:linear-gradient(135deg,#dfff4f,#00d0ff);box-shadow:0 10px 30px -10px rgba(0,208,255,.7);position:relative;overflow:hidden;animation:pl 2.4s ease-in-out infinite}
 .play small{display:block;font-size:.75rem;font-weight:600;opacity:.75}@keyframes pl{50%{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(223,255,79,.8)}}
-.note{font-size:.78rem;color:#8b919a}
+.won{background:#2a230a;border:1px solid #6b5a1a;color:#ffe9a6;border-radius:12px;padding:10px 12px;font-size:.85rem}.won b{color:#ffd84d;font-family:ui-monospace,monospace}.fr{background:none;border:0;color:#9fd4ff;text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;margin-top:-8px}.note{font-size:.78rem;color:#8b919a}
 #ov{position:fixed;inset:0;background:rgba(5,6,8,.92);display:none;place-items:center;z-index:9;padding:14px}#ov.on{display:grid}
 #ov .box{position:relative;width:min(1100px,100%);height:min(88vh,860px);border-radius:18px;overflow:hidden;border:1px solid #2c2f35;background:#000}
 #ov iframe{width:100%;height:100%;border:0}#ov .x{position:absolute;top:10px;right:10px;z-index:2;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:#0b0c0e}
@@ -31,7 +31,9 @@ label.tg{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600
   <div><h3>Césped</h3><div class="sw" id="tu"></div></div>
   <label class="tg"><input type="checkbox" id="ind" checked> Pista individual 20 × 6 m (1 contra 1)</label>
   <p class="note">En la web real esto sería el final del configurador: tras pedir presupuesto aparece el botón y juegas un partido en la pista que acabas de diseñar.</p>
-  <button class="play" id="go">🎾 ¡Jugar en mi pista!<small>Partido rápido a 5 puntos contra la máquina</small></button>
+  <div class="won" id="won" hidden>🏆 Código <b id="wc"></b> guardado: lo añadimos a tu presupuesto.</div>
+  <button class="play" id="go">🏆 Reto GIMPADEL<small>Gana a nuestro jugador en tu pista y llévate un descuento extra</small></button>
+  <button class="fr" id="go2">o juega un partido amistoso ▸</button>
  </div>
 </div>
 <div id="ov"><div class="box"><button class="x" id="cl">✕ Volver al configurador</button><iframe id="fg" title="Juego de pádel GIMPADEL" allow="autoplay"></iframe></div></div>
@@ -46,6 +48,9 @@ var c3=GimpadelCourt3D.createConfigurator(document.getElementById('v'),{model:'p
 function upd(){c3.set({model:st.model,frame:st.frame,turf:st.turf,size:st.ind?'individual':'doble'})}
 document.querySelectorAll('#mod button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#mod button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st.model=b.dataset.v;upd()}});
 document.getElementById('ind').onchange=function(){st.ind=this.checked;upd()};
-document.getElementById('go').onclick=function(){document.getElementById('fg').src='juego.html?turf='+st.turf.slice(1)+'&frame='+st.frame.slice(1)+'&w='+(st.ind?'6':'10');document.getElementById('ov').classList.add('on')};
+function play(reto){document.getElementById('fg').src='juego.html?turf='+st.turf.slice(1)+'&frame='+st.frame.slice(1)+'&w='+(st.ind?'6':'10')+(reto?'&reto=1':'');document.getElementById('ov').classList.add('on')}
+document.getElementById('go').onclick=function(){play(true)};document.getElementById('go2').onclick=function(){play(false)};
+// Si gana el reto, el juego avisa con el código: en la web real iría en un campo oculto del formulario y llegaría a Odoo con la oportunidad
+addEventListener('message',function(e){if(e.data&&e.data.gimpadelReto){document.getElementById('wc').textContent=e.data.gimpadelReto;document.getElementById('won').hidden=false}});
 document.getElementById('cl').onclick=function(){document.getElementById('ov').classList.remove('on');document.getElementById('fg').src='about:blank'};
 </script></body></html>

@@ -19,7 +19,7 @@ canvas{display:block}
 #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;text-align:center;pointer-events:none;transition:opacity .25s}
 #msg h2{font-size:clamp(1.6rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
 #msg p{color:#d5d9df;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-#start{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(15,31,44,.92),rgba(11,12,14,.97))}
+#prz{position:fixed;inset:0;z-index:6;display:none;place-items:center;background:radial-gradient(ellipse at center,rgba(60,48,8,.94),rgba(11,12,14,.98))}#prz .pc{max-width:420px;padding:28px;text-align:center}#prz .tr{font-size:3.4rem;animation:tb 1.2s ease-in-out infinite}@keyframes tb{50%{transform:translateY(-6px) rotate(-4deg)}}#prz h2{font-size:1.7rem;margin:6px 0}#prz .dt{font-size:1.25rem;font-weight:800;color:#ffd84d;margin-bottom:10px}#prz .cd{font:800 1.7rem ui-monospace,monospace;letter-spacing:.12em;color:#0b0c0e;background:#ffd84d;border-radius:14px;padding:12px 18px;margin:12px 0 16px;user-select:all}#prz .sm{font-size:.78rem;color:#b9bec6;margin:14px 0 8px}#prz .lk{background:none;border:0;color:#9fd4ff;text-decoration:underline;cursor:pointer;font:inherit}#start{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(15,31,44,.92),rgba(11,12,14,.97))}
 .card{max-width:440px;padding:28px;text-align:center}
 .card .logo{height:34px;margin-bottom:18px}
 .card h1{font-size:2rem;font-weight:800;letter-spacing:-.02em}
@@ -30,7 +30,7 @@ canvas{display:block}
 .btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 28px;font:inherit;font-weight:700;font-size:1rem;color:#fff;cursor:pointer;background:linear-gradient(100deg,var(--steel),#0a7fd0 55%,var(--cyan));box-shadow:0 12px 26px -12px rgba(0,150,255,.7)}
 .lv{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
 .lv button{background:#121417;border:1px solid #2c2f35;color:#9aa1ab;border-radius:10px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer}
-.lv button[aria-pressed=true]{color:#fff;border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan);background:#0f1f2c}
+.lv .rt{border-color:#6b5a1a;color:#ffd84d}.rtp{font-size:.85rem;color:#ffe9a6;margin:-4px 0 16px}.lv button[aria-pressed=true]{color:#fff;border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan);background:#0f1f2c}
 #touch{position:fixed;right:18px;bottom:22px;z-index:2;width:84px;height:84px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(0,170,255,.18);color:#fff;font-weight:800;font-size:.8rem;display:none}
 @media (pointer:coarse){#touch{display:block}}
 .lab{position:fixed;left:12px;bottom:10px;font-size:.7rem;color:#5d636c;z-index:2}
@@ -42,12 +42,13 @@ canvas{display:block}
 <div id="msg"><h2 id="mt"></h2><p id="mp"></p></div>
 <button id="touch" aria-label="Globo">GLOBO</button>
 <div class="lab">Prototipo · laboratorio GIMPADEL</div>
+<div id="prz"><div class="pc"><div class="tr">🏆</div><h2>¡Has ganado a GIMPADEL!</h2><p class="dt">Descuento extra</p><p>Tu código para la pista que acabas de configurar:</p><div class="cd">RETO-XXXXXX</div><button class="btn" id="pcp">Copiar código</button><p class="sm">Indícalo al pedir el presupuesto. Válido una vez por cliente y sujeto a confirmación de nuestro equipo comercial.</p><button class="lk" id="pcl">Volver a jugar</button></div></div>
 <div id="start"><div class="card">
 <img class="logo" src="logo.svg" alt="GIMPADEL" onerror="this.style.display='none'">
 <h1>GIMPADEL <em>Match</em></h1>
 <p>Uno contra uno en una pista individual GIMPADEL de 20 × 6 m. El vidrio rebota y la malla frena la bola, como en una pista de verdad. Partidos rápidos a 5 puntos: cuanto más largo el peloteo, más rápida va la bola, y cada 4 puntos sale la <b style="color:#ffd84d">bola de oro</b>, que vale doble.</p>
 <div class="keys"><span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></span><span>Moverte (o arrastra el dedo)</span><span><kbd>Espacio</kbd></span><span>Globo (por defecto golpeas plano)</span><span><kbd>Shift</kbd></span><span>Remate si la bola viene alta</span></div>
-<div class="lv" role="group" aria-label="Nivel"><button data-l="0" aria-pressed="false">Fácil</button><button data-l="1" aria-pressed="true">Club</button><button data-l="2" aria-pressed="false">Pro</button></div>
+<div class="lv" role="group" aria-label="Nivel"><button data-l="0" aria-pressed="false">Fácil</button><button data-l="1" aria-pressed="true">Club</button><button data-l="2" aria-pressed="false">Pro</button><button data-l="3" aria-pressed="false" class="rt">🏆 Reto GIMPADEL</button></div><p class="rtp" id="rtp" hidden>Juegas contra <b>nuestro jugador</b>. Si le ganas a 5 puntos, te llevas un <b>código de descuento extra</b> para tu pista.</p>
 <button class="btn" id="go">Jugar ▸</button>
 </div></div>
 <script>
@@ -73,7 +74,7 @@ addEventListener('resize',fit); fit();
 function P(x,y,z){var k=0.86+0.14*(y/L);return [OX+x*S*k, OY+(y-L/2)*S - (z||0)*S*0.62*k];}
 
 // ---------- Estado ----------
-var lvl=1, LV=[{spd:4.2,err:0.32,react:0.32},{spd:5.4,err:0.18,react:0.18},{spd:6.6,err:0.08,react:0.08}];
+var RETO=Q.get('reto')==='1', lvl=RETO?3:1, LV=[{spd:4.2,err:0.32,react:0.32},{spd:5.4,err:0.18,react:0.18},{spd:6.6,err:0.08,react:0.08},{spd:7.6,err:0.03,react:0.04,fast:0.86}];   // 3 = Reto GIMPADEL: nuestro jugador, muy difícil
 var me={x:0,y:L-1.6,vx:0,vy:0,side:1,sw:0,col:'#00aaff'}, ai={x:0,y:1.6,vx:0,vy:0,side:0,sw:0,col:'#f2f2f2'};
 var ball={x:0,y:0,z:0,vx:0,vy:0,vz:0,live:false,last:null,bounces:0,wallAfter:false,trail:[]};
 var WIN=5, pts=[0,0], games=[0,0], rally=0, best=0, nPts=0, gold=false, pops=[], parts=[], server=0, playing=false, pause=0, msgT=0, keys={}, lobQ=false, smashQ=false, shake=0;
@@ -117,7 +118,8 @@ function point(w,why){
   else snd(220,0.35,'sawtooth',0.08,110);
   server=1-server; hud();
   if(pts[w]>=WIN){ playing=false; if(w===0) confetti(0,L-3,140,['#00aaff','#dfff4f','#ffd84d','#fff']);
-    say(w===0?'¡Has ganado! 🏆':'Gana el rival', 'Peloteo más largo: '+best+' golpes · Pulsa Jugar para la revancha',99999);
+    if(RETO&&w===0){ say('¡Has ganado a GIMPADEL! 🏆','',1800); setTimeout(prize,1900); return; }
+    say(w===0?'¡Has ganado! 🏆':(RETO?'Gana GIMPADEL':'Gana el rival'), RETO?'Casi… ¡inténtalo otra vez!':'Peloteo más largo: '+best+' golpes · Pulsa Jugar para la revancha',99999);
     setTimeout(function(){document.getElementById('start').style.display='grid';document.getElementById('go').textContent='Revancha ▸'},2200); return; }
   var match=pts[0]===WIN-1||pts[1]===WIN-1;
   say((w===0?(gold?'¡Punto de oro! +2':'¡Punto!'):(gold?'Punto de oro del rival':'Punto del rival'))+(match?' · ¡Bola de partido!':''), why, 1100);
@@ -199,9 +201,9 @@ function tryHit(p,who){
     var lv=LV[lvl];
     if(Math.random()<lv.err*(volley?1.4:1)*(ball.wallAfter?1.3:1)){ // falla: a la red o fuera
       var bad=Math.random()<0.5; hitTo(p,p.x+(Math.random()-0.5)*3,bad?L/2-0.3:L+1.5,bad?0.45:1.0); return; }
-    var tx2=me.x>0?-W*0.3:W*0.3; tx2+=(Math.random()-0.5)*1.5; tx2=Math.max(-W/2+0.6,Math.min(W/2-0.6,tx2));
+    var tx2=me.x>0?-W*0.3:W*0.3; tx2+=(Math.random()-0.5)*(lv.fast?0.8:1.5); if(lv.fast) tx2=me.x>0?-W*0.38:W*0.38; tx2=Math.max(-W/2+0.6,Math.min(W/2-0.6,tx2));
     var lobAi=me.y<L/2+3&&Math.random()<0.6;
-    if(lobAi) hitTo(p,tx2,L-1.2-Math.random()*1.4,1.8); else hitTo(p,tx2,L-2.4-Math.random()*4,volley?0.8:0.95);
+    var f=lv.fast||1; if(lobAi) hitTo(p,tx2,L-1.0-Math.random()*1.2,1.8*f); else hitTo(p,tx2,L-1.8-Math.random()*3.6,(volley?0.8:0.95)*f);
   }
 }
 // ---------- Dibujo ----------
@@ -304,7 +306,23 @@ cv.addEventListener('pointerdown',function(e){ drag=toCourt(e.clientX,e.clientY)
 cv.addEventListener('pointermove',function(e){ if(drag) drag=toCourt(e.clientX,e.clientY); });
 addEventListener('pointerup',function(){ drag=null; });
 var tb=document.getElementById('touch'); tb.addEventListener('pointerdown',function(e){e.stopPropagation();lobQ=true;smashQ=true;});
-document.querySelectorAll('.lv button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('.lv button').forEach(function(x){x.setAttribute('aria-pressed','false')}); b.setAttribute('aria-pressed','true'); lvl=+b.dataset.l; }; });
+document.querySelectorAll('.lv button').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('.lv button').forEach(function(x){x.setAttribute('aria-pressed','false')}); b.setAttribute('aria-pressed','true'); lvl=+b.dataset.l; RETO=lvl===3; rtUI(); }; });
+function rtUI(){ document.getElementById('rtp').hidden=!RETO; document.querySelector('#hud .sc:last-child small').textContent=RETO?'GIMPADEL':'Rival'; document.querySelectorAll('.lv button').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.l===lvl)}); }
+rtUI();
+// ---------- Premio del reto ----------
+// El código lo valida a mano el equipo comercial con el presupuesto (el juego corre en el navegador y no puede impedir trampas).
+function prize(){
+  var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c='';
+  var r=new Uint32Array(6); (window.crypto||{getRandomValues:function(a){for(var i=0;i<a.length;i++)a[i]=Math.random()*4e9;return a}}).getRandomValues(r);
+  for(var i=0;i<6;i++) c+=A[r[i]%A.length];
+  var code='RETO-'+c, dto=Q.get('dto')||'';
+  var el=document.getElementById('prz'); el.querySelector('.cd').textContent=code;
+  el.querySelector('.dt').textContent=dto?dto+' de descuento extra':'Descuento extra';
+  el.style.display='grid';
+  try{ parent.postMessage({gimpadelReto:code},'*'); }catch(e){}
+}
+document.getElementById('pcp').onclick=function(){ var c=document.querySelector('#prz .cd').textContent; if(navigator.clipboard) navigator.clipboard.writeText(c); this.textContent='¡Copiado!'; };
+document.getElementById('pcl').onclick=function(){ document.getElementById('prz').style.display='none'; document.getElementById('start').style.display='grid'; };
 document.getElementById('go').onclick=function(){
   if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
   document.getElementById('start').style.display='none'; pts=[0,0]; rally=0; best=0; server=0; hud(); playing=true;

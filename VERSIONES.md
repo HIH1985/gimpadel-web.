@@ -58,9 +58,9 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v51-carrusel-clubes | 2026-12-15 | Carrusel de Proyectos solo con clubes y proyectos (sin logos de partners); título «Clubes y proyectos que confían en GIMPADEL» | 1797351915-5e0c |
 | v52-banner-fino | 2026-12-15 | Banner tecnológico más fino: puntos más pequeños y trama más densa, brillo más suave | 1797351950-681c |
 | v53-config-red-logo | 2026-12-15 | Configurador 3D: protección de la red siempre con el logo GIMPADEL (banda negra a ambos lados de la red); si se marca «Logo en la protección de la red» alterna GIMPADEL y «TU LOGO»; eliminados los carteles blancos de los accesos | 1797352384-52b3 |
+| v54-config-grupos | 2026-12-16 | Configurador simplificado: 5 pasos esenciales + "Más opciones" plegable; varias configuraciones en una solicitud (Configuración A, B…); tamaño Individual 20 × 6 m (también en 3D); entradas con puertas / de competición; estado de la obra; Odoo etiqueta cada modelo del pedido |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.
 Las traducciones hechas se conservan en `src/i18n/`. Al terminar: `python3 src/build.py --idiomas` y se traduce solo lo nuevo
 (`python3 src/i18n.py extract` indica cuántos textos faltan por idioma).
-| v54 | 2026-12-16 | Configurador simplificado: 5 pasos esenciales + "Más opciones" plegable; varias configuraciones en una solicitud (Configuración A, B…); tamaño Individual 20 × 6 m (también en 3D); entradas con puertas / de competición; estado de la obra; Odoo etiqueta cada modelo del pedido |

@@ -598,9 +598,9 @@ export function createConfigurator(container, opts = {}) {
   }
   function applyNight() {
     const n = state.night;
-    scene.background.set(n ? '#06080c' : '#eef1f5'); scene.fog.color.set(n ? '#06080c' : '#eef2f6');
-    hemi.intensity = n ? 0.05 : 0.9; sun.intensity = n ? 0 : 2.6; sun.castShadow = !n;
-    scene.environmentIntensity = n ? 0.12 : 1;
+    scene.background.set(n ? '#1a2230' : '#eef1f5'); scene.fog.color.set(n ? '#1a2230' : '#eef2f6');   // cielo nocturno azulado: la estructura se recorta contra él
+    hemi.intensity = n ? 0.3 : 0.9; sun.intensity = n ? 0 : 2.6; sun.castShadow = !n;
+    scene.environmentIntensity = n ? 0.45 : 1;
     ground.material.color.set(n ? '#22262b' : '#dfe3e6');
     mats.lamp.emissiveIntensity = n && state.lights ? 8 : 1.2;
     renderer.toneMappingExposure = n ? 1.05 : 0.95;

@@ -75,6 +75,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v68-bancos-acabados | 2026-12-16 | Accesorios: ejemplos de bancos personalizados con dos acabados de logo (grabado tono sobre tono y logo en blanco) |
 | v69-iluminacion-encendido | 2026-12-16 | Configurador: iluminación 8 ud (estándar) / 4 ud (individual) con 200 W 579 lx, 240 W 697 lx, 320 W 788 lx y perimetral 1000 lx; botón de encendido (modo noche con la luminosidad de cada sistema); colores redondos con brillo y césped con la muestra real; título «Tu proyecto GIMPADEL» |
 | v70-cesped-fabricante | 2026-12-16 | Configurador: fabricante del césped (Indiferente, Mondo, ACT Sport, Realturf) que llega a Odoo junto al color; verde más vivo (menos tono oliva) |
+| v71-ayuda-una-linea | 2026-12-16 | Configurador: texto de ayuda de configuraciones en una sola línea |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

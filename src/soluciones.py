@@ -136,7 +136,8 @@ SOL_CSS = """
 .cph{border-radius:14px;overflow:hidden;aspect-ratio:16/9}.cph img{width:100%%;height:100%%;object-fit:cover}
 .gal2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}.gal3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 28px}
 .gal2 figure,.gal3 figure{margin:0}.gal2 img,.gal3 img{width:100%%;border-radius:14px;object-fit:cover}.gal2 img{aspect-ratio:16/9}.gal3 img{aspect-ratio:3/4}
-.acg{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}.bnc{background:#fff;border-radius:22px;overflow:hidden}.bnc img{width:100%%;height:auto;display:block}
+.acg{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}.bacab{margin-top:48px}.bacab h3{font-size:1.3rem;margin-bottom:18px}.bacg{display:grid;grid-template-columns:1fr 1fr;gap:24px}.bacg figure{background:#0f1012;border-radius:22px;overflow:hidden;color:#fff}.bacg img{width:100%%;height:auto;display:block}.bacg figcaption{padding:16px 20px 20px;font-size:.92rem;color:#c7ccd4;line-height:1.5}.bacg figcaption b{display:block;color:#fff;font-size:1rem;margin-bottom:4px}.bacn{margin-top:14px;color:var(--mut);font-size:.9rem}@media(max-width:760px){.bacg{grid-template-columns:1fr}}
+.bnc{background:#fff;border-radius:22px;overflow:hidden}.bnc img{width:100%%;height:auto;display:block}
 .acc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .acc svg{width:64px;height:64px;color:var(--steel)}.acc h3{font-size:1.35rem}.acc p{color:var(--mut);font-size:.95rem}.acc .go{margin-top:auto;font-weight:700;color:var(--steel)}@media(max-width:760px){.acg{grid-template-columns:1fr}}
 .obra{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:36px}.obra figure{margin:0;display:flex;flex-direction:column}.obra picture{display:block;flex:1;min-height:0}.obra img{width:100%%;height:100%%;object-fit:cover;border-radius:14px}.obra .oa picture{aspect-ratio:4/3}
@@ -486,7 +487,12 @@ def page_accesorios():
 <p class="lead">Bancos de chapa de acero lacada para el descanso entre juegos, con el logo cortado en los laterales y en el travesaño. Se fabrican en el mismo color RAL que la estructura de la pista.</p>
 <ul class="chk" style="margin-top:20px;list-style:none;display:grid;gap:8px"><li>✓ Logo de tu club cortado en el acero</li><li>✓ A juego con el color de la pista</li><li>✓ Para interior y exterior</li></ul>
 <p style="margin-top:24px"><a class="btn b1" href="{pg.u('?extra=bancos#configurador')}">Añadir bancos en el configurador 3D →</a></p></div>
-</div></section>
+</div>
+</div><div class="w bacab"><h3>Dos acabados para el logo de tu club</h3><div class="bacg">
+<figure>{picture(pg, 'banco-acabado-grabado', 'Banco de pista con el logo del club grabado en relieve, tono sobre tono en RAL 9005', '(max-width:960px) 100vw, 560px')}<figcaption><b>A · Grabado sin color</b>Logo en relieve sobre el lacado, tono sobre tono. Elegante y discreto.</figcaption></figure>
+<figure>{picture(pg, 'banco-acabado-blanco', 'Banco de pista con el logo del club en blanco en laterales y travesaño', '(max-width:960px) 100vw, 560px')}<figcaption><b>B · Logo en blanco</b>Logo en blanco en los laterales y el travesaño. Máxima visibilidad para el club o el patrocinador.</figcaption></figure>
+</div><p class="bacn">Ejemplos reales de bancos personalizados para clubes. Te preparamos la propuesta con tu logo antes de fabricar.</p></div>
+</section>
 <section class="dark" id="iluminacion-perimetral"><div class="w g2" style="align-items:center">
 <div><span class="eb">Iluminación LED perimetral</span><h2>Cada pista, <em>dibujada con luz</em></h2>
 <p class="lead">Líneas LED suspendidas que siguen el contorno de cada pista y la marcan con un rectángulo de luz desde el techo. Tu club gana una imagen premium que destaca nada más entrar y en cada foto, vídeo y publicación.</p>

@@ -45,13 +45,14 @@ $nombre  = clean($in['nombre'] ?? '', 120);
 $empresa = clean($in['empresa'] ?? '', 120);
 $email   = filter_var(trim((string)($in['email'] ?? '')), FILTER_VALIDATE_EMAIL);
 $tel     = clean($in['telefono'] ?? '', 40);
-$pais    = strtoupper(clean($in['pais'] ?? '', 2));
+$pais    = strtoupper(clean($in['pais'] ?? '', 2));   // 'XX' = otro país
 $mensaje = clean($in['mensaje'] ?? '', 2000);
 $conf    = is_array($in['configuracion'] ?? null) ? $in['configuracion'] : [];
 $utm     = is_array($in['utm'] ?? null) ? $in['utm'] : [];
 $origen  = clean($in['origen'] ?? '', 300);
 $idioma  = clean($in['idioma'] ?? 'es', 5);
 $contacto = (($in['canal'] ?? '') === 'contacto');   // formulario de la página Contacto
+if (!$contacto && (strlen(preg_replace('/\D/', '', $tel)) < 6 || $pais === '')) { fail(422, 'Teléfono y país son obligatorios'); }
 
 if ($nombre === '' || !$email) { fail(422, 'Nombre y email son obligatorios'); }
 if (empty($in['rgpd'])) { fail(422, 'Falta aceptar la política de privacidad'); }

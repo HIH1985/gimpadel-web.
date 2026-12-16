@@ -623,6 +623,9 @@ export function createConfigurator(container, opts = {}) {
     scene.environmentIntensity = n ? 0.45 : 1;
     ground.material.color.set(n ? '#22262b' : '#dfe3e6');
     mats.lamp.emissiveIntensity = n && state.lights ? 8 : 1.2;
+    // De noche el acero lacado (sobre todo el negro) se funde con el fondo: le damos un brillo frío suave para que la estructura se siga viendo
+    for (const m of [mats.frame, mats.cadFrame, mats.frame2, mats.mesh]) if (m && m.emissive) { m.emissive.set(n ? '#5a6880' : '#000000'); m.emissiveIntensity = n ? 0.28 : 0; }
+    court.traverse(o => { const m = o.material; if (m && m.userData && m.userData.isMesh && m.emissive) { m.emissive.set(n ? '#5a6880' : '#000000'); m.emissiveIntensity = n ? 0.22 : 0; } });
     renderer.toneMappingExposure = n ? 1.05 : 0.95;
   }
 

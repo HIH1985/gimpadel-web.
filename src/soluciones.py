@@ -136,7 +136,8 @@ SOL_CSS = """
 .cph{border-radius:14px;overflow:hidden;aspect-ratio:16/9}.cph img{width:100%%;height:100%%;object-fit:cover}
 .gal2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}.gal3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 28px}
 .gal2 figure,.gal3 figure{margin:0}.gal2 img,.gal3 img{width:100%%;border-radius:14px;object-fit:cover}.gal2 img{aspect-ratio:16/9}.gal3 img{aspect-ratio:3/4}
-.acg{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}.acc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.acg{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}.bnc{background:#fff;border-radius:22px;overflow:hidden}.bnc img{width:100%%;height:auto;display:block}
+.acc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .acc svg{width:64px;height:64px;color:var(--steel)}.acc h3{font-size:1.35rem}.acc p{color:var(--mut);font-size:.95rem}.acc .go{margin-top:auto;font-weight:700;color:var(--steel)}@media(max-width:760px){.acg{grid-template-columns:1fr}}
 .obra{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:36px}.obra figure{margin:0;display:flex;flex-direction:column}.obra picture{display:block;flex:1;min-height:0}.obra img{width:100%%;height:100%%;object-fit:cover;border-radius:14px}.obra .oa picture{aspect-ratio:4/3}
 @media(max-width:860px){.obra{grid-template-columns:1fr}.obra .ob picture{aspect-ratio:3/4}}
@@ -478,6 +479,13 @@ def page_accesorios():
 <p class="lead">La protección de la red es el elemento más visible de la pista en fotos, vídeos y retransmisiones. Personalízala con tu logo o el de tu patrocinador.</p>
 <p style="margin-top:16px"><a class="btn b1" href="{pg.u('?extra=red#configurador')}">Pruébalo en el configurador 3D →</a></p></div>
 <div class="cb"><span class="fam">Qué puedes personalizar</span><ul><li>Logo del club o del patrocinador en la protección de la red</li><li>Colores de la protección a juego con tu imagen</li><li>Rótulo con tu logo en la puerta de acceso</li><li>Estructura en cualquier color RAL</li></ul></div>
+</div></section>
+<section class="soft" id="bancos"><div class="w g2" style="align-items:center">
+<div class="ph rv bnc">{picture(pg, 'banco-gimpadel', 'Banco de acero GIMPADEL para pista de pádel con el logo cortado en los laterales', '(max-width:960px) 100vw, 600px')}</div>
+<div><span class="eb">Bancos personalizados</span><h2>Bancos de acero <em>con tu logo</em></h2>
+<p class="lead">Bancos de chapa de acero lacada para el descanso entre juegos, con el logo cortado en los laterales y en el travesaño. Se fabrican en el mismo color RAL que la estructura de la pista.</p>
+<ul class="chk" style="margin-top:20px;list-style:none;display:grid;gap:8px"><li>✓ Logo de tu club cortado en el acero</li><li>✓ A juego con el color de la pista</li><li>✓ Para interior y exterior</li></ul>
+<p style="margin-top:24px"><a class="btn b1" href="{pg.u('?extra=bancos#configurador')}">Añadir bancos en el configurador 3D →</a></p></div>
 </div></section>
 <section class="dark" id="iluminacion-perimetral"><div class="w g2" style="align-items:center">
 <div><span class="eb">Iluminación LED perimetral</span><h2>Cada pista, <em>dibujada con luz</em></h2>

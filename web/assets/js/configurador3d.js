@@ -12,7 +12,7 @@ const L = 20, HL = L / 2;
 let W = 10, HW = W / 2;   // ancho variable: 10 m (pádel) o 6 m (individual)
 
 export function createConfigurator(container, opts = {}) {
-  const state = { cad: {}, model: 'pro', frame: '#111111', frame2: null, turf: '#0050d0', turfTiles: null, clientLogo: null, size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, autoRotate: true, ...opts };
+  const state = { cad: {}, model: 'pro', frame: '#111111', frame2: null, turf: '#0050d0', turfTiles: null, clientLogo: null, size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, benches: false, protections: false, autoRotate: true, ...opts };
 
   // ---------- Renderer / escena ----------
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
@@ -502,6 +502,43 @@ export function createConfigurator(container, opts = {}) {
     for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(0,0,0,${Math.random() * 0.05})`; x.fillRect(Math.random() * c.width, Math.random() * c.height, 2, 2); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }
+  // ---------- Equipamiento opcional: bancos y protecciones de entrada ----------
+  let padMat = null, benchLogo = null;
+  function extras(g) {
+    const e = state.model === 'pro' ? 0.86 : 0.96;                   // borde del acceso central (junto a la red) en los planos
+    if (state.protections) {
+      if (!padMat) {
+        const c = document.createElement('canvas'); c.width = 160; c.height = 512; const x = c.getContext('2d');
+        x.fillStyle = '#16365f'; x.fillRect(0, 0, 160, 512);
+        x.save(); x.translate(80, 256); x.rotate(-Math.PI / 2); x.fillStyle = '#ffffff'; x.font = 'bold 28px Inter, Arial, sans-serif';
+        x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('GIMPADEL', 0, 2); x.restore();
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+        padMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, metalness: 0 });
+      }
+      const geo = new THREE.CapsuleGeometry(0.085, 1.78, 4, 12);
+      for (const sz of [1, -1]) for (const sx of [1, -1]) {           // acolchado de 2 m en los dos postes de cada acceso
+        const o = new THREE.Mesh(geo, padMat); o.position.set(sx * e, 1.02, sz * HW); o.rotation.y = sz > 0 ? 0 : Math.PI;
+        o.castShadow = true; o.receiveShadow = true; g.add(o);
+      }
+    }
+    if (state.benches) for (const sz of [1, -1]) for (const sx of [1, -1]) bench(g, sx * 2.9, sz * (HW + 0.85), sz);
+  }
+  function bench(g, x, z, sz) {                                       // banco de chapa: laterales trapezoidales, 4 lamas y travesaño
+    const b = new THREE.Group(); b.position.set(x, 0, z); if (sz < 0) b.rotation.y = Math.PI; g.add(b);
+    const L2 = 0.8, H = 0.45;
+    const sh = new THREE.Shape(); sh.moveTo(-0.27, 0); sh.lineTo(0.27, 0); sh.lineTo(0.2, H); sh.lineTo(-0.2, H); sh.closePath();
+    const sg = new THREE.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: false });
+    if (!benchLogo) benchLogo = new THREE.MeshBasicMaterial({ map: logoTexture(), transparent: true, depthWrite: false, toneMapped: false });
+    for (const s of [1, -1]) {
+      const o = new THREE.Mesh(sg, mats.frame); o.rotation.y = Math.PI / 2; o.position.set(s * L2 - (s > 0 ? 0 : -0.012), 0, 0);
+      o.castShadow = true; o.receiveShadow = true; b.add(o);
+      const lg = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.075), benchLogo);
+      lg.rotation.y = s * Math.PI / 2; lg.position.set(s * (L2 + 0.004), 0.2, 0); b.add(lg);
+    }
+    for (let i = 0; i < 4; i++) box(b, 2 * L2, 0.025, 0.075, 0, H + 0.012, -0.15 + i * 0.1);
+    box(b, 2 * L2, 0.02, 0.4, 0, H - 0.012, 0);
+    box(b, 2 * L2, 0.07, 0.02, 0, 0.16, 0);
+  }
   function logoTexture() {
     const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
     x.fillStyle = '#ffffff'; x.font = 'bold 40px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -523,14 +560,14 @@ export function createConfigurator(container, opts = {}) {
     const c = cad[cadSrc(state.model)];   // modelo de fabricación (20 × 10; en individual se adapta con zMap)
     if (c && typeof c === 'object') buildCad(court, c);
     else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); loadCad(state.model); }
-    branding(court); courtLines(court);
+    branding(court); courtLines(court); extras(court);
     scene.add(court);
   }
   function set(patch) {
     const prev = { ...state }; Object.assign(state, patch);
     if (patch.frame || 'frame2' in patch) { mats.frame.color.set(state.frame); mats.cadFrame.color.set(state.frame); mats.frame2.color.set(meshCol()); court.traverse(o => { if (o.material && o.material.userData.isMesh) o.material.color.set(meshCol()); }); mats.mesh.color.set(meshCol()); }
     if (patch.turf && patch.turf !== prev.turf) applyTurf();
-    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined || patch.clientLogo !== undefined) rebuild();
+    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined || patch.clientLogo !== undefined || patch.benches !== undefined || patch.protections !== undefined) rebuild();
     renderer.render(scene, camera); // repinta aunque el visor esté fuera de pantalla
   }
   const views = {

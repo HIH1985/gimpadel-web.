@@ -824,6 +824,7 @@ function upd(e){if(groups.length)groups[cur]=read();$('#qty').textContent=qty;$(
  if(t.id==='ilum')c3.set(light());if(t.id==='baculo')c3.set({baculo:t.value});if(t.name==='extra')c3.set({branding:brand()})}
 document.querySelectorAll('#steps input,#steps select').forEach(function(i){i.addEventListener('change',upd)});$('#ralx').addEventListener('input',function(){upd()});
 document.querySelectorAll('.bac').forEach(function(b){b.onclick=function(){var s=$('#baculo');s.value=b.dataset.b;s.dispatchEvent(new Event('change'))}});
+$('#bicolor').addEventListener('change',function(){if(this.checked){var c=$('#col2x');setTimeout(function(){try{c.showPicker?c.showPicker():c.click()}catch(e){c.click()}},60)}});
 $('#col2x').addEventListener('input',function(){upd();c3&&c3.set({frame2:f2()})});
 $('#colx').addEventListener('input',function(){var r=$('#colorx');r.dataset.hex=this.value;if(!r.checked){r.checked=true}upd();c3&&c3.set({frame:this.value})});
 var logoData=null;

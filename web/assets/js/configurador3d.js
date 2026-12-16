@@ -20,6 +20,7 @@ export function createConfigurator(container, opts = {}) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.95;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
 
@@ -41,31 +42,45 @@ export function createConfigurator(container, opts = {}) {
   controls.autoRotateSpeed = 0.6;
   controls.addEventListener('start', () => { controls.autoRotate = false; });
 
+  // Entorno para reflejos (cielo suave degradado → PMREM): da brillo real al lacado y al vidrio
+  {
+    const env = new THREE.Scene(), g = new THREE.SphereGeometry(50, 32, 16), col = [];
+    const top = new THREE.Color('#9fbad6'), hor = new THREE.Color('#f4f6f8'), bot = new THREE.Color('#8a8f94'), c = new THREE.Color();
+    for (let i = 0, p = g.attributes.position; i < p.count; i++) { const y = p.getY(i) / 50; c.copy(hor).lerp(y > 0 ? top : bot, Math.min(1, Math.abs(y) * 1.6)); col.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    env.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+    const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(4, 16, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' })); sunDisc.position.set(-20, 34, 18); env.add(sunDisc);
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
+  }
   // Luces
-  scene.add(new THREE.HemisphereLight('#ffffff', '#b9c4cf', 1.6));
-  const sun = new THREE.DirectionalLight('#ffffff', 2.4);
+  scene.add(new THREE.HemisphereLight('#ffffff', '#b9c4cf', 0.9));
+  const sun = new THREE.DirectionalLight('#fff6ea', 2.6);
   sun.position.set(-14, 24, 12);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 14, bottom: -14, near: 1, far: 60 });
-  sun.shadow.bias = -0.0004;
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 4;
   scene.add(sun);
 
   // Suelo
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: '#dfe5eb', roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: '#dfe3e6', roughness: 1, envMapIntensity: 0.4 }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.02;
   ground.receiveShadow = true;
   scene.add(ground);
+  // Solera de hormigón bajo la pista (como en obra)
+  const slabMat = new THREE.MeshStandardMaterial({ color: '#c9c6c0', roughness: 0.95, envMapIntensity: 0.5, map: concreteTexture() });
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(L + 3, 0.12, 10 + 3.6), slabMat);
+  slab.position.y = -0.065; slab.receiveShadow = true; scene.add(slab);
 
   // ---------- Materiales ----------
   const mats = {
-    frame: new THREE.MeshStandardMaterial({ color: state.frame, metalness: 0.55, roughness: 0.45 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: '#dff1f7', metalness: 0, roughness: 0.05, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }),
+    frame: new THREE.MeshStandardMaterial({ color: state.frame, metalness: 0.25, roughness: 0.38, envMapIntensity: 1.1 }),   // acero lacado en polvo
+    glass: new THREE.MeshPhysicalMaterial({ color: '#e6f3f6', metalness: 0, roughness: 0.03, transparent: true, opacity: 0.16, envMapIntensity: 1.6, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide, depthWrite: false }),
     glassEdge: new THREE.LineBasicMaterial({ color: '#9fc3d1', transparent: true, opacity: 0.6 }),
     mesh: new THREE.MeshStandardMaterial({ map: meshTexture(), transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide, color: state.frame, metalness: 0.3, roughness: 0.6 }),
-    turf: new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95 }),
-    pad: new THREE.MeshStandardMaterial({ color: state.turf, roughness: 0.95 }),
+    turf: new THREE.MeshStandardMaterial({ color: '#e9e9e9', roughness: 1, envMapIntensity: 0.25 }),
+    pad: new THREE.MeshStandardMaterial({ color: state.turf, roughness: 1, envMapIntensity: 0.25 }),
     net: new THREE.MeshStandardMaterial({ map: netTexture(), transparent: true, alphaTest: 0.2, side: THREE.DoubleSide, color: '#222' }),
     lamp: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 1.2 }),
     lampRed: new THREE.MeshStandardMaterial({ color: '#d6283b', emissive: '#d6283b', emissiveIntensity: 0.4 }),
@@ -87,7 +102,7 @@ export function createConfigurator(container, opts = {}) {
     const t = turfMap(state.turf), photo = !t.userData.own;
     if (photo) {
       t.repeat.set(L / TILE, W / TILE);
-      const p = t.clone(); p.userData.clone = true; p.repeat.set(8 / TILE, 1.6 / TILE); mats.pad.map = p; mats.pad.color.set('#ffffff');
+      const p = t.clone(); p.userData.clone = true; p.needsUpdate = false; p.repeat.set(8 / TILE, 1.6 / TILE); mats.pad.map = p; mats.pad.color.set('#e9e9e9');
     } else { mats.pad.map = null; mats.pad.color.set(state.turf); }
     mats.turf.map = t; mats.turf.needsUpdate = true; mats.pad.needsUpdate = true;
   }
@@ -452,6 +467,12 @@ export function createConfigurator(container, opts = {}) {
     x.strokeStyle = '#fff'; x.lineWidth = 2; x.strokeRect(0, 0, 32, 32);
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(100, 9); return t;
   }
+  function concreteTexture() {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    x.fillStyle = '#d6d3cd'; x.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 5000; i++) { const v = 170 + Math.random() * 70 | 0; x.fillStyle = `rgba(${v},${v - 3},${v - 8},0.35)`; x.fillRect(Math.random() * 256, Math.random() * 256, 1.5, 1.5); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 5); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
   function courtLines(g) {   // líneas de saque y central (5 cm), sobre cualquier césped
     const m = new THREE.MeshStandardMaterial({ color: '#f4f4f4', roughness: 0.9 });
     const add = (w, d, x, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.004, z); o.receiveShadow = true; g.add(o); };
@@ -479,7 +500,7 @@ export function createConfigurator(container, opts = {}) {
     court = new THREE.Group();
     const nw = state.size === 'individual' ? 6 : 10;
     if (nw !== W) {   // cambia el ancho: rehace césped de juego y su marcado
-      W = nw; HW = W / 2;
+      W = nw; HW = W / 2; slab.scale.z = (W + 3.6) / 13.6;
       turf.geometry.dispose(); turf.geometry = new THREE.PlaneGeometry(L, W);
       applyTurf();
     }
@@ -528,7 +549,8 @@ export function createConfigurator(container, opts = {}) {
   renderer.setAnimationLoop(() => {
     if (!visible) return;
     if (tween) {
-      tween.k = Math.min(1, tween.k + 0.04); const e = 1 - Math.pow(1 - tween.k, 3);
+      const now = performance.now(); tween.k = Math.min(1, tween.k + Math.min(0.25, (now - (tween.t || now - 16)) / 900)); tween.t = now;   // ~0,9 s, independiente de los fps
+      const e = 1 - Math.pow(1 - tween.k, 3);
       camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e);
       if (tween.k >= 1) tween = null;
     }

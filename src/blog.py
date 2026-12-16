@@ -105,7 +105,7 @@ dict(slug='iluminacion-pistas-de-padel', cat='Técnica', img='led-perimetral-det
 <li><b>Altura y posición:</b> los báculos deben dejar libre la altura mínima de juego y no interferir con los globos.</li></ul>
 <h2 id="tipos">Tipos de iluminación LED para pádel</h2>
 <h3>Proyector LED</h3>
-<p>Es la solución más versátil. En GIMPADEL trabajamos con proyectores de <b>150 W y 200 W</b>, en versiones de haz estándar y asimétrico, montados sobre báculo recto o curvo según el modelo de pista. Es la iluminación de serie de la <a href="{{u:pistas/berilio-pro/}}">Berilio Pro</a> y la <a href="{{u:pistas/berilio-panoramic/}}">Berilio Panoramic</a>.</p>
+<p>Es la solución más versátil. En GIMPADEL trabajamos con proyectores de <b>200 W</b>, en versiones de haz estándar y asimétrico, montados sobre báculo recto o curvo según el modelo de pista. Es la iluminación de serie de la <a href="{{u:pistas/berilio-pro/}}">Berilio Pro</a> y la <a href="{{u:pistas/berilio-panoramic/}}">Berilio Panoramic</a>.</p>
 <h3>Luminaria LED lineal asimétrica</h3>
 <p>Barras LED de <b>240 W</b> con óptica asimétrica: reparten la luz a lo largo de la pista con muy poco deslumbramiento. La <a href="{{u:pistas/berilio-full-panoramic/}}">Berilio Full Panoramic</a> monta 2 luminarias por báculo, 8 por pista. Es la opción preferida para pistas centrales e instalaciones indoor.</p>
 <h3>Iluminación LED perimetral</h3>

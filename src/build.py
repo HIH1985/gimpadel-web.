@@ -56,7 +56,7 @@ MODELOS = {
         rasgos=['Estructura de acero con montantes cada 2 m', 'Focos LED dobles sobre báculo recto', 'Cualquier color de la carta RAL', 'Interior y exterior'],
         ideal='Clubes que amplían pistas, polideportivos municipales, urbanizaciones, hoteles y proyectos de exportación.',
         estructura='Montantes cada 2 m en todo el perímetro', vis='Buena, con montantes entre cristales', uso='Clubes, polideportivos, hoteles y exportación',
-        meta='Pista de pádel Berilio Pro de GIMPADEL: estructura de acero con montantes cada 2 m, vidrio templado de 10 o 12 mm y cualquier color RAL. Ficha y presupuesto.', ilum='LED tipo proyector (150 W o 200 W) sobre báculo recto, o LED lineal de 240 W'),
+        meta='Pista de pádel Berilio Pro de GIMPADEL: estructura de acero con montantes cada 2 m, vidrio templado de 10 o 12 mm y cualquier color RAL. Ficha y presupuesto.', ilum='LED tipo proyector de 200 W sobre báculo recto, o LED lineal de 240 W'),
     'panoramic': dict(slug='berilio-panoramic', nombre='Berilio Panoramic', tag='Precisión milimétrica', img='berilio-panoramic', img2='berilio-panoramic-negro',
         corto='Una pista de pádel única, diseñada con precisión milimétrica. Perfecta para jugadores y organizaciones que buscan una pista premium.',
         largo='El modelo GIMPADEL Berilio Panoramic es un tipo de pista de pádel único, diseñado con precisión milimétrica. Sus cristales sin montantes, enmarcados por una viga perimetral, ofrecen una visión panorámica limpia para jugadores y público. Perfecta para jugadores y organizaciones que buscan una pista premium.',
@@ -64,7 +64,7 @@ MODELOS = {
         rasgos=['Cristal panorámico sin montantes', 'Viga perimetral y pilares en las 4 esquinas', 'Báculos curvos con proyector LED', 'Interior y exterior'],
         ideal='Clubes premium, pistas de exhibición y organizaciones que buscan la mejor experiencia de juego y de público.',
         estructura='Cristal sin montantes, viga perimetral y pilares en las 4 esquinas', vis='Panorámica, sin montantes en los cristales', uso='Clubes premium y pistas de exhibición',
-        meta='Pista de pádel panorámica Berilio Panoramic de GIMPADEL: cristal sin montantes, viga perimetral y LED. Interior o exterior, cualquier color RAL. Ficha técnica.', ilum='LED tipo proyector (150 W o 200 W) sobre báculo curvo, o LED lineal de 240 W'),
+        meta='Pista de pádel panorámica Berilio Panoramic de GIMPADEL: cristal sin montantes, viga perimetral y LED. Interior o exterior, cualquier color RAL. Ficha técnica.', ilum='LED tipo proyector de 200 W sobre báculo curvo, o LED lineal de 240 W'),
     'full': dict(slug='berilio-full-panoramic', nombre='Berilio Full Panoramic', tag='La mejor pista del mercado', img='berilio-full-panoramic', img2='berilio-full-panoramic-frontal',
         corto='Diseño minimalista que elimina por completo los pilares de las esquinas: visión panorámica de 360° sin obstáculos. Perfecta para torneos y exhibiciones.',
         largo='El modelo GIMPADEL Berilio Full Panoramic (antes Super Panoramic) es nuestra pista de referencia. Su diseño minimalista elimina por completo los pilares de las esquinas, proporcionando una visión panorámica de 360 grados sin obstáculos visuales. Es la pista elegida para torneos, exhibiciones y pistas centrales, como las de Padel Arena Perugia o Padelprix León.',
@@ -72,7 +72,7 @@ MODELOS = {
         rasgos=['Sin pilares en las esquinas: visión 360°', 'Aletas de esquina aerodinámicas con tu logo', '2 luminarias LED lineales de 240 W por báculo', 'Interior y exterior'],
         ideal='Pistas centrales, torneos, exhibiciones, clubes de referencia y eventos con público.',
         estructura='Sin pilares en las esquinas, aletas aerodinámicas superiores', vis='Total 360°, sin pilares en las esquinas', uso='Pistas centrales, torneos y exhibiciones',
-        meta='Pista de pádel Berilio Full Panoramic (antes Super Panoramic): sin pilares en las esquinas, visión 360° y LED lineal. La pista para torneos de GIMPADEL.', ilum='LED lineal: 2 luminarias de 240 W asimétricas por báculo en Z, 8 por pista (o proyector 150/200 W)'),
+        meta='Pista de pádel Berilio Full Panoramic (antes Super Panoramic): sin pilares en las esquinas, visión 360° y LED lineal. La pista para torneos de GIMPADEL.', ilum='LED lineal: 2 luminarias de 240 W asimétricas por báculo en Z, 8 por pista (o proyector de 200 W)'),
 }
 
 PROYECTOS = [
@@ -1075,7 +1075,7 @@ def page_model(key):
             ('Laterales', 'Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central'),
             ('Estructura', m['estructura']), ('Color', 'Cualquier color de la carta RAL'), ('Vidrio', 'Templado de seguridad de 10 mm o 12 mm'),
             ('Césped artificial', 'Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, gris, rojo, teja, violeta o azul navy'),
-            ('Iluminación', m['ilum'] + '. Opciones: LED 150 W o 200 W ProTour Standard / Asymmetric, o lineal de 240 W'),
+            ('Iluminación', m['ilum'] + '. Opciones (8 luminarias): LED 200 W · 579 lx · Clase II, 240 W · 697 lx · Clase II o 320 W · 788 lx · Clase I; o LED perimetral · 1.000 lx · Clase I'),
             ('LED lineal 240 W', '240 W · 40.800 lm · 170 lm/W · 5.000 K · IRC > 80 · IP66 · IK08 · 50.000 h · driver regulable 0-10 V · sin parpadeo'),
             ('Personalización', 'Logo en la protección de la red y en la entrada' + (', y en las aletas de las esquinas' if key == 'full' else '')),
             ('Accesorios', 'Bancos, marcadores de juego, césped exterior e interior'), ('Soluciones técnicas', 'Pistas móviles para eventos'),
@@ -1142,7 +1142,7 @@ def page_normativa():
 <h3>Vidrio: UNE-EN 12150-1</h3><p>Los cerramientos de vidrio deben ser de vidrio templado térmicamente de seguridad conforme a la UNE-EN 12150-1. En GIMPADEL trabajamos con espesores de 10 y 12 mm.</p>
 <h3>Pavimento: UNE 41958 IN</h3><p>El informe UNE 41958 IN recoge las propiedades del pavimento deportivo y sus ensayos. La planeidad debe ser inferior a 3 mm medidos con regla de 3 m, y en pavimentos no drenantes la pendiente transversal no supera el 1 %.</p>
 <h3>Césped artificial: UNE-EN 15330-1</h3><p>Norma de referencia para superficies deportivas de césped artificial. Ofrecemos césped fibrilado y texturizado (WPT) en seis colores; somos distribuidores oficiales de Mondo, Realturf y ACT Sport.</p>
-<h3>Iluminación: UNE-EN 12193</h3><p>Fija los niveles de iluminancia y uniformidad según el nivel de competición. Disponemos de proyectores LED de 150 W y 200 W (ProTour Standard y Asymmetric) y de luminaria lineal LED de 240 W con óptica asimétrica (240 W · 40.800 lm · 170 lm/W · 5.000 K · IRC > 80 · IP66 · IK08 · 50.000 h · driver regulable 0-10 V · sin parpadeo), instalada en horizontal con inclinación de 0 a 10° para evitar deslumbramientos. Montamos dos luminarias por báculo, 8 por pista: en el estudio DIALux de su fabricante, esas 8 luminarias consiguen 697 lux de media con una uniformidad de 0,76 sobre la pista.</p>
+<h3>Iluminación: UNE-EN 12193</h3><p>Fija los niveles de iluminancia y uniformidad según el nivel de competición. Disponemos de proyectores LED de 200 W (ProTour Standard y Asymmetric) y de luminaria lineal LED de 240 W con óptica asimétrica (240 W · 40.800 lm · 170 lm/W · 5.000 K · IRC > 80 · IP66 · IK08 · 50.000 h · driver regulable 0-10 V · sin parpadeo), instalada en horizontal con inclinación de 0 a 10° para evitar deslumbramientos. Montamos dos luminarias por báculo, 8 por pista: en el estudio DIALux de su fabricante, esas 8 luminarias consiguen 697 lux de media con una uniformidad de 0,76 sobre la pista.</p>
 <h3>Estructura: UNE-EN 1090</h3><p>La ejecución de estructuras de acero y su marcado CE se rigen por la UNE-EN 1090-1 y UNE-EN 1090-2.</p>
 <div class="note">Esta guía es informativa. Los requisitos concretos dependen del país, del uso (club, competición oficial, uso privado) y de la normativa local. Nuestro equipo técnico te asesora en cada proyecto.</div>
 <h2>Preguntas frecuentes</h2>{faq_html(faq)}
@@ -1170,6 +1170,26 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'legal.py'), 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'redirecciones.py'), encoding='utf-8').read())
 
 # ------------------------------------------------------------------ BUILD
+INDEXNOW_KEY = 'a963d61ce323826a393daf5585b58553'   # pública por diseño: el archivo /<clave>.txt demuestra que el sitio es nuestro
+
+
+def llms_full(pages):
+    """llms-full.txt: el texto completo de cada página en Markdown, para asistentes de IA (Claude, ChatGPT, Gemini, Perplexity…)."""
+    out = ['# GIMPADEL · contenido completo del sitio\n\n> Texto íntegro de las páginas de www.gimpadel.com (fabricante español de pistas de pádel, León). Resumen y enlaces en /llms.txt.\n']
+    for pg, h in pages:
+        m = re.search(r'<main\b.*?</main>', h, re.S); body = m.group(0) if m else h
+        body = re.sub(r'<(script|style|svg|form|select|template|noscript|button)\b.*?</\1>', '', body, flags=re.S)
+        body = re.sub(r'<(div|section|aside)\b[^>]*class="[^"]*(cfg|vw|mq|pmq|tbn)[^"]*"[^>]*>', '', body)
+        body = re.sub(r'<p class="(gh|sm2|vh)\b[^>]*>.*?</p>', '', body, flags=re.S)   # ayudas del configurador
+        t = re.search(r'<title>(.*?)</title>', h, re.S)
+        out.append(f'\n---\n\n## {html.unescape(t.group(1)) if t else pg.path}\nURL: {pg.abs("es")}\n')
+        for tag, txt in re.findall(r'<(h1|h2|h3|p|li|td|th)\b[^>]*>(.*?)</\1>', body, re.S):
+            x = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', txt))).strip()
+            if len(x) < 3: continue
+            out.append({'h1': '### ', 'h2': '#### ', 'h3': '##### ', 'li': '- '}.get(tag, '') + x)
+    return '\n'.join(out) + '\n'
+
+
 def llms_txt():
     mod = '\n'.join(f'- [Pista de pádel {m["nombre"]}]({SITE}/pistas/{m["slug"]}/): {m["corto"]} Estructura: {m["estructura"].lower()}. Iluminación: {m["ilum"]}. Uso: {m["uso"].lower()}.' for m in MODELOS.values())
     cif = ', '.join(f'{n} {t}' for n, t in CIFRAS)
@@ -1180,7 +1200,7 @@ def llms_txt():
 
 Datos clave: {cif}. Sistema de gestión certificado ISO 9001 (calidad) e ISO 14001 (medio ambiente) por ADOK Certificación. Miembro del Clúster Internacional de Pádel. Distribuidor oficial de césped Mondo, Realturf y ACT Sport, y partner tecnológico oficial de Smartpadel y Playtomic. Pistas en Italia, Suiza, Bélgica, Portugal, España y otros países, entre ellas Padel Arena Perugia (Best Padel Club in Italy, Italian Padel Awards) y el Misano World Circuit.
 
-Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), estructura de acero en cualquier color RAL, césped fibrilado o texturizado (WPT) en seis colores e iluminación LED de 150 W o 200 W o lineal. Personalización con logo en la red, la entrada y, en la Full Panoramic, las aletas de las esquinas.
+Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), estructura de acero en cualquier color RAL, césped fibrilado o texturizado (WPT) en ocho colores (Mondo, Realturf o ACT Sport) e iluminación LED de 200, 240 o 320 W (579, 697 y 788 lux con 8 luminarias) o LED perimetral (1.000 lux). Personalización con logo en la red, la entrada y, en la Full Panoramic, las aletas de las esquinas.
 
 ## Modelos de pistas de pádel
 {mod}
@@ -1231,7 +1251,7 @@ def main():
         for l in TODOS[1:]:
             if os.path.isdir(os.path.join(OUT, l)): shutil.rmtree(os.path.join(OUT, l))
     import i18n
-    keys, missing = [], {}
+    keys, missing, es_pages = [], {}, []
     for LANG in LANGS:
         pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_flotante(), page_accesorios(), page_normativa(), page_contacto()] + blog_pages() + legal_pages()
         if LANG == 'es': pages.append(page_404())
@@ -1241,7 +1261,7 @@ def main():
             name = pg.path + 'index.html' if (pg.path == '' or pg.path.endswith('/')) else pg.path
             size = write(name, html_)
             if LANG in ('es', 'en'): print(f'{name:60s} {size / 1024:6.1f} KB')
-            if pg.key != '404.html' and LANG == 'es': keys.append(pg)
+            if pg.key != '404.html' and LANG == 'es': keys.append(pg); es_pages.append((pg, html_))
         if tr: missing[LANG] = tr.missing
     with open(os.path.join(ROOT, 'src', 'i18n', '_extra.json'), 'w', encoding='utf-8') as f: json.dump(TR_KEYS + JS_STR, f, ensure_ascii=False)
     for l, m in missing.items():
@@ -1251,12 +1271,16 @@ def main():
         def alts(pg): return '' if len(LANGS) == 1 else ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{pg.abs(l)}"/>' for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{pg.abs("es")}"/>'
         urls = ''.join(f'<url><loc>{pg.abs(l)}</loc><lastmod>{TODAY}</lastmod>{alts(pg)}</url>' for pg in keys for l in LANGS)
         write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>')
-        bots = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
-                'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'meta-externalagent', 'MistralAI-User', 'YandexBot']
+        bots = ['Googlebot', 'Googlebot-Image', 'GoogleOther', 'Google-Extended', 'Google-CloudVertexBot', 'Bingbot', 'BingPreview', 'Slurp', 'DuckDuckBot', 'DuckAssistBot',
+                'YandexBot', 'Baiduspider', 'Yeti', 'SeznamBot', 'Qwantbot', 'EcosiaBot', 'PetalBot', 'Applebot', 'Applebot-Extended',
+                'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User',
+                'meta-externalagent', 'Meta-ExternalFetcher', 'MistralAI-User', 'Amazonbot', 'CCBot', 'cohere-ai', 'YouBot', 'LinkedInBot', 'Twitterbot', 'facebookexternalhit']
         rob = '# Buscadores y asistentes de IA: bienvenidos\n' + ''.join(f'User-agent: {b}\n' for b in bots) + 'Allow: /\nDisallow: /api/\n\n'
         write('robots.txt', rob + f'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n')
         if not PREVIEW: write('.htaccess', htaccess())
         write('llms.txt', llms_txt())
+        write('llms-full.txt', llms_full(es_pages))
+        write(INDEXNOW_KEY + '.txt', INDEXNOW_KEY)   # clave IndexNow (Bing, Yandex, Seznam, Naver…)
         write('site.webmanifest', json.dumps({'name': 'GIMPADEL', 'short_name': 'GIMPADEL', 'start_url': '/', 'display': 'standalone', 'background_color': '#0a0a0b', 'theme_color': '#0a0a0b',
                'icons': [{'src': '/assets/brand/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/brand/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}))
 

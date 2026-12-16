@@ -393,7 +393,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .o label{display:block;padding:.55rem .95rem;border-radius:10px;border:1px solid #3a3d44;cursor:pointer;font-size:.88rem;transition:.15s;color:#e6e9ee}
 .o input:checked+label{background:#fff;color:var(--k);border-color:#fff;font-weight:700}.o input:focus-visible+label{outline:3px solid var(--cyan);outline-offset:2px}
 .cl .o label{width:38px;height:38px;padding:0;border-radius:10px;border:3px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-.cl .o input:checked+label{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
+.cl .o input:checked+label{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}.sp .op.cl{flex-wrap:nowrap;gap:6px}.sp .op.cl .o{flex:1 1 0;min-width:0;max-width:38px}.sp .op.cl .o label{width:100%%;height:auto;aspect-ratio:1}
 .cn{font-size:.8rem;color:#9aa1ab;margin-top:8px}
 .sp select,.sp input[type=text]{width:100%%;background:#0f1012;border:1px solid #3a3d44;border-radius:10px;padding:.65rem .8rem;color:#fff}
 .qt{display:flex;align-items:center;gap:14px}.qt button{width:42px;height:42px;border-radius:10px;border:1px solid #3a3d44;background:transparent;color:#fff;font-size:1.3rem;cursor:pointer}.qt output{font-size:1.7rem;font-weight:800;min-width:2ch;text-align:center}

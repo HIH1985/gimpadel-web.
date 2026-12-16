@@ -83,6 +83,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v76-protecciones-redondas | 2026-12-16 | Configurador 3D: protecciones más finas (11 cm) y de sección redondeada, poste de red más fino con remate redondo y logo GIMPADEL con su proporción real (sin deformar); iluminación perimetral elevada a ≈ 6 m con tirantes finos |
 | v77-perimetral-suspendida-cache | 2026-12-16 | Configurador 3D: la perimetral es sólo el rectángulo suspendido a ≈ 6 m, sin soportes; el 3D se carga con marca de versión (?v=) para que el navegador no use uno antiguo de caché. Lab: prueba aparte «configura tu pista y juega» |
 | v78-noche-estructura-brillo | 2026-12-16 | Configurador 3D: de noche la estructura y las mallas reciben un brillo frío suave, para que no desaparezcan al encender las luces en ninguna pantalla |
+| v79-encendido-sin-reconstruir | 2026-12-16 | Configurador 3D: encender/apagar las luces sólo cambia luces y ambiente (no reconstruye la pista) y la geometría del CAD ya no se libera al reconstruir; arregla que la estructura desapareciera al encender en algunos equipos |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -346,7 +346,8 @@ export function createConfigurator(container, opts = {}) {
       const isGlass = /glass/.test(n), isLight = /light/.test(n);
       if (isLight && (!poles() || !own)) return;
       o.updateWorldMatrix(true, false);
-      const m = new THREE.Mesh(dW ? narrow(o.geometry, o.matrixWorld, isGlass) : o.geometry, isGlass ? mats.cadGlass : mats.cadFrame);
+      const gm = dW ? narrow(o.geometry, o.matrixWorld, isGlass) : o.geometry; gm.userData.keep = true;
+      const m = new THREE.Mesh(gm, isGlass ? mats.cadGlass : mats.cadFrame);
       if (!dW) m.matrix.copy(o.matrixWorld); m.matrixAutoUpdate = false;   // escala de la cuantización meshopt
       m.castShadow = !isGlass; m.receiveShadow = true; g.add(m);
     });
@@ -616,6 +617,10 @@ export function createConfigurator(container, opts = {}) {
       const a = new THREE.PointLight('#fff4e2', 40 * k, 0, 1.4); a.position.set(0, 5, 0); g.add(a);
     }
   }
+  let nightG = new THREE.Group();
+  function refreshNight() {                                          // encender/apagar sólo cambia luces y ambiente: la pista no se reconstruye
+    scene.remove(nightG); nightG = new THREE.Group(); nightLights(nightG); scene.add(nightG); applyNight();
+  }
   function applyNight() {
     const n = state.night;
     scene.background.set(n ? '#1a2230' : '#eef1f5'); scene.fog.color.set(n ? '#1a2230' : '#eef2f6');   // cielo nocturno azulado: la estructura se recorta contra él
@@ -632,7 +637,7 @@ export function createConfigurator(container, opts = {}) {
   // ---------- API pública ----------
   function rebuild() {
     scene.remove(court);
-    court.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+    court.traverse(o => { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); });   // la geometría del CAD se reutiliza: no se libera
     court = new THREE.Group();
     const nw = state.size === 'individual' ? 6 : 10;
     if (nw !== W) {   // cambia el ancho: rehace césped de juego y su marcado
@@ -643,14 +648,15 @@ export function createConfigurator(container, opts = {}) {
     const c = cad[cadSrc(state.model)];   // modelo de fabricación (20 × 10; en individual se adapta con zMap)
     if (c && typeof c === 'object') buildCad(court, c);
     else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); loadCad(state.model); }
-    branding(court); courtLines(court); extras(court); perimeter(court); nightLights(court); applyNight();
+    branding(court); courtLines(court); extras(court); perimeter(court); refreshNight();
     scene.add(court);
   }
   function set(patch) {
     const prev = { ...state }; Object.assign(state, patch);
     if (patch.frame || 'frame2' in patch) { mats.frame.color.set(state.frame); mats.cadFrame.color.set(state.frame); mats.frame2.color.set(meshCol()); court.traverse(o => { if (o.material && o.material.userData.isMesh) o.material.color.set(meshCol()); }); mats.mesh.color.set(meshCol()); }
     if (patch.turf && patch.turf !== prev.turf) applyTurf();
-    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined || patch.clientLogo !== undefined || patch.benches !== undefined || patch.protections !== undefined || patch.night !== undefined || patch.lux !== undefined) rebuild();
+    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined || patch.clientLogo !== undefined || patch.benches !== undefined || patch.protections !== undefined) rebuild();
+    else if (patch.night !== undefined || patch.lux !== undefined) refreshNight();
     renderer.render(scene, camera); // repinta aunque el visor esté fuera de pantalla
   }
   const views = {

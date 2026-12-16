@@ -8,10 +8,11 @@ import { OrbitControls } from './vendor/OrbitControls.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
 
-const L = 20, W = 10, HL = L / 2, HW = W / 2;
+const L = 20, HL = L / 2;
+let W = 10, HW = W / 2;   // ancho variable: 10 m (pádel) o 6 m (individual)
 
 export function createConfigurator(container, opts = {}) {
-  const state = { cad: {}, model: 'pro', frame: '#111111', turf: '#0050d0', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, autoRotate: true, ...opts };
+  const state = { cad: {}, model: 'pro', frame: '#111111', turf: '#0050d0', size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, autoRotate: true, ...opts };
 
   // ---------- Renderer / escena ----------
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
@@ -240,7 +241,7 @@ export function createConfigurator(container, opts = {}) {
     const url = state.cad[model]; if (!url || cad[model]) return;
     cad[model] = 'loading';
     const fail = () => { cad[model] = 'error'; };
-    const done = (gl) => { cad[model] = gl; if (cadSrc(state.model) === model) { rebuild(); renderer.render(scene, camera); } if (opts.onCad) opts.onCad(model); };
+    const done = (gl) => { cad[model] = gl; if (cadSrc(state.model) === model && W === 10) { rebuild(); renderer.render(scene, camera); } if (opts.onCad) opts.onCad(model); };
     const viaScript = () => new Promise((res, rej) => {               // file:// no permite fetch: copia en base64
       const s = document.createElement('script'); s.src = url + '.js';
       s.onload = () => { const b = atob(window.__gimpadelGLB[model]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); res(a.buffer); };
@@ -444,9 +445,15 @@ export function createConfigurator(container, opts = {}) {
     scene.remove(court);
     court.traverse(o => { if (o.geometry) o.geometry.dispose(); });
     court = new THREE.Group();
-    const c = cad[cadSrc(state.model)];
+    const nw = state.size === 'individual' ? 6 : 10;
+    if (nw !== W) {   // cambia el ancho: rehace césped de juego y su marcado
+      W = nw; HW = W / 2;
+      turf.geometry.dispose(); turf.geometry = new THREE.PlaneGeometry(L, W);
+      mats.turf.map.dispose(); mats.turf.map = turfTexture(state.turf); mats.turf.needsUpdate = true;
+    }
+    const c = W === 10 ? cad[cadSrc(state.model)] : null;   // los modelos de fabricación son de 20 × 10
     if (c && typeof c === 'object') buildCad(court, c);
-    else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); loadCad(state.model); }
+    else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); if (W === 10) loadCad(state.model); }
     branding(court);
     scene.add(court);
   }
@@ -454,7 +461,7 @@ export function createConfigurator(container, opts = {}) {
     const prev = { ...state }; Object.assign(state, patch);
     if (patch.frame) { mats.frame.color.set(state.frame); mats.cadFrame.color.set(state.frame); court.traverse(o => { if (o.material && o.material.userData.isMesh) o.material.color.set(state.frame); }); mats.mesh.color.set(state.frame); }
     if (patch.turf && patch.turf !== prev.turf) { mats.turf.map.dispose(); mats.turf.map = turfTexture(state.turf); mats.turf.needsUpdate = true; mats.pad.color.set(state.turf); }
-    if (patch.model !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined) rebuild();
+    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined) rebuild();
     renderer.render(scene, camera); // repinta aunque el visor esté fuera de pantalla
   }
   const views = {

@@ -63,3 +63,4 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.
 Las traducciones hechas se conservan en `src/i18n/`. Al terminar: `python3 src/build.py --idiomas` y se traduce solo lo nuevo
 (`python3 src/i18n.py extract` indica cuántos textos faltan por idioma).
+| v54 | 2026-12-16 | Configurador simplificado: 5 pasos esenciales + "Más opciones" plegable; varias configuraciones en una solicitud (Configuración A, B…); tamaño Individual 20 × 6 m (también en 3D); entradas con puertas / de competición; estado de la obra; Odoo etiqueta cada modelo del pedido |

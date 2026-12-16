@@ -101,7 +101,7 @@ try {
     // Etiquetas: "Configurador 3D" + modelo (se crean si no existen)
     $tags = [];
     $tipo = clean((string)($conf['Tipo de consulta'] ?? $conf['Tipo de solicitud'] ?? ''), 60);
-    $tagNames = $contacto ? ['Formulario de contacto'] : ['Configurador 3D', $modelo];
+    $tagNames = $contacto ? ['Formulario de contacto'] : array_merge(['Configurador 3D'], array_map('trim', explode(' + ', $modelo)));
     if ($tipo !== '') { $tagNames[] = $tipo; }
     foreach ($tagNames as $t) { if ($id = $opt(fn() => $odoo->findOrCreate('crm.tag', 'name', $t))) { $tags[] = $id; } }
     $vals['tag_ids'] = [[6, 0, $tags]];

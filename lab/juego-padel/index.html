@@ -45,7 +45,7 @@ canvas{display:block}
 <div id="start"><div class="card">
 <img class="logo" src="logo.svg" alt="GIMPADEL" onerror="this.style.display='none'">
 <h1>GIMPADEL <em>Match</em></h1>
-<p>Uno contra uno en una pista individual GIMPADEL de 20 × 6 m. El vidrio rebota y la malla frena la bola, como en una pista de verdad. Partidos rápidos a 7 puntos: cuanto más largo el peloteo, más rápida va la bola, y cada 4 puntos sale la <b style="color:#ffd84d">bola de oro</b>, que vale doble.</p>
+<p>Uno contra uno en una pista individual GIMPADEL de 20 × 6 m. El vidrio rebota y la malla frena la bola, como en una pista de verdad. Partidos rápidos a 5 puntos: cuanto más largo el peloteo, más rápida va la bola, y cada 4 puntos sale la <b style="color:#ffd84d">bola de oro</b>, que vale doble.</p>
 <div class="keys"><span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></span><span>Moverte (o arrastra el dedo)</span><span><kbd>Espacio</kbd></span><span>Globo (por defecto golpeas plano)</span><span><kbd>Shift</kbd></span><span>Remate si la bola viene alta</span></div>
 <div class="lv" role="group" aria-label="Nivel"><button data-l="0" aria-pressed="false">Fácil</button><button data-l="1" aria-pressed="true">Club</button><button data-l="2" aria-pressed="false">Pro</button></div>
 <button class="btn" id="go">Jugar ▸</button>
@@ -76,7 +76,7 @@ function P(x,y,z){var k=0.86+0.14*(y/L);return [OX+x*S*k, OY+(y-L/2)*S - (z||0)*
 var lvl=1, LV=[{spd:4.2,err:0.32,react:0.32},{spd:5.4,err:0.18,react:0.18},{spd:6.6,err:0.08,react:0.08}];
 var me={x:0,y:L-1.6,vx:0,vy:0,side:1,sw:0,col:'#00aaff'}, ai={x:0,y:1.6,vx:0,vy:0,side:0,sw:0,col:'#f2f2f2'};
 var ball={x:0,y:0,z:0,vx:0,vy:0,vz:0,live:false,last:null,bounces:0,wallAfter:false,trail:[]};
-var WIN=7, pts=[0,0], games=[0,0], rally=0, best=0, nPts=0, gold=false, pops=[], parts=[], server=0, playing=false, pause=0, msgT=0, keys={}, lobQ=false, smashQ=false, shake=0;
+var WIN=5, pts=[0,0], games=[0,0], rally=0, best=0, nPts=0, gold=false, pops=[], parts=[], server=0, playing=false, pause=0, msgT=0, keys={}, lobQ=false, smashQ=false, shake=0;
 var LBL=['0','15','30','40','AD'];
 
 function say(t,p,ms){var m=document.getElementById('msg');document.getElementById('mt').textContent=t;document.getElementById('mp').textContent=p||'';m.style.opacity=1;msgT=ms||1400;}

@@ -61,6 +61,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v54-config-grupos | 2026-12-16 | Configurador simplificado: 5 pasos esenciales + "Más opciones" plegable; varias configuraciones en una solicitud (Configuración A, B…); tamaño Individual 20 × 6 m (también en 3D); entradas con puertas / de competición; estado de la obra; Odoo etiqueta cada modelo del pedido |
 | v55-config-bicolor | 2026-12-16 | Configurador: bicolor en Panoramic y Full Panoramic (estructura + malla en otro RAL, también en 3D); nuevos RAL Verde 6018 y Blanco 9016; tamaño individual como una sola casilla (estándar 20 × 10 por defecto) |
 | v56-config-logo-ral-cesped | 2026-12-16 | Configurador: el cliente sube su logo y se ve en la red junto al de GIMPADEL (se adjunta al lead de Odoo); RAL especial con selector de color y nº RAL; césped 3D con texturas de las muestras reales (azul, verde, negro, rojo, terracota, violeta; src/img-cesped.py) y líneas de pista como geometría |
+| v57-cesped-verde-gris | 2026-12-16 | Configurador: césped verde con foto de la muestra real (antes derivado del azul) y nuevo color Gris; 7 colores de césped con textura fotográfica |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

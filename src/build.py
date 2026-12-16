@@ -678,8 +678,8 @@ def crumbs_ld(pg, items):
 
 # ------------------------------------------------------------------ CONFIGURADOR 3D
 COL_EST = [('Negro RAL 9005', '#111111'), ('Azul RAL 5010', '#22488a'), ('Gris RAL 7037', '#7f7f7f'), ('Violeta RAL 4005', '#8c67d8'), ('Naranja RAL 2003', '#ec7a10'), ('Verde RAL 6018', '#4f9a35'), ('Blanco RAL 9016', '#ecece6')]
-COL_CES = [('Azul', '#0d43ac'), ('Verde', '#0b8938'), ('Negro', '#393b3d'), ('Rojo', '#ce0b1a'), ('Terracota', '#a13327'), ('Violeta', '#723680')]
-CES_TILE = {'Azul': 'azul', 'Verde': 'verde', 'Negro': 'negro', 'Rojo': 'rojo', 'Terracota': 'terracota', 'Violeta': 'violeta'}   # fotos de muestras reales (src/img-cesped.py)
+COL_CES = [('Azul', '#0d43ac'), ('Verde', '#525c30'), ('Negro', '#393b3d'), ('Gris', '#5b5959'), ('Rojo', '#ce0b1a'), ('Terracota', '#a13327'), ('Violeta', '#723680')]
+CES_TILE = {'Azul': 'azul', 'Verde': 'verde', 'Negro': 'negro', 'Rojo': 'rojo', 'Terracota': 'terracota', 'Violeta': 'violeta', 'Gris': 'gris'}   # fotos de muestras reales (src/img-cesped.py)
 ILUM = [('auto', 'Recomendada para el modelo'), ('LED 150 W ProTour Standard', 'LED 150 W ProTour Standard'), ('LED 150 W Asymmetric', 'LED 150 W Asymmetric'),
         ('LED 200 W ProTour Standard', 'LED 200 W ProTour Standard'), ('LED 200 W Asymmetric', 'LED 200 W Asymmetric'), ('Iluminación lineal', 'LED lineal 240 W asimétrico'), ('Sin iluminación', 'Sin iluminación')]
 EXTRAS = [('Logo en la protección de la red', True), ('Iluminación LED perimetral', False), ('Logo en la entrada', False), ('Bancos', False), ('Papeleras', False), ('Marcadores de juego', False),

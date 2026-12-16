@@ -402,7 +402,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .sum li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}.sum li span{color:var(--mut)}.sum li b{text-align:right;font-weight:700}
 .sum form{display:grid;gap:10px}.sum input,.sum select,.sum textarea{width:100%%;padding:.8rem 1rem;border:1px solid #d6dae0;border-radius:10px;background:#fff}
 .sum textarea{min-height:72px;resize:vertical}.sum .btn{width:100%%}
-.sm2{font-size:.8rem;color:var(--mut)}.ck{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--mut)}.ck input{width:auto;margin-top:3px}.ck a{text-decoration:underline}
+.sm2{font-size:.8rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:560px){.sm2{white-space:normal}}.ck{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--mut)}.ck input{width:auto;margin-top:3px}.ck a{text-decoration:underline}
 .hp{position:absolute;left:-9999px}
 .msg{display:none;border-radius:10px;padding:14px;font-weight:600;font-size:.9rem}.msg.ok{display:block;background:#e3f3fb;color:#0b4d6b}.msg.err{display:block;background:#fde8e8;color:#8a1c1c}
 /* proyectos */
@@ -780,11 +780,11 @@ def configurador(pg):
 </div></fieldset>
 </div></div>
 <aside class="sum" aria-labelledby="sum-t">
-<span class="sme">Resumen de tu configuración</span><h3 id="sum-t">Tu proyecto <em>GIMPADEL</em></h3><p class="sm2">Lo revisa un técnico y te enviamos el presupuesto con la imagen 3D de tu pista.</p>
+<span class="sme">Resumen de tu configuración</span><h3 id="sum-t">Tu proyecto <em>GIMPADEL</em></h3><p class="sm2">Un técnico lo revisa y te enviamos presupuesto con imagen 3D.</p>
 <ul id="sum"></ul>
 <div class="lgu"><label class="lgb" for="flogo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zm7-16-5 5h3v6h4V9h3l-5-5z"/></svg><span id="lgt">Sube tu logo y míralo en la red</span></label><input type="file" id="flogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><button type="button" id="lgx" class="lgx" hidden>Quitar</button><small>Lo colocamos junto al de GIMPADEL en la protección de la red. PNG o SVG, mejor con fondo transparente.</small></div>
 <form id="lead" novalidate>
-<label class="hp" for="f-obra">Estado de la obra</label><select id="f-obra" name="obra"><option value="">¿Cómo está la obra? (opcional)</option><option>Tengo la solera de hormigón hecha</option><option>Necesito la solera / obra civil</option><option>Aún buscando terreno o nave</option></select>
+<label class="hp" for="f-obra">Estado de la obra</label><select id="f-obra" name="obra"><option value="">¿Cómo está la obra?</option><option>Tengo la solera de hormigón hecha</option><option>Necesito la solera / obra civil</option><option>Aún buscando terreno o nave</option></select>
 <label class="hp" for="f-tipo">Tipo de solicitud</label><select id="f-tipo" name="tipo"><option value="Presupuesto de pistas">Presupuesto de pistas</option><option value="Quiero ser distribuidor">Quiero ser distribuidor</option><option value="Mantenimiento / reposición">Mantenimiento / reposición</option></select>
 <label class="hp" for="f-n">Nombre</label><input id="f-n" required name="nombre" placeholder="Nombre y apellidos *" autocomplete="name">
 <label class="hp" for="f-e">Club o empresa</label><input id="f-e" name="empresa" placeholder="Club / empresa" autocomplete="organization">

@@ -506,22 +506,39 @@ export function createConfigurator(container, opts = {}) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }
   // ---------- Equipamiento opcional: bancos y protecciones de entrada ----------
-  let padMat = null, benchLogo = null;
+  let padMat = null, padCap = null, benchLogo = null;
   function extras(g) {
     const e = state.model === 'pro' ? 0.86 : 0.96;                   // borde del acceso central (junto a la red) en los planos
-    if (state.protections) {
-      if (!padMat) {
-        const c = document.createElement('canvas'); c.width = 160; c.height = 512; const x = c.getContext('2d');
-        x.fillStyle = '#16365f'; x.fillRect(0, 0, 160, 512);
-        x.save(); x.translate(80, 256); x.rotate(-Math.PI / 2); x.fillStyle = '#ffffff'; x.font = 'bold 28px Inter, Arial, sans-serif';
-        x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('GIMPADEL', 0, 2); x.restore();
-        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-        padMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, metalness: 0 });
+    if (state.protections) {                                        // forro acolchado azul marino con el logo repetido (como en obra)
+      if (!padMat) {                                                // diseño GIMPADEL: fondo negro y logo blanco en dos columnas
+        const c = document.createElement('canvas'); c.width = 256; c.height = 1024; const x = c.getContext('2d');
+        const paint = (img) => {
+          x.fillStyle = '#1b1b1c'; x.fillRect(0, 0, 256, 1024);
+          for (const [cx, rot] of [[78, -Math.PI / 2], [178, -Math.PI / 2]]) for (let k = 0; k < 2; k++) {
+            x.save(); x.translate(cx, 256 + k * 512); x.rotate(rot);
+            if (img) { const w = 400, h = w * img.height / img.width; x.drawImage(img, -w / 2, -h / 2, w, h); }
+            else { x.fillStyle = '#fff'; x.font = 'bold 56px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('GIMPADEL', 0, 0); }
+            x.restore();
+          }
+        };
+        paint(null);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+        if (state.logo) { const im = new Image(); im.onload = () => { paint(im); t.needsUpdate = true; renderer.render(scene, camera); }; im.src = state.logo; }
+        padMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, metalness: 0, envMapIntensity: 0.6 });
+        padCap = new THREE.MeshStandardMaterial({ color: '#1b1b1c', roughness: 0.6 });
       }
-      const geo = new THREE.CapsuleGeometry(0.085, 1.78, 4, 12);
-      for (const sz of [1, -1]) for (const sx of [1, -1]) {           // acolchado de 2 m en los dos postes de cada acceso
-        const o = new THREE.Mesh(geo, padMat); o.position.set(sx * e, 1.02, sz * HW); o.rotation.y = sz > 0 ? 0 : Math.PI;
-        o.castShadow = true; o.receiveShadow = true; g.add(o);
+      const H = 2.02, T = 0.15;
+      const pad = (w, h, d, px, py, pz, rep) => {
+        const geo = new THREE.BoxGeometry(w, h, d), uv = geo.attributes.uv;
+        for (let k = 0; k < uv.count; k++) uv.setY(k, uv.getY(k) * rep);
+        const o = new THREE.Mesh(geo, padMat); o.position.set(px, py, pz); o.castShadow = true; o.receiveShadow = true; g.add(o); return o;
+      };
+      for (const sz of [1, -1]) {
+        for (const sx of [1, -1]) pad(T, H, T, sx * e, H / 2, sz * HW, 1);      // postes del acceso
+        pad(T, 2 * e + T, T, 0, H + T / 2, sz * HW, 1).rotation.z = Math.PI / 2;   // dintel sobre el acceso
+        const np = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.0, 20, 1, true), padMat);  // poste de red redondo
+        np.position.set(0, 0.5, sz * (HW - 0.06)); np.castShadow = true; g.add(np);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.07, 20), padCap); cap.position.set(0, 1.035, sz * (HW - 0.06)); g.add(cap);
       }
     }
     if (state.benches) for (const sz of [1, -1]) for (const sx of [1, -1]) bench(g, sx * 2.9, sz * (HW + 0.85), sz);

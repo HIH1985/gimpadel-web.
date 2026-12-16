@@ -12,7 +12,7 @@ const L = 20, HL = L / 2;
 let W = 10, HW = W / 2;   // ancho variable: 10 m (pádel) o 6 m (individual)
 
 export function createConfigurator(container, opts = {}) {
-  const state = { cad: {}, model: 'pro', frame: '#111111', frame2: null, turf: '#0050d0', size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, autoRotate: true, ...opts };
+  const state = { cad: {}, model: 'pro', frame: '#111111', frame2: null, turf: '#0050d0', turfTiles: null, clientLogo: null, size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, autoRotate: true, ...opts };
 
   // ---------- Renderer / escena ----------
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
@@ -70,7 +70,27 @@ export function createConfigurator(container, opts = {}) {
     lamp: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 1.2 }),
     lampRed: new THREE.MeshStandardMaterial({ color: '#d6283b', emissive: '#d6283b', emissiveIntensity: 0.4 }),
   };
-  mats.turf.map = turfTexture(state.turf);
+  // Césped: textura fotográfica de la muestra real si existe (turfTiles: {hex: url}); si no, textura generada
+  const tiles = {}, TILE = 0.6;   // una baldosa ≈ 0,6 m de césped
+  const texLoader = new THREE.TextureLoader();
+  function turfMap(hex) {
+    const url = (state.turfTiles || {})[hex];
+    if (!url) { const t = turfTexture(hex); t.userData.own = true; return t; }
+    if (!tiles[url]) {
+      const t = tiles[url] = texLoader.load(url, () => renderer.render(scene, camera));
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    }
+    return tiles[url];
+  }
+  function applyTurf() {
+    for (const m of [mats.turf, mats.pad]) if (m.map) { if (m.map.userData.own || m.map.userData.clone) m.map.dispose(); }
+    const t = turfMap(state.turf), photo = !t.userData.own;
+    if (photo) {
+      t.repeat.set(L / TILE, W / TILE);
+      const p = t.clone(); p.userData.clone = true; p.repeat.set(8 / TILE, 1.6 / TILE); mats.pad.map = p; mats.pad.color.set('#ffffff');
+    } else { mats.pad.map = null; mats.pad.color.set(state.turf); }
+    mats.turf.map = t; mats.turf.needsUpdate = true; mats.pad.needsUpdate = true;
+  }
   // Bicolor (panorámicas): malla y su perfilería en un segundo color
   const meshCol = () => state.frame2 || state.frame;
   mats.frame2 = mats.frame.clone(); mats.frame2.color.set(meshCol()); mats.mesh.color.set(meshCol());
@@ -80,6 +100,7 @@ export function createConfigurator(container, opts = {}) {
   mats.cadGlass = mats.glass.clone(); mats.cadGlass.flatShading = true; mats.cadGlass.opacity = 0.1;
 
   // Césped de juego
+  applyTurf();
   const turf = new THREE.Mesh(new THREE.PlaneGeometry(L, W), mats.turf);
   turf.rotation.x = -Math.PI / 2;
   turf.receiveShadow = true;
@@ -376,7 +397,7 @@ export function createConfigurator(container, opts = {}) {
     return { pro: lightPro, panoramic: lightCranked, full: lightCurved }[model];
   }
   // Protección de la red con el logo GIMPADEL (y «TU LOGO» si el cliente añade su logo en la red)
-  let logoImg = null;
+  let logoImg = null, clientImg = null, clientSrc = null;
   function branding(g) {
     const tex = brandTexture();
     for (const sx of [1, -1]) {   // una cara a cada lado de la red, para que el logo no se vea al revés
@@ -391,7 +412,12 @@ export function createConfigurator(container, opts = {}) {
     const draw = () => {
       x.fillStyle = '#0c0d10'; x.fillRect(0, 0, c.width, c.height);
       slots.forEach((cx, i) => {
-        if (state.branding && i % 2 === 1) {
+        if (i % 2 === 1 && clientImg && clientImg.complete && clientImg.naturalWidth) {   // logo del cliente sobre placa blanca
+          const bw = 420, bh = 70, r = 12, bx = cx - bw / 2, by = 6;
+          x.fillStyle = '#ffffff'; x.beginPath(); x.roundRect ? x.roundRect(bx, by, bw, bh, r) : x.rect(bx, by, bw, bh); x.fill();
+          const k = Math.min((bw - 30) / clientImg.naturalWidth, (bh - 12) / clientImg.naturalHeight), w = clientImg.naturalWidth * k, h = clientImg.naturalHeight * k;
+          x.drawImage(clientImg, cx - w / 2, by + (bh - h) / 2, w, h);
+        } else if (state.branding && i % 2 === 1) {
           x.fillStyle = '#ffffff'; x.font = 'bold 46px Montserrat, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TU LOGO', cx, 43);
         } else if (logoImg && logoImg.complete && logoImg.naturalWidth) {
           const h = 62, w = h * (logoImg.naturalWidth / logoImg.naturalHeight); x.drawImage(logoImg, cx - w / 2, 10, w, h);
@@ -401,6 +427,8 @@ export function createConfigurator(container, opts = {}) {
       });
       t.needsUpdate = true;
     };
+    if (state.clientLogo !== clientSrc) { clientSrc = state.clientLogo; clientImg = null; if (clientSrc) { clientImg = new Image(); clientImg.src = clientSrc; } }
+    if (clientImg && !clientImg.complete) clientImg.addEventListener('load', () => { draw(); renderer.render(scene, camera); }, { once: true });
     draw();
     if (state.logo && !(logoImg && logoImg.complete)) {
       if (!logoImg) { logoImg = new Image(); logoImg.src = state.logo; }
@@ -424,17 +452,17 @@ export function createConfigurator(container, opts = {}) {
     x.strokeStyle = '#fff'; x.lineWidth = 2; x.strokeRect(0, 0, 32, 32);
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(100, 9); return t;
   }
+  function courtLines(g) {   // líneas de saque y central (5 cm), sobre cualquier césped
+    const m = new THREE.MeshStandardMaterial({ color: '#f4f4f4', roughness: 0.9 });
+    const add = (w, d, x, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.004, z); o.receiveShadow = true; g.add(o); };
+    for (const d of [-6.95, 6.95]) add(0.05, W, d, 0);
+    add(13.9, 0.05, 0, 0);
+  }
   function turfTexture(color) {
     const k = 60, c = document.createElement('canvas'); c.width = L * k; c.height = W * k; const x = c.getContext('2d');
     x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
     // grano del césped
     for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(0,0,0,${Math.random() * 0.05})`; x.fillRect(Math.random() * c.width, Math.random() * c.height, 2, 2); }
-    x.strokeStyle = '#ffffff'; x.lineWidth = 0.05 * k;
-    const sx = (m) => (m + HL) * k, sz = (m) => (m + HW) * k;
-    x.beginPath();
-    for (const d of [-6.95, 6.95]) { x.moveTo(sx(d), sz(-HW)); x.lineTo(sx(d), sz(HW)); }  // líneas de saque
-    x.moveTo(sx(-6.95), sz(0)); x.lineTo(sx(6.95), sz(0));                                 // línea central
-    x.stroke();
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }
   function logoTexture() {
@@ -453,19 +481,19 @@ export function createConfigurator(container, opts = {}) {
     if (nw !== W) {   // cambia el ancho: rehace césped de juego y su marcado
       W = nw; HW = W / 2;
       turf.geometry.dispose(); turf.geometry = new THREE.PlaneGeometry(L, W);
-      mats.turf.map.dispose(); mats.turf.map = turfTexture(state.turf); mats.turf.needsUpdate = true;
+      applyTurf();
     }
     const c = W === 10 ? cad[cadSrc(state.model)] : null;   // los modelos de fabricación son de 20 × 10
     if (c && typeof c === 'object') buildCad(court, c);
     else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); if (W === 10) loadCad(state.model); }
-    branding(court);
+    branding(court); courtLines(court);
     scene.add(court);
   }
   function set(patch) {
     const prev = { ...state }; Object.assign(state, patch);
     if (patch.frame || 'frame2' in patch) { mats.frame.color.set(state.frame); mats.cadFrame.color.set(state.frame); mats.frame2.color.set(meshCol()); court.traverse(o => { if (o.material && o.material.userData.isMesh) o.material.color.set(meshCol()); }); mats.mesh.color.set(meshCol()); }
-    if (patch.turf && patch.turf !== prev.turf) { mats.turf.map.dispose(); mats.turf.map = turfTexture(state.turf); mats.turf.needsUpdate = true; mats.pad.color.set(state.turf); }
-    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined) rebuild();
+    if (patch.turf && patch.turf !== prev.turf) applyTurf();
+    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined || patch.clientLogo !== undefined) rebuild();
     renderer.render(scene, camera); // repinta aunque el visor esté fuera de pantalla
   }
   const views = {

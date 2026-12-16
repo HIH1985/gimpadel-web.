@@ -36,7 +36,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { fail(405, 'Método no permi
 rateLimit($_SERVER['REMOTE_ADDR'] ?? 'x', 5, 600);
 
 // ---- Lectura y validación ----
-$raw = file_get_contents('php://input', false, null, 0, 3 * 1024 * 1024); // máx. 3 MB (imagen incluida)
+$raw = file_get_contents('php://input', false, null, 0, 4 * 1024 * 1024); // máx. 4 MB (imagen 3D y logo incluidos)
 $in = json_decode($raw ?: '', true);
 if (!is_array($in)) { fail(400, 'Datos no válidos'); }
 if (!empty($in['website'])) { echo json_encode(['ok' => true]); exit; } // honeypot: bot
@@ -115,17 +115,17 @@ try {
     $leadId = $odoo->create('crm.lead', $vals);
 
     // Imagen 3D de la configuración como adjunto del lead (si falla, el lead ya está creado)
+    // Imagen 3D y, si lo ha subido, el logo del cliente (como PNG reescalado en el navegador)
     $adjErr = null;
-    if (!empty($in['imagen']) && preg_match('#^data:image/(jpeg|png);base64,([A-Za-z0-9+/=]+)$#', (string)$in['imagen'], $m)) {
+    foreach (['imagen' => 'configuracion-3d-', 'logo' => 'logo-cliente-'] as $clave => $pref) {
+        if (empty($in[$clave]) || !preg_match('#^data:image/(jpeg|png);base64,([A-Za-z0-9+/=]+)$#', (string)$in[$clave], $m)) continue;
         $bin = base64_decode($m[2], true);
-        if ($bin !== false && strlen($bin) < 2.5 * 1024 * 1024 && @getimagesizefromstring($bin)) {
-            $att = ['name' => 'configuracion-3d-' . $leadId . '.' . ($m[1] === 'png' ? 'png' : 'jpg'),
-                    'res_model' => 'crm.lead', 'res_id' => $leadId];
-            // Odoo 19.3+ recibe el contenido en 'raw' (base64); versiones anteriores en 'datas'
-            foreach (['raw', 'datas'] as $campo) {
-                try { $odoo->create('ir.attachment', $att + [$campo => base64_encode($bin)]); $adjErr = null; break; }
-                catch (Throwable $e) { error_log('[gimpadel-odoo] adjunto (' . $campo . '): ' . $e->getMessage()); $adjErr = $e->getMessage(); }
-            }
+        if ($bin === false || strlen($bin) >= 2.5 * 1024 * 1024 || !@getimagesizefromstring($bin)) continue;
+        $att = ['name' => $pref . $leadId . '.' . ($m[1] === 'png' ? 'png' : 'jpg'), 'res_model' => 'crm.lead', 'res_id' => $leadId];
+        // Odoo 19.3+ recibe el contenido en 'raw' (base64); versiones anteriores en 'datas'
+        foreach (['raw', 'datas'] as $campo) {
+            try { $odoo->create('ir.attachment', $att + [$campo => base64_encode($bin)]); $adjErr = null; break; }
+            catch (Throwable $e) { error_log('[gimpadel-odoo] adjunto ' . $clave . ' (' . $campo . '): ' . $e->getMessage()); $adjErr = $e->getMessage(); }
         }
     }
 

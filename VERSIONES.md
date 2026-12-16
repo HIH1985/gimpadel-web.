@@ -65,6 +65,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v58-config-layout-render | 2026-12-16 | Configurador: formulario de nuevo a la derecha (sobraba un cierre de div); interruptor visual de pista individual; render más realista (reflejos de entorno, lacado en polvo, vidrio con brillo, solera de hormigón, sombras suaves); transición de cámara independiente de los fps |
 | v59-individual-cad | 2026-12-16 | Configurador: la pista individual (20 × 6) se dibuja con el modelo de fabricación estándar adaptado (laterales desplazados sin deformar, fondos y red estrechados), en Pro, Panoramic y Full Panoramic |
 | v60-colores-una-fila | 2026-12-16 | Configurador: muestras de color de estructura y césped en una sola fila (se ajustan al ancho) |
+| v61-bicolor-selector | 2026-12-16 | Configurador: bicolor como interruptor; al activarlo solo aparece un selector de color para la malla (indica el RAL más cercano); sin fondo blanco |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -70,6 +70,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v63-individual-3vidrios-masopciones | 2026-12-16 | Configurador: pista individual vértice a vértice (fondos con 3 vidrios de 2 m, pilares sin deformar) en los 3 modelos; «Más opciones» solo con entradas, ubicación, SmartPadel, protecciones en entradas y bancos personalizados (fuera tipo de césped y resto de accesorios; los ?extra= que ya no son casilla llegan a Odoo como «También le interesa») |
 | v64-bicolor-picker | 2026-12-16 | Configurador: al activar Bicolor se abre directamente el selector de color de la malla |
 | v65-obligatorios-vidrio-iconos | 2026-12-16 | Configurador: email, teléfono y país obligatorios (también comprobado en el servidor); vidrio con iconos visuales en una sola línea |
+| v66-boton-enviar-baculos-izq | 2026-12-16 | Configurador: botón de enviar con degradado, brillo e icono; báculos a la izquierda y pista individual a la derecha |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

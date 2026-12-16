@@ -281,7 +281,7 @@ export function createConfigurator(container, opts = {}) {
     const url = state.cad[model]; if (!url || cad[model]) return;
     cad[model] = 'loading';
     const fail = () => { cad[model] = 'error'; };
-    const done = (gl) => { cad[model] = gl; if (cadSrc(state.model) === model && W === 10) { rebuild(); renderer.render(scene, camera); } if (opts.onCad) opts.onCad(model); };
+    const done = (gl) => { cad[model] = gl; if (cadSrc(state.model) === model) { rebuild(); renderer.render(scene, camera); } if (opts.onCad) opts.onCad(model); };
     const viaScript = () => new Promise((res, rej) => {               // file:// no permite fetch: copia en base64
       const s = document.createElement('script'); s.src = url + '.js';
       s.onload = () => { const b = atob(window.__gimpadelGLB[model]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); res(a.buffer); };
@@ -314,8 +314,18 @@ export function createConfigurator(container, opts = {}) {
     box(g, 0.745, 0.04, 0.1, x, 5.984, zT, m);                           // brazo portaluminarias
     return zT;
   }
+  // Pista individual (20 × 6) a partir del modelo de fabricación estándar: lo que va en los laterales se desplaza
+  // 2 m hacia dentro sin deformarse (pilares, báculos, paneles); lo que cruza la pista (fondos, red) se estrecha.
+  function fitZ(min, max) {
+    const dW = (10 - W) / 2, M = new THREE.Matrix4();
+    if (!dW) return M;
+    const ext = max - min, cz = (max + min) / 2;
+    if (ext <= 1.5 && Math.abs(cz) >= 4.4) return M.makeTranslation(0, 0, -Math.sign(cz) * dW);
+    return M.makeScale(1, 1, W / 10);
+  }
   function buildCad(g, gl) {
     netAndPads(g);
+    const dW = (10 - W) / 2, bb = new THREE.Box3();
     const bt = bacType(), own = bt === (gl.scene.userData.baculo || 'z');   // el CAD de la Pro trae el recto; el de la Full, el báculo en Z
     gl.scene.traverse(o => {
       if (!o.isMesh) return;
@@ -324,10 +334,12 @@ export function createConfigurator(container, opts = {}) {
       if (isLight && (!state.lights || !own)) return;
       const m = new THREE.Mesh(o.geometry, isGlass ? mats.cadGlass : mats.cadFrame);
       o.updateWorldMatrix(true, false); m.matrix.copy(o.matrixWorld); m.matrixAutoUpdate = false;   // escala de la cuantización meshopt
+      if (dW) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); bb.copy(o.geometry.boundingBox).applyMatrix4(m.matrix); m.matrix.premultiply(fitZ(bb.min.z, bb.max.z)); }
       m.castShadow = !isGlass; m.receiveShadow = true; g.add(m);
     });
     for (const p of gl.scene.userData.panels || []) {               // mallas electrosoldadas 50 × 50 mm como paneles con textura
       const d = p.max.map((v, i) => v - p.min[i]), c = p.max.map((v, i) => (v + p.min[i]) / 2);
+      if (dW) { if (d[2] > 1.5 || Math.abs(c[2]) < 4.4) { d[2] *= W / 10; c[2] *= W / 10; } else c[2] -= Math.sign(c[2]) * dW; }
       const alongZ = d[0] < d[2], len = alongZ ? d[2] : d[0];
       const o = new THREE.Mesh(new THREE.PlaneGeometry(len, d[1]), mats.mesh.clone());
       const t = mats.mesh.map.clone(); t.needsUpdate = true; t.repeat.set(len / 0.1, d[1] / 0.1);
@@ -337,14 +349,14 @@ export function createConfigurator(container, opts = {}) {
     }
     const L = gl.scene.userData.lights || { x: 6.02, z: 5.07 };       // eje de los báculos de cada modelo
     if (state.lights) for (const [sx, sz] of Q) {                    // luminarias sobre el brazo de cada báculo
-      const x = sx * L.x, z0 = sz * L.z, z = own ? z0 : mast(g, bt, x, z0, sz);
+      const x = sx * L.x, z0 = sz * (L.z - dW), z = own ? z0 : mast(g, bt, x, z0, sz);
       if (state.lightStyle === 'proyector') {
         const h = box(g, 0.5, 0.07, 0.3, x, 5.86, z - sz * 0.05); h.rotation.x = sz * 0.45;
         const l = box(g, 0.44, 0.01, 0.24, x, 5.82, z - sz * 0.05, mats.lamp); l.rotation.x = sz * 0.45;
       } else ledPair(g, x, 6.004, z, sz);
     }
     if (state.model === 'panoramic') for (const [sx, sz] of Q) {       // pilares de esquina de 0 a 3 m, bajo el montante de la malla
-      const p = box(g, 0.08, 3.0, 0.08, sx * 10.001, 1.5, sz * 5.011, mats.cadFrame); p.castShadow = true;
+      const p = box(g, 0.08, 3.0, 0.08, sx * 10.001, 1.5, sz * (5.011 - dW), mats.cadFrame); p.castShadow = true;
     }
   }
   // Luminaria lineal LED 240 W asimétrica (3 módulos, driver encima, lira de montaje), paralela al lateral
@@ -504,9 +516,9 @@ export function createConfigurator(container, opts = {}) {
       turf.geometry.dispose(); turf.geometry = new THREE.PlaneGeometry(L, W);
       applyTurf();
     }
-    const c = W === 10 ? cad[cadSrc(state.model)] : null;   // los modelos de fabricación son de 20 × 10
+    const c = cad[cadSrc(state.model)];   // modelo de fabricación (20 × 10; en individual se adapta con fitZ)
     if (c && typeof c === 'object') buildCad(court, c);
-    else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); if (W === 10) loadCad(state.model); }
+    else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); loadCad(state.model); }
     branding(court); courtLines(court);
     scene.add(court);
   }

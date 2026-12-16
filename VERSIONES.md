@@ -81,6 +81,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v74-resumen-una-linea | 2026-12-16 | Configurador: frase del resumen en una sola línea («Un técnico lo revisa y te enviamos presupuesto con imagen 3D.») y se quita «(opcional)» del estado de la obra |
 | v75-noche-estructura-visible | 2026-12-16 | Configurador 3D: con las luces encendidas el cielo nocturno es azul oscuro y hay algo más de luz ambiente, para que la estructura y los báculos no se pierdan |
 | v76-protecciones-redondas | 2026-12-16 | Configurador 3D: protecciones más finas (11 cm) y de sección redondeada, poste de red más fino con remate redondo y logo GIMPADEL con su proporción real (sin deformar); iluminación perimetral elevada a ≈ 6 m con tirantes finos |
+| v77-perimetral-suspendida-cache | 2026-12-16 | Configurador 3D: la perimetral es sólo el rectángulo suspendido a ≈ 6 m, sin soportes; el 3D se carga con marca de versión (?v=) para que el navegador no use uno antiguo de caché. Lab: prueba aparte «configura tu pista y juega» |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

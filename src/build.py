@@ -1046,7 +1046,7 @@ def page_home():
 </main>
 {footer(pg)}
 {BASE_JS}
-{CFG_JS % {'logo': LOGO_RED, 'bundle': pg.a('js/configurador3d.bundle.js'), 'endpoint': '/api/odoo-lead.php', 'email': EMPRESA['email'], 'cadfull': pg.a('models/berilio-full-panoramic.glb'), 'cadpro': pg.a('models/berilio-pro.glb'), 'lang': LANG, 'tiles': json.dumps({h: pg.a('img/cesped/' + CES_TILE[n] + '.jpg') for n, h in COL_CES if n in CES_TILE}), 'fab': json.dumps(CES_FAB, ensure_ascii=False)}}
+{CFG_JS % {'logo': LOGO_RED, 'bundle': pg.a('js/configurador3d.bundle.js') + '?v=' + __import__('hashlib').md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'assets', 'js', 'configurador3d.bundle.js'), 'rb').read()).hexdigest()[:8], 'endpoint': '/api/odoo-lead.php', 'email': EMPRESA['email'], 'cadfull': pg.a('models/berilio-full-panoramic.glb'), 'cadpro': pg.a('models/berilio-pro.glb'), 'lang': LANG, 'tiles': json.dumps({h: pg.a('img/cesped/' + CES_TILE[n] + '.jpg') for n, h in COL_CES if n in CES_TILE}), 'fab': json.dumps(CES_FAB, ensure_ascii=False)}}
 </body></html>'''
     return pg, head(pg, title, desc, schema, extra=hero_pre) + body
 

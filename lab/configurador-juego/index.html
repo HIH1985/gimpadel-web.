@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba: configura tu pista y juega · GIMPADEL</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--cyan:#00aaff;--k:#0b0c0e}*{box-sizing:border-box;margin:0}
+body{background:#0b0c0e;color:#e8ebef;font:15px/1.45 Inter,system-ui,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid #1f2227}header img{height:22px}header small{color:#8b919a;margin-left:auto}
+.app{display:grid;grid-template-columns:1fr 380px;gap:18px;padding:18px 22px;max-width:1400px;margin:auto}
+#v{position:relative;height:min(72vh,640px);border-radius:18px;overflow:hidden;background:#eef1f5}
+.pn{background:#121417;border:1px solid #23262b;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:16px}
+h3{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#9aa1ab;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg button{padding:9px 4px;border:1px solid #2c2f35;border-radius:10px;background:#0f1114;color:#c7ccd4;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--cyan);color:#fff;background:#0f1f2c;box-shadow:0 0 0 1px var(--cyan)}
+.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:34px;height:34px;border-radius:50%;border:2px solid #2c2f35;cursor:pointer;position:relative}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px #0b0c0e,0 0 0 4px var(--cyan)}
+label.tg{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600}label.tg input{width:18px;height:18px;accent-color:var(--cyan)}
+.play{margin-top:auto;border:0;border-radius:16px;padding:16px;font:inherit;font-size:1.1rem;font-weight:800;color:#0b0c0e;cursor:pointer;background:linear-gradient(135deg,#dfff4f,#00d0ff);box-shadow:0 10px 30px -10px rgba(0,208,255,.7);position:relative;overflow:hidden;animation:pl 2.4s ease-in-out infinite}
+.play small{display:block;font-size:.75rem;font-weight:600;opacity:.75}@keyframes pl{50%{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(223,255,79,.8)}}
+.note{font-size:.78rem;color:#8b919a}
+#ov{position:fixed;inset:0;background:rgba(5,6,8,.92);display:none;place-items:center;z-index:9;padding:14px}#ov.on{display:grid}
+#ov .box{position:relative;width:min(1100px,100%);height:min(88vh,860px);border-radius:18px;overflow:hidden;border:1px solid #2c2f35;background:#000}
+#ov iframe{width:100%;height:100%;border:0}#ov .x{position:absolute;top:10px;right:10px;z-index:2;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:#0b0c0e}
+@media(max-width:900px){.app{grid-template-columns:1fr}#v{height:52vh}}
+</style></head><body>
+<header><img src="logo.svg" alt="GIMPADEL"><b>Configura tu pista y juega</b><small>Prueba de laboratorio · no está en la web</small></header>
+<div class="app">
+ <div id="v"></div>
+ <div class="pn">
+  <div><h3>Modelo</h3><div class="seg" id="mod"><button data-v="pro" aria-pressed="true">Pro</button><button data-v="panoramic" aria-pressed="false">Panoramic</button><button data-v="full" aria-pressed="false">Full</button></div></div>
+  <div><h3>Estructura</h3><div class="sw" id="fr"></div></div>
+  <div><h3>Césped</h3><div class="sw" id="tu"></div></div>
+  <label class="tg"><input type="checkbox" id="ind" checked> Pista individual 20 × 6 m (1 contra 1)</label>
+  <p class="note">En la web real esto sería el final del configurador: tras pedir presupuesto aparece el botón y juegas un partido en la pista que acabas de diseñar.</p>
+  <button class="play" id="go">🎾 ¡Jugar en mi pista!<small>Partido rápido a 7 puntos contra la máquina</small></button>
+ </div>
+</div>
+<div id="ov"><div class="box"><button class="x" id="cl">✕ Volver al configurador</button><iframe id="fg" title="Juego de pádel GIMPADEL" allow="autoplay"></iframe></div></div>
+<script src="configurador3d.bundle.js"></script>
+<script>
+var FR=[['Negro','#111111'],['Azul','#22488a'],['Gris','#7f7f7f'],['Violeta','#8c67d8'],['Naranja','#ec7a10'],['Verde','#4f9a35'],['Blanco','#ecece6']],
+    TU=[['Azul','#0d43ac'],['Verde','#336f1c'],['Negro','#393b3d'],['Gris','#5b5959'],['Rojo','#ce0b1a'],['Teja','#a13327'],['Violeta','#723680'],['Azul navy','#1c2b4f']];
+var st={model:'pro',frame:'#111111',turf:'#0d43ac',ind:true};
+function sw(id,list,key){var el=document.getElementById(id);list.forEach(function(c,i){var b=document.createElement('button');b.title=c[0];b.setAttribute('aria-label',c[0]);b.style.background=c[1];b.setAttribute('aria-pressed',i===0);b.onclick=function(){el.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st[key]=c[1];upd()};el.appendChild(b)})}
+sw('fr',FR,'frame');sw('tu',TU,'turf');
+var c3=GimpadelCourt3D.createConfigurator(document.getElementById('v'),{model:'pro',frame:st.frame,turf:st.turf,size:'individual',lights:true,lightStyle:'lineal'});
+function upd(){c3.set({model:st.model,frame:st.frame,turf:st.turf,size:st.ind?'individual':'doble'})}
+document.querySelectorAll('#mod button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#mod button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st.model=b.dataset.v;upd()}});
+document.getElementById('ind').onchange=function(){st.ind=this.checked;upd()};
+document.getElementById('go').onclick=function(){document.getElementById('fg').src='juego.html?turf='+st.turf.slice(1)+'&frame='+st.frame.slice(1)+'&w='+(st.ind?'6':'10');document.getElementById('ov').classList.add('on')};
+document.getElementById('cl').onclick=function(){document.getElementById('ov').classList.remove('on');document.getElementById('fg').src='about:blank'};
+</script></body></html>

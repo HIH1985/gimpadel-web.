@@ -331,11 +331,10 @@ export function createConfigurator(container, opts = {}) {
   function poles() { return state.lights && state.lightStyle !== 'perimetral'; }
   function perimeter(g) {
     if (!state.lights || state.lightStyle !== 'perimetral') return;
-    // línea LED perimetral elevada (≈ 6 m) sobre la pista, como en obra; sólo unos tirantes finos la unen a la estructura
+    // línea LED perimetral elevada (≈ 6 m) suspendida sobre la pista: sólo el rectángulo, sin soportes
     const y = 6.0, hs = new THREE.MeshStandardMaterial({ color: '#2a2d33', metalness: 0.6, roughness: 0.4 }), ox = HL + 0.15, oz = HW + 0.15;
     for (const sz of [1, -1]) { box(g, 2 * ox + 0.12, 0.08, 0.12, 0, y, sz * oz, hs); box(g, 2 * ox, 0.012, 0.07, 0, y - 0.046, sz * (oz - 0.01), mats.lamp); }
     for (const sx of [1, -1]) { box(g, 0.12, 0.08, 2 * oz, sx * ox, y, 0, hs); box(g, 0.07, 0.012, 2 * oz - 0.1, sx * (ox - 0.01), y - 0.046, 0, mats.lamp); }
-    for (const sx of [1, -1]) for (const sz of [1, -1]) for (const x of [ox, ox * 0.5]) box(g, 0.05, y - 4, 0.05, sx * x, 4 + (y - 4) / 2, sz * oz, hs);
   }
   function buildCad(g, gl) {
     netAndPads(g);

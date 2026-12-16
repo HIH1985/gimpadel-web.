@@ -12,7 +12,7 @@ const L = 20, HL = L / 2;
 let W = 10, HW = W / 2;   // ancho variable: 10 m (pádel) o 6 m (individual)
 
 export function createConfigurator(container, opts = {}) {
-  const state = { cad: {}, model: 'pro', frame: '#111111', frame2: null, turf: '#0050d0', turfTiles: null, clientLogo: null, size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, benches: false, protections: false, autoRotate: true, ...opts };
+  const state = { cad: {}, model: 'pro', frame: '#111111', frame2: null, turf: '#0050d0', turfTiles: null, clientLogo: null, size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, benches: false, protections: false, night: false, lux: 0, autoRotate: true, ...opts };
 
   // ---------- Renderer / escena ----------
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
@@ -53,7 +53,7 @@ export function createConfigurator(container, opts = {}) {
     const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
   }
   // Luces
-  scene.add(new THREE.HemisphereLight('#ffffff', '#b9c4cf', 0.9));
+  const hemi = new THREE.HemisphereLight('#ffffff', '#b9c4cf', 0.9); scene.add(hemi);
   const sun = new THREE.DirectionalLight('#fff6ea', 2.6);
   sun.position.set(-14, 24, 12);
   sun.castShadow = true;
@@ -355,9 +355,12 @@ export function createConfigurator(container, opts = {}) {
     if (state.lights) for (const [sx, sz] of Q) {                    // luminarias sobre el brazo de cada báculo
       const x = sx * L.x, z0 = sz * (L.z - dW), z = own ? z0 : mast(g, bt, x, z0, sz);
       if (state.lightStyle === 'proyector') {
-        const h = box(g, 0.5, 0.07, 0.3, x, 5.86, z - sz * 0.05); h.rotation.x = sz * 0.45;
-        const l = box(g, 0.44, 0.01, 0.24, x, 5.82, z - sz * 0.05, mats.lamp); l.rotation.x = sz * 0.45;
-      } else ledPair(g, x, 6.004, z, sz);
+        for (const dx of W < 10 ? [0] : [-0.28, 0.28]) {          // 2 proyectores por báculo (8 ud); 1 en individual (4 ud)
+          const h = box(g, 0.5, 0.07, 0.3, x + dx, 5.86, z - sz * 0.05); h.rotation.x = sz * 0.45;
+          const l = box(g, 0.44, 0.01, 0.24, x + dx, 5.82, z - sz * 0.05, mats.lamp); l.rotation.x = sz * 0.45;
+        }
+      } else if (W < 10) ledLinear(g, x, 6.004 + 0.012 + LIN.H / 2 + 0.03, z, sz, 8, false);
+      else ledPair(g, x, 6.004, z, sz);
     }
     if (state.model === 'panoramic') for (const [sx, sz] of Q) {       // pilares de esquina de 0 a 3 m, bajo el montante de la malla
       const p = box(g, 0.08, 3.0, 0.08, sx * 10.001, 1.5, sz * (5.011 - dW), mats.cadFrame); p.castShadow = true;
@@ -423,7 +426,7 @@ export function createConfigurator(container, opts = {}) {
     }
   }
   function pickLight(model) {
-    if (state.lightStyle === 'lineal') return lightCurved;
+    if (state.lightStyle === 'lineal' || state.lightStyle === 'perimetral') return lightCurved;
     if (state.lightStyle === 'proyector') return model === 'pro' ? lightPro : lightCranked;
     return { pro: lightPro, panoramic: lightCranked, full: lightCurved }[model];
   }
@@ -546,6 +549,34 @@ export function createConfigurator(container, opts = {}) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
 
+  // ---------- Modo noche: la pista con su iluminación encendida ----------
+  // Intensidad proporcional a los lux medios del sistema (200 W ≈ 579 lx, 240 W ≈ 697 lx, 320 W ≈ 788 lx, perimetral ≈ 1000 lx)
+  function nightLights(g) {
+    if (!state.night || !state.lights) return;
+    const lux = state.lux || 650, k = lux / 650;
+    for (const sz of [1, -1]) for (const x of [-6, 6]) {          // un foco de cálculo por báculo (8 luminarias estándar, 4 individual)
+      const sp = new THREE.SpotLight('#fff4e2', 0, 0, 1.05, 0.75, 1.6);
+      sp.intensity = (W < 10 ? 135 : 190) * k;
+      sp.position.set(x, 6, sz * (HW + 0.1)); sp.target.position.set(x * 0.35, 0, -sz * HW * 0.35);
+      g.add(sp); g.add(sp.target);
+    }
+    if (state.lightStyle === 'perimetral') {                        // líneas LED perimetrales sobre la pista
+      const m = new THREE.MeshBasicMaterial({ color: '#ffffff' }), y = 6.2;
+      for (const sz of [1, -1]) { const o = new THREE.Mesh(new THREE.BoxGeometry(L + 0.4, 0.05, 0.08), m); o.position.set(0, y, sz * (HW + 0.2)); g.add(o); }
+      for (const sx of [1, -1]) { const o = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, W + 0.4), m); o.position.set(sx * (HL + 0.2), y, 0); g.add(o); }
+      const a = new THREE.PointLight('#fff4e2', 60 * k, 0, 1.4); a.position.set(0, 7, 0); g.add(a);
+    }
+  }
+  function applyNight() {
+    const n = state.night;
+    scene.background.set(n ? '#06080c' : '#eef1f5'); scene.fog.color.set(n ? '#06080c' : '#eef2f6');
+    hemi.intensity = n ? 0.05 : 0.9; sun.intensity = n ? 0 : 2.6; sun.castShadow = !n;
+    scene.environmentIntensity = n ? 0.12 : 1;
+    ground.material.color.set(n ? '#22262b' : '#dfe3e6');
+    mats.lamp.emissiveIntensity = n && state.lights ? 8 : 1.2;
+    renderer.toneMappingExposure = n ? 1.05 : 0.95;
+  }
+
   // ---------- API pública ----------
   function rebuild() {
     scene.remove(court);
@@ -560,14 +591,14 @@ export function createConfigurator(container, opts = {}) {
     const c = cad[cadSrc(state.model)];   // modelo de fabricación (20 × 10; en individual se adapta con zMap)
     if (c && typeof c === 'object') buildCad(court, c);
     else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); loadCad(state.model); }
-    branding(court); courtLines(court); extras(court);
+    branding(court); courtLines(court); extras(court); nightLights(court); applyNight();
     scene.add(court);
   }
   function set(patch) {
     const prev = { ...state }; Object.assign(state, patch);
     if (patch.frame || 'frame2' in patch) { mats.frame.color.set(state.frame); mats.cadFrame.color.set(state.frame); mats.frame2.color.set(meshCol()); court.traverse(o => { if (o.material && o.material.userData.isMesh) o.material.color.set(meshCol()); }); mats.mesh.color.set(meshCol()); }
     if (patch.turf && patch.turf !== prev.turf) applyTurf();
-    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined || patch.clientLogo !== undefined || patch.benches !== undefined || patch.protections !== undefined) rebuild();
+    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined || patch.clientLogo !== undefined || patch.benches !== undefined || patch.protections !== undefined || patch.night !== undefined || patch.lux !== undefined) rebuild();
     renderer.render(scene, camera); // repinta aunque el visor esté fuera de pantalla
   }
   const views = {

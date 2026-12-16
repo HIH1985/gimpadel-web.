@@ -201,7 +201,7 @@ export function createConfigurator(container, opts = {}) {
         railX(g, Math.min(sx * (HL - 2), sx * (HL - 4)), Math.max(sx * (HL - 2), sx * (HL - 4)), 3, sz * HW, 0.06);
       }
     }
-    if (state.lights) for (const [sx, sz] of Q) pickLight('pro')(g, sx * 5, sz * (HW + 0.15), sz);
+    if (poles()) for (const [sx, sz] of Q) pickLight('pro')(g, sx * 5, sz * (HW + 0.15), sz);
   }
   function lightPro(g, x, z, sz) {
     post(g, x, z, 6.2, 0.1);
@@ -228,7 +228,7 @@ export function createConfigurator(container, opts = {}) {
         railX(g, Math.min(sx * HL, sx * (HL - 4)), Math.max(sx * HL, sx * (HL - 4)), 0.03, sz * HW, 0.06);
       }
     }
-    if (state.lights) for (const [sx, sz] of Q) pickLight('panoramic')(g, sx * 5, sz * (HW + 0.15), sz);
+    if (poles()) for (const [sx, sz] of Q) pickLight('panoramic')(g, sx * 5, sz * (HW + 0.15), sz);
   }
   function lightCranked(g, x, z, sz) {
     const pts = [[0, 0, 0], [0, 3.6, 0], [0, 4.9, 1.0], [0, 6.2, 0.2]].map(p => new THREE.Vector3(x, p[1], z + sz * p[2]));
@@ -251,7 +251,7 @@ export function createConfigurator(container, opts = {}) {
         fin(g, sx * (HL - 2), sz * HW, 2, 4, sx, sz, true);                                   // aleta en el escalón
       }
     }
-    if (state.lights) for (const [sx, sz] of Q) pickLight('full')(g, sx * 5, sz * (HW + 0.15), sz);
+    if (poles()) for (const [sx, sz] of Q) pickLight('full')(g, sx * 5, sz * (HW + 0.15), sz);
   }
   function fin(g, x, z, y0, y1, sx, sz, small = false) {
     const h = y1 - y0, w = small ? 0.22 : 0.3;
@@ -327,6 +327,14 @@ export function createConfigurator(container, opts = {}) {
     c = new THREE.BufferGeometry(); c.setAttribute('position', new THREE.BufferAttribute(out, 3)); if (geo.index) c.setIndex(geo.index);
     narrowCache.set(geo, c); return c;
   }
+  // La iluminación perimetral va sobre la propia estructura: sin báculos ni focos
+  function poles() { return state.lights && state.lightStyle !== 'perimetral'; }
+  function perimeter(g) {
+    if (!state.lights || state.lightStyle !== 'perimetral') return;
+    const y = 4.08, hs = new THREE.MeshStandardMaterial({ color: '#2a2d33', metalness: 0.6, roughness: 0.4 });
+    for (const sz of [1, -1]) { box(g, L - 0.2, 0.09, 0.16, 0, y, sz * (HW - 0.02), hs); box(g, L - 0.3, 0.012, 0.1, 0, y - 0.05, sz * (HW - 0.06), mats.lamp); }
+    for (const sx of [1, -1]) { box(g, 0.16, 0.09, W - 0.2, sx * (HL - 0.02), y, 0, hs); box(g, 0.1, 0.012, W - 0.3, sx * (HL - 0.06), y - 0.05, 0, mats.lamp); }
+  }
   function buildCad(g, gl) {
     netAndPads(g);
     const dW = (10 - W) / 2;
@@ -335,7 +343,7 @@ export function createConfigurator(container, opts = {}) {
       if (!o.isMesh) return;
       const n = o.name + ' ' + (o.parent ? o.parent.name : '');
       const isGlass = /glass/.test(n), isLight = /light/.test(n);
-      if (isLight && (!state.lights || !own)) return;
+      if (isLight && (!poles() || !own)) return;
       o.updateWorldMatrix(true, false);
       const m = new THREE.Mesh(dW ? narrow(o.geometry, o.matrixWorld, isGlass) : o.geometry, isGlass ? mats.cadGlass : mats.cadFrame);
       if (!dW) m.matrix.copy(o.matrixWorld); m.matrixAutoUpdate = false;   // escala de la cuantización meshopt
@@ -352,7 +360,7 @@ export function createConfigurator(container, opts = {}) {
       o.position.set(c[0], c[1], c[2]); g.add(o);
     }
     const L = gl.scene.userData.lights || { x: 6.02, z: 5.07 };       // eje de los báculos de cada modelo
-    if (state.lights) for (const [sx, sz] of Q) {                    // luminarias sobre el brazo de cada báculo
+    if (poles()) for (const [sx, sz] of Q) {                    // luminarias sobre el brazo de cada báculo
       const x = sx * L.x, z0 = sz * (L.z - dW), z = own ? z0 : mast(g, bt, x, z0, sz);
       if (state.lightStyle === 'proyector') {
         for (const dx of W < 10 ? [0] : [-0.28, 0.28]) {          // 2 proyectores por báculo (8 ud); 1 en individual (4 ud)
@@ -571,17 +579,21 @@ export function createConfigurator(container, opts = {}) {
   function nightLights(g) {
     if (!state.night || !state.lights) return;
     const lux = state.lux || 650, k = lux / 650;
-    for (const sz of [1, -1]) for (const x of [-6, 6]) {          // un foco de cálculo por báculo (8 luminarias estándar, 4 individual)
+    const per = state.lightStyle === 'perimetral';
+    if (!per) for (const sz of [1, -1]) for (const x of [-6, 6]) {          // un foco de cálculo por báculo (8 luminarias estándar, 4 individual)
       const sp = new THREE.SpotLight('#fff4e2', 0, 0, 1.05, 0.75, 1.6);
       sp.intensity = (W < 10 ? 135 : 190) * k;
       sp.position.set(x, 6, sz * (HW + 0.1)); sp.target.position.set(x * 0.35, 0, -sz * HW * 0.35);
       g.add(sp); g.add(sp.target);
     }
-    if (state.lightStyle === 'perimetral') {                        // líneas LED perimetrales sobre la pista
-      const m = new THREE.MeshBasicMaterial({ color: '#ffffff' }), y = 6.2;
-      for (const sz of [1, -1]) { const o = new THREE.Mesh(new THREE.BoxGeometry(L + 0.4, 0.05, 0.08), m); o.position.set(0, y, sz * (HW + 0.2)); g.add(o); }
-      for (const sx of [1, -1]) { const o = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, W + 0.4), m); o.position.set(sx * (HL + 0.2), y, 0); g.add(o); }
-      const a = new THREE.PointLight('#fff4e2', 60 * k, 0, 1.4); a.position.set(0, 7, 0); g.add(a);
+    if (per) {                                                      // líneas LED perimetrales en lo alto de la estructura
+      for (const sz of [1, -1]) for (const x of [-7, 0, 7]) {
+        const sp = new THREE.SpotLight('#fff4e2', 0, 0, 1.2, 0.9, 1.6);
+        sp.intensity = (W < 10 ? 60 : 85) * k;
+        sp.position.set(x, 4.05, sz * (HW - 0.1)); sp.target.position.set(x, 0, -sz * HW * 0.3);
+        g.add(sp); g.add(sp.target);
+      }
+      const a = new THREE.PointLight('#fff4e2', 40 * k, 0, 1.4); a.position.set(0, 5, 0); g.add(a);
     }
   }
   function applyNight() {
@@ -608,7 +620,7 @@ export function createConfigurator(container, opts = {}) {
     const c = cad[cadSrc(state.model)];   // modelo de fabricación (20 × 10; en individual se adapta con zMap)
     if (c && typeof c === 'object') buildCad(court, c);
     else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); loadCad(state.model); }
-    branding(court); courtLines(court); extras(court); nightLights(court); applyNight();
+    branding(court); courtLines(court); extras(court); perimeter(court); nightLights(court); applyNight();
     scene.add(court);
   }
   function set(patch) {

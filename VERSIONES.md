@@ -77,6 +77,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v70-cesped-fabricante | 2026-12-16 | Configurador: fabricante del césped (Indiferente, Mondo, ACT Sport, Realturf) que llega a Odoo junto al color; verde más vivo (menos tono oliva) |
 | v71-ayuda-una-linea | 2026-12-16 | Configurador: texto de ayuda de configuraciones en una sola línea |
 | v72-iluminacion-paso-propio | 2026-12-16 | Configurador: colores de césped según fabricante (ACT Sport, Mondo, Realturf; nuevo Azul navy, Terracota pasa a Teja); paso propio de Iluminación con iconos (8/4 ud) y botón Encender luces dentro del 3D (al elegir sistema se enciende y se ve el visor); protecciones de acceso con diseño GIMPADEL (postes, dintel y poste de red); pasos 5 Vidrio, 6 Cantidad, 7 Más opciones |
+| v73-perimetral-sin-baculos | 2026-12-16 | Configurador: iluminación perimetral montada en lo alto de la estructura, sin báculos ni focos en el 3D; se quita la opción «Recomendada» y por defecto viene LED 240 W. Juego (lab, aparte): pista individual 20 × 6 y partidos rápidos a 7 con bola de oro |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

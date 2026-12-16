@@ -314,32 +314,36 @@ export function createConfigurator(container, opts = {}) {
     box(g, 0.745, 0.04, 0.1, x, 5.984, zT, m);                           // brazo portaluminarias
     return zT;
   }
-  // Pista individual (20 × 6) a partir del modelo de fabricación estándar: lo que va en los laterales se desplaza
-  // 2 m hacia dentro sin deformarse (pilares, báculos, paneles); lo que cruza la pista (fondos, red) se estrecha.
-  function fitZ(min, max) {
-    const dW = (10 - W) / 2, M = new THREE.Matrix4();
-    if (!dW) return M;
-    const ext = max - min, cz = (max + min) / 2;
-    if (ext <= 1.5 && Math.abs(cz) >= 4.4) return M.makeTranslation(0, 0, -Math.sign(cz) * dW);
-    return M.makeScale(1, 1, W / 10);
+  // Pista individual (20 × 6) a partir del modelo de fabricación estándar, vértice a vértice:
+  // |z| ≤ 3 queda igual (los 3 vidrios centrales de 2 m de cada fondo), lo que está en el lateral (|z| ≥ 4,6)
+  // se desplaza 2 m hacia dentro sin deformarse y la franja intermedia (los vidrios extremos del fondo) desaparece.
+  const zMap = (z, glass) => { const a = Math.abs(z), sg = Math.sign(z), lim = glass ? 5 : 4.6;   // el vidrio extremo (3–5 m) se colapsa entero
+    return a <= 3 ? z : a < lim ? sg * 3 : z - sg * 2; };
+  const narrowCache = new WeakMap();
+  function narrow(geo, mat, glass) {   // geometría en coordenadas de mundo, ya estrechada
+    let c = narrowCache.get(geo); if (c) return c;
+    const p = geo.attributes.position, out = new Float32Array(p.count * 3), v = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(mat); out[i * 3] = v.x; out[i * 3 + 1] = v.y; out[i * 3 + 2] = zMap(v.z, glass); }
+    c = new THREE.BufferGeometry(); c.setAttribute('position', new THREE.BufferAttribute(out, 3)); if (geo.index) c.setIndex(geo.index);
+    narrowCache.set(geo, c); return c;
   }
   function buildCad(g, gl) {
     netAndPads(g);
-    const dW = (10 - W) / 2, bb = new THREE.Box3();
+    const dW = (10 - W) / 2;
     const bt = bacType(), own = bt === (gl.scene.userData.baculo || 'z');   // el CAD de la Pro trae el recto; el de la Full, el báculo en Z
     gl.scene.traverse(o => {
       if (!o.isMesh) return;
       const n = o.name + ' ' + (o.parent ? o.parent.name : '');
       const isGlass = /glass/.test(n), isLight = /light/.test(n);
       if (isLight && (!state.lights || !own)) return;
-      const m = new THREE.Mesh(o.geometry, isGlass ? mats.cadGlass : mats.cadFrame);
-      o.updateWorldMatrix(true, false); m.matrix.copy(o.matrixWorld); m.matrixAutoUpdate = false;   // escala de la cuantización meshopt
-      if (dW) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); bb.copy(o.geometry.boundingBox).applyMatrix4(m.matrix); m.matrix.premultiply(fitZ(bb.min.z, bb.max.z)); }
+      o.updateWorldMatrix(true, false);
+      const m = new THREE.Mesh(dW ? narrow(o.geometry, o.matrixWorld, isGlass) : o.geometry, isGlass ? mats.cadGlass : mats.cadFrame);
+      if (!dW) m.matrix.copy(o.matrixWorld); m.matrixAutoUpdate = false;   // escala de la cuantización meshopt
       m.castShadow = !isGlass; m.receiveShadow = true; g.add(m);
     });
     for (const p of gl.scene.userData.panels || []) {               // mallas electrosoldadas 50 × 50 mm como paneles con textura
       const d = p.max.map((v, i) => v - p.min[i]), c = p.max.map((v, i) => (v + p.min[i]) / 2);
-      if (dW) { if (d[2] > 1.5 || Math.abs(c[2]) < 4.4) { d[2] *= W / 10; c[2] *= W / 10; } else c[2] -= Math.sign(c[2]) * dW; }
+      if (dW) { const z0 = zMap(p.min[2]), z1 = zMap(p.max[2]); d[2] = Math.abs(z1 - z0); c[2] = (z0 + z1) / 2; if (d[2] < 0.05 && d[0] < 0.05) continue; }
       const alongZ = d[0] < d[2], len = alongZ ? d[2] : d[0];
       const o = new THREE.Mesh(new THREE.PlaneGeometry(len, d[1]), mats.mesh.clone());
       const t = mats.mesh.map.clone(); t.needsUpdate = true; t.repeat.set(len / 0.1, d[1] / 0.1);
@@ -516,7 +520,7 @@ export function createConfigurator(container, opts = {}) {
       turf.geometry.dispose(); turf.geometry = new THREE.PlaneGeometry(L, W);
       applyTurf();
     }
-    const c = cad[cadSrc(state.model)];   // modelo de fabricación (20 × 10; en individual se adapta con fitZ)
+    const c = cad[cadSrc(state.model)];   // modelo de fabricación (20 × 10; en individual se adapta con zMap)
     if (c && typeof c === 'object') buildCad(court, c);
     else { ({ pro: buildPro, panoramic: buildPanoramic, full: buildFull })[state.model](court); loadCad(state.model); }
     branding(court); courtLines(court);

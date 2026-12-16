@@ -38,9 +38,9 @@ CSS += BLOG_CSS
 # antiguo: URL de la web anterior (para la redirección 301). pub: fecha de publicación original o nueva.
 ARTICULOS = [
 dict(slug='pista-panoramica-o-normal', cat='Guías de compra', img='berilio-full-panoramic-frontal', min=7, pub='2026-12-14',
- titulo='Pista de pádel panorámica o normal: diferencias y cuál elegir',
+ titulo='Pista de pádel panorámica o normal: cuál elegir',
  h1='Pista de pádel panorámica o normal: <em>diferencias y cuál elegir</em>',
- desc='Diferencias entre una pista de pádel normal (con montantes), panorámica y full panorámica: visibilidad, estructura, rebote, uso ideal y cómo elegir la adecuada para tu club.',
+ desc='Diferencias entre pista de pádel normal (con montantes), panorámica y full panorámica: visibilidad, estructura, juego y cuál elegir para tu club.',
  resumen=['Una pista <b>normal</b> tiene montantes metálicos entre los cristales; una <b>panorámica</b> elimina esos montantes y deja el vidrio limpio.',
           'Una <b>full panorámica</b> va un paso más allá: también elimina los pilares de las esquinas y ofrece visión de 360°.',
           'Las tres son reglamentarias (20 × 10 m) y usan el mismo vidrio templado de 10 o 12 mm.',
@@ -80,9 +80,9 @@ dict(slug='pista-panoramica-o-normal', cat='Guías de compra', img='berilio-full
       ('¿Se puede pasar de una pista normal a una panorámica?', 'No es una simple sustitución de piezas, porque la estructura es distinta. Lo habitual es instalar la pista panorámica como pista nueva o central y mantener las existentes.')]),
 
 dict(slug='iluminacion-pistas-de-padel', cat='Técnica', img='led-perimetral-detalle', min=8, pub='2026-12-14',
- titulo='Iluminación de pistas de pádel: lux, tipos de LED y normativa',
+ titulo='Iluminación de pistas de pádel: lux y LED',
  h1='Iluminación de pistas de pádel: <em>lux, LED y normativa</em>',
- desc='Cómo iluminar una pista de pádel: niveles de lux orientativos según la norma UNE-EN 12193, proyector LED frente a luminaria lineal, deslumbramiento, consumo e iluminación LED perimetral.',
+ desc='Cómo iluminar una pista de pádel: lux según la norma UNE-EN 12193, proyector LED o luminaria lineal, deslumbramiento, consumo e iluminación perimetral.',
  resumen=['La referencia en Europa es la norma <b>UNE-EN 12193</b>, que fija iluminancia y uniformidad según el nivel de juego.',
           'Hoy se usa casi siempre <b>LED</b>: menos consumo, encendido instantáneo y mejor uniformidad que las lámparas de halogenuros.',
           'El <b>proyector</b> es la opción más versátil; la <b>luminaria lineal asimétrica</b> reduce el deslumbramiento y es ideal para pistas centrales e indoor.',
@@ -119,9 +119,9 @@ dict(slug='iluminacion-pistas-de-padel', cat='Técnica', img='led-perimetral-det
       ('¿Qué es mejor, proyector o luminaria lineal?', 'El proyector es más versátil y económico; la luminaria lineal asimétrica reduce el deslumbramiento y da una luz más uniforme, por eso se prefiere en pistas centrales e indoor.')]),
 
 dict(slug='cubiertas-para-pistas-de-padel', cat='Guías de compra', img='cubierta-arena-competition', min=7, pub='2026-12-14',
- titulo='Cubiertas para pistas de pádel: qué tener en cuenta antes de cubrir',
- h1='Cubiertas para pistas de pádel: <em>qué tener en cuenta</em>',
- desc='Guía para cubrir pistas de pádel: altura libre, número de pistas, estructura de aluminio o acero, membrana de PVC, cálculo según Eurocódigos, cimentación y licencias.',
+ titulo='Cómo cubrir una pista de pádel: guía completa',
+ h1='Cómo cubrir una pista de pádel: <em>qué tener en cuenta</em>',
+ desc='Cómo cubrir una pista de pádel: altura libre, estructura de aluminio o acero, membrana de PVC, cálculo por Eurocódigos, cimentación y licencias.',
  resumen=['Cubrir una pista permite jugar todo el año y aumenta las horas reservables, sobre todo en climas con lluvia o calor intenso.',
           'La altura libre mínima de juego es de <b>6 m</b> sobre toda la pista; para obra nueva se recomiendan más.',
           'Las cubiertas de <b>aluminio con membrana de PVC</b> son ligeras, rápidas de montar y no necesitan mantenimiento de pintura.',
@@ -151,7 +151,7 @@ dict(slug='cubiertas-para-pistas-de-padel', cat='Guías de compra', img='cubiert
 dict(slug='como-montar-un-club-de-padel', cat='Negocio', img='club-indoor', min=8, pub='2026-12-14',
  titulo='Cómo montar un club de pádel: guía paso a paso',
  h1='Cómo montar un club de pádel: <em>guía paso a paso</em>',
- desc='Pasos para montar un club de pádel: estudio de mercado, ubicación, número de pistas, interior o exterior, licencias, elección de pistas, iluminación, reservas y servicios.',
+ desc='Cómo montar un club de pádel paso a paso: estudio de mercado, ubicación, número de pistas, licencias, elección de pistas, iluminación y reservas.',
  resumen=['Empieza por el <b>mercado</b>: población, competencia cercana y precio por hora de la zona.',
           'La <b>ubicación</b> y el tipo de instalación (interior, exterior o cubierta) condicionan la inversión y las horas de juego.',
           'Planifica <b>licencias</b> y obra antes de pedir las pistas: son el camino crítico del proyecto.',
@@ -182,9 +182,9 @@ dict(slug='como-montar-un-club-de-padel', cat='Negocio', img='club-indoor', min=
       ('¿Qué altura necesita una nave para pádel?', 'La altura libre mínima sobre la pista es de 6 m, sin vigas ni focos que la invadan.')]),
 
 dict(slug='como-se-fabrica-una-pista-de-padel', cat='Técnica', img='fabrica-detalle', min=6, pub='2022-08-30', antiguo='pistas-de-padel/fabricacion-de-pista-de-padel/',
- titulo='Cómo se fabrica una pista de pádel: medidas, materiales y montaje',
- h1='Cómo se fabrica una pista de pádel: <em>medidas, materiales y montaje</em>',
- desc='Qué partes tiene una pista de pádel y cómo se fabrica: estructura de acero, vidrio templado, malla, césped, iluminación, medidas reglamentarias y montaje en obra.',
+ titulo='Cómo se fabrica una pista de pádel',
+ h1='Cómo se fabrica una pista de pádel: <em>materiales y montaje</em>',
+ desc='Qué partes tiene una pista de pádel y cómo se fabrica: estructura de acero, vidrio templado, malla, césped, iluminación y montaje en obra.',
  resumen=['Una pista de pádel se compone de <b>estructura metálica, vidrio templado, malla, césped e iluminación</b>.',
           'Medidas reglamentarias: <b>20 × 10 m</b>, fondos de 4 m de altura y red de 0,88 m en el centro.',
           'El vidrio debe ser templado de seguridad (<b>UNE-EN 12150-1</b>), de 10 o 12 mm.',
@@ -219,9 +219,9 @@ dict(slug='como-se-fabrica-una-pista-de-padel', cat='Técnica', img='fabrica-det
       ('¿Qué orientación debe tener una pista de pádel exterior?', 'Se recomienda que el eje largo de la pista vaya en dirección norte-sur, con una variación admisible entre norte-noreste y norte-noroeste.')]),
 
 dict(slug='errores-al-elegir-pista-de-padel', cat='Guías de compra', img='vista-aerea-pistas', min=6, pub='2022-08-30', antiguo='pistas-de-padel/errores-mas-comunes-al-elegir-tu-pista-de-padel/',
- titulo='8 errores al elegir una pista de pádel (y cómo evitarlos)',
+ titulo='8 errores al comprar una pista de pádel',
  h1='8 errores al elegir una pista de pádel <em>y cómo evitarlos</em>',
- desc='Los errores más comunes al comprar una pista de pádel: elegir solo por precio, no estudiar el terreno, olvidar la iluminación, el césped o las garantías. Consejos para acertar.',
+ desc='Los errores más comunes al comprar una pista de pádel: elegir solo por precio, no estudiar el terreno, olvidar la iluminación o la garantía. Cómo acertar.',
  resumen=['El precio inicial no es el coste real: cuenta también la durabilidad, el mantenimiento y las horas de juego.',
           'Estudia el terreno, la orientación y si la pista será interior, exterior o cubierta antes de elegir modelo.',
           'Exige vidrio certificado, cálculo de la estructura y garantía por escrito.',
@@ -250,7 +250,7 @@ dict(slug='errores-al-elegir-pista-de-padel', cat='Guías de compra', img='vista
       ('¿Qué garantía debe tener una pista de pádel?', 'Pide siempre la garantía por escrito, detallando qué cubre (estructura, vidrio, instalación) y durante cuánto tiempo.')]),
 
 dict(slug='exportacion-pistas-de-padel', cat='Pádel en el mundo', img='proyecto-misano-world-circuit', min=6, pub='2022-08-30', antiguo='padel-en-el-mundo/exportacion-pistas-de-padel-a-paises-internacionales/',
- titulo='Exportación de pistas de pádel: cómo llevamos tu pista a cualquier país',
+ titulo='Exportación de pistas de pádel a cualquier país',
  h1='Exportación de pistas de pádel: <em>tu pista en cualquier país</em>',
  desc='Cómo se exporta una pista de pádel: transporte en contenedor, Incoterms, montaje internacional, normativa del país de destino y proyectos de GIMPADEL en Europa.',
  resumen=['GIMPADEL ha llevado pistas a más de 20 países, con proyectos destacados en Italia, Suiza, Bélgica y Países Bajos.',
@@ -285,7 +285,7 @@ dict(slug='exportacion-pistas-de-padel', cat='Pádel en el mundo', img='proyecto
       ('¿Quién monta la pista en el extranjero?', 'Nuestro equipo de montaje o un instalador local formado y apoyado por GIMPADEL.')]),
 
 dict(slug='internacionalizacion-del-padel', cat='Pádel en el mundo', img='proyecto-colors-play-district', min=5, pub='2022-08-30', antiguo='padel-en-el-mundo/world-padel-tour-y-la-internacionalizacion-del-padel/',
- titulo='La internacionalización del pádel: de World Padel Tour a Premier Padel',
+ titulo='Internacionalización del pádel y Premier Padel',
  h1='La internacionalización del pádel: <em>de World Padel Tour a Premier Padel</em>',
  desc='Cómo el pádel se ha extendido por el mundo: del World Padel Tour al circuito Premier Padel, los mercados que más crecen y qué supone para clubes e inversores.',
  resumen=['El pádel nació en México y se consolidó en España y Argentina, sus dos grandes referentes.',
@@ -329,7 +329,7 @@ def page_blog():
     body = f"""{header(pg, 'blog', solid=True)}
 <main id="main">
 <section class="ph-hero" style="padding-bottom:56px"><div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Blog</nav>
-<span class="eb">Blog GIMPADEL</span><h1>Guías para tu <em>proyecto de pádel</em></h1>
+<span class="eb">Blog GIMPADEL</span><h1>Blog de pistas de pádel: <em>guías para tu proyecto</em></h1>
 <p class="lead" style="max-width:680px">Lo que hemos aprendido en más de 30 años fabricando e instalando pistas: cómo elegirlas, iluminarlas, cubrirlas y sacar el máximo partido a tu club.</p>
 <div class="bgf">{''.join(f'<span>{c}</span>' for c in CATS)}</div></div></section>
 <section class="soft"><div class="w">

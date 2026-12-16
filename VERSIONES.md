@@ -85,6 +85,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v78-noche-estructura-brillo | 2026-12-16 | Configurador 3D: de noche la estructura y las mallas reciben un brillo frío suave, para que no desaparezcan al encender las luces en ninguna pantalla |
 | v79-encendido-sin-reconstruir | 2026-12-16 | Configurador 3D: encender/apagar las luces sólo cambia luces y ambiente (no reconstruye la pista) y la geometría del CAD ya no se libera al reconstruir; arregla que la estructura desapareciera al encender en algunos equipos |
 | v80-bancos-protecciones-defecto | 2026-12-16 | Configurador: bancos personalizados y protecciones en las entradas vienen marcados por defecto (y se ven en el 3D desde el inicio) |
+| v81-titulos-textos-seo | 2026-12-16 | SEO: títulos y meta descripciones revisados en todas las páginas (≤ 60 y ≤ 160 caracteres, minúscula española, sin canibalizar), H1 del blog y de contacto con palabra clave, blog de cubiertas enfocado a «cómo cubrir una pista de pádel», colores de césped actualizados en FAQ y fichas, «Producción propia» y sin anglicismos |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -127,7 +127,7 @@ FAQ_HOME = [
     ('¿Fabricáis vosotros las pistas?', 'Sí. Diseñamos y fabricamos en nuestras propias instalaciones en España, lo que nos permite garantizar plazos de entrega y controlar la calidad de cada elemento. Nuestro sistema de gestión está certificado ISO 9001 e ISO 14001.'),
     ('¿Instaláis pistas fuera de España?', 'Sí. Tenemos pistas en más de 20 países, como Italia, Suiza, Bélgica o Portugal. Nuestro equipo de logística e instaladores se desplaza a cualquier parte del mundo.'),
     ('¿Cuánto mide una pista de pádel?', 'Una pista de pádel reglamentaria mide 20 × 10 m de superficie de juego. Los fondos tienen 4 m de altura (3 m de vidrio y 1 m de malla) y los laterales combinan vidrio escalonado de 3 y 2 m con malla metálica de 3 m en la zona central.'),
-    ('¿Qué césped instaláis en vuestras pistas de pádel?', 'Somos distribuidores oficiales de césped Mondo, Realturf y ACT Sport. Instalamos césped fibrilado o texturizado (WPT) en azul, verde, negro, rojo, naranja o violeta, y te recomendamos el más adecuado según el uso y si la pista es interior o exterior.'),
+    ('¿Qué césped instaláis en vuestras pistas de pádel?', 'Somos distribuidores oficiales de césped Mondo, Realturf y ACT Sport. Instalamos césped fibrilado o texturizado (WPT) en azul, verde, negro, gris, rojo, teja, violeta o azul navy (según fabricante), y te recomendamos el más adecuado según el uso y si la pista es interior o exterior.'),
     ('¿Trabajáis con Smartpadel y Playtomic?', 'Sí. GIMPADEL es partner tecnológico oficial de Smartpadel y de Playtomic, así que podemos plantear desde el proyecto la integración de sus soluciones en tu club.'),
     ('¿Qué vidrio es mejor para una pista de pádel, 10 o 12 mm?', 'Ambos son vidrio templado de seguridad conforme a la UNE-EN 12150-1. El de 12 mm aporta más rigidez y un rebote más uniforme, por eso es el habitual en clubes de alto uso y competición; el de 10 mm es una opción válida para proyectos ajustados en presupuesto.'),
     ('¿Qué incluye vuestro servicio?', 'Todo el proceso con un único interlocutor: diseño y conceptualización, fabricación en nuestras propias instalaciones, transporte internacional, instalación con nuestro equipo y mantenimiento posterior.'),
@@ -898,7 +898,7 @@ $('#lead').addEventListener('submit',function(e){e.preventDefault();var f=e.targ
 # ------------------------------------------------------------------ PÁGINAS
 def page_home():
     pg = Page('')
-    title = 'Fabricante de Pistas de Pádel en España | GIMPADEL'
+    title = 'Fabricante de pistas de pádel en España | GIMPADEL'
     desc = 'Fabricante español de pistas de pádel panorámicas: Berilio Pro, Panoramic y Full Panoramic. +1.800 proyectos en +20 países, ISO 9001 y 14001. Diséñala en 3D.'
     items = [{'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/{loc("pistas/" + m["slug"] + "/")}', 'name': m['nombre']} for i, m in enumerate(MODELOS.values())]
     schema = [{'@context': 'https://schema.org', '@graph': [ORG,
@@ -923,7 +923,7 @@ def page_home():
         fila2.append(_wm(i + 1, t))
     mq = (f'<div class="mq" id="mq"><button class="mqp" type="button" aria-label="Pausar el carrusel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button>'
           f'<div class="mqv">{_mq_row(fila1)}{_mq_row(fila2, True)}</div></div>')
-    pilares = [('Producción in-house', 'Al disponer de nuestras propias instalaciones de fabricación garantizamos los mejores plazos de entrega para cualquier proyecto, por complejo que sea.'),
+    pilares = [('Producción propia', 'Al disponer de nuestras propias instalaciones de fabricación garantizamos los mejores plazos de entrega para cualquier proyecto, por complejo que sea.'),
                ('Envíos internacionales', 'Enviamos pistas a todo el mundo. Nuestro equipo de logística te acompaña durante todo el proceso.'),
                ('Personalización total', 'Elige la estructura, cualquier color RAL, la iluminación, el césped o el tipo de vidrio y nosotros lo hacemos posible.'),
                ('Instalación', 'Nuestro equipo de instaladores experimentados se desplaza a cualquier parte del mundo para montar tus pistas.'),
@@ -1033,7 +1033,7 @@ def page_home():
 <section id="distribuidores" class="dsw" aria-labelledby="dis-t">
 <div class="w dsg">
 <div class="dsh"><span class="eb">Red de distribución</span><h2 id="dis-t">¿Quieres distribuir <em>nuestras pistas?</em></h2>
-<p class="lead">Buscamos profesionales para crecer juntos en nuevos mercados. Te damos producto diferencial, formación y apoyo comercial para una relación win to win.</p>
+<p class="lead">Buscamos profesionales para crecer juntos en nuevos mercados. Te damos producto diferencial, formación y apoyo comercial para una relación en la que ganamos todos.</p>
 <div class="ctas" style="margin-top:28px"><a class="btn b2" href="#configurador" data-tipo="Quiero ser distribuidor">Quiero ser distribuidor</a><a class="btn b3" href="https://wa.me/{EMPRESA['tel_link']}?text={esc('Hola, me interesa ser distribuidor de GIMPADEL')}" target="_blank" rel="noopener">Hablar por WhatsApp</a></div></div>
 <ul class="dsl"><li class="dsc"><span class="dsn">01</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40V18l12-8v8l12-8v8l12-8v30z"/><path d="M14 40v-8h8v8M30 28h6"/></svg><h3>Formación en fábrica</h3><p>Visitas a nuestra planta de León y formación continua de producto e instalación.</p></li><li class="dsc"><span class="dsn">02</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 16h16M16 23h16M16 30h10"/></svg><h3>Información técnica</h3><p>Fichas, planos, certificados y documentación para presentar cada proyecto.</p></li><li class="dsc"><span class="dsn">03</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36l10-12 8 7 14-17"/><path d="M32 14h8v8"/></svg><h3>Argumentarios de venta</h3><p>Material comercial y apoyo de nuestro equipo para cerrar operaciones.</p></li><li class="dsc"><span class="dsn">04</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M30 17.5a8 8 0 1 0 0 13M14 21.5h12M14 26.5h12"/></svg><h3>Precios competitivos</h3><p>Productos diferenciales, fabricados en España, con margen para tu red.</p></li></ul>
 </div></section>
@@ -1053,12 +1053,12 @@ def page_home():
 def page_model(key):
     m = MODELOS[key]
     pg = Page(f'pistas/{m["slug"]}/')
-    title = f'Pista de Pádel {m["nombre"]}: Ficha Técnica | GIMPADEL'
+    title = f'Pista de pádel {m["nombre"]}: ficha técnica | GIMPADEL'
     if len(title) > 60: title = f'Pista de Pádel {m["nombre"]} | GIMPADEL'
     desc = m['meta']
     faq = [(f'¿Para qué tipo de instalación es la {m["nombre"]}?', m['ideal']),
            (f'¿Qué vidrio lleva la {m["nombre"]}?', 'Vidrio templado de seguridad de 10 o 12 mm de espesor, a elegir según el uso de la pista.'),
-           (f'¿Puedo elegir el color de la {m["nombre"]}?', 'Sí: la estructura se fabrica en cualquier color de la carta RAL, y el césped está disponible en azul, verde, negro, rojo, naranja y violeta.'),
+           (f'¿Puedo elegir el color de la {m["nombre"]}?', 'Sí: la estructura se fabrica en cualquier color de la carta RAL, y el césped está disponible en azul, verde, negro, gris, rojo, teja, violeta o azul navy (según fabricante).'),
            (f'¿Cuánto tarda la instalación de una {m["nombre"]}?', 'Al fabricar en nuestras propias instalaciones controlamos los plazos de entrega. Te confirmamos el plazo exacto de fabricación, transporte y montaje en el presupuesto.'),
            (f'¿La {m["nombre"]} es una pista reglamentaria?', 'Sí. Tiene las medidas oficiales de 20 × 10 m y los cerramientos que fija el Reglamento de Juego de la FIP: fondos de 4 m (3 m de vidrio y 1 m de malla) y laterales escalonados de vidrio con malla central.'),
            (f'¿Se puede instalar la {m["nombre"]} en exterior?', 'Sí. Se fabrica para interior, exterior y exterior con cubierta. Para exterior recomendamos la iluminación y el césped adecuados a la climatología de cada zona; te asesoramos en el presupuesto.'),
@@ -1074,7 +1074,7 @@ def page_model(key):
     spec = [('Dimensiones de juego', '20 × 10 m (medidas reglamentarias)'), ('Fondos', '4 m de altura: 3 m de vidrio + 1 m de malla'),
             ('Laterales', 'Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central'),
             ('Estructura', m['estructura']), ('Color', 'Cualquier color de la carta RAL'), ('Vidrio', 'Templado de seguridad de 10 mm o 12 mm'),
-            ('Césped artificial', 'Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, rojo, naranja o violeta'),
+            ('Césped artificial', 'Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, gris, rojo, teja, violeta o azul navy'),
             ('Iluminación', m['ilum'] + '. Opciones: LED 150 W o 200 W ProTour Standard / Asymmetric, o lineal de 240 W'),
             ('LED lineal 240 W', '240 W · 40.800 lm · 170 lm/W · 5.000 K · IRC > 80 · IP66 · IK08 · 50.000 h · driver regulable 0-10 V · sin parpadeo'),
             ('Personalización', 'Logo en la protección de la red y en la entrada' + (', y en las aletas de las esquinas' if key == 'full' else '')),
@@ -1115,7 +1115,7 @@ def page_model(key):
 
 def page_normativa():
     pg = Page('normativa-pistas-padel/')
-    title = 'Normativa Pistas de Pádel: Medidas y Normas UNE | GIMPADEL'
+    title = 'Medidas y normativa de pistas de pádel (UNE) | GIMPADEL'
     desc = 'Medidas de una pista de pádel (20 × 10 m), altura de cerramientos, red y normas UNE de vidrio, pavimento, césped, iluminación y estructura. Guía actualizada.'
     faq = [('¿Cuáles son las medidas de una pista de pádel reglamentaria?', 'El área de juego es un rectángulo de 20 m de largo por 10 m de ancho, dividido por una red. Las líneas de saque están a 6,95 m de la red.'),
            ('¿Qué altura tienen las paredes de una pista de pádel?', 'Los fondos tienen 4 m de altura: 3 m de pared o vidrio y 1 m de malla metálica. En los laterales, el cerramiento se escalona de 3 m a 2 m en los primeros metros junto a los fondos, y la zona central se cierra con malla metálica de 3 m.'),

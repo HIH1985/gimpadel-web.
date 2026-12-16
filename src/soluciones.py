@@ -244,7 +244,7 @@ def svg_led(cls='led'):
 
 def page_cubiertas():
     pg = Page('cubiertas-pistas-padel/')
-    title = 'Cubiertas para Pistas de Pádel: Modelos y Medidas | GIMPADEL'
+    title = 'Cubiertas para pistas de pádel: modelos y medidas | GIMPADEL'
     desc = 'Cubiertas de aluminio para pistas de pádel: modelos Line y Arena para una o varias pistas, calculadas según Eurocódigos. Medidas, ficha técnica y presupuesto.'
     f = lambda v: f'{v:.2f}'.replace('.', ',') + ' m'
     cards = ''.join(cub_card(pg, c, i) for i, c in enumerate(CUBIERTAS))
@@ -333,7 +333,7 @@ def page_cubiertas():
 
 def page_plataforma():
     pg = Page('plataforma-portatil-pista-padel/')
-    title = 'Plataforma Portátil para Pistas de Pádel | GIMPADEL'
+    title = 'Plataforma portátil para pistas de pádel, sin obra | GIMPADEL'
     desc = 'Plataforma portátil para montar una pista de pádel sin obra civil: aluminio, paneles VIROC, salva desniveles de 1,50 m y se instala en 1-2 días por pista.'
     vent = ''.join(f'<div><b>{esc(t)}</b><p>{esc(d)}</p></div>' for t, d in PLAT_VENTAJAS)
     capas = ''.join(f'<div class="capa"><i>{n}</i><div><h3>{esc(t)}</h3><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in li) + '</ul></div></div>' for n, t, li in PLAT_CAPAS)
@@ -385,8 +385,8 @@ def page_plataforma():
 
 def page_flotante():
     pg = Page('plataforma-flotante-pista-padel/')
-    title = 'Plataforma Flotante para Pistas de Pádel | GIMPADEL'
-    desc = 'Plataforma flotante GIMPADEL para instalar una pista de pádel sobre el agua: lagos, puertos, hoteles y eventos. Proyecto Berilio Full Panoramic en el lago de Arosa (Suiza), 2025.'
+    title = 'Plataforma flotante: pista de pádel sobre el agua | GIMPADEL'
+    desc = 'Pista de pádel sobre el agua con la plataforma flotante GIMPADEL: lagos, puertos, hoteles y eventos. Caso real: lago de Arosa (Suiza), 2025.'
     para = [('Eventos y exhibiciones', 'Una pista sobre el agua convierte cualquier torneo o activación de marca en una imagen que se comparte sola.'),
             ('Hoteles y resorts', 'Una experiencia única para los huéspedes, integrada en el paisaje del lago, la playa o el puerto deportivo.'),
             ('Destinos y ayuntamientos', 'Un reclamo turístico y deportivo que pone el destino en el mapa durante la temporada.'),
@@ -460,8 +460,8 @@ ACCESORIOS = [
 
 def page_accesorios():
     pg = Page('accesorios-pistas-padel/')
-    title = 'Accesorios Personalizados para Pistas de Pádel | GIMPADEL'
-    desc = 'Accesorios personalizados para pistas de pádel: protecciones con el logo de tu club, iluminación LED perimetral, rótulos de entrada, bancos, papeleras y marcadores, a juego con tu pista.'
+    title = 'Accesorios personalizados para pistas de pádel | GIMPADEL'
+    desc = 'Accesorios para pistas de pádel con el logo de tu club: protecciones, bancos, iluminación LED perimetral, rótulos de entrada, papeleras y marcadores.'
     cards = ''.join(f'<article class="acc" id="{k}">{ACC_IC[k]}<h3>{esc(t)}</h3><p>{esc(d)}</p><a class="go" href="{pg.u("?extra=" + q + "#configurador")}">Añadir al presupuesto →</a></article>' for k, t, d, q in ACCESORIOS)
     faq = [('¿Puedo poner el logo de mi club en la pista?', 'Sí. La protección de la red y el rótulo de la entrada se personalizan con el logo de tu club, de tu patrocinador o de tu marca. Puedes verlo en el configurador 3D antes de pedir presupuesto.'),
            ('¿Qué es la iluminación LED perimetral?', 'Son líneas LED suspendidas sobre el perímetro de cada pista que la dibujan con un rectángulo de luz. Dan al club una imagen premium, especialmente en instalaciones indoor, y lucen en fotos, vídeos y redes. Puedes añadirla en el configurador 3D.'),
@@ -581,8 +581,8 @@ m.textContent=err&&err.demo?'Modo demo: en el servidor este mensaje se crea como
 
 def page_contacto():
     pg = Page('contacto/')
-    title = 'Contacto | GIMPADEL, fabricante de pistas de pádel en León'
-    desc = 'Contacta con GIMPADEL: WhatsApp +34 747 74 94 60, email sales@gimpadel.com y oficinas en León (España). Presupuestos, distribución, cubiertas y postventa. Respuesta en menos de 24 h.'
+    title = 'Contacto | GIMPADEL, fabricante de pistas de pádel'
+    desc = 'Contacta con GIMPADEL, fabricante de pistas de pádel: WhatsApp +34 747 74 94 60 o sales@gimpadel.com. Presupuestos, distribución, cubiertas y posventa.'
     E = EMPRESA
     wa = 'https://wa.me/' + E['tel_link'] + '?text=' + 'Hola%20GIMPADEL%2C%20quiero%20informaci%C3%B3n%20sobre%20vuestras%20pistas%20de%20p%C3%A1del'
     maps = 'https://www.google.com/maps/search/?api=1&amp;query=' + 'GIMPADEL%20C%2F%20Hospicio%204%2C%2024003%20Le%C3%B3n'
@@ -591,7 +591,7 @@ def page_contacto():
     body = f"""{header(pg, 'contacto', solid=True)}
 <main id="main">
 <section class="ph-hero" style="padding-bottom:56px"><div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Contacto</nav>
-<span class="eb">Contacto</span><h1>Hablemos de <em>tu proyecto</em></h1>
+<span class="eb">Contacto</span><h1>Hablemos de <em>tu pista de pádel</em></h1>
 <p class="lead" style="max-width:640px">Presupuestos, distribución, cubiertas o postventa: te atiende directamente el equipo técnico de fábrica. Respondemos en menos de 24 h laborables.</p></div></section>
 <section class="soft"><div class="w cog">
 <div>

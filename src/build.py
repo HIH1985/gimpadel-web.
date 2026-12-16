@@ -685,7 +685,7 @@ CES_TILE = {'Azul': 'azul', 'Verde': 'verde', 'Negro': 'negro', 'Rojo': 'rojo', 
 ILUM = [('200', 'LED 200 W · 579 lx · Clase II'), ('240', 'LED 240 W · 697 lx · Clase II'),
         ('320', 'LED 320 W · 788 lx · Clase I'), ('perimetral', 'LED perimetral · 1000 lx · Clase I'), ('Sin iluminación', 'Sin iluminación')]
 ILUM_LUX = {'200': 579, '240': 697, '320': 788, 'perimetral': 1000}
-EXTRAS = [('SmartPadel (pista domotizable)', False), ('Protecciones en las entradas de la pista', False), ('Bancos personalizados', False)]
+EXTRAS = [('SmartPadel (pista domotizable)', False), ('Protecciones en las entradas de la pista', True), ('Bancos personalizados', True)]
 
 def radios(name, opts, checked=0, cls='op'):
     out = []

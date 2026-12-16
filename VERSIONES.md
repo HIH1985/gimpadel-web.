@@ -84,6 +84,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v77-perimetral-suspendida-cache | 2026-12-16 | Configurador 3D: la perimetral es sólo el rectángulo suspendido a ≈ 6 m, sin soportes; el 3D se carga con marca de versión (?v=) para que el navegador no use uno antiguo de caché. Lab: prueba aparte «configura tu pista y juega» |
 | v78-noche-estructura-brillo | 2026-12-16 | Configurador 3D: de noche la estructura y las mallas reciben un brillo frío suave, para que no desaparezcan al encender las luces en ninguna pantalla |
 | v79-encendido-sin-reconstruir | 2026-12-16 | Configurador 3D: encender/apagar las luces sólo cambia luces y ambiente (no reconstruye la pista) y la geometría del CAD ya no se libera al reconstruir; arregla que la estructura desapareciera al encender en algunos equipos |
+| v80-bancos-protecciones-defecto | 2026-12-16 | Configurador: bancos personalizados y protecciones en las entradas vienen marcados por defecto (y se ven en el 3D desde el inicio) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

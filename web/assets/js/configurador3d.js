@@ -331,9 +331,11 @@ export function createConfigurator(container, opts = {}) {
   function poles() { return state.lights && state.lightStyle !== 'perimetral'; }
   function perimeter(g) {
     if (!state.lights || state.lightStyle !== 'perimetral') return;
-    const y = 4.08, hs = new THREE.MeshStandardMaterial({ color: '#2a2d33', metalness: 0.6, roughness: 0.4 });
-    for (const sz of [1, -1]) { box(g, L - 0.2, 0.09, 0.16, 0, y, sz * (HW - 0.02), hs); box(g, L - 0.3, 0.012, 0.1, 0, y - 0.05, sz * (HW - 0.06), mats.lamp); }
-    for (const sx of [1, -1]) { box(g, 0.16, 0.09, W - 0.2, sx * (HL - 0.02), y, 0, hs); box(g, 0.1, 0.012, W - 0.3, sx * (HL - 0.06), y - 0.05, 0, mats.lamp); }
+    // línea LED perimetral elevada (≈ 6 m) sobre la pista, como en obra; sólo unos tirantes finos la unen a la estructura
+    const y = 6.0, hs = new THREE.MeshStandardMaterial({ color: '#2a2d33', metalness: 0.6, roughness: 0.4 }), ox = HL + 0.15, oz = HW + 0.15;
+    for (const sz of [1, -1]) { box(g, 2 * ox + 0.12, 0.08, 0.12, 0, y, sz * oz, hs); box(g, 2 * ox, 0.012, 0.07, 0, y - 0.046, sz * (oz - 0.01), mats.lamp); }
+    for (const sx of [1, -1]) { box(g, 0.12, 0.08, 2 * oz, sx * ox, y, 0, hs); box(g, 0.07, 0.012, 2 * oz - 0.1, sx * (ox - 0.01), y - 0.046, 0, mats.lamp); }
+    for (const sx of [1, -1]) for (const sz of [1, -1]) for (const x of [ox, ox * 0.5]) box(g, 0.05, y - 4, 0.05, sx * x, 4 + (y - 4) / 2, sz * oz, hs);
   }
   function buildCad(g, gl) {
     netAndPads(g);
@@ -518,35 +520,54 @@ export function createConfigurator(container, opts = {}) {
   function extras(g) {
     const e = state.model === 'pro' ? 0.86 : 0.96;                   // borde del acceso central (junto a la red) en los planos
     if (state.protections) {                                        // forro acolchado azul marino con el logo repetido (como en obra)
-      if (!padMat) {                                                // diseño GIMPADEL: fondo negro y logo blanco en dos columnas
-        const c = document.createElement('canvas'); c.width = 256; c.height = 1024; const x = c.getContext('2d');
+      if (!padMat) {                                                // diseño GIMPADEL: fondo negro y un logo blanco en vertical por baldosa
+        const c = document.createElement('canvas'); c.width = 256; c.height = 1024; const x = c.getContext('2d');   // baldosa 1:4
         const paint = (img) => {
           x.fillStyle = '#1b1b1c'; x.fillRect(0, 0, 256, 1024);
-          for (const [cx, rot] of [[78, -Math.PI / 2], [178, -Math.PI / 2]]) for (let k = 0; k < 2; k++) {
-            x.save(); x.translate(cx, 256 + k * 512); x.rotate(rot);
-            if (img) { const w = 400, h = w * img.height / img.width; x.drawImage(img, -w / 2, -h / 2, w, h); }
-            else { x.fillStyle = '#fff'; x.font = 'bold 56px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('GIMPADEL', 0, 0); }
-            x.restore();
-          }
+          x.save(); x.translate(128, 512); x.rotate(-Math.PI / 2);
+          if (img) { let w = 860, h = w * img.height / img.width; if (h > 170) { h = 170; w = h * img.width / img.height; } x.drawImage(img, -w / 2, -h / 2, w, h); }   // proporción original del logo
+          else { x.fillStyle = '#fff'; x.font = 'bold 120px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('GIMPADEL', 0, 0); }
+          x.restore();
         };
         paint(null);
-        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
         if (state.logo) { const im = new Image(); im.onload = () => { paint(im); t.needsUpdate = true; renderer.render(scene, camera); }; im.src = state.logo; }
-        padMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, metalness: 0, envMapIntensity: 0.6 });
+        padMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.5, metalness: 0, envMapIntensity: 0.6 });
         padCap = new THREE.MeshStandardMaterial({ color: '#1b1b1c', roughness: 0.6 });
       }
-      const H = 2.02, T = 0.15;
-      const pad = (w, h, d, px, py, pz, rep) => {
-        const geo = new THREE.BoxGeometry(w, h, d), uv = geo.attributes.uv;
-        for (let k = 0; k < uv.count; k++) uv.setY(k, uv.getY(k) * rep);
-        const o = new THREE.Mesh(geo, padMat); o.position.set(px, py, pz); o.castShadow = true; o.receiveShadow = true; g.add(o); return o;
+      // Forro de sección redondeada (rectángulo con esquinas muy redondas), barrido a lo largo de su eje Y.
+      // UV por longitud de arco: cada baldosa conserva su proporción 1:4, así el logo no se deforma; un logo en cada cara.
+      const padGeo = (w, d, h, r, seg = 6) => {
+        const pts = [], hw = w / 2 - r, hd = d / 2 - r;
+        for (const [cx, cz, a0] of [[hw, hd, 0], [-hw, hd, Math.PI / 2], [-hw, -hd, Math.PI], [hw, -hd, 1.5 * Math.PI]])
+          for (let k = 0; k <= seg; k++) { const a = a0 + k / seg * Math.PI / 2; pts.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]); }
+        // empieza en el centro de la cara +x para que los logos queden centrados en las caras ±z
+        pts.unshift([w / 2, 0]); pts.push([w / 2, 0]);
+        const len = [0]; for (let k = 1; k < pts.length; k++) len.push(len[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+        const P = len[len.length - 1], tw = P / 2, th = tw * 4;
+        const pos = [], uv = [], idx = [], n = pts.length;
+        for (const y of [-h / 2, h / 2]) for (let k = 0; k < n; k++) { pos.push(pts[k][0], y, pts[k][1]); uv.push(len[k] / tw, (y + h / 2) / th); }
+        for (let k = 0; k < n - 1; k++) idx.push(k, k + 1, k + n, k + 1, k + n + 1, k + n);
+        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+        const capG = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b))));
+        return [geo, capG];
+      };
+      const H = 2.02, T = 0.11, D = 0.11, R = 0.045;
+      const pad = (len, px, py, pz, rotZ) => {
+        const grp = new THREE.Group(); grp.position.set(px, py, pz); if (rotZ) grp.rotation.z = rotZ;
+        const [geo, capG] = padGeo(T, D, len, R);
+        const o = new THREE.Mesh(geo, padMat); o.castShadow = true; o.receiveShadow = true; grp.add(o);
+        for (const sy of [1, -1]) { const cp = new THREE.Mesh(capG, padCap); cp.rotation.x = sy * Math.PI / 2; cp.position.y = sy * len / 2; grp.add(cp); }
+        g.add(grp); return grp;
       };
       for (const sz of [1, -1]) {
-        for (const sx of [1, -1]) pad(T, H, T, sx * e, H / 2, sz * HW, 1);      // postes del acceso
-        pad(T, 2 * e + T, T, 0, H + T / 2, sz * HW, 1).rotation.z = Math.PI / 2;   // dintel sobre el acceso
-        const np = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.0, 20, 1, true), padMat);  // poste de red redondo
-        np.position.set(0, 0.5, sz * (HW - 0.06)); np.castShadow = true; g.add(np);
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.07, 20), padCap); cap.position.set(0, 1.035, sz * (HW - 0.06)); g.add(cap);
+        for (const sx of [1, -1]) pad(H, sx * e, H / 2, sz * HW);              // postes del acceso
+        pad(2 * e - T, 0, H - D / 2, sz * HW, -sz * Math.PI / 2);                     // dintel entre los postes
+        const nr = 0.075, nh = 1.0, circ = 2 * Math.PI * nr, tw = circ / 2;     // poste de red redondo, más fino
+        const ng = new THREE.CylinderGeometry(nr, nr, nh, 32, 1, true), nu = ng.attributes.uv;
+        for (let k = 0; k < nu.count; k++) nu.setXY(k, nu.getX(k) * 2 + 0.5, nu.getY(k) * nh / (tw * 4));
+        const np = new THREE.Mesh(ng, padMat); np.position.set(0, nh / 2, sz * (HW - 0.06)); np.castShadow = true; g.add(np);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(nr, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), padCap); cap.position.set(0, nh, sz * (HW - 0.06)); g.add(cap);
       }
     }
     if (state.benches) for (const sz of [1, -1]) for (const sx of [1, -1]) bench(g, sx * 2.9, sz * (HW + 0.85), sz);
@@ -589,8 +610,8 @@ export function createConfigurator(container, opts = {}) {
     if (per) {                                                      // líneas LED perimetrales en lo alto de la estructura
       for (const sz of [1, -1]) for (const x of [-7, 0, 7]) {
         const sp = new THREE.SpotLight('#fff4e2', 0, 0, 1.2, 0.9, 1.6);
-        sp.intensity = (W < 10 ? 60 : 85) * k;
-        sp.position.set(x, 4.05, sz * (HW - 0.1)); sp.target.position.set(x, 0, -sz * HW * 0.3);
+        sp.intensity = (W < 10 ? 90 : 125) * k;
+        sp.position.set(x, 5.9, sz * (HW + 0.15)); sp.target.position.set(x, 0, -sz * HW * 0.35);
         g.add(sp); g.add(sp.target);
       }
       const a = new THREE.PointLight('#fff4e2', 40 * k, 0, 1.4); a.position.set(0, 5, 0); g.add(a);

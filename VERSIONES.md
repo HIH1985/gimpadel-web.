@@ -80,6 +80,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v73-perimetral-sin-baculos | 2026-12-16 | Configurador: iluminación perimetral montada en lo alto de la estructura, sin báculos ni focos en el 3D; se quita la opción «Recomendada» y por defecto viene LED 240 W. Juego (lab, aparte): pista individual 20 × 6 y partidos rápidos a 7 con bola de oro |
 | v74-resumen-una-linea | 2026-12-16 | Configurador: frase del resumen en una sola línea («Un técnico lo revisa y te enviamos presupuesto con imagen 3D.») y se quita «(opcional)» del estado de la obra |
 | v75-noche-estructura-visible | 2026-12-16 | Configurador 3D: con las luces encendidas el cielo nocturno es azul oscuro y hay algo más de luz ambiente, para que la estructura y los báculos no se pierdan |
+| v76-protecciones-redondas | 2026-12-16 | Configurador 3D: protecciones más finas (11 cm) y de sección redondeada, poste de red más fino con remate redondo y logo GIMPADEL con su proporción real (sin deformar); iluminación perimetral elevada a ≈ 6 m con tirantes finos |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

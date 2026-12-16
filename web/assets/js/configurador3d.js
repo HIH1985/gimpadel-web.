@@ -12,7 +12,7 @@ const L = 20, HL = L / 2;
 let W = 10, HW = W / 2;   // ancho variable: 10 m (pádel) o 6 m (individual)
 
 export function createConfigurator(container, opts = {}) {
-  const state = { cad: {}, model: 'pro', frame: '#111111', turf: '#0050d0', size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, autoRotate: true, ...opts };
+  const state = { cad: {}, model: 'pro', frame: '#111111', frame2: null, turf: '#0050d0', size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, autoRotate: true, ...opts };
 
   // ---------- Renderer / escena ----------
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
@@ -71,6 +71,10 @@ export function createConfigurator(container, opts = {}) {
     lampRed: new THREE.MeshStandardMaterial({ color: '#d6283b', emissive: '#d6283b', emissiveIntensity: 0.4 }),
   };
   mats.turf.map = turfTexture(state.turf);
+  // Bicolor (panorámicas): malla y su perfilería en un segundo color
+  const meshCol = () => state.frame2 || state.frame;
+  mats.frame2 = mats.frame.clone(); mats.frame2.color.set(meshCol()); mats.mesh.color.set(meshCol());
+  const second = (fn) => { const k = mats.frame; mats.frame = mats.frame2; fn(); mats.frame = k; };
   // Materiales para los modelos de fabricación (CAD sin normales: sombreado plano, aristas nítidas)
   mats.cadFrame = mats.frame.clone(); mats.cadFrame.flatShading = true;
   mats.cadGlass = mats.glass.clone(); mats.cadGlass.flatShading = true; mats.cadGlass.opacity = 0.1;
@@ -141,12 +145,12 @@ export function createConfigurator(container, opts = {}) {
 
   // Postes y barandillas del tramo de malla (comunes a los 3 modelos, cambia el grosor)
   function meshFrame(g, s) {
-    for (const sz of [1, -1]) {
+    second(() => { for (const sz of [1, -1]) {
       for (const x of [-6, -4, -3, 3, 4, 6]) post(g, x, sz * HW, 3, s);
       for (const x of [-2, 0, 2]) post(g, x, sz * HW, 3, s * 0.8);
       railX(g, -6, 6, 3, sz * HW, s * 0.7);
       railX(g, -6, 6, 1.0, sz * HW, s * 0.4);
-    }
+    } });
   }
 
   // ---------- Modelo: Berilio Pro (postes cada 2 m, focos dobles en báculo recto) ----------
@@ -177,13 +181,13 @@ export function createConfigurator(container, opts = {}) {
     common(g); meshFrame(g, 0.09);
     for (const sx of [1, -1]) {
       railZ(g, -HW, HW, 3, sx * HL, 0.12); railZ(g, -HW, HW, 0.03, sx * HL, 0.06);          // viga 3 m + perfil inferior
-      railZ(g, -HW, HW, 4, sx * HL, 0.05);
-      for (const z of [-HW, -HW / 2 - 0.5, 0, HW / 2 + 0.5, HW]) post(g, sx * HL, z, 1, 0.05).position.y = 3.5; // montantes malla superior
+      second(() => { railZ(g, -HW, HW, 4, sx * HL, 0.05);
+      for (const z of [-HW, -HW / 2 - 0.5, 0, HW / 2 + 0.5, HW]) post(g, sx * HL, z, 1, 0.05).position.y = 3.5; }); // malla superior
       for (const sz of [1, -1]) {
         post(g, sx * HL, sz * HW, 4, 0.12);                                                    // pilar de esquina
         const x0 = Math.min(sx * HL, sx * (HL - 2)), x1 = Math.max(sx * HL, sx * (HL - 2));
-        railX(g, x0, x1, 3, sz * HW, 0.12); railX(g, x0, x1, 4, sz * HW, 0.05);
-        post(g, sx * (HL - 2), sz * HW, 1, 0.05).position.y = 3.5;
+        railX(g, x0, x1, 3, sz * HW, 0.12); second(() => { railX(g, x0, x1, 4, sz * HW, 0.05);
+        post(g, sx * (HL - 2), sz * HW, 1, 0.05).position.y = 3.5; });
         railX(g, Math.min(sx * (HL - 2), sx * (HL - 4)), Math.max(sx * (HL - 2), sx * (HL - 4)), 3, sz * HW, 0.05);
         railX(g, Math.min(sx * HL, sx * (HL - 4)), Math.max(sx * HL, sx * (HL - 4)), 0.03, sz * HW, 0.06);
       }
@@ -201,11 +205,11 @@ export function createConfigurator(container, opts = {}) {
   function buildFull(g) {
     common(g); meshFrame(g, 0.07);
     for (const sx of [1, -1]) {
-      railZ(g, -HW, HW, 3, sx * HL, 0.07); railZ(g, -HW, HW, 4, sx * HL, 0.045);
-      for (const z of [-HW / 2 - 0.5, 0, HW / 2 + 0.5]) post(g, sx * HL, z, 1, 0.04).position.y = 3.5;
+      railZ(g, -HW, HW, 3, sx * HL, 0.07); second(() => { railZ(g, -HW, HW, 4, sx * HL, 0.045);
+      for (const z of [-HW / 2 - 0.5, 0, HW / 2 + 0.5]) post(g, sx * HL, z, 1, 0.04).position.y = 3.5; });
       for (const sz of [1, -1]) {
         const x0 = Math.min(sx * HL, sx * (HL - 2)), x1 = Math.max(sx * HL, sx * (HL - 2));
-        railX(g, x0, x1, 3, sz * HW, 0.07); railX(g, x0, x1, 4, sz * HW, 0.045);
+        railX(g, x0, x1, 3, sz * HW, 0.07); second(() => railX(g, x0, x1, 4, sz * HW, 0.045));
         railX(g, Math.min(sx * (HL - 2), sx * (HL - 4)), Math.max(sx * (HL - 2), sx * (HL - 4)), 3, sz * HW, 0.045);
         fin(g, sx * HL, sz * HW, 3, 4, sx, sz);                                             // aleta de esquina con logo
         fin(g, sx * (HL - 2), sz * HW, 2, 4, sx, sz, true);                                   // aleta en el escalón
@@ -459,7 +463,7 @@ export function createConfigurator(container, opts = {}) {
   }
   function set(patch) {
     const prev = { ...state }; Object.assign(state, patch);
-    if (patch.frame) { mats.frame.color.set(state.frame); mats.cadFrame.color.set(state.frame); court.traverse(o => { if (o.material && o.material.userData.isMesh) o.material.color.set(state.frame); }); mats.mesh.color.set(state.frame); }
+    if (patch.frame || 'frame2' in patch) { mats.frame.color.set(state.frame); mats.cadFrame.color.set(state.frame); mats.frame2.color.set(meshCol()); court.traverse(o => { if (o.material && o.material.userData.isMesh) o.material.color.set(meshCol()); }); mats.mesh.color.set(meshCol()); }
     if (patch.turf && patch.turf !== prev.turf) { mats.turf.map.dispose(); mats.turf.map = turfTexture(state.turf); mats.turf.needsUpdate = true; mats.pad.color.set(state.turf); }
     if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined) rebuild();
     renderer.render(scene, camera); // repinta aunque el visor esté fuera de pantalla

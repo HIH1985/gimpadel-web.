@@ -59,6 +59,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v52-banner-fino | 2026-12-15 | Banner tecnológico más fino: puntos más pequeños y trama más densa, brillo más suave | 1797351950-681c |
 | v53-config-red-logo | 2026-12-15 | Configurador 3D: protección de la red siempre con el logo GIMPADEL (banda negra a ambos lados de la red); si se marca «Logo en la protección de la red» alterna GIMPADEL y «TU LOGO»; eliminados los carteles blancos de los accesos | 1797352384-52b3 |
 | v54-config-grupos | 2026-12-16 | Configurador simplificado: 5 pasos esenciales + "Más opciones" plegable; varias configuraciones en una solicitud (Configuración A, B…); tamaño Individual 20 × 6 m (también en 3D); entradas con puertas / de competición; estado de la obra; Odoo etiqueta cada modelo del pedido |
+| v55-config-bicolor | 2026-12-16 | Configurador: bicolor en Panoramic y Full Panoramic (estructura + malla en otro RAL, también en 3D); nuevos RAL Verde 6018 y Blanco 9016; tamaño individual como una sola casilla (estándar 20 × 10 por defecto) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

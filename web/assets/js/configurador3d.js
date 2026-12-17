@@ -507,9 +507,9 @@ export function createConfigurator(container, opts = {}) {
     const add = (w, d, x, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.004, z); o.receiveShadow = true; g.add(o); };
     for (const d of [-6.95, 6.95]) add(0.05, W, d, 0);
     add(13.9, 0.05, 0, 0);
-    if (state.turfZone) {                                           // césped bitono: zona de saque en el segundo tono
-      const z = new THREE.Mesh(new THREE.PlaneGeometry(13.9, W), new THREE.MeshStandardMaterial({ map: turfTexture(state.turfZone), roughness: 1, envMapIntensity: 0.25 }));
-      z.rotation.x = -Math.PI / 2; z.position.set(0, 0.002, 0); z.receiveShadow = true; g.add(z);
+    if (state.turfZone) {                                           // césped bitono: zona de saque (detrás de la línea de saque) en el tono claro
+      const zm = new THREE.MeshStandardMaterial({ map: turfTexture(state.turfZone), roughness: 1, envMapIntensity: 0.25 }), d = L / 2 - 6.95;
+      for (const sx of [1, -1]) { const z = new THREE.Mesh(new THREE.PlaneGeometry(d, W), zm); z.rotation.x = -Math.PI / 2; z.position.set(sx * (6.95 + d / 2), 0.002, 0); z.receiveShadow = true; g.add(z); }
     }
   }
   function turfTexture(color) {

@@ -678,7 +678,7 @@ def crumbs_ld(pg, items):
 
 # ------------------------------------------------------------------ CONFIGURADOR 3D
 COL_EST = [('Negro RAL 9005', '#111111'), ('Azul RAL 5010', '#22488a'), ('Gris RAL 7037', '#7f7f7f'), ('Violeta RAL 4005', '#8c67d8'), ('Naranja RAL 2003', '#ec7a10'), ('Verde RAL 6018', '#4f9a35'), ('Blanco RAL 9016', '#ecece6')]
-COL_CES = [('Azul', '#0d43ac'), ('Verde', '#336f1c'), ('Negro', '#393b3d'), ('Gris', '#5b5959'), ('Rojo', '#ce0b1a'), ('Teja', '#a13327'), ('Violeta', '#723680'), ('Azul navy', '#1c2b4f'), ('Bitono', '#0d43ac')]   # Bitono: azul claro en la zona de saque y azul oscuro en el fondo
+COL_CES = [('Azul', '#0d43ac'), ('Verde', '#336f1c'), ('Negro', '#393b3d'), ('Gris', '#5b5959'), ('Rojo', '#ce0b1a'), ('Teja', '#a13327'), ('Violeta', '#723680'), ('Azul navy', '#1c2b4f'), ('Bitono', '#0d43ac')]   # Bitono: azul claro en la zona de saque (fondo, tras la línea de saque) y azul oscuro en el centro
 CES_FAB = {'ACT Sport': ['Azul', 'Negro', 'Rojo', 'Teja', 'Violeta', 'Verde'], 'Mondo': ['Azul', 'Verde', 'Teja', 'Negro', 'Rojo', 'Bitono'],
            'Realturf': ['Azul', 'Negro', 'Rojo', 'Teja', 'Violeta', 'Azul navy', 'Gris', 'Verde']}   # colores de cada fabricante
 CES_TILE = {'Azul': 'azul', 'Verde': 'verde', 'Negro': 'negro', 'Rojo': 'rojo', 'Teja': 'terracota', 'Violeta': 'violeta', 'Gris': 'gris'}   # fotos de muestras reales (src/img-cesped.py)

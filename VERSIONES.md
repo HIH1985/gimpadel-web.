@@ -88,6 +88,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v81-titulos-textos-seo | 2026-12-16 | SEO: títulos y meta descripciones revisados en todas las páginas (≤ 60 y ≤ 160 caracteres, minúscula española, sin canibalizar), H1 del blog y de contacto con palabra clave, blog de cubiertas enfocado a «cómo cubrir una pista de pádel», colores de césped actualizados en FAQ y fichas, «Producción propia» y sin anglicismos |
 | v82-buscadores-e-ia | 2026-12-16 | Buscadores e IA: robots.txt con 38 rastreadores permitidos (Google, Bing, Yandex, Baidu, Naver, Seznam, Qwant, Ecosia, Apple, ChatGPT, Claude, Gemini, Perplexity, Meta, Mistral, Amazon, Common Crawl…); nuevo llms-full.txt con el texto íntegro de la web; clave IndexNow y script src/indexnow.py para avisar a Bing/Yandex al publicar; iluminación unificada (200/240/320 W y perimetral) en fichas, normativa, blog y llms.txt; césped en ocho colores |
 | v83-mondo-bitono | 2026-12-17 | Configurador: colores de Mondo actualizados (azul, verde, teja/terracota, negro, rojo y bitono); nuevo césped Bitono (azul claro en la zona de saque y azul oscuro en el fondo) con muestra partida y visible en el 3D; textos de colores de césped actualizados |
+| v84-bitono-corregido | 2026-12-17 | Configurador 3D: Bitono corregido, azul claro en la zona de saque (entre la línea de saque y el fondo) y azul oscuro en el centro |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

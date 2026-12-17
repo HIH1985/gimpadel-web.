@@ -402,7 +402,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .sum li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}.sum li span{color:var(--mut)}.sum li b{text-align:right;font-weight:700}
 .sum form{display:grid;gap:10px}.sum input,.sum select,.sum textarea{width:100%%;padding:.8rem 1rem;border:1px solid #d6dae0;border-radius:10px;background:#fff}
 .sum textarea{min-height:72px;resize:vertical}.sum .btn{width:100%%}
-.smd{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef1f5;border-radius:12px;padding:4px;margin:14px 0 2px}.smd button{border:0;background:none;border-radius:9px;padding:.55rem .4rem;font:inherit;font-size:.8rem;font-weight:700;color:var(--mut);cursor:pointer;transition:all .2s}.smd button:hover{color:var(--ink)}.smd button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(10,10,11,.14)}
+.smd{display:block;border:0;background:none;padding:0;margin:8px 0 0;font:inherit;font-size:.84rem;color:var(--mut);cursor:pointer;text-align:left}.smd b{color:var(--steel);text-decoration:underline;text-underline-offset:3px}.smd:hover b,.smb:hover{color:var(--ink)}.sum .smb{display:none}.sum.sc .sma{display:none}.sum.sc .smb{display:block}
 .sum{scroll-margin-top:84px}.sum .s2b{display:none}.sum.sc .s2a,.sum.sc #sum,.sum.sc .lgu,.sum.sc #f-obra{display:none}.sum.sc .s2b{display:inline}.sum.sc form{margin-top:14px}.nocfg{font-size:.92rem;color:#9aa1ab;margin-top:10px}.nocfg a{color:#9fd4ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .sm2{font-size:.8rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:560px){.sm2{white-space:normal}}.ck{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--mut)}.ck input{width:auto;margin-top:3px}.ck a{text-decoration:underline}
 .hp{position:absolute;left:-9999px}
@@ -785,7 +785,7 @@ def configurador(pg):
 </div></div>
 <aside class="sum" aria-labelledby="sum-t">
 <span class="sme">Resumen de tu configuración</span><h3 id="sum-t">Tu proyecto <em>GIMPADEL</em></h3><p class="sm2"><span class="s2a">Un técnico lo revisa y te enviamos presupuesto con imagen 3D.</span><span class="s2b">Sin configurar nada: déjanos tus datos y te contactamos.</span></p>
-<div class="smd" role="group" aria-label="Tipo de envío"><button type="button" data-md="cfg" aria-pressed="true">Con mi pista configurada</button><button type="button" data-md="ct" aria-pressed="false">Solo contactar</button></div>
+<button type="button" class="smd sma" data-md="ct">¿Solo quieres contactar? <b>Escríbenos sin configurar</b></button><button type="button" class="smd smb" data-md="cfg">← Volver a mi configuración</button>
 <ul id="sum"></ul>
 <div class="lgu"><label class="lgb" for="flogo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zm7-16-5 5h3v6h4V9h3l-5-5z"/></svg><span id="lgt">Sube tu logo y míralo en la red</span></label><input type="file" id="flogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><button type="button" id="lgx" class="lgx" hidden>Quitar</button><small>Lo colocamos junto al de GIMPADEL en la protección de la red. PNG o SVG, mejor con fondo transparente.</small></div>
 <form id="lead" novalidate>
@@ -861,7 +861,7 @@ function total(){return groups.reduce(function(a,g){return a+g.q},0)}
 function flat(g){return{'Modelo':lab('modelo',g.m),'Tamaño':g.z==='individual'?'Individual 20 × 6 m':'Pádel 20 × 10 m','Estructura':est(g)+(g.bi?' + '+T('malla')+' '+ralOf(g.c2)+' ('+g.c2+')':''),'Césped':g.t+(g.f&&g.f!=='Sin preferencia'?' · '+g.f:''),'Iluminación':ilu(g),'Báculo':{auto:'Recomendado para el modelo',recto:'Recto',curvo:'Curvo',z:'En Z'}[g.b],'Vidrio':g.v,'Ubicación':g.u,'Entradas':g.e,'Extras':g.x.join(', ')||'—','Nº de pistas':g.q}}
 function sc(){return $('#f-tipo').value!=='Presupuesto de pistas'}
 function bl(){return sc()?'Enviar consulta':'Recibir presupuesto en 24 h'}
-function mode(){var ct=sc();$('.sum').classList.toggle('sc',ct);document.querySelectorAll('.smd [data-md]').forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.md==='ct')===ct))});$('#f-x').placeholder=ct?'Cuéntanos qué necesitas':'Cuéntanos tu proyecto (opcional)';var b=$('#send');if(!b.disabled)b.firstChild.textContent=bl()}
+function mode(){var ct=sc();$('.sum').classList.toggle('sc',ct);$('#f-x').placeholder=ct?'Cuéntanos qué necesitas':'Cuéntanos tu proyecto (opcional)';var b=$('#send');if(!b.disabled)b.firstChild.textContent=bl()}
 function conf(){var c={'Tipo de solicitud':$('#f-tipo').value};if(sc())return c;if(XIN.length)c['También le interesa']=XIN.join(', ');if(logoData)c['Logo del cliente']=T('Adjunto');if($('#f-obra').value)c['Estado de la obra']=$('#f-obra').value;
  if(groups.length===1)return Object.assign(c,flat(groups[0]));
  var ms=[];groups.forEach(function(g){var m=lab('modelo',g.m);if(ms.indexOf(m)<0)ms.push(m)});c['Modelo']=ms.join(' + ');c['Nº de pistas']=total();

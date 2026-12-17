@@ -92,6 +92,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v85-cabeceras-seguridad | 2026-12-17 | Seguridad: cabeceras HSTS, X-Frame-Options, Permissions-Policy y COOP; se oculta la versión de PHP; sin listado de carpetas y bloqueo de archivos sensibles (.md, .py, .tsv, copias, sample.php) |
 | v86-solo-contactar | 2026-12-17 | Configurador: opción «Solo contactar» (sin configurar pista) con enlace directo bajo la intro; envía a Odoo una consulta sin configuración ni imagen (etiqueta «Consulta web»). Distribuidor y mantenimiento también van sin configuración |
 | v87-contactar-enlace | 2026-12-17 | Configurador: «Solo contactar» pasa de selector de dos botones a un enlace sencillo («¿Solo quieres contactar? Escríbenos sin configurar» / «← Volver a mi configuración») |
+| v88-contactar-boton | 2026-12-17 | Configurador: «Solo quiero contactar» y «Volver a mi configuración» como botones con el estilo de la web (contorno, icono); «GIMPADEL» ya no se parte en el título del resumen en móvil |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

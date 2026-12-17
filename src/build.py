@@ -402,6 +402,8 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .sum li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}.sum li span{color:var(--mut)}.sum li b{text-align:right;font-weight:700}
 .sum form{display:grid;gap:10px}.sum input,.sum select,.sum textarea{width:100%%;padding:.8rem 1rem;border:1px solid #d6dae0;border-radius:10px;background:#fff}
 .sum textarea{min-height:72px;resize:vertical}.sum .btn{width:100%%}
+.smd{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef1f5;border-radius:12px;padding:4px;margin:14px 0 2px}.smd button{border:0;background:none;border-radius:9px;padding:.55rem .4rem;font:inherit;font-size:.8rem;font-weight:700;color:var(--mut);cursor:pointer;transition:all .2s}.smd button:hover{color:var(--ink)}.smd button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(10,10,11,.14)}
+.sum{scroll-margin-top:84px}.sum .s2b{display:none}.sum.sc .s2a,.sum.sc #sum,.sum.sc .lgu,.sum.sc #f-obra{display:none}.sum.sc .s2b{display:inline}.sum.sc form{margin-top:14px}.nocfg{font-size:.92rem;color:#9aa1ab;margin-top:10px}.nocfg a{color:#9fd4ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .sm2{font-size:.8rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:560px){.sm2{white-space:normal}}.ck{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--mut)}.ck input{width:auto;margin-top:3px}.ck a{text-decoration:underline}
 .hp{position:absolute;left:-9999px}
 .msg{display:none;border-radius:10px;padding:14px;font-weight:600;font-size:.9rem}.msg.ok{display:block;background:#e3f3fb;color:#0b4d6b}.msg.err{display:block;background:#fde8e8;color:#8a1c1c}
@@ -756,6 +758,7 @@ def configurador(pg):
 <span class="eb">Configurador 3D</span>
 <h2 id="cfg-t">Diseña tu pista <em>en 3D</em></h2>
 <p class="lead">En 5 pasos: modelo, colores, iluminación y número de pistas. ¿Varias pistas distintas? Añade otra configuración y combínalas en la misma solicitud. Un técnico la revisa y te manda un presupuesto cerrado en 24 h.</p>
+<p class="nocfg">¿Prefieres hablar sin configurar nada? <a href="#lead" data-md="ct">Escríbenos directamente</a></p>
 <div class="cfg">
 <div>
 <div class="vw" id="viewer">
@@ -781,12 +784,13 @@ def configurador(pg):
 </div></fieldset>
 </div></div>
 <aside class="sum" aria-labelledby="sum-t">
-<span class="sme">Resumen de tu configuración</span><h3 id="sum-t">Tu proyecto <em>GIMPADEL</em></h3><p class="sm2">Un técnico lo revisa y te enviamos presupuesto con imagen 3D.</p>
+<span class="sme">Resumen de tu configuración</span><h3 id="sum-t">Tu proyecto <em>GIMPADEL</em></h3><p class="sm2"><span class="s2a">Un técnico lo revisa y te enviamos presupuesto con imagen 3D.</span><span class="s2b">Sin configurar nada: déjanos tus datos y te contactamos.</span></p>
+<div class="smd" role="group" aria-label="Tipo de envío"><button type="button" data-md="cfg" aria-pressed="true">Con mi pista configurada</button><button type="button" data-md="ct" aria-pressed="false">Solo contactar</button></div>
 <ul id="sum"></ul>
 <div class="lgu"><label class="lgb" for="flogo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zm7-16-5 5h3v6h4V9h3l-5-5z"/></svg><span id="lgt">Sube tu logo y míralo en la red</span></label><input type="file" id="flogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><button type="button" id="lgx" class="lgx" hidden>Quitar</button><small>Lo colocamos junto al de GIMPADEL en la protección de la red. PNG o SVG, mejor con fondo transparente.</small></div>
 <form id="lead" novalidate>
 <label class="hp" for="f-obra">Estado de la obra</label><select id="f-obra" name="obra"><option value="">¿Cómo está la obra?</option><option>Tengo la solera de hormigón hecha</option><option>Necesito la solera / obra civil</option><option>Aún buscando terreno o nave</option></select>
-<label class="hp" for="f-tipo">Tipo de solicitud</label><select id="f-tipo" name="tipo"><option value="Presupuesto de pistas">Presupuesto de pistas</option><option value="Quiero ser distribuidor">Quiero ser distribuidor</option><option value="Mantenimiento / reposición">Mantenimiento / reposición</option></select>
+<label class="hp" for="f-tipo">Tipo de solicitud</label><select id="f-tipo" name="tipo"><option value="Presupuesto de pistas">Presupuesto de pistas</option><option value="Consulta general">Consulta general</option><option value="Quiero ser distribuidor">Quiero ser distribuidor</option><option value="Mantenimiento / reposición">Mantenimiento / reposición</option></select>
 <label class="hp" for="f-n">Nombre</label><input id="f-n" required name="nombre" placeholder="Nombre y apellidos *" autocomplete="name">
 <label class="hp" for="f-e">Club o empresa</label><input id="f-e" name="empresa" placeholder="Club / empresa" autocomplete="organization">
 <label class="hp" for="f-m">Email</label><input id="f-m" required type="email" name="email" placeholder="Email *" autocomplete="email">
@@ -855,7 +859,10 @@ $('#grp').addEventListener('click',function(e){var x=e.target.closest('[data-x]'
 $('#sum').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b&&groups.length>1)sel(+b.dataset.s)});
 function total(){return groups.reduce(function(a,g){return a+g.q},0)}
 function flat(g){return{'Modelo':lab('modelo',g.m),'Tamaño':g.z==='individual'?'Individual 20 × 6 m':'Pádel 20 × 10 m','Estructura':est(g)+(g.bi?' + '+T('malla')+' '+ralOf(g.c2)+' ('+g.c2+')':''),'Césped':g.t+(g.f&&g.f!=='Sin preferencia'?' · '+g.f:''),'Iluminación':ilu(g),'Báculo':{auto:'Recomendado para el modelo',recto:'Recto',curvo:'Curvo',z:'En Z'}[g.b],'Vidrio':g.v,'Ubicación':g.u,'Entradas':g.e,'Extras':g.x.join(', ')||'—','Nº de pistas':g.q}}
-function conf(){var c={'Tipo de solicitud':$('#f-tipo').value};if(XIN.length)c['También le interesa']=XIN.join(', ');if(logoData)c['Logo del cliente']=T('Adjunto');if($('#f-obra').value)c['Estado de la obra']=$('#f-obra').value;
+function sc(){return $('#f-tipo').value!=='Presupuesto de pistas'}
+function bl(){return sc()?'Enviar consulta':'Recibir presupuesto en 24 h'}
+function mode(){var ct=sc();$('.sum').classList.toggle('sc',ct);document.querySelectorAll('.smd [data-md]').forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.md==='ct')===ct))});$('#f-x').placeholder=ct?'Cuéntanos qué necesitas':'Cuéntanos tu proyecto (opcional)';var b=$('#send');if(!b.disabled)b.firstChild.textContent=bl()}
+function conf(){var c={'Tipo de solicitud':$('#f-tipo').value};if(sc())return c;if(XIN.length)c['También le interesa']=XIN.join(', ');if(logoData)c['Logo del cliente']=T('Adjunto');if($('#f-obra').value)c['Estado de la obra']=$('#f-obra').value;
  if(groups.length===1)return Object.assign(c,flat(groups[0]));
  var ms=[];groups.forEach(function(g){var m=lab('modelo',g.m);if(ms.indexOf(m)<0)ms.push(m)});c['Modelo']=ms.join(' + ');c['Nº de pistas']=total();
  groups.forEach(function(g,i){c[T('Configuración')+' '+L[i]+' ('+pist(g.q)+')']=line(g)});return c}
@@ -885,14 +892,16 @@ $('#flogo').addEventListener('change',function(){var f=this.files[0];if(!f)retur
 $('#lgx').onclick=function(){logoData=null;$('#flogo').value='';$('#lgt').textContent=T('Sube tu logo y míralo en la red');this.hidden=true;c3&&c3.set({clientLogo:null});upd()};
 groups=[read()];upd();
 document.querySelectorAll('[data-cfg]').forEach(function(a){a.addEventListener('click',function(){var r=document.querySelector('input[name=modelo][value="'+a.dataset.cfg+'"]');r.checked=true;upd();start().then(function(){c3&&c3.set({model:a.dataset.cfg})})})});
-document.querySelectorAll('[data-tipo]').forEach(function(a){a.addEventListener('click',function(){$('#f-tipo').value=a.dataset.tipo;upd()})});
+document.querySelectorAll('[data-tipo]').forEach(function(a){a.addEventListener('click',function(){$('#f-tipo').value=a.dataset.tipo;upd();mode()})});
+$('#f-tipo').addEventListener('change',mode);
+document.querySelectorAll('[data-md]').forEach(function(a){a.addEventListener('click',function(e){var ct=a.dataset.md==='ct',t=$('#f-tipo');if(ct!==sc())t.value=ct?'Consulta general':'Presupuesto de pistas';mode();if(a.tagName==='A'){e.preventDefault();$('.sum').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){$('#f-n').focus({preventScroll:true})},500)}})});
 $('#lead').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#msg'),b=$('#send');if(!f.checkValidity()){f.reportValidity();return}
  m.className='msg';b.disabled=true;b.firstChild.textContent='Enviando…';
- var p=Object.fromEntries(new FormData(f));p.configuracion=conf();p.imagen=c3?c3.snapshot(1200):null;p.logo=logoData;p.origen=location.href;p.idioma='%(lang)s';p.utm=Object.fromEntries(new URLSearchParams(location.search));
+ var p=Object.fromEntries(new FormData(f));p.configuracion=conf();p.imagen=c3&&!sc()?c3.snapshot(1200):null;p.logo=sc()?null:logoData;p.origen=location.href;p.idioma='%(lang)s';p.utm=Object.fromEntries(new URLSearchParams(location.search));
  var demo=location.protocol==='file:';
  (demo?Promise.reject({demo:1}):fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j})}))
  .then(function(){m.className='msg ok';m.textContent='¡Recibido! Un técnico de GIMPADEL te escribirá en menos de 24 h.';b.firstChild.textContent='Solicitud enviada';window.gtag&&gtag('event','generate_lead',{model:p.configuracion['Modelo'],courts:total()})})
- .catch(function(err){b.disabled=false;b.firstChild.textContent='Recibir presupuesto en 24 h';m.className=err&&err.demo?'msg ok':'msg err';
+ .catch(function(err){b.disabled=false;b.firstChild.textContent=bl();m.className=err&&err.demo?'msg ok':'msg err';
   m.textContent=err&&err.demo?'Modo demo: en el servidor esta solicitud se crea como lead en Odoo CRM con la imagen 3D adjunta.':'No hemos podido enviar la solicitud. Escríbenos a %(email)s o por WhatsApp.'})});
 })();
 </script>"""

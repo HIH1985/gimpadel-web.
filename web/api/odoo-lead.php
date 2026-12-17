@@ -57,6 +57,7 @@ if (!$contacto && (strlen(preg_replace('/\D/', '', $tel)) < 6 || $pais === '')) 
 if ($nombre === '' || !$email) { fail(422, 'Nombre y email son obligatorios'); }
 if (empty($in['rgpd'])) { fail(422, 'Falta aceptar la política de privacidad'); }
 
+$consulta = !$contacto && !isset($conf['Modelo']);   // enviado desde el configurador con «Solo contactar»
 $modelo = clean((string)($conf['Modelo'] ?? 'Pista de pádel'), 80);
 $pistas = max(1, min(200, (int)($conf['Nº de pistas'] ?? 1)));
 
@@ -65,7 +66,7 @@ $rows = '';
 foreach ($conf as $k => $v) {
     $rows .= '<tr><td><b>' . h((string)$k) . '</b></td><td>' . h(is_scalar($v) ? (string)$v : json_encode($v)) . '</td></tr>';
 }
-$description = '<p><b>' . ($contacto ? 'Consulta desde el formulario de contacto de la web' : 'Solicitud desde el configurador 3D de la web') . '</b></p>'
+$description = '<p><b>' . ($contacto ? 'Consulta desde el formulario de contacto de la web' : ($consulta ? 'Consulta desde el configurador de la web, sin configurar pista' : 'Solicitud desde el configurador 3D de la web')) . '</b></p>'
     . '<table border="1" cellpadding="4" style="border-collapse:collapse">' . $rows . '</table>'
     . ($mensaje !== '' ? '<p><b>Mensaje:</b><br>' . nl2br(h($mensaje)) . '</p>' : '')
     . '<p style="color:#888">Página: ' . h($origen) . ' · Idioma: ' . h($idioma)
@@ -75,8 +76,8 @@ try {
     $odoo = new OdooClient($cfg);
 
     $vals = [
-        'name'         => $contacto
-                            ? sprintf('%s – %s', clean((string)($conf['Tipo de consulta'] ?? 'Consulta web'), 80), $empresa ?: $nombre)
+        'name'         => ($contacto || $consulta)
+                            ? sprintf('%s – %s', clean((string)($conf['Tipo de consulta'] ?? $conf['Tipo de solicitud'] ?? 'Consulta web'), 80), $empresa ?: $nombre)
                             : sprintf('%s × %d – %s', $modelo, $pistas, $empresa ?: $nombre),
         'type'         => $cfg['lead_type'] ?? 'lead',          // 'lead' u 'opportunity'
         'contact_name' => $nombre,
@@ -94,7 +95,7 @@ try {
     $langs = ['es' => 'es_ES', 'en' => 'en_US', 'fr' => 'fr_FR', 'it' => 'it_IT', 'de' => 'de_DE', 'pt' => 'pt_PT', 'ru' => 'ru_RU', 'cs' => 'cs_CZ'];
     if (isset($langs[$idioma]) && ($lid = $opt(fn() => $odoo->findId('res.lang', [['code', '=', $langs[$idioma]]])))) { $vals['lang_id'] = $lid; }
     // Prioridad (estrellas) según el número de pistas: 2-3 ★, 4-9 ★★, 10+ ★★★
-    if (!$contacto) { $vals['priority'] = $pistas >= 10 ? '3' : ($pistas >= 4 ? '2' : ($pistas >= 2 ? '1' : '0')); }
+    if (!$contacto && !$consulta) { $vals['priority'] = $pistas >= 10 ? '3' : ($pistas >= 4 ? '2' : ($pistas >= 2 ? '1' : '0')); }
     if ($pais !== '' && ($cid = $odoo->findId('res.country', [['code', '=', $pais]]))) { $vals['country_id'] = $cid; }
     if (!empty($cfg['team_id'])) { $vals['team_id'] = (int)$cfg['team_id']; }
     if (!empty($cfg['user_id'])) { $vals['user_id'] = (int)$cfg['user_id']; }   // comercial asignado
@@ -102,7 +103,7 @@ try {
     // Etiquetas: "Configurador 3D" + modelo (se crean si no existen)
     $tags = [];
     $tipo = clean((string)($conf['Tipo de consulta'] ?? $conf['Tipo de solicitud'] ?? ''), 60);
-    $tagNames = $contacto ? ['Formulario de contacto'] : array_merge(['Configurador 3D'], array_map('trim', explode(' + ', $modelo)));
+    $tagNames = $contacto ? ['Formulario de contacto'] : ($consulta ? ['Consulta web'] : array_merge(['Configurador 3D'], array_map('trim', explode(' + ', $modelo))));
     if ($tipo !== '') { $tagNames[] = $tipo; }
     foreach ($tagNames as $t) { if ($id = $opt(fn() => $odoo->findOrCreate('crm.tag', 'name', $t))) { $tags[] = $id; } }
     $vals['tag_ids'] = [[6, 0, $tags]];

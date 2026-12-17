@@ -37,3 +37,9 @@
 - [ ] Ejecutar `--idiomas` y traducir lo nuevo (blog, contacto, legales, cookies, cifras, pilares).
 - [ ] Redirigir los posts antiguos en EN/IT/FR.
 - [ ] Datos de contacto confirmados: WhatsApp +34 747 74 94 60 · sales@gimpadel.com (también email de privacidad).
+- [ ] Panel de administración (decidido 17/12/2026: se monta al lanzar en gimpadel.com, no antes):
+  - Sveltia CMS en gimpadel.com/admin, alojado en el propio Plesk (sin cuentas nuevas).
+  - Entrada con la cuenta de GitHub que ya existe, mediante un pequeño PHP de OAuth en Plesk.
+  - Pasar a archivos de contenido editables: blog, proyectos, preguntas frecuentes, datos de producto y textos principales.
+  - Al guardar en el panel, la GitHub Action regenera y sube la web sola. Probar primero en pruebas.gimpadel.com.
+- [ ] Mantenimiento: confirmar en Plesk que las actualizaciones automáticas (sistema, PHP, SSL Let's Encrypt) están activas.

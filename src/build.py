@@ -127,7 +127,7 @@ FAQ_HOME = [
     ('¿Fabricáis vosotros las pistas?', 'Sí. Diseñamos y fabricamos en nuestras propias instalaciones en España, lo que nos permite garantizar plazos de entrega y controlar la calidad de cada elemento. Nuestro sistema de gestión está certificado ISO 9001 e ISO 14001.'),
     ('¿Instaláis pistas fuera de España?', 'Sí. Tenemos pistas en más de 20 países, como Italia, Suiza, Bélgica o Portugal. Nuestro equipo de logística e instaladores se desplaza a cualquier parte del mundo.'),
     ('¿Cuánto mide una pista de pádel?', 'Una pista de pádel reglamentaria mide 20 × 10 m de superficie de juego. Los fondos tienen 4 m de altura (3 m de vidrio y 1 m de malla) y los laterales combinan vidrio escalonado de 3 y 2 m con malla metálica de 3 m en la zona central.'),
-    ('¿Qué césped instaláis en vuestras pistas de pádel?', 'Somos distribuidores oficiales de césped Mondo, Realturf y ACT Sport. Instalamos césped fibrilado o texturizado (WPT) en azul, verde, negro, gris, rojo, teja, violeta o azul navy (según fabricante), y te recomendamos el más adecuado según el uso y si la pista es interior o exterior.'),
+    ('¿Qué césped instaláis en vuestras pistas de pádel?', 'Somos distribuidores oficiales de césped Mondo, Realturf y ACT Sport. Instalamos césped fibrilado o texturizado (WPT) en azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono azul claro / azul oscuro (según fabricante), y te recomendamos el más adecuado según el uso y si la pista es interior o exterior.'),
     ('¿Trabajáis con Smartpadel y Playtomic?', 'Sí. GIMPADEL es partner tecnológico oficial de Smartpadel y de Playtomic, así que podemos plantear desde el proyecto la integración de sus soluciones en tu club.'),
     ('¿Qué vidrio es mejor para una pista de pádel, 10 o 12 mm?', 'Ambos son vidrio templado de seguridad conforme a la UNE-EN 12150-1. El de 12 mm aporta más rigidez y un rebote más uniforme, por eso es el habitual en clubes de alto uso y competición; el de 10 mm es una opción válida para proyectos ajustados en presupuesto.'),
     ('¿Qué incluye vuestro servicio?', 'Todo el proceso con un único interlocutor: diseño y conceptualización, fabricación en nuestras propias instalaciones, transporte internacional, instalación con nuestro equipo y mantenimiento posterior.'),
@@ -678,8 +678,8 @@ def crumbs_ld(pg, items):
 
 # ------------------------------------------------------------------ CONFIGURADOR 3D
 COL_EST = [('Negro RAL 9005', '#111111'), ('Azul RAL 5010', '#22488a'), ('Gris RAL 7037', '#7f7f7f'), ('Violeta RAL 4005', '#8c67d8'), ('Naranja RAL 2003', '#ec7a10'), ('Verde RAL 6018', '#4f9a35'), ('Blanco RAL 9016', '#ecece6')]
-COL_CES = [('Azul', '#0d43ac'), ('Verde', '#336f1c'), ('Negro', '#393b3d'), ('Gris', '#5b5959'), ('Rojo', '#ce0b1a'), ('Teja', '#a13327'), ('Violeta', '#723680'), ('Azul navy', '#1c2b4f')]
-CES_FAB = {'ACT Sport': ['Azul', 'Negro', 'Rojo', 'Teja', 'Violeta', 'Verde'], 'Mondo': ['Azul', 'Verde', 'Negro'],
+COL_CES = [('Azul', '#0d43ac'), ('Verde', '#336f1c'), ('Negro', '#393b3d'), ('Gris', '#5b5959'), ('Rojo', '#ce0b1a'), ('Teja', '#a13327'), ('Violeta', '#723680'), ('Azul navy', '#1c2b4f'), ('Bitono', '#0d43ac')]   # Bitono: azul claro en la zona de saque y azul oscuro en el fondo
+CES_FAB = {'ACT Sport': ['Azul', 'Negro', 'Rojo', 'Teja', 'Violeta', 'Verde'], 'Mondo': ['Azul', 'Verde', 'Teja', 'Negro', 'Rojo', 'Bitono'],
            'Realturf': ['Azul', 'Negro', 'Rojo', 'Teja', 'Violeta', 'Azul navy', 'Gris', 'Verde']}   # colores de cada fabricante
 CES_TILE = {'Azul': 'azul', 'Verde': 'verde', 'Negro': 'negro', 'Rojo': 'rojo', 'Teja': 'terracota', 'Violeta': 'violeta', 'Gris': 'gris'}   # fotos de muestras reales (src/img-cesped.py)
 ILUM = [('200', 'LED 200 W · 579 lx · Clase II'), ('240', 'LED 240 W · 697 lx · Clase II'),
@@ -713,6 +713,7 @@ def configurador(pg):
     for n, h in COL_CES:   # muestra real del césped dentro del círculo
         if n not in CES_TILE: continue
         ces = ces.replace(f'style="background:{h}" title="{esc(n)}"', f'style="background:{h} url({pg.a("img/cesped/" + CES_TILE[n] + ".jpg")}) center/220% " title="{esc(n)}"')
+    ces = ces.replace('style="background:#0d43ac" title="Bitono"', f'style="background:linear-gradient(135deg,rgba(43,127,214,.9) 50%,transparent 50%),#0d43ac url({pg.a("img/cesped/azul.jpg")}) center/220%" title="Bitono · azul claro / azul oscuro"')
     ub = radios('ubic', [('Exterior', 'Exterior'), ('Interior', 'Interior'), ('Exterior con cubierta', 'Exterior con cubierta')])
     VID_IC = {   # corte del vidrio visto de canto
         '10': '<rect x="15" y="6" width="5" height="28" rx="1"/>',
@@ -809,11 +810,12 @@ var qty=1,c3=null,loading=null,viewer=$('#viewer'),groups=[],cur=0;
 var XIN=[];(new URLSearchParams(location.search).get('extra')||'').split(',').forEach(function(k){var xq={cubierta:'Cubierta',plataforma:'Plataforma portátil',red:'Logo en la protección de la red',perimetral:'Iluminación LED perimetral',entrada:'Logo en la entrada',bancos:'Bancos personalizados',papeleras:'Papeleras',marcadores:'Marcadores de juego',smart:'SmartPadel (pista domotizable)',protecciones:'Protecciones en las entradas de la pista'}[k];if(xq){var xb=document.querySelector('input[name=extra][value="'+xq+'"]');if(xb)xb.checked=true;else if(XIN.indexOf(xq)<0)XIN.push(xq)}});
 var q=new URLSearchParams(location.search).get('modelo');if(q){var r=document.querySelector('input[name=modelo][value="'+q+'"]');if(r)r.checked=true}
 var LUX={'200':579,'240':697,'320':788,perimetral:1000};
+function tzn(){return val('turf').value==='Bitono'?'#2b7fd6':null}
 function light(){var v=$('#ilum').value;if(v==='Sin iluminación')return{lights:false};return{lights:true,lux:LUX[v]||650,lightStyle:(v==='200'?'proyector':v==='perimetral'?'perimetral':'lineal')}}
 function brand(){return true}   // la red siempre lleva GIMPADEL + hueco para el logo del cliente
 function load(){return loading||(loading=new Promise(function(ok,ko){var s=document.createElement('script');s.src=BUNDLE;s.onload=ok;s.onerror=ko;document.head.appendChild(s)}))}
 function start(){if(c3)return Promise.resolve();return load().then(function(){if(c3)return;var o=light();
- c3=GimpadelCourt3D.createConfigurator(viewer,{frame2:f2(),turfTiles:TILES,clientLogo:logoData,cad:CAD,model:val('modelo').value,size:sz(),frame:val('color').dataset.hex,turf:val('turf').dataset.hex,lights:o.lights,lux:o.lux||650,lightStyle:o.lightStyle||'auto',baculo:$('#baculo').value,branding:brand(),logo:'%(logo)s',benches:eqp().benches,protections:eqp().protections});
+ c3=GimpadelCourt3D.createConfigurator(viewer,{frame2:f2(),turfTiles:TILES,clientLogo:logoData,cad:CAD,model:val('modelo').value,size:sz(),frame:val('color').dataset.hex,turf:val('turf').dataset.hex,turfZone:tzn(),lights:o.lights,lux:o.lux||650,lightStyle:o.lightStyle||'auto',baculo:$('#baculo').value,branding:brand(),logo:'%(logo)s',benches:eqp().benches,protections:eqp().protections});
  var l=$('#loading');l&&l.remove()}).catch(function(e){$('#loading span').textContent='Tu navegador no admite 3D. Puedes enviar la configuración igualmente.'})}
 if('IntersectionObserver'in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){start();o.disconnect()}},{rootMargin:'300px'}).observe(viewer);else start();
 document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){c3&&c3.view(b.dataset.view)})});
@@ -842,7 +844,7 @@ function ralOf(h){h=h.replace('#','');var r=parseInt(h.slice(0,2),16),g=parseInt
  RAL.forEach(function(x){var R=parseInt(x[2].slice(0,2),16),G=parseInt(x[2].slice(2,4),16),B=parseInt(x[2].slice(4,6),16),e=(r-R)*(r-R)*.3+(g-G)*(g-G)*.59+(b-B)*(b-B)*.11;if(e<d){d=e;best=x}});
  return '≈ RAL '+best[0]+' '+best[1]}
 function eqp(){var h=function(v){var e=document.querySelector('input[name=extra][value="'+v+'"]');return !!(e&&e.checked)};return{benches:h('Bancos personalizados'),protections:h('Protecciones en las entradas de la pista')}}
-function apply3d(){c3&&c3.set(Object.assign({frame2:f2(),model:val('modelo').value,size:sz(),frame:val('color').dataset.hex,turf:val('turf').dataset.hex,baculo:$('#baculo').value,branding:brand()},light(),eqp()))}
+function apply3d(){c3&&c3.set(Object.assign({frame2:f2(),model:val('modelo').value,size:sz(),frame:val('color').dataset.hex,turf:val('turf').dataset.hex,turfZone:tzn(),baculo:$('#baculo').value,branding:brand()},light(),eqp()))}
 function pist(n){return n+' '+(n===1?'pista':'pistas')}
 function render(){var h='';groups.forEach(function(g,i){h+='<button type="button" class="gt" role="tab" aria-selected="'+(i===cur)+'" data-g="'+i+'"><span><b>'+T('Configuración')+' '+L[i]+'</b><small>'+pist(g.q)+' · '+lab('modelo',g.m)+(g.z==='individual'?' · '+T('Individual'):'')+'</small></span>'+(groups.length>1?'<span class="gx" data-x="'+i+'" role="button" aria-label="'+T('Eliminar configuración')+' '+L[i]+'">×</span>':'')+'</button>'});
  if(groups.length<L.length)h+='<button type="button" class="ga" id="gadd">+ '+T('Añadir otra configuración')+'</button>';$('#grp').innerHTML=h}
@@ -863,7 +865,7 @@ function upd(e){if(groups.length)groups[cur]=read();$('#qty').textContent=qty;$(
  if(groups.length===1){var c=flat(groups[0]);$('#sum').innerHTML=Object.keys(c).map(function(k){return'<li><span>'+T(k)+'</span><b>'+esc2(D(c[k]))+'</b></li>'}).join('')}
  else{$('#sum').innerHTML=groups.map(function(g,i){return'<li class="gs'+(i===cur?' on':'')+'" data-s="'+i+'"><b><span>'+T('Configuración')+' '+L[i]+'</span><span>'+pist(g.q)+'</span></b><p>'+esc2(D(line(g)))+'</p></li>'}).join('')+'<li class="tot"><span>'+T('Total')+'</span><span>'+pist(total())+'</span></li>'}
  if(!c3||!e)return;var t=e.target;
- if(t.name==='modelo')c3.set({model:t.value});if(t.id==='indiv')c3.set({size:sz()});if(t.name==='color')c3.set({frame:t.dataset.hex});if(t.id==='bicolor'||t.name==='modelo')c3.set({frame2:f2()});if(t.name==='turf')c3.set({turf:t.dataset.hex});
+ if(t.name==='modelo')c3.set({model:t.value});if(t.id==='indiv')c3.set({size:sz()});if(t.name==='color')c3.set({frame:t.dataset.hex});if(t.id==='bicolor'||t.name==='modelo')c3.set({frame2:f2()});if(t.name==='turf')c3.set({turf:t.dataset.hex,turfZone:tzn()});
  if(t.id==='ilum')c3.set(light());if(t.id==='baculo')c3.set({baculo:t.value});if(t.name==='extra'){c3.set(Object.assign({branding:brand()},eqp()));if(t.checked&&/Bancos|Protecciones/.test(t.value))c3.view('perspectiva')}}
 document.querySelectorAll('#steps input,#steps select').forEach(function(i){i.addEventListener('change',upd)});$('#ralx').addEventListener('input',function(){upd()});
 document.querySelectorAll('.bac').forEach(function(b){b.onclick=function(){var s=$('#baculo');s.value=b.dataset.b;s.dispatchEvent(new Event('change'))}});
@@ -1058,7 +1060,7 @@ def page_model(key):
     desc = m['meta']
     faq = [(f'¿Para qué tipo de instalación es la {m["nombre"]}?', m['ideal']),
            (f'¿Qué vidrio lleva la {m["nombre"]}?', 'Vidrio templado de seguridad de 10 o 12 mm de espesor, a elegir según el uso de la pista.'),
-           (f'¿Puedo elegir el color de la {m["nombre"]}?', 'Sí: la estructura se fabrica en cualquier color de la carta RAL, y el césped está disponible en azul, verde, negro, gris, rojo, teja, violeta o azul navy (según fabricante).'),
+           (f'¿Puedo elegir el color de la {m["nombre"]}?', 'Sí: la estructura se fabrica en cualquier color de la carta RAL, y el césped está disponible en azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono azul claro / azul oscuro (según fabricante).'),
            (f'¿Cuánto tarda la instalación de una {m["nombre"]}?', 'Al fabricar en nuestras propias instalaciones controlamos los plazos de entrega. Te confirmamos el plazo exacto de fabricación, transporte y montaje en el presupuesto.'),
            (f'¿La {m["nombre"]} es una pista reglamentaria?', 'Sí. Tiene las medidas oficiales de 20 × 10 m y los cerramientos que fija el Reglamento de Juego de la FIP: fondos de 4 m (3 m de vidrio y 1 m de malla) y laterales escalonados de vidrio con malla central.'),
            (f'¿Se puede instalar la {m["nombre"]} en exterior?', 'Sí. Se fabrica para interior, exterior y exterior con cubierta. Para exterior recomendamos la iluminación y el césped adecuados a la climatología de cada zona; te asesoramos en el presupuesto.'),
@@ -1074,7 +1076,7 @@ def page_model(key):
     spec = [('Dimensiones de juego', '20 × 10 m (medidas reglamentarias)'), ('Fondos', '4 m de altura: 3 m de vidrio + 1 m de malla'),
             ('Laterales', 'Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central'),
             ('Estructura', m['estructura']), ('Color', 'Cualquier color de la carta RAL'), ('Vidrio', 'Templado de seguridad de 10 mm o 12 mm'),
-            ('Césped artificial', 'Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, gris, rojo, teja, violeta o azul navy'),
+            ('Césped artificial', 'Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono'),
             ('Iluminación', m['ilum'] + '. Opciones (8 luminarias): LED 200 W · 579 lx · Clase II, 240 W · 697 lx · Clase II o 320 W · 788 lx · Clase I; o LED perimetral · 1.000 lx · Clase I'),
             ('LED lineal 240 W', '240 W · 40.800 lm · 170 lm/W · 5.000 K · IRC > 80 · IP66 · IK08 · 50.000 h · driver regulable 0-10 V · sin parpadeo'),
             ('Personalización', 'Logo en la protección de la red y en la entrada' + (', y en las aletas de las esquinas' if key == 'full' else '')),
@@ -1200,7 +1202,7 @@ def llms_txt():
 
 Datos clave: {cif}. Sistema de gestión certificado ISO 9001 (calidad) e ISO 14001 (medio ambiente) por ADOK Certificación. Miembro del Clúster Internacional de Pádel. Distribuidor oficial de césped Mondo, Realturf y ACT Sport, y partner tecnológico oficial de Smartpadel y Playtomic. Pistas en Italia, Suiza, Bélgica, Portugal, España y otros países, entre ellas Padel Arena Perugia (Best Padel Club in Italy, Italian Padel Awards) y el Misano World Circuit.
 
-Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), estructura de acero en cualquier color RAL, césped fibrilado o texturizado (WPT) en ocho colores (Mondo, Realturf o ACT Sport) e iluminación LED de 200, 240 o 320 W (579, 697 y 788 lux con 8 luminarias) o LED perimetral (1.000 lux). Personalización con logo en la red, la entrada y, en la Full Panoramic, las aletas de las esquinas.
+Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), estructura de acero en cualquier color RAL, césped fibrilado o texturizado (WPT) en nueve colores, bitono incluido (Mondo, Realturf o ACT Sport) e iluminación LED de 200, 240 o 320 W (579, 697 y 788 lux con 8 luminarias) o LED perimetral (1.000 lux). Personalización con logo en la red, la entrada y, en la Full Panoramic, las aletas de las esquinas.
 
 ## Modelos de pistas de pádel
 {mod}

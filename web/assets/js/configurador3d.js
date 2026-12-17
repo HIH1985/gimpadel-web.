@@ -12,7 +12,7 @@ const L = 20, HL = L / 2;
 let W = 10, HW = W / 2;   // ancho variable: 10 m (pádel) o 6 m (individual)
 
 export function createConfigurator(container, opts = {}) {
-  const state = { cad: {}, model: 'pro', frame: '#111111', frame2: null, turf: '#0050d0', turfTiles: null, clientLogo: null, size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, benches: false, protections: false, night: false, lux: 0, autoRotate: true, ...opts };
+  const state = { cad: {}, model: 'pro', frame: '#111111', frame2: null, turf: '#0050d0', turfZone: null, turfTiles: null, clientLogo: null, size: 'doble', lights: true, lightStyle: 'auto', baculo: 'auto', branding: false, logo: null, benches: false, protections: false, night: false, lux: 0, autoRotate: true, ...opts };
 
   // ---------- Renderer / escena ----------
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
@@ -507,6 +507,10 @@ export function createConfigurator(container, opts = {}) {
     const add = (w, d, x, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); o.rotation.x = -Math.PI / 2; o.position.set(x, 0.004, z); o.receiveShadow = true; g.add(o); };
     for (const d of [-6.95, 6.95]) add(0.05, W, d, 0);
     add(13.9, 0.05, 0, 0);
+    if (state.turfZone) {                                           // césped bitono: zona de saque en el segundo tono
+      const z = new THREE.Mesh(new THREE.PlaneGeometry(13.9, W), new THREE.MeshStandardMaterial({ map: turfTexture(state.turfZone), roughness: 1, envMapIntensity: 0.25 }));
+      z.rotation.x = -Math.PI / 2; z.position.set(0, 0.002, 0); z.receiveShadow = true; g.add(z);
+    }
   }
   function turfTexture(color) {
     const k = 60, c = document.createElement('canvas'); c.width = L * k; c.height = W * k; const x = c.getContext('2d');
@@ -655,7 +659,7 @@ export function createConfigurator(container, opts = {}) {
     const prev = { ...state }; Object.assign(state, patch);
     if (patch.frame || 'frame2' in patch) { mats.frame.color.set(state.frame); mats.cadFrame.color.set(state.frame); mats.frame2.color.set(meshCol()); court.traverse(o => { if (o.material && o.material.userData.isMesh) o.material.color.set(meshCol()); }); mats.mesh.color.set(meshCol()); }
     if (patch.turf && patch.turf !== prev.turf) applyTurf();
-    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined || patch.clientLogo !== undefined || patch.benches !== undefined || patch.protections !== undefined) rebuild();
+    if (patch.model !== undefined || patch.size !== undefined || patch.lights !== undefined || patch.lightStyle !== undefined || patch.baculo !== undefined || patch.branding !== undefined || patch.clientLogo !== undefined || patch.benches !== undefined || patch.protections !== undefined || patch.turfZone !== undefined) rebuild();
     else if (patch.night !== undefined || patch.lux !== undefined) refreshNight();
     renderer.render(scene, camera); // repinta aunque el visor esté fuera de pantalla
   }

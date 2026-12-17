@@ -87,6 +87,15 @@ PROYECTOS = [
     ('proyecto-ludipadel', 'Ludipadel', 'Club indoor', 'Pistas cubiertas con 2 luminarias LED lineales por báculo.'),
     ('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Arosa, Suiza', 'Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).'),
 ]
+MUNDO = [   # fotos de la sección «GIMPADEL en el mundo» (de la carpeta de proyectos por países)
+    ('mundo-baden-suiza', 'Padelta Baden City', 'Baden, Suiza', 'Centro indoor en una antigua nave industrial'),
+    ('mundo-requiao-portugal', 'Requião', 'Vila Nova de Famalicão, Portugal', 'Pista Berilio Panoramic con cubierta'),
+    ('mundo-tonido-paises-bajos', 'Lawn Tennis Club Tonido', 'Baarlo, Países Bajos', 'Pistas panorámicas en club de tenis'),
+    ('mundo-passione-italia', 'Passione Padel', 'Italia', 'Pistas con estructura en colores RAL a elegir'),
+    ('mundo-254-racquet-kenia', '254 Racquet Club', 'Kenia', 'Pista panorámica con césped violeta'),
+    ('mundo-red-reino-unido', 'Bill Dixon Racquet Club', 'Workington, Reino Unido', 'Red y césped de competición'),
+]
+PAISES = ['España', 'Portugal', 'Francia', 'Italia', 'Suiza', 'Alemania', 'Austria', 'Bélgica', 'Países Bajos', 'Hungría', 'Reino Unido', 'Kenia', 'Australia']
 CESPED = ['Mondo', 'Realturf', 'ACT Sport']
 TECNO = ['Smartpadel', 'Playtomic']
 ALTO_LOGO = {'mondo': 0.72, 'smartpadel': 1.0, 'act-sport': 0.9, 'playtomic': 0.9}  # tamaño óptico: equilibra logos muy anchos o compactos
@@ -125,7 +134,7 @@ FAQ_HOME = [
     ('¿Qué diferencia hay entre una pista panorámica y una full panorámica?', 'La Berilio Panoramic elimina los montantes de los cristales y los enmarca con una viga perimetral. La Berilio Full Panoramic elimina además por completo los pilares de las esquinas, ofreciendo una visión de 360 grados sin obstáculos, ideal para torneos y exhibiciones.'),
     ('¿Qué normativa debe cumplir una pista de pádel?', 'Las medidas y cerramientos los fija el Reglamento de Juego de la FIP. En Europa se toman como referencia la UNE-EN 12150-1 para el vidrio templado, el informe UNE 41958 IN para el pavimento y la UNE-EN 12193 para la iluminación. Consulta nuestra guía de normativa de pistas de pádel.'),
     ('¿Fabricáis vosotros las pistas?', 'Sí. Diseñamos y fabricamos en nuestras propias instalaciones en España, lo que nos permite garantizar plazos de entrega y controlar la calidad de cada elemento. Nuestro sistema de gestión está certificado ISO 9001 e ISO 14001.'),
-    ('¿Instaláis pistas fuera de España?', 'Sí. Tenemos pistas en más de 20 países, como Italia, Suiza, Bélgica o Portugal. Nuestro equipo de logística e instaladores se desplaza a cualquier parte del mundo.'),
+    ('¿Instaláis pistas fuera de España?', 'Sí. Tenemos pistas en más de 20 países, como Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Hungría, Reino Unido, Kenia o Australia. Nuestro equipo de logística e instaladores se desplaza a cualquier parte del mundo.'),
     ('¿Cuánto mide una pista de pádel?', 'Una pista de pádel reglamentaria mide 20 × 10 m de superficie de juego. Los fondos tienen 4 m de altura (3 m de vidrio y 1 m de malla) y los laterales combinan vidrio escalonado de 3 y 2 m con malla metálica de 3 m en la zona central.'),
     ('¿Qué césped instaláis en vuestras pistas de pádel?', 'Somos distribuidores oficiales de césped Mondo, Realturf y ACT Sport. Instalamos césped fibrilado o texturizado (WPT) en azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono azul claro / azul oscuro (según fabricante), y te recomendamos el más adecuado según el uso y si la pista es interior o exterior.'),
     ('¿Trabajáis con Smartpadel y Playtomic?', 'Sí. GIMPADEL es partner tecnológico oficial de Smartpadel y de Playtomic, así que podemos plantear desde el proyecto la integración de sus soluciones en tu club.'),
@@ -414,6 +423,8 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .pj picture,.ph picture{height:100%%}.pj img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.pj a:hover img{transform:scale(1.05)}
 .pj .tx{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent)}
 .pj h3{font-size:1.08rem}.pj p{font-size:.8rem;color:#d0d5dc}
+/* en el mundo */
+.mun{display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1fr;grid-auto-rows:250px;gap:14px;margin-top:40px}.mun figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#1a1d22}.mun picture{height:100%%}.mun img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.mun figure:hover img{transform:scale(1.04)}.mun figcaption{position:absolute;inset:auto 0 0 0;padding:26px 16px 12px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font-size:.78rem;line-height:1.35}.mun figcaption b{display:block;font-size:.98rem}.mun figcaption i{font-style:normal;color:#9fd4ff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.68rem}.mun .m1,.mun .m3{grid-row:span 2}.mun .m2,.mun .m4{grid-column:span 2}.mun .m5,.mun .m6{grid-column:span 2}.pai{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none;padding:0}.pai li{border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font-size:.84rem;font-weight:600;background:#fff}@media(max-width:900px){.mun{grid-template-columns:1fr 1fr;grid-auto-rows:210px}.mun .m1,.mun .m3{grid-row:span 2}.mun .m2,.mun .m4,.mun .m5,.mun .m6{grid-column:span 2}}@media(max-width:560px){.mun{grid-template-columns:1fr;grid-auto-rows:200px}.mun .m2,.mun .m4,.mun .m5,.mun .m6{grid-column:auto}}
 @media(max-width:900px){.pj{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.pj a:first-child,.pj a:nth-child(7),.pj a:nth-child(10){grid-column:span 2;grid-row:span 1}}
 @media(max-width:560px){.pj{grid-template-columns:1fr}.pj a:first-child,.pj a:nth-child(4),.pj a:nth-child(7),.pj a:nth-child(10){grid-column:span 1}}
 .mq{position:relative;margin-top:30px;padding-bottom:34px}.mqv{display:grid;gap:30px;padding:8px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%%,#000 93%%,transparent);mask:linear-gradient(90deg,transparent,#000 7%%,#000 93%%,transparent)}.mq .tr{display:flex;width:max-content;animation:mq 60s linear infinite}.mq .tr.r{animation-direction:reverse;animation-duration:70s}.mq .it{display:flex;align-items:center;gap:64px;padding-right:64px}.mq:hover .tr,.mq.p .tr{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%%)}}.mq .wm{white-space:nowrap;color:#8b919a;font-size:1.45rem;line-height:1;transition:color .3s}.mq .wm:hover{color:var(--k)}.mq .w0{font-weight:800;letter-spacing:-.03em}.mq .w1{font-weight:300;font-style:italic}.mq .w2{font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:1.05rem}.mq .w3{font-weight:600;letter-spacing:-.01em}.mq .ml .b{background:none;border:0;padding:0}.mq .ml img{height:30px;width:auto;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}.mq .ml img:hover{filter:none;opacity:1}.mqp{position:absolute;right:6px;bottom:0;z-index:2;width:30px;height:30px;border-radius:50%%;border:0;background:var(--k);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.7;transition:opacity .2s}.mqp:hover{opacity:1}.mqp svg{width:14px;height:14px;fill:currentColor}@media(max-width:560px){.mq .wm{font-size:1.15rem}.mq .w2{font-size:.9rem}.mq .it{gap:40px;padding-right:40px}}.tbn{position:relative;overflow:hidden;background:#04060a;color:#fff;text-align:center;padding:170px 0}.tbn:before,.tbn:after{content:'';position:absolute;inset:-10%% -5%%;pointer-events:none}.tbn:before{background:radial-gradient(75%% 52%% at 50%% 0,#8ee8ff 0%%,#19b8f0 14%%,#009BDB 30%%,#3f6fbf 52%%,transparent 80%%),radial-gradient(75%% 52%% at 50%% 100%%,#8ee8ff 0%%,#19b8f0 14%%,#009BDB 30%%,#3f6fbf 52%%,transparent 80%%);-webkit-mask:radial-gradient(circle,#000 .9px,transparent 1.3px) 0 0/4px 4px;mask:radial-gradient(circle,#000 .9px,transparent 1.3px) 0 0/4px 4px;animation:tbn 7s ease-in-out infinite alternate}.tbn:after{background:radial-gradient(30%% 20%% at 50%% 0,rgba(150,165,255,.9),transparent 70%%),radial-gradient(30%% 20%% at 50%% 100%%,rgba(150,165,255,.9),transparent 70%%),radial-gradient(70%% 40%% at 50%% 0,rgba(0,155,219,.35),transparent 75%%),radial-gradient(70%% 40%% at 50%% 100%%,rgba(0,155,219,.35),transparent 75%%);filter:blur(28px);opacity:.55;animation:tbn 7s ease-in-out infinite alternate-reverse}@keyframes tbn{from{transform:scaleX(1) scaleY(.94);opacity:.85}to{transform:scaleX(1.08) scaleY(1.03);opacity:1}}.tbn .w{position:relative;z-index:1;max-width:860px}.tbn .tbs{font-size:.85rem;color:#b9c3d1;letter-spacing:.02em}.tbn h2{color:#fff;font-weight:400;font-size:clamp(1.9rem,4.2vw,3.2rem);margin:14px 0}.tbn h2 em{color:#9fe3ff}.tbn .tbl{color:#c9d1dc;max-width:560px;margin:0 auto 30px}@media(max-width:560px){.tbn{padding:110px 0}}@media(prefers-reduced-motion:reduce){.mq .tr,.tbn:before,.tbn:after{animation:none}.mq .tr{width:auto}.mqv{-webkit-mask:none;mask:none}.mq .it[aria-hidden]{display:none}.mq .it{flex-wrap:wrap;gap:24px 40px}.mqp{display:none}}
@@ -586,7 +597,7 @@ def footer(pg):
 <div class="soc"><a href="{EMPRESA['instagram']}" aria-label="Instagram" rel="noopener">{ICONS['ig']}</a><a href="{EMPRESA['linkedin']}" aria-label="LinkedIn" rel="noopener">{ICONS['in']}</a><a href="{EMPRESA['youtube']}" aria-label="YouTube" rel="noopener">{ICONS['yt']}</a><a href="{EMPRESA['facebook']}" aria-label="Facebook" rel="noopener">{ICONS['fb']}</a></div>
 </div>
 <div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('plataforma-flotante-pista-padel/')}">Plataforma flotante</a></li><li><a href="{pg.u('accesorios-pistas-padel/')}">Accesorios personalizados</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
-<div><p class="fh">Empresa</p><ul><li><a href="{pg.u('#empresa')}">Quiénes somos</a></li><li><a href="{pg.u('#proyectos')}">Proyectos</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li><li><a href="{pg.u('blog-pistas-de-padel/')}">Blog</a></li></ul></div>
+<div><p class="fh">Empresa</p><ul><li><a href="{pg.u('#empresa')}">Quiénes somos</a></li><li><a href="{pg.u('#proyectos')}">Proyectos</a></li><li><a href="{pg.u('#internacional')}">Internacional</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li><li><a href="{pg.u('blog-pistas-de-padel/')}">Blog</a></li></ul></div>
 <div><p class="fh">Contacto</p><ul><li><a href="{pg.u('contacto/')}">Contacto</a></li><li><a href="{pg.u('#configurador')}">Pedir presupuesto</a></li><li><a href="https://wa.me/{EMPRESA['tel_link']}">WhatsApp</a></li><li><a href="mailto:{EMPRESA['email']}">Email</a></li></ul></div>
 </div>
 
@@ -923,6 +934,8 @@ def page_home():
     cards = ''.join(model_card(pg, k, m) for k, m in MODELOS.items())
     proj = ''.join(f'<a href="{pg.u("plataforma-flotante-pista-padel/") if "flotante" in s else "#proyectos"}" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("1300px" if i == 9 else "640px" if i in (0, 3, 6) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(PROYECTOS))
     clubs = ''.join(f'<span>{esc(c)}</span>' for c in CLUBES)
+    pais = ''.join(f'<li>{esc(x)}</li>' for x in PAISES)
+    mun = ''.join(f'<figure class="m{i + 1} rv">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:900px) " + ("50vw" if i in (0, 2) else "100vw") + ", " + ("320px" if i in (0, 2) else "640px"))}<figcaption><i>{esc(l.split(", ")[-1])}</i><b>{esc(t)}</b>{esc(d)}</figcaption></figure>' for i, (s, t, l, d) in enumerate(MUNDO))
     def _mq_row(items, rev=False):
         one = ''.join(items)
         return f'<div class="tr{" r" if rev else ""}"><div class="it">{one}</div><div class="it" aria-hidden="true">{one}</div></div>'
@@ -1007,6 +1020,14 @@ def page_home():
 <div class="pj">{proj}</div>
 <h3 style="margin-top:56px;font-size:1.1rem">Clubes y proyectos que confían en GIMPADEL</h3>
 {mq}
+</div></section>
+
+<section id="internacional" aria-labelledby="int-t"><div class="w">
+<span class="eb">Internacional</span>
+<h2 id="int-t">Pistas GIMPADEL en <em>más de 20 países</em></h2>
+<p class="lead">Fabricamos en España y enviamos e instalamos en cualquier país: de Suiza a Kenia, de Portugal a Australia. Nuestro equipo de logística y montaje se encarga de todo el proceso.</p>
+<ul class="pai" aria-label="Algunos países con pistas GIMPADEL">{pais}</ul>
+<div class="mun">{mun}</div>
 </div></section>
 
 <section class="tbn" aria-labelledby="tbn-t"><div class="w">
@@ -1209,7 +1230,7 @@ def llms_txt():
 
 > GIMPADEL es un fabricante español de pistas de pádel con sede en León (España). Diseña, fabrica en sus propias instalaciones, instala y mantiene pistas de pádel en todo el mundo. Lema: "{EMPRESA['eslogan']}".
 
-Datos clave: {cif}. Sistema de gestión certificado ISO 9001 (calidad) e ISO 14001 (medio ambiente) por ADOK Certificación. Miembro del Clúster Internacional de Pádel. Distribuidor oficial de césped Mondo, Realturf y ACT Sport, y partner tecnológico oficial de Smartpadel y Playtomic. Pistas en Italia, Suiza, Bélgica, Portugal, España y otros países, entre ellas Padel Arena Perugia (Best Padel Club in Italy, Italian Padel Awards) y el Misano World Circuit.
+Datos clave: {cif}. Sistema de gestión certificado ISO 9001 (calidad) e ISO 14001 (medio ambiente) por ADOK Certificación. Miembro del Clúster Internacional de Pádel. Distribuidor oficial de césped Mondo, Realturf y ACT Sport, y partner tecnológico oficial de Smartpadel y Playtomic. Pistas en más de 20 países, entre ellos España, Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Hungría, Reino Unido, Kenia y Australia, entre ellas Padel Arena Perugia (Best Padel Club in Italy, Italian Padel Awards) y el Misano World Circuit.
 
 Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), estructura de acero en cualquier color RAL, césped fibrilado o texturizado (WPT) en nueve colores, bitono incluido (Mondo, Realturf o ACT Sport) e iluminación LED de 200, 240 o 320 W (579, 697 y 788 lux con 8 luminarias) o LED perimetral (1.000 lux). Personalización con logo en la red, la entrada y, en la Full Panoramic, las aletas de las esquinas.
 

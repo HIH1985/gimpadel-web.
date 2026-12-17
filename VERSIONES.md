@@ -89,6 +89,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v82-buscadores-e-ia | 2026-12-16 | Buscadores e IA: robots.txt con 38 rastreadores permitidos (Google, Bing, Yandex, Baidu, Naver, Seznam, Qwant, Ecosia, Apple, ChatGPT, Claude, Gemini, Perplexity, Meta, Mistral, Amazon, Common Crawl…); nuevo llms-full.txt con el texto íntegro de la web; clave IndexNow y script src/indexnow.py para avisar a Bing/Yandex al publicar; iluminación unificada (200/240/320 W y perimetral) en fichas, normativa, blog y llms.txt; césped en ocho colores |
 | v83-mondo-bitono | 2026-12-17 | Configurador: colores de Mondo actualizados (azul, verde, teja/terracota, negro, rojo y bitono); nuevo césped Bitono (azul claro en la zona de saque y azul oscuro en el fondo) con muestra partida y visible en el 3D; textos de colores de césped actualizados |
 | v84-bitono-corregido | 2026-12-17 | Configurador 3D: Bitono corregido, azul claro en la zona de saque (entre la línea de saque y el fondo) y azul oscuro en el centro |
+| v85-cabeceras-seguridad | 2026-12-17 | Seguridad: cabeceras HSTS, X-Frame-Options, Permissions-Policy y COOP; se oculta la versión de PHP; sin listado de carpetas y bloqueo de archivos sensibles (.md, .py, .tsv, copias, sample.php) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

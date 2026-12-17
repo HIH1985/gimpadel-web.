@@ -409,7 +409,18 @@ Header set Cache-Control "no-cache"
 </FilesMatch>
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+Header always set Cross-Origin-Opener-Policy "same-origin"
+Header always unset X-Powered-By
+Header unset X-Powered-By
 </IfModule>
+# No mostrar listados de carpetas ni archivos sensibles
+Options -Indexes
+<FilesMatch "(^\\.|\\.(md|py|sh|bak|sample\\.php|tsv|log)$)">
+Require all denied
+</FilesMatch>
 """
 
 def blog_llms():

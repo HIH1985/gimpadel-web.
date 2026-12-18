@@ -1041,7 +1041,6 @@ def page_home():
     proj = ''.join(f'<a href="{pg.u("plataforma-flotante-pista-padel/") if "flotante" in s else "#proyectos"}" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("640px" if i in (0, 3, 6, 9, 10, 11, 12) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(PROYECTOS))
     clubs = ''.join(f'<span>{esc(c)}</span>' for c in CLUBES)
     pais = ''.join(f'<li><button type="button" data-c="{esc(x)}" aria-pressed="false" title="{esc(x)}"><svg aria-hidden="true"><use href="#f-{BANDERA[x]}"/></svg><span class="hp">{esc(x)}</span></button></li>' for x in PAISES)
-    pais = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true">{BANDERAS_SVG}</svg>' + pais
     mun = ''.join(f'<figure class="m{i + 1} rv">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:900px) " + ("50vw" if i in (0, 2) else "100vw") + ", " + ("320px" if i in (0, 2) else "640px"))}<figcaption><i>{esc(l.split(", ")[-1])}</i><b>{esc(t)}</b>{esc(d)}</figcaption></figure>' for i, (s, t, l, d) in enumerate(MUNDO))
     def _mq_row(items, rev=False):
         one = ''.join(items)
@@ -1152,7 +1151,7 @@ def page_home():
 <div class="mpi"><div class="mpx" data-f="estados-unidos.svg" data-c="Estados Unidos"><span>EE. UU.</span></div><div class="mpx" data-f="kenia.svg" data-c="Kenia"><span>Kenia</span></div><div class="mpx" data-f="australia.svg" data-c="Australia"><span>Australia</span></div></div>
 </div>
 <div><p class="mpn"><b>+20</b><span>países con pistas<br>GIMPADEL instaladas</span></p>
-<ul class="pai fl" aria-label="Algunos países con pistas GIMPADEL">{pais}</ul>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">{BANDERAS_SVG}</svg><ul class="pai fl" aria-label="Algunos países con pistas GIMPADEL">{pais}</ul>
 <div class="mpd" id="mpd" aria-live="polite"></div></div>
 </div>
 <div class="mun">{mun}</div>

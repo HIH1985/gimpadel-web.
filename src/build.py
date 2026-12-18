@@ -94,7 +94,7 @@ FX_DESC = {
     'panoramic': 'El modelo <b>GIMPADEL Berilio Panoramic</b> es un tipo de pista de pádel <b>única</b>, diseñada con <b>precisión milimétrica</b>. Perfecta para jugadores y organizaciones que buscan una <b>pista premium</b>.',
     'full': 'El modelo <b>GIMPADEL Berilio Full Panoramic</b> es <b>la mejor pista</b> del mercado. Su diseño minimalista elimina por completo los pilares en las esquinas y proporciona una <b>visión panorámica de 360 grados</b> sin obstáculos visuales. Perfecta para <b>torneos y exhibiciones</b>.',
 }
-FX_COV = {'pro': 'proyecto-padelta-puls5', 'panoramic': 'proyecto-padel-arena-perugia', 'full': 'proyecto-misano-world-circuit'}
+FX_COV = {'pro': 'proyecto-padelta-puls5', 'panoramic': 'proyecto-padel-arena-perugia', 'full': 'proyecto-arosa-lago-flotante'}
 FX_COL = ['#4a6fb5', '#9fd3ee', '#3c3d40', '#3c8fc0']
 FICHA_LENGUAS = [('es', 'Español'), ('en', 'English'), ('fr', 'Français'), ('de', 'Deutsch'), ('it', 'Italiano'), ('pt', 'Português')]
 
@@ -451,13 +451,13 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .hp{position:absolute;left:-9999px}
 .msg{display:none;border-radius:10px;padding:14px;font-weight:600;font-size:.9rem}.msg.ok{display:block;background:#e3f3fb;color:#0b4d6b}.msg.err{display:block;background:#fde8e8;color:#8a1c1c}
 /* proyectos */
-.pre{background:#0f1012;color:#fff}.prg{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:center}
-.prf{border-radius:18px;overflow:hidden;aspect-ratio:528/1344;max-height:520px;justify-self:center;box-shadow:0 30px 70px rgba(0,0,0,.5)}.prf picture,.prf img{height:100%%;width:100%%;object-fit:cover}
-.pre h2{color:#fff}.prl{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:0}.prl li{list-style:none;display:grid;grid-template-columns:1fr;padding:20px 0;border-top:1px solid rgba(255,255,255,.14)}
-.prl span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#9fd8f3}.prl b{font-size:1.35rem;font-weight:700;margin:4px 0 2px}.prl small{color:#9aa1ab;font-size:.85rem}
-.prm a{color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:600}.prm{margin-top:22px}
+.pre{background:#0f1012;color:#fff;padding:44px 0}.prg{display:grid;grid-template-columns:70px auto 1fr;gap:28px;align-items:center}
+.prf{width:70px;aspect-ratio:528/1344;border-radius:10px;overflow:hidden}.prf picture,.prf img{width:100%%;height:100%%;object-fit:cover}
+.pre h2{color:#fff;font-size:clamp(1.3rem,2vw,1.6rem);margin:.3rem 0 0}.prm{margin-top:8px;font-size:.85rem}.prm a{color:#9fd8f3;font-weight:600}
+.prl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.prl li{list-style:none;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:14px}
+.prl b{display:block;font-size:.95rem;font-weight:700}.prl span{display:block;margin-top:3px;font-size:.76rem;color:#9aa1ab}
 .sinst{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.sinst img{height:40px;width:auto;max-width:calc(100%% - 12px);object-fit:contain;background:#fff;border-radius:6px;padding:4px 6px;box-sizing:content-box}.sleg{font-size:.72rem!important;line-height:1.5;color:#8a9099!important}
-@media(max-width:900px){.prg{grid-template-columns:1fr;gap:34px}.prf{max-height:380px;width:150px}}
+@media(max-width:1000px){.prg{grid-template-columns:56px 1fr}.prf{width:56px}.prl{grid-column:1/-1;grid-template-columns:1fr}}
 .pj{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px;margin-top:48px}
 .pj a{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:#222}
 .pj a:first-child{grid-column:span 2;grid-row:span 2}.pj a:nth-child(4){grid-column:span 2}.pj a:nth-child(7){grid-column:span 2;grid-row:span 2}.pj a:nth-child(10),.pj a:nth-child(11){grid-column:span 2}.pj a:nth-child(12),.pj a:nth-child(13){grid-column:span 2;grid-row:span 2}
@@ -465,56 +465,38 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .pj .tx{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent)}
 .pj h3{font-size:1.08rem}.pj p{font-size:.8rem;color:#d0d5dc}
 /* páginas de modelo (estilo ficha técnica PDF) */
-.fx-cov{position:relative;display:grid;grid-template-columns:34%% 1fr;min-height:min(86vh,760px);background:linear-gradient(180deg,#4a4a4e 0%%,#2a2a2d 55%%,#161618 100%%);color:#fff;overflow:hidden}
-.fx-cph{position:relative}.fx-cph picture{position:absolute;inset:0}.fx-cph img{width:100%%;height:100%%;object-fit:cover;filter:saturate(.8)}.fx-cph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,40,80,.15),rgba(10,12,18,.45))}
-.fx-cin{display:flex;flex-direction:column;justify-content:center;padding:120px 0 70px}
-.fx-cin .crumb{position:absolute;top:96px;left:calc(34%% + 56px);color:#a7adb6}.fx-cin .crumb a{color:#d6dae0}
-.fx-ey{margin-left:56px;font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:#c9ced6;font-weight:600}
-.fx-ey:before{content:"";display:inline-block;width:34px;height:1px;background:#c9ced6;vertical-align:middle;margin-right:14px}
-.fx-slab{margin:22px 0 0 -6%%;width:min(760px,92%%);background:#e9e9ea;color:#3c3d40;padding:26px 40px 26px calc(6%% + 56px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.fx-slab h1{font-size:clamp(2.2rem,4.6vw,3.9rem);font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:-.005em;color:#2f3033}
-.fx-slab p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#6b6e74}
-.fx-cin .ctas{margin:34px 0 0 56px}
-.fx-kv{display:flex;gap:38px;margin:44px 0 0 56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);max-width:620px}
-.fx-kv div{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9aa1ab}.fx-kv b{display:block;font-size:1.05rem;letter-spacing:0;text-transform:none;color:#fff;font-weight:600;margin-top:4px}
-.fx-nav{position:sticky;top:76px;z-index:20;background:rgba(233,233,234,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.fx-nav .w{display:flex;justify-content:space-between;gap:6px 34px;overflow-x:auto;padding-top:13px;padding-bottom:12px;border-bottom:1px solid #b9bcc2;scrollbar-width:none}
-.fx-nav a{white-space:nowrap;font-size:.7rem;font-weight:500;letter-spacing:.06em;color:#55585e}.fx-nav a:first-child,.fx-nav a:hover{color:#111;font-weight:700}
-main [id]{scroll-margin-top:124px}.fx-lam{background:#e9e9ea;padding:64px 0 90px}
-.fx-lg{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
-.fx-lt{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:800;text-transform:uppercase;line-height:1.02;color:#111}
-.fx-ls{margin:12px 0 34px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#6b6e74}
-.fx-rt{display:grid;gap:22px;max-width:380px}.fx-rt div{display:grid;grid-template-columns:1fr auto;font-size:.8rem;font-style:italic;color:#3c3d40}
-.fx-rt i{grid-column:1/-1;height:4px;margin-top:7px;background:#d2d4d8;position:relative}.fx-rt i:after{content:"";position:absolute;inset:0;width:var(--v);background:var(--c)}
-.fx-lr img{width:100%%;height:auto;mix-blend-mode:multiply}
-.fx-ld{margin-top:34px;max-width:1040px;font-size:1.12rem;line-height:1.75;color:#2f3033}.fx-ld b{color:#111}
-.fx-3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
-.fx-3>div{border-top:1px solid #b9bcc2;padding-top:18px}
-.fx-n{display:block;font-size:.7rem;letter-spacing:.2em;color:#8a8e95;margin-bottom:10px;font-weight:600}
-.fx-3 h2,.fx-3 h3.t{font-size:.95rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;color:#111}
-.fx-3 p{font-size:.92rem;line-height:1.65;color:#4b4e54}
-.fx-ras{list-style:none;padding:0;margin:0}.fx-ras li{list-style:none;padding:7px 0;border-bottom:1px solid #d2d4d8}.fx-ras li:last-child{border:0}.fx-ras h3{font-size:.92rem;font-weight:500;color:#2f3033}
-.fx-sec{padding:90px 0}.fx-alt{background:#f4f4f5}
-.fx-h{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;text-transform:uppercase;letter-spacing:.01em;margin-bottom:26px}
-.fx-esp{display:grid;grid-template-columns:1fr 200px;gap:64px}
-.fx-tab{width:100%%;border-collapse:collapse;font-size:.92rem}.fx-tab th,.fx-tab td{text-align:left;vertical-align:top;padding:11px 0;border-bottom:1px solid #dcdee2}.fx-tab th{width:30%%;font-weight:700;padding-right:18px;color:#111}.fx-tab td{color:#3c3d40}
-.fx-h3{font-size:1rem;font-weight:800;text-transform:uppercase;margin:60px 0 18px}
-.fx-mat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.fx-mat li{list-style:none;background:#fff;border:1px solid #e3e5e8;padding:16px 18px 18px;font-size:.8rem;color:#5b5e64;line-height:1.45}
-.fx-mat b{display:block;font-size:2rem;font-weight:300;color:#111;line-height:1;margin-bottom:8px}.fx-mat em{display:block;font-style:normal;font-weight:700;color:#111;font-size:.86rem;margin-bottom:3px}
-.fx-cert{position:sticky;top:150px;align-self:start;display:flex;flex-direction:column;align-items:center;gap:40px;padding:36px 0;border-left:1px solid #dcdee2}.fx-cert img{width:auto;height:66px;mix-blend-mode:multiply}
-.fx-pro{background:linear-gradient(90deg,#e9e9ea 0 70px,#2b2b2e 70px);color:#fff;padding:0}.fx-pro .w{display:grid;grid-template-columns:70px 1fr;gap:28px;align-items:center;padding-top:60px;padding-bottom:60px}
-.fx-v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:2rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;justify-self:center;color:#111}
-.fx-pg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.fx-pg figure{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden}.fx-pg picture{height:100%%}.fx-pg img{width:100%%;height:100%%;object-fit:cover;transition:transform .8s}.fx-pg figure:hover img{transform:scale(1.04)}
-.fx-pg figcaption{position:absolute;inset:auto 0 0 0;padding:34px 16px 14px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);font-size:.76rem;color:#d0d5dc;letter-spacing:.04em}.fx-pg figcaption b{display:block;color:#fff;font-size:.95rem;letter-spacing:0}
-.fx-con{position:relative;padding:110px 0;overflow:hidden;background:#cfd0d2}.fx-cbg{position:absolute;inset:0}.fx-cbg picture{height:100%%}.fx-cbg img{width:100%%;height:100%%;object-fit:cover;filter:grayscale(1) contrast(.9) brightness(1.05);opacity:.75}
-.fx-cg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-left:auto;max-width:860px;background:linear-gradient(180deg,#fff,#f3f3f4);padding:0 56px 52px}
-.fx-con h2{grid-column:1/-1;justify-self:start;margin:-26px 0 6px -90px;background:#dcdddf;padding:14px 70px;font-size:2rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:#2f3033}
-.fx-con p{color:#4b4e54;margin-bottom:22px}
-.fx-cl{list-style:none;padding:0;margin:0;display:grid;gap:18px}.fx-cl li{list-style:none}.fx-cl a{display:flex;align-items:center;gap:16px;color:#2f3033;font-size:.95rem}.fx-cl svg{width:34px;height:34px;padding:7px;border:1.5px solid #2f3033;border-radius:50%%;fill:currentColor;flex:none}
-@media(max-width:960px){.fx-cov{grid-template-columns:1fr;min-height:0}.fx-cph{height:240px}.fx-cin{padding:34px 0 46px}.fx-cin .crumb{position:static;margin:0 24px 16px}.fx-ey,.fx-cin .ctas,.fx-kv{margin-left:24px;margin-right:24px}.fx-slab{margin:16px 0 0;width:auto;padding:20px 24px}.fx-kv{gap:22px;flex-wrap:wrap}
-.fx-lg,.fx-cg{grid-template-columns:1fr;gap:28px}.fx-3{grid-template-columns:1fr;gap:26px}.fx-esp{grid-template-columns:1fr;gap:30px}.fx-cert{position:static;flex-direction:row;justify-content:center;border:0;border-top:1px solid #dcdee2;padding:26px 0 0;gap:34px}.fx-cert img{height:52px}.fx-cg{padding:0 24px 32px}.fx-con h2{margin:-20px 0 0 -24px;padding:12px 34px;font-size:1.6rem}.fx-con{padding:70px 0}}
-@media(max-width:760px){.fx-pro{background:#2b2b2e}.fx-pro .w{grid-template-columns:1fr}.fx-v{writing-mode:horizontal-tb;transform:none;justify-self:start;font-size:1.6rem;color:#fff}.fx-pg{grid-template-columns:1fr 1fr}.fx-pg figure:last-child{display:none}.fx-tab th{width:38%%}.fx-mat{grid-template-columns:1fr 1fr!important}.fx-lam{padding:40px 0 64px}.fx-nav .w{justify-content:flex-start}}
+.mh-hero{min-height:min(92svh,820px)}.mh-hero:after{background:linear-gradient(90deg,rgba(10,10,11,.92) 0%%,rgba(10,10,11,.6) 50%%,rgba(10,10,11,.15) 100%%),linear-gradient(0deg,rgba(10,10,11,.9) 0%%,transparent 50%%)}
+.mh-hero .crumb{color:#9aa1ab}.mh-hero .crumb a{color:#d5dae2}
+.mh-hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.98;text-transform:uppercase;letter-spacing:-.01em;margin:.8rem 0 .6rem}
+.mh-tag{font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:#a9c3ea;font-weight:600;margin-bottom:1.4rem}
+.mh-kv{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px;margin-top:44px}
+.mh-kv div{padding:14px 18px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#aab2bd}
+.mh-kv b{display:block;margin-top:4px;font-size:1.05rem;letter-spacing:0;text-transform:none;color:#fff}
+.mh-mod{background:linear-gradient(180deg,#eef0f3,#fff 70%%);padding:96px 0 80px;overflow:hidden}
+.mh-g{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.mh-r img{width:100%%;height:auto;mix-blend-mode:multiply;transform:scale(1.08)}
+.mh-d{font-size:1.1rem;line-height:1.7;color:#374151;margin:18px 0 26px}.mh-d b{color:var(--k)}
+.mh-rt{display:grid;gap:16px;max-width:420px}.mh-rt div{display:grid;grid-template-columns:1fr auto;font-size:.82rem;font-weight:600;color:#374151}
+.mh-rt i{grid-column:1/-1;height:6px;margin-top:6px;border-radius:6px;background:#e3e6eb;position:relative;overflow:hidden}.mh-rt i:after{content:"";position:absolute;inset:0;width:var(--v);background:var(--c);border-radius:6px}
+.mh-ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none;padding:0}.mh-ch li{list-style:none;padding:8px 14px;border-radius:999px;background:var(--k);color:#fff;font-size:.82rem;font-weight:600}
+.mh-ch h3{font:inherit;margin:0}
+.mh-sp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.mh-sp div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px}
+.mh-sp span{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:8px}.mh-sp b{font-size:.98rem;line-height:1.45;font-weight:600}
+.mh-fd{margin-top:22px;border:1px solid var(--line);border-radius:18px;background:#fff}.mh-fd>summary{cursor:pointer;padding:18px 22px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}.mh-fd>summary::-webkit-details-marker{display:none}
+.mh-fd>summary:after{content:"+";font-size:1.4rem;color:var(--steel)}.mh-fd[open]>summary:after{content:"–"}
+.mh-fd .in{padding:0 22px 22px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.fx-tab{width:100%%;border-collapse:collapse;font-size:.88rem}.fx-tab th,.fx-tab td{text-align:left;vertical-align:top;padding:9px 0;border-bottom:1px solid var(--line)}.fx-tab th{width:34%%;font-weight:700;padding-right:16px}.fx-tab td{color:#4b5563}
+.fx-mat{list-style:none;padding:0;margin:0;font-size:.86rem;color:#4b5563}.fx-mat li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line)}.fx-mat b{color:var(--k);margin-right:6px}
+.mh-cert{display:flex;align-items:center;gap:26px;margin-top:28px;flex-wrap:wrap}.mh-cert img{height:52px;width:auto;mix-blend-mode:multiply}.mh-cert span{font-size:.82rem;color:var(--mut);max-width:260px}
+.mh-pj{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:40px}.mh-pj figure{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5}.mh-pj figure:first-child{aspect-ratio:auto}
+.mh-pj picture{height:100%%}.mh-pj img{width:100%%;height:100%%;object-fit:cover;transition:transform .7s}.mh-pj figure:hover img{transform:scale(1.05)}
+.mh-pj figcaption{position:absolute;inset:auto 0 0 0;padding:40px 20px 18px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font-size:.8rem;color:#d0d5dc}.mh-pj figcaption b{display:block;color:#fff;font-size:1.05rem}
+.mh-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:44px 48px;border-radius:24px;background:radial-gradient(120%% 140%% at 100%% 0%%,#1d3a66 0%%,var(--k) 60%%);color:#fff}
+.mh-cta h2{color:#fff;font-size:clamp(1.6rem,3vw,2.3rem);margin:0}.mh-cta p{color:#b6bcc6;margin-top:6px}.mh-cta .ctas{margin:0}
+.mh-cmp{margin-top:22px}.mh-cmp>summary{cursor:pointer;font-weight:700;color:var(--steel);list-style:none}.mh-cmp>summary::-webkit-details-marker{display:none}
+@media(max-width:1000px){.mh-g{grid-template-columns:1fr;gap:20px}.mh-sp{grid-template-columns:1fr 1fr}.mh-fd .in{grid-template-columns:1fr}.mh-pj{grid-template-columns:1fr 1fr}.mh-pj figure:first-child{grid-column:1/-1;aspect-ratio:16/10}}
+@media(max-width:640px){.mh-kv{grid-template-columns:1fr 1fr}.mh-mod{padding:56px 0}.mh-sp{grid-template-columns:1fr}.mh-pj figure:last-child{display:none}.mh-cta{padding:30px 24px}.mh-hero h1{font-size:2.5rem}}
 /* en el mundo */
 .mun{display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1fr;grid-auto-rows:250px;gap:14px;margin-top:40px}.mun figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#1a1d22}.mun picture{height:100%%}.mun img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.mun figure:hover img{transform:scale(1.04)}.mun figcaption{position:absolute;inset:auto 0 0 0;padding:26px 16px 12px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font-size:.78rem;line-height:1.35}.mun figcaption b{display:block;font-size:.98rem}.mun figcaption i{font-style:normal;color:#9fd4ff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.68rem}.mun .m1,.mun .m3{grid-row:span 2}.mun .m2,.mun .m4{grid-column:span 2}.mun .m5,.mun .m6{grid-column:span 2}.pai{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none;padding:0}.pai li{list-style:none}.pai button{border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font:inherit;font-size:.84rem;font-weight:600;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}.pai button:hover,.pai button.on{background:var(--k);border-color:var(--k);color:#fff}.mpw{display:grid;grid-template-columns:1.7fr 1fr;gap:32px;margin-top:36px;align-items:center}.mpa{position:relative;background:var(--k);border-radius:24px;overflow:hidden;aspect-ratio:1000/640}.mpe{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 78%% 85%% at 42%% 48%%,#000 58%%,transparent 100%%);mask-image:radial-gradient(ellipse 78%% 85%% at 42%% 48%%,#000 58%%,transparent 100%%)}.mpa svg{display:block;width:100%%;height:auto}.mb{fill:#23262c;stroke:var(--k);stroke-width:.7}.mh path{fill:#2d5c9a;stroke:var(--k);stroke-width:.7;cursor:pointer;transition:fill .25s}.mh path:hover,.mh path.on{fill:var(--cyan)}.mk{cursor:pointer}.mk2{fill:#fff;transition:fill .25s}.mk.on .mk2{fill:#fff;stroke:var(--cyan);stroke-width:3}.mk1{fill:var(--cyan);transform-box:fill-box;transform-origin:center;animation:mkp 2.6s ease-out infinite}@keyframes mkp{0%%{transform:scale(.35);opacity:.7}100%%{transform:scale(1.7);opacity:0}}@media(prefers-reduced-motion:reduce){.mk1{animation:none;opacity:.3}}.mpi{position:absolute;right:14px;top:14px;display:flex;gap:10px}.mpx{position:relative;width:120px;background:var(--k2);border:1px solid #2a2d33;border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .25s}.mpx.on{border-color:var(--cyan)}.mpx span{position:absolute;left:10px;top:8px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cfd6df}.mpn{display:flex;align-items:center;gap:14px;margin:0 0 10px}.mpn b{font-size:clamp(3rem,6vw,4.4rem);line-height:1;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.mpn span{font-weight:600;color:var(--mut);line-height:1.35}.mpw .pai{margin-top:8px}.pai.fl{gap:8px}.pai.fl button{width:36px;height:36px;padding:0;border-radius:50%%;border:2px solid transparent;background:none;filter:saturate(.75);opacity:.85;transition:transform .2s,filter .2s,opacity .2s,border-color .2s}.pai.fl svg{display:block;width:100%%;height:100%%;border-radius:50%%;box-shadow:0 0 0 1px rgba(0,0,0,.08)}.pai.fl button:hover,.pai.fl button.on{background:none;border-color:var(--k);filter:none;opacity:1;transform:scale(1.1)}.mpd{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--bg);min-height:80px}.mpd b{display:block;font-size:1.05rem;margin-bottom:2px}.mpd span{color:var(--mut);font-size:.9rem}@media(max-width:900px){.mpw{grid-template-columns:1fr;gap:20px}.mpa{aspect-ratio:auto}.mpe{position:relative}.mpi{position:static;justify-content:flex-end;padding:0 12px 12px}.mpx{flex:1;width:auto;max-width:130px}}@media(max-width:900px){.mun{grid-template-columns:1fr 1fr;grid-auto-rows:210px}.mun .m1,.mun .m3{grid-row:span 2}.mun .m2,.mun .m4,.mun .m5,.mun .m6{grid-column:span 2}}@media(max-width:560px){.mun{grid-template-columns:1fr;grid-auto-rows:200px}.mun .m2,.mun .m4,.mun .m5,.mun .m6{grid-column:auto}}
 @media(max-width:900px){.pj{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.pj a:first-child,.pj a:nth-child(7),.pj a:nth-child(12),.pj a:nth-child(13){grid-column:span 2;grid-row:span 1}.pj a:nth-child(10),.pj a:nth-child(11){grid-column:span 1}}
@@ -694,11 +676,11 @@ def footer(pg):
 </div>
 
 <div class="tb">
-<div class="tc"><p class="fh">Certificaciones</p>
+<div class="tc" id="sostenibilidad"><p class="fh">Calidad y sostenibilidad</p>
 <div class="isos"><div class="gl"><img class="gp" src="{pg.a('brand/gimpadel-logo-horizontal.svg')}" alt="GIMPADEL" width="92" height="26" loading="lazy">
 <img class="mk" src="{pg.a('brand/adok-iso-9001.webp')}" alt="Certificado ISO 9001 ADOK Calidad" width="76" height="64" loading="lazy">
 <img class="mk" src="{pg.a('brand/adok-iso-14001.webp')}" alt="Certificado ISO 14001 ADOK Medio Ambiente" width="76" height="64" loading="lazy"></div></div>
-<p>{EMPRESA['nombre_certificado']} dispone de un sistema de gestión de la calidad certificado de acuerdo a la norma ISO 9001 y de un sistema de gestión ambiental certificado de acuerdo a la norma ISO 14001 por ADOK CERTIFICACIÓN.</p>
+<p>{EMPRESA['nombre_certificado']} dispone de un sistema de gestión de la calidad certificado de acuerdo a la norma ISO 9001 y de un sistema de gestión ambiental certificado de acuerdo a la norma ISO 14001 por ADOK CERTIFICACIÓN. Trabajamos con proveedores españoles para reducir al máximo nuestra huella de carbono.</p>
 <p class="fh" style="margin-top:20px">Miembro de</p>
 <a class="cl" href="https://www.clusterpadel.com/" rel="noopener" aria-label="Clúster Internacional de Pádel"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Clúster Internacional de Pádel" width="{round(CW*60/CH)}" height="60" loading="lazy"></a></div>
 <div class="tc"><p class="fh">Premios</p>
@@ -1086,13 +1068,11 @@ def page_home():
 <span class="ti"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Miembro del Clúster Internacional de Pádel" width="{round(CW*52/CH)}" height="52" style="height:52px"></span>
 <span class="ti"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards: Best Padel Club in Italy" width="140" height="36" style="height:36px;box-sizing:content-box;padding:5px 12px;background:#0a0a0b;border-radius:8px"></span>
 <span class="ti"><img src="{pg.a('img/made-in-spain.webp')}" alt="Made in Spain" width="64" height="47" style="height:47px">Fabricación<br>propia</span>
-<a class="ti" href="#premios" style="color:inherit"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg>2 menciones<br>especiales</a>
 <span class="tdu" aria-hidden="true"><span class="ti"><img loading="lazy" src="{pg.a('brand/adok-iso-9001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 9001<br>Calidad</span>
 <span class="ti"><img loading="lazy" src="{pg.a('brand/adok-iso-14001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 14001<br>Medio ambiente</span>
 <span class="ti"><img loading="lazy" src="{pg.a('img/cluster-internacional-padel.webp')}" alt="" width="{round(CW*52/CH)}" height="52" style="height:52px"></span>
 <span class="ti"><img loading="lazy" src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="" width="140" height="36" style="height:36px;box-sizing:content-box;padding:5px 12px;background:#0a0a0b;border-radius:8px"></span>
 <span class="ti"><img loading="lazy" src="{pg.a('img/made-in-spain.webp')}" alt="" width="64" height="47" style="height:47px">Fabricación<br>propia</span>
-<span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg>2 menciones<br>especiales</span>
 </span></div></div></div>
 
 <section id="empresa" aria-labelledby="emp-t">
@@ -1128,18 +1108,15 @@ def page_home():
 {mq}
 </div></section>
 
-<section id="premios" class="pre" aria-labelledby="pre-t"><div class="w">
-<div class="prg">
-<div class="prf rv">{picture(pg, 'premio-padelcyl-mencion-especial', 'Trofeo de la Gala Padelcyl 2026: Mención Especial 2025 a GIMPADEL', '(max-width:900px) 60vw, 300px')}</div>
-<div><span class="eb">Reconocimientos</span>
-<h2 id="pre-t">Premiados en casa, <em>elegidos en todo el mundo</em></h2>
+<section id="premios" class="pre" aria-labelledby="pre-t"><div class="w prg">
+<div class="prf">{picture(pg, 'premio-padelcyl-mencion-especial', 'Trofeo de la Gala Padelcyl 2026: Mención Especial 2025 a GIMPADEL', '90px')}</div>
+<div><span class="eb">Reconocimientos</span><h2 id="pre-t">Premiados <em>en casa y fuera</em></h2>
+<p class="prm"><a href="{pg.u('blog-pistas-de-padel/premios-gimpadel-padelcyl-fele/')}">Leer la noticia →</a></p></div>
 <ul class="prl">
-<li class="rv"><span>Federación de Pádel de Castilla y León</span><b>Mención Especial 2025</b><small>Gala Padelcyl 2026</small></li>
-<li class="rv"><span>FELE · Empresas de León</span><b>Mención Especial Sector Servicios</b><small>XXXIV Día de la Empresa</small></li>
-<li class="rv"><span>Italian Padel Awards</span><b>Best Padel Club in Italy</b><small>Padel Arena Perugia, con pistas GIMPADEL</small></li>
-</ul>
-<p class="prm"><a href="{pg.u('blog-pistas-de-padel/premios-gimpadel-padelcyl-fele/')}">Leer la noticia →</a></p>
-</div></div></div></section>
+<li><b>Mención Especial 2025</b><span>Federación de Pádel de Castilla y León</span></li>
+<li><b>Mención Especial Sector Servicios</b><span>FELE · Empresas de León</span></li>
+<li><b>Best Padel Club in Italy</b><span>Italian Padel Awards · Padel Arena Perugia, 9 pistas Berilio Full Panoramic</span></li>
+</ul></div></section>
 
 <section id="internacional" aria-labelledby="int-t"><div class="w">
 <span class="eb">Internacional</span>
@@ -1163,23 +1140,6 @@ def page_home():
 <h2 id="tbn-t">Tu pista, diseñada al detalle <em>antes de fabricarla</em></h2>
 <p class="tbl">Modelo, color RAL, césped, vidrio e iluminación. Lo ves en 3D y recibes un presupuesto cerrado en 24 h.</p>
 <a class="btn b2" href="#configurador">Pruébalo ya</a>
-</div></section>
-
-<section class="soft" aria-labelledby="aw-t">
-<div class="w aw">
-<div><span class="eb">Premios</span><h2 id="aw-t">El mejor club de pádel de Italia <em>juega en GIMPADEL</em></h2>
-<p class="lead">Padel Arena Perugia, con 7 pistas indoor y 2 outdoor Berilio Full Panoramic de GIMPADEL, recibió el premio al mejor club de pádel de Italia en los Italian Padel Awards.</p></div>
-<div class="awc rv"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards" width="300" height="78" loading="lazy">
-<small>Award to</small><strong>THE BEST PADEL CLUB IN ITALY</strong>
-<span style="font-size:1.5rem;font-weight:800;letter-spacing:-.01em">Padel Arena <em style="font-weight:300;color:#9fb6dc">Perugia</em></span><small style="margin-top:10px">7 pistas indoor + 2 outdoor · Berilio Full Panoramic</small></div>
-</div></section>
-
-<section id="sostenibilidad" class="dark" aria-labelledby="sos-t">
-<div class="w g2">
-<div class="ph rv" style="aspect-ratio:4/3">{picture(pg, 'vista-aerea-pistas', 'Vista aérea de pistas de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}</div>
-<div><span class="eb">Compromiso sostenible</span><h2 id="sos-t">Calidad certificada, <em>huella mínima</em></h2>
-<p class="lead">Nuestra certificación ISO 14001 de sistemas de gestión ambiental demuestra nuestro compromiso con la protección del medio ambiente, y la ISO 9001 de gestión de la calidad garantiza procesos y productos de máxima calidad.</p>
-<p class="lead" style="margin-top:14px">Trabajamos con proveedores españoles para reducir al máximo nuestra huella de carbono.</p></div>
 </div></section>
 
 <section aria-labelledby="nor-t">
@@ -1323,60 +1283,56 @@ def page_model(key):
              ('Calidad', 'Fabricación con sistema de gestión ISO 9001 e ISO 14001')]
     mat_html = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in FICHA_MAT[key])
     spec_html = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in spec)
-    mat_li = ''.join(f'<li><b>{esc(b.split(" · ")[0])}</b><em>{esc(a)}</em>{esc(" · ".join(b.split(" · ")[1:]))}</li>' for a, b in FICHA_MAT[key])
+    mat_li = ''.join(f'<li><b>{esc(b.split(" · ")[0])} {esc(a)}</b>{esc(" · ".join(b.split(" · ")[1:]))}</li>' for a, b in FICHA_MAT[key])
     rt = ''.join(f'<div><span>{k}</span><span>{v}/10</span><i style="--v:{v*10}%;--c:{FX_COL[i]}"></i></div>' for i, (k, v) in enumerate(m['notas'].items()))
     _pp = {p[0]: p for p in PROYECTOS}
-    proy_html = ''.join(f'<figure>{picture(pg, sl, f"Pistas de pádel GIMPADEL en {_pp[sl][1]}, {_pp[sl][2]}", "(max-width:760px) 100vw, 380px")}<figcaption><b>{esc(_pp[sl][1])}</b>{esc(_pp[sl][2])}</figcaption></figure>' for sl in FX_PROY[key])
+    _sp = [('Estructura', m['estructura']), ('Vidrio', 'Templado 10 o 12 mm, laminado 6+6 o Acoustic'), ('Iluminación', m['ilum']), ('Césped', 'Mondo, Realturf o ACT Sport')]
+    sp_html = ''.join(f'<div><span>{esc(a)}</span><b>{esc(b)}</b></div>' for a, b in _sp)
+    proy_html = ''.join(f'<figure class="rv">{picture(pg, sl, f"Pistas de pádel GIMPADEL en {_pp[sl][1]}, {_pp[sl][2]}", "(max-width:1000px) 100vw, 520px")}<figcaption><b>{esc(_pp[sl][1])}</b>{esc(_pp[sl][2])}</figcaption></figure>' for sl in FX_PROY[key])
     body = f'''{header(pg, 'pistas', solid=True)}
 <main id="main">
-<section class="fx-cov">
-<div class="fx-cph">{picture(pg, FX_COV[key], f'Pista de pádel GIMPADEL {m["nombre"]} instalada en {_pp[FX_COV[key]][1]}', '(max-width:960px) 100vw, 34vw', eager=True)}</div>
-<div class="fx-cin">
+<section class="hero mh-hero">
+{picture(pg, FX_COV[key], f'Pista de pádel GIMPADEL {m["nombre"]} instalada en {_pp[FX_COV[key]][1]}', '100vw', eager=True)}
+<div class="w">
 <nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span><a href="{pg.u('#modelos')}">Pistas</a><span>/</span>{m['nombre']}</nav>
-<span class="fx-ey">Ficha técnica</span>
-<div class="fx-slab"><h1><span class="hp">Pista de pádel </span>{m['nombre']}</h1><p>{m['tag']}</p></div>
-<div class="ctas"><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Configurar en 3D</a><a class="btn b3" href="#ficha">Ficha técnica (PDF)</a></div>
-<div class="fx-kv"><div>Medidas<b>20 × 10 m</b></div><div>Vidrio<b>10 · 12 mm</b></div><div>Color<b>Cualquier RAL</b></div><div>Fabricación<b>España</b></div></div>
-</div></section>
-<nav class="fx-nav" aria-label="Secciones de la ficha"><div class="w"><a href="#descripcion">{m['nombre']}</a><a href="#especificaciones">Especificaciones</a><a href="#trabajos">Trabajos seleccionados</a><a href="#ficha">Ficha PDF</a><a href="#contacto">Contacto</a></div></nav>
+<span class="eb" style="color:#9fd8f3">Pista de pádel GIMPADEL</span>
+<h1><span class="hp">Pista de pádel </span>{m['nombre']}</h1>
+<p class="mh-tag">{m['tag']}</p>
+<div class="ctas"><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Configúrala en 3D →</a><a class="btn b3" href="#ficha">Ficha técnica (PDF)</a></div>
+<div class="mh-kv"><div>Medidas<b>20 × 10 m</b></div><div>Vidrio<b>10 o 12 mm</b></div><div>Color<b>Cualquier RAL</b></div><div>Fabricación<b>España</b></div></div>
+</div><span class="cap">{_pp[FX_COV[key]][1]} · {_pp[FX_COV[key]][2]}</span>
+</section>
 
-<section id="descripcion" class="fx-lam"><div class="w">
-<div class="fx-lg">
-<div><h2 class="fx-lt">{m['nombre']}</h2><p class="fx-ls">{m['tag']}</p><div class="fx-rt" role="list" aria-label="Valoración técnica">{rt}</div></div>
-<div class="fx-lr">{picture(pg, m['img'], f'Render de la pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 760px')}</div>
-</div>
-<p class="fx-ld">{FX_DESC[key]}</p>
-<div class="fx-3">
-<div><span class="fx-n">01</span><h3 class="t">En resumen</h3><p class="tldr" style="all:unset;display:block;font-size:.92rem;line-height:1.65;color:#4b4e54">La {m['nombre']} es una pista de pádel reglamentaria de 20 × 10 m diseñada y fabricada en España por GIMPADEL. {m['estructura']}, vidrio templado de seguridad de 10 o 12 mm (también laminado 6+6 mm o Acoustic System), {m['ilum'].replace('LED tipo', 'iluminación LED tipo').replace('LED lineal', 'iluminación LED lineal')} y estructura en cualquier color RAL.</p></div>
-<div><span class="fx-n">02</span><h3 class="t">Rasgos</h3><ul class="fx-ras">{''.join(f'<li><h3>{esc(r)}</h3></li>' for r in m['rasgos'])}</ul></div>
-<div><span class="fx-n">03</span><h3 class="t">Ideal para</h3><p>{m['ideal']}</p></div>
-</div>
+<section id="descripcion" class="mh-mod"><div class="w mh-g">
+<div class="mh-r rv">{picture(pg, m['img'], f'Render de la pista de pádel GIMPADEL {m["nombre"]}', '(max-width:1000px) 100vw, 720px')}</div>
+<div><span class="eb">El modelo</span><h2>{m['nombre'].replace('Berilio ', 'Berilio <em>') + '</em>'}</h2>
+<p class="mh-d">{FX_DESC[key]}</p>
+<div class="mh-rt" role="list" aria-label="Valoración técnica">{rt}</div>
+<ul class="mh-ch">{''.join(f'<li><h3>{esc(r)}</h3></li>' for r in m['rasgos'])}</ul></div>
 </div></section>
 
-<section id="especificaciones" class="fx-sec fx-alt"><div class="w fx-esp">
-<div><h2 class="fx-h">Especificaciones</h2><table class="fx-tab"><caption class="hp">Ficha técnica {m['nombre']}</caption><tbody>{spec_html}</tbody></table>
-<h3 class="fx-h3">Estructura y materiales</h3><ul class="fx-mat" style="grid-template-columns:repeat({3 if len(FICHA_MAT[key]) % 3 == 0 else 4},1fr)">{mat_li}</ul></div>
-<aside class="fx-cert" aria-label="Certificaciones">
-<img src="{pg.a('brand/adok-iso-9001.webp')}" alt="ISO 9001 · ADOK Certificación" width="80" height="68" loading="lazy">
-<img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Miembro del Clúster Internacional de Pádel" width="{round(CW*56/CH)}" height="56" loading="lazy">
-<img src="{pg.a('brand/adok-iso-14001.webp')}" alt="ISO 14001 · ADOK Certificación" width="80" height="68" loading="lazy">
-</aside>
+<section id="especificaciones" class="soft"><div class="w">
+<span class="eb">Especificaciones</span><h2>Lo esencial, <em>de un vistazo</em></h2>
+<p class="lead">{m['ideal']}</p>
+<div class="mh-sp">{sp_html}</div>
+<details class="mh-fd"><summary>Ver ficha completa: especificaciones y materiales</summary><div class="in">
+<table class="fx-tab"><caption class="hp">Ficha técnica {m['nombre']}</caption><tbody>{spec_html}</tbody></table>
+<div><p style="font-weight:700;margin-bottom:8px">Estructura y materiales</p><ul class="fx-mat">{mat_li}</ul></div></div></details>
+<div class="mh-cert"><img src="{pg.a('brand/adok-iso-9001.webp')}" alt="ISO 9001 · ADOK Certificación" width="62" height="52" loading="lazy"><img src="{pg.a('brand/adok-iso-14001.webp')}" alt="ISO 14001 · ADOK Certificación" width="62" height="52" loading="lazy"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Miembro del Clúster Internacional de Pádel" width="{round(CW*44/CH)}" height="44" loading="lazy" style="height:44px"><span>Fabricada en España con sistema de gestión certificado ISO 9001 e ISO 14001.</span></div>
 </div></section>
 
-<section id="trabajos" class="fx-pro"><div class="w"><h2 class="fx-v">Proyectos</h2><div class="fx-pg">{proy_html}</div></div></section>
+<section id="trabajos" class="dark"><div class="w">
+<span class="eb">Trabajos seleccionados</span><h2>La {m['nombre']} <em>en clubes reales</em></h2>
+<div class="mh-pj">{proy_html}</div></div></section>
 {ficha_block(pg, key, m)}
 
+<section aria-labelledby="otros-t" style="padding-top:0"><div class="w"><h2 id="otros-t" class="hp">Otros modelos Berilio</h2><div class="mcg">{others}</div>
+<details class="mh-cmp"><summary>Comparar la {m['nombre']} con los otros modelos Berilio →</summary>{compare(pg, key)}</details></div></section>
 <section class="soft"><div class="w" style="max-width:920px"><span class="eb">Preguntas frecuentes</span><h2>Sobre la {m['nombre']}</h2>{faq_html(faq)}</div></section>
-<section aria-labelledby="cmp-t"><div class="w"><span class="eb">Comparativa</span><h2 id="cmp-t">{m['nombre']} frente a los otros <em>modelos Berilio</em></h2>{compare(pg, key)}</div></section>
-<section style="padding-top:0"><div class="w"><h2 class="hp">Otros modelos Berilio</h2><div class="mcg">{others}</div></div></section>
-<section id="contacto" class="fx-con"><div class="fx-cbg">{picture(pg, 'cubierta-la-milla-panoramica', '', '100vw')}</div><div class="w"><div class="fx-cg">
-<h2>Contacto</h2><div><p>Diseña tu {m['nombre']} en 3D y recibe presupuesto en 24 h, o escríbenos directamente.</p><a class="btn b1" href="{pg.u('?modelo=' + key + '#configurador')}">Abrir configurador →</a></div>
-<ul class="fx-cl">
-<li><a href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener">{ICONS['wa']}<span>({EMPRESA['tel'][:3]}) {EMPRESA['tel'][4:]}</span></a></li>
-<li><a href="mailto:{EMPRESA['email']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>{EMPRESA['email']}</span></a></li>
-<li><a href="{EMPRESA['instagram']}" rel="noopener">{ICONS['ig']}<span>@gim.padel</span></a></li>
-<li><a href="{EMPRESA['linkedin']}" rel="noopener">{ICONS['in']}<span>/gimpadel/</span></a></li>
-</ul></div></div></section>
+<section id="contacto" style="padding-top:0;background:var(--bg)"><div class="w"><div class="mh-cta">
+<div><h2>¿Hablamos de tu proyecto?</h2><p>Diseña tu {m['nombre']} en 3D y recibe presupuesto en 24 h, o escríbenos por WhatsApp.</p></div>
+<div class="ctas"><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Abrir configurador →</a><a class="btn b3" href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener">WhatsApp</a></div>
+</div></div></section>
 </main>
 {footer(pg)}
 {BASE_JS}

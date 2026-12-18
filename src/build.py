@@ -458,6 +458,9 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .prl b{display:block;font-size:.95rem;font-weight:700}.prl span{display:block;margin-top:3px;font-size:.76rem;color:#9aa1ab}
 .sinst{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.sinst img{height:40px;width:auto;max-width:calc(100%% - 12px);object-fit:contain;background:#fff;border-radius:6px;padding:4px 6px;box-sizing:content-box}.sleg{font-size:.72rem!important;line-height:1.5;color:#8a9099!important}
 @media(max-width:1000px){.prg{grid-template-columns:56px 1fr}.prf{width:56px}.prl{grid-column:1/-1;grid-template-columns:1fr}}
+.fqs{padding:72px 0}.fqg{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}.fqh{position:sticky;top:100px}.fqh p{margin-top:14px;color:var(--mut);font-size:.95rem}.fqh a{color:var(--steel);font-weight:600}
+.fql details{padding:15px 0}.fql summary{font-size:.98rem}.fql .fqm{border:0;padding:0}.fql .fqm>summary{margin-top:16px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;display:inline-flex;font-size:.88rem;font-weight:700;color:var(--steel);cursor:pointer}.fql .fqm>summary:after{display:none}.fql .fqm[open]>summary{display:none}
+@media(max-width:900px){.fqg{grid-template-columns:1fr;gap:18px}.fqh{position:static}.fqs{padding:56px 0}}
 .pj{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px;margin-top:48px}
 .pj a{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:#222}
 .pj a:first-child{grid-column:span 2;grid-row:span 2}.pj a:nth-child(4){grid-column:span 2}.pj a:nth-child(7){grid-column:span 2;grid-row:span 2}.pj a:nth-child(10),.pj a:nth-child(11){grid-column:span 2}.pj a:nth-child(12),.pj a:nth-child(13){grid-column:span 2;grid-row:span 2}
@@ -511,7 +514,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 /* faq */
 details{border-bottom:1px solid var(--line);padding:22px 0}
 summary{font-weight:700;font-size:1.06rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px}summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-size:1.5rem;line-height:1;color:var(--steel);font-weight:400}details[open] summary:after{content:"–"}
+summary:after{content:"+";font-size:1.5rem;line-height:1;color:var(--steel);font-weight:400}details[open]>summary:after{content:"–"}
 details p{margin-top:12px;color:var(--mut);max-width:820px}
 /* cta */
 .cta{position:relative;overflow:hidden;background:var(--k);color:#fff;padding:clamp(84px,10vw,140px) 0}.cta .w{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -1150,8 +1153,10 @@ def page_home():
 <ul class="dsl"><li class="dsc"><span class="dsn">01</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40V18l12-8v8l12-8v8l12-8v30z"/><path d="M14 40v-8h8v8M30 28h6"/></svg><h3>Formación en fábrica</h3><p>Visitas a nuestra planta de León y formación continua de producto e instalación.</p></li><li class="dsc"><span class="dsn">02</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 16h16M16 23h16M16 30h10"/></svg><h3>Información técnica</h3><p>Fichas, planos, certificados y documentación para presentar cada proyecto.</p></li><li class="dsc"><span class="dsn">03</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36l10-12 8 7 14-17"/><path d="M32 14h8v8"/></svg><h3>Argumentarios de venta</h3><p>Material comercial y apoyo de nuestro equipo para cerrar operaciones.</p></li><li class="dsc"><span class="dsn">04</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M30 17.5a8 8 0 1 0 0 13M14 21.5h12M14 26.5h12"/></svg><h3>Precios competitivos</h3><p>Productos diferenciales, fabricados en España, con margen para tu red.</p></li></ul>
 </div></section>
 
-<section aria-labelledby="faq-t"><div class="w" style="max-width:920px">
-<span class="eb">Preguntas frecuentes</span><h2 id="faq-t">Antes de construir <em>tu pista</em></h2>{faq_html(FAQ_HOME)}
+<section aria-labelledby="faq-t" class="fqs"><div class="w fqg">
+<div class="fqh"><span class="eb">Preguntas frecuentes</span><h2 id="faq-t">Antes de construir <em>tu pista</em></h2>
+<p>¿Otra duda? <a href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener">Escríbenos por WhatsApp →</a></p></div>
+<div class="fql">{faq_html(FAQ_HOME[:5])}<details class="fqm"><summary>Ver {len(FAQ_HOME) - 5} preguntas más</summary>{faq_html(FAQ_HOME[5:])}</details></div>
 </div></section>
 
 <div class="cta"><div class="ctab">{picture(pg, 'proyecto-olama-leon', '', '100vw')}</div><div class="w"><div><span class="eb">OLAMA, León · Pistas GIMPADEL</span><h2>¿Tienes un proyecto de pádel? <em>Hablemos.</em></h2></div><div class="ctas" style="margin:0"><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a><a class="btn b3" href="{pg.u('contacto/')}">Contactar</a></div></div></div>

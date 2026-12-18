@@ -101,6 +101,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v94-sellos-carrusel | 2026-12-18 | Móvil: la franja de sellos (ISO 9001, ISO 14001, Clúster, Italian Padel Awards, Made in Spain) pasa a una sola línea en carrusel continuo; en escritorio sin cambios. |
 | v95-mapa-mas-paises | 2026-12-18 | Mapa internacional: se añaden Estados Unidos (nuevo recuadro), Irlanda, Isla de Man, Luxemburgo, Grecia y Rumanía; Europa se amplía hacia el este. Listas de países actualizadas en FAQ y llms. |
 | v96-banderas-fotos | 2026-12-18 | Mapa: banderas redondas (circle-flags, MIT) en lugar de los nombres de los países. Fotos nuevas: Passione Padel (vista aérea de las pistas), 254 Racquet Club (pista violeta con buen color), Colors Play District (jugadora en pista) y Misano con todo el cielo azul. |
+| v97-fichas-diseno | 2026-12-18 | Páginas de modelo rediseñadas con el estilo de las fichas técnicas PDF (portada gris, título en mayúsculas, barras finas, especificaciones en lista con sellos ISO y Clúster, franja oscura de proyectos y bloque de contacto). Proyectos: Baroni con la pista completa y nuevos Padelta Milandia y Padelta Puls 5 (Zúrich). |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

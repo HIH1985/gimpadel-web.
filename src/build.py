@@ -669,8 +669,9 @@ def footer(pg):
 <div class="fg">
 <div class="lo"><img src="{pg.a('brand/gimpadel-logo-horizontal-blanco.svg')}" alt="GIMPADEL" width="142" height="40" loading="lazy">
 <p>Diseño, fabricación, instalación y mantenimiento de pistas de pádel en todo el mundo.</p>
-<p style="margin-top:14px">{EMPRESA['direccion']}, {EMPRESA['cp']} {EMPRESA['ciudad']} ({EMPRESA['pais']})<br>
-<a href="mailto:{EMPRESA['email']}">{EMPRESA['email']}</a> · <a href="https://wa.me/{EMPRESA['tel_link']}">{EMPRESA['tel']}</a></p>
+<p style="margin-top:14px"><a href="mailto:{EMPRESA['email']}">{EMPRESA['email']}</a><br>
+<a href="https://wa.me/{EMPRESA['tel_link']}">{EMPRESA['tel']}</a><br>
+{EMPRESA['direccion']}, {EMPRESA['cp']} {EMPRESA['ciudad']} ({EMPRESA['pais']})</p>
 <div class="soc"><a href="{EMPRESA['instagram']}" aria-label="Instagram" rel="noopener">{ICONS['ig']}</a><a href="{EMPRESA['linkedin']}" aria-label="LinkedIn" rel="noopener">{ICONS['in']}</a><a href="{EMPRESA['youtube']}" aria-label="YouTube" rel="noopener">{ICONS['yt']}</a><a href="{EMPRESA['facebook']}" aria-label="Facebook" rel="noopener">{ICONS['fb']}</a></div>
 </div>
 <div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('plataforma-flotante-pista-padel/')}">Plataforma flotante</a></li><li><a href="{pg.u('accesorios-pistas-padel/')}">Accesorios personalizados</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>

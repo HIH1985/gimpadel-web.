@@ -456,7 +456,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .pre h2{color:#fff}.prl{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:0}.prl li{list-style:none;display:grid;grid-template-columns:1fr;padding:20px 0;border-top:1px solid rgba(255,255,255,.14)}
 .prl span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#9fd8f3}.prl b{font-size:1.35rem;font-weight:700;margin:4px 0 2px}.prl small{color:#9aa1ab;font-size:.85rem}
 .prm a{color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:600}.prm{margin-top:22px}
-.sinst{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.sinst img{height:40px;width:auto;background:#fff;border-radius:6px;padding:4px 6px;box-sizing:content-box}.sleg{font-size:.72rem!important;line-height:1.5;color:#8a9099!important}
+.sinst{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.sinst img{height:40px;width:auto;max-width:calc(100%% - 12px);object-fit:contain;background:#fff;border-radius:6px;padding:4px 6px;box-sizing:content-box}.sleg{font-size:.72rem!important;line-height:1.5;color:#8a9099!important}
 @media(max-width:900px){.prg{grid-template-columns:1fr;gap:34px}.prf{max-height:380px;width:150px}}
 .pj{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px;margin-top:48px}
 .pj a{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:#222}
@@ -549,12 +549,12 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 .ft .fh{color:#fff;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px;font-weight:700}
 .ft li{list-style:none;margin:8px 0}.ft a:hover{color:#fff}.ft .lo img{height:40px;width:auto;margin-bottom:18px}
 .soc{display:flex;gap:10px;margin-top:18px}.soc a{width:40px;height:40px;border-radius:50%%;border:1px solid #33363c;display:grid;place-items:center}.soc a:hover{border-color:#fff}.soc svg{width:18px;height:18px;fill:currentColor}
-.tb{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;margin-top:56px}@media(max-width:1000px){.tb{grid-template-columns:1fr}}
+.tb{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}@media(max-width:1100px){.tb{grid-template-columns:1fr 1fr}}@media(max-width:640px){.tb{grid-template-columns:1fr}}
 .tc{border:1px solid #26282d;border-radius:18px;padding:24px;background:var(--k2)}
 .tc .fh{margin-bottom:14px}.tc p{font-size:.8rem;line-height:1.5}
 .isos{display:flex;gap:12px;align-items:center;margin:4px 0 14px;flex-wrap:wrap}
-.isos .gl{background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:12px;align-items:center}
-.isos .gl img.gp{height:26px;width:auto}.isos .gl img.mk{height:64px;width:auto}
+.isos .gl{background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;max-width:100%%;box-sizing:border-box}
+.isos .gl img.gp{height:22px;width:auto;min-width:0;flex:0 1 auto;max-width:34%%}.isos .gl img.mk{height:54px;width:auto;min-width:0}
 .tc .awl{background:#000;border-radius:12px;padding:14px;margin-bottom:12px}
 .tc .cl{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block;margin-bottom:12px}.tc .cl img{height:60px;width:auto}
 .pt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.pt .w{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center;justify-content:center;padding-top:30px;padding-bottom:30px}
@@ -698,20 +698,20 @@ def footer(pg):
 <div class="isos"><div class="gl"><img class="gp" src="{pg.a('brand/gimpadel-logo-horizontal.svg')}" alt="GIMPADEL" width="92" height="26" loading="lazy">
 <img class="mk" src="{pg.a('brand/adok-iso-9001.webp')}" alt="Certificado ISO 9001 ADOK Calidad" width="76" height="64" loading="lazy">
 <img class="mk" src="{pg.a('brand/adok-iso-14001.webp')}" alt="Certificado ISO 14001 ADOK Medio Ambiente" width="76" height="64" loading="lazy"></div></div>
-<p>{EMPRESA['nombre_certificado']} dispone de un sistema de gestión de la calidad certificado de acuerdo a la norma ISO 9001 y de un sistema de gestión ambiental certificado de acuerdo a la norma ISO 14001 por ADOK CERTIFICACIÓN.</p></div>
+<p>{EMPRESA['nombre_certificado']} dispone de un sistema de gestión de la calidad certificado de acuerdo a la norma ISO 9001 y de un sistema de gestión ambiental certificado de acuerdo a la norma ISO 14001 por ADOK CERTIFICACIÓN.</p>
+<p class="fh" style="margin-top:20px">Miembro de</p>
+<a class="cl" href="https://www.clusterpadel.com/" rel="noopener" aria-label="Clúster Internacional de Pádel"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Clúster Internacional de Pádel" width="{round(CW*60/CH)}" height="60" loading="lazy"></a></div>
 <div class="tc"><p class="fh">Premios</p>
 <div class="awl"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards" width="180" height="47" loading="lazy"></div>
-<p><b style="color:#fff">Best Padel Club in Italy</b> · Padel Arena Perugia, club equipado con pistas GIMPADEL Berilio Full Panoramic.</p>
-<p><b style="color:#fff">Mención Especial 2025</b> · Federación de Pádel de Castilla y León (Gala Padelcyl 2026).</p>
-<p><b style="color:#fff">Mención Especial Sector Servicios</b> · FELE Empresas de León, XXXIV Día de la Empresa.</p>
+<p style="margin-bottom:10px"><b style="color:#fff">Best Padel Club in Italy</b> · Padel Arena Perugia, club equipado con pistas GIMPADEL Berilio Full Panoramic.</p>
+<p style="margin-bottom:10px"><b style="color:#fff">Mención Especial 2025</b> · Federación de Pádel de Castilla y León (Gala Padelcyl 2026).</p>
+<p><b style="color:#fff">Mención Especial Sector Servicios</b> · FELE Empresas de León, XXXIV Día de la Empresa.</p></div>
+<div class="tc"><p class="fh">Partners oficiales</p>
+<p class="pl">Distribuidores oficiales de césped</p><div class="plg">{''.join(partner(pg, x, 22) for x in CESPED)}</div>
+<p class="pl">Partner tecnológico oficial</p><div class="plg">{''.join(partner(pg, x, 22) for x in TECNO)}</div>
 <p class="fh" style="margin-top:20px">Apoyo institucional</p>
 <div class="sinst"><img src="{pg.a('img/sello-icecyl-junta-cyl.webp')}" alt="Nos impulsa · ICE Castilla y León · Junta de Castilla y León" width="238" height="40" loading="lazy"><img src="{pg.a('img/sello-pyme-digital-fondos-europeos.webp')}" alt="Pyme Digital · Fondos Europeos · Cámara de Comercio de León" width="95" height="40" loading="lazy"></div>
-<p class="sleg">Participación en la feria Padel Trend Expo 2024 (Milán) financiada por la Junta de Castilla y León a través del ICE. ARHAM Soluciones y Proyectos S.L. ha sido beneficiaria de Fondos Europeos del Programa Pyme Digital de la Cámara de Comercio de León para mejorar su digitalización y competitividad (2024-2025). #EuropaSeSiente</p>
-<p class="fh" style="margin-top:20px">Miembro de</p>
-<a class="cl" href="https://www.clusterpadel.com/" rel="noopener" aria-label="Clúster Internacional de Pádel"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Clúster Internacional de Pádel" width="{round(CW*60/CH)}" height="60" loading="lazy"></a>
-<p class="fh" style="margin-top:8px">Partners oficiales</p>
-<p class="pl">Distribuidores oficiales de césped</p><div class="plg">{''.join(partner(pg, x, 22) for x in CESPED)}</div>
-<p class="pl">Partner tecnológico oficial</p><div class="plg">{''.join(partner(pg, x, 22) for x in TECNO)}</div></div>
+<p class="sleg">Participación en la feria Padel Trend Expo 2024 (Milán) financiada por la Junta de Castilla y León a través del ICE. ARHAM Soluciones y Proyectos S.L. ha sido beneficiaria de Fondos Europeos del Programa Pyme Digital de la Cámara de Comercio de León para mejorar su digitalización y competitividad (2024-2025). #EuropaSeSiente</p></div>
 <div class="tc"><p class="fh">Normativa de referencia</p><ul class="une">{une}</ul>
 <p style="margin-top:12px"><a href="{pg.u('normativa-pistas-padel/')}" style="color:#fff;text-decoration:underline">Guía completa de normativa →</a></p></div>
 </div>

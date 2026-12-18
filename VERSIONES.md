@@ -106,6 +106,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v99-modelos-elegantes | 2026-12-18 | Páginas de modelo rediseñadas siguiendo la ficha técnica: portada oscura con foto de proyecto y bloque de título, lámina con valoraciones de colores, render y descripción, materiales en tarjetas, certificados fijos al hacer scroll, proyectos y contacto sobre foto en blanco y negro. |
 | v100-premios-padelite | 2026-12-18 | Sección «Reconocimientos» en portada (Mención Especial 2025 de la Federación de Pádel de Castilla y León y Mención Especial Sector Servicios de FELE, más Italian Padel Awards), «2 menciones especiales» en la barra de garantías, premios y sellos institucionales (ICE/Junta de Castilla y León, Pyme Digital/Fondos Europeos) en el pie, schema award, artículo de blog con los premios y nuevo proyecto Padelite (Burgos, 11 pistas) con fotos mejoradas. |
 | v101-banderas-sin-linea | 2026-12-18 | Mapa de países: eliminada la línea curva que aparecía detrás de las banderas (el sprite oculto heredaba el borde de las banderas). |
+| v102-pie-4-columnas | 2026-12-18 | Pie de página en 4 columnas más cortas: Certificaciones + Miembro de, Premios, Partners + Apoyo institucional y Normativa; logos ISO ajustados al ancho. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

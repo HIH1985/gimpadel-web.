@@ -385,7 +385,7 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .mc .im{aspect-ratio:3/2;background:#fff;position:relative;overflow:hidden}.mc .im img{width:100%%;height:100%%;object-fit:contain;padding:6px}
 .mc .bd{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
 .mc h3{font-size:1.55rem}.mc .tg{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--steel);margin:.2rem 0 .8rem}
-.mc p{font-size:.95rem;color:var(--mut)}.mcf{list-style:none;padding:0;margin:0 0 18px;font-size:.88rem;display:grid;gap:5px}.mcf li{list-style:none}.mcf .y{color:var(--ink);font-weight:600}.mcf .n{color:#9aa3ad}.mcf .u{margin-top:4px;padding-top:9px;border-top:1px solid var(--line);color:var(--mut)}.mcf .u b{color:var(--ink);margin-right:4px}.mcc{margin-top:26px;text-align:center;font-size:.9rem;color:var(--mut)}
+.mc p{font-size:.95rem;color:var(--mut)}.mcs{display:grid;grid-template-columns:42%% 1fr;align-items:center;color:inherit}.mcs .im{aspect-ratio:3/2}.mcs .bd{padding:18px 22px}.mcs h3{font-size:1.25rem}.mcs .tg{margin-bottom:.5rem}.mcg{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}@media(max-width:700px){.mcg{grid-template-columns:1fr;gap:14px}.mcs .bd{padding:14px 16px}.mcs h3{font-size:1.1rem}}.mcl{font-size:.85rem;font-weight:700;color:var(--steel)}.mcf{list-style:none;padding:0;margin:0 0 18px;font-size:.88rem;display:grid;gap:5px}.mcf li{list-style:none}.mcf .y{color:var(--ink);font-weight:600}.mcf .n{color:#9aa3ad}.mcf .u{margin-top:4px;padding-top:9px;border-top:1px solid var(--line);color:var(--mut)}.mcf .u b{color:var(--ink);margin-right:4px}.mcc{margin-top:26px;text-align:center;font-size:.9rem;color:var(--mut)}
 .bars{display:grid;gap:9px;margin:20px 0 24px}
 .bar{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:10px;font-size:.82rem;font-weight:600}
 .bar i{display:block;height:6px;border-radius:6px;background:#e7eaf0;position:relative;overflow:hidden}.bar i:after{content:"";position:absolute;inset:0;width:var(--v);background:var(--grad);border-radius:6px}
@@ -725,7 +725,9 @@ def mc_feat(key):
     f = lambda ok, t: f'<li class="{"y" if ok else "n"}">{"✓" if ok else "—"} {t}</li>'
     return f'<ul class="mcf">{f(a, "Cristal sin montantes")}{f(b, "Sin pilares en las esquinas (360°)")}<li class="u"><b>Ideal para</b> {u}</li></ul>'
 
-def model_card(pg, key, m, h='h3'):
+def model_card(pg, key, m, h='h3', compact=False):
+    if compact:
+        return f'''<a class="mc mcs rv" href="{pg.u('pistas/' + m['slug'] + '/')}"><div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 40vw, 260px')}</div><div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><span class="mcl">Ver ficha →</span></div></a>'''
     return f'''<article class="mc rv">
 <div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 400px')}</div>
 <div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p>{m['corto']}</p>{bars(m['notas'])}{mc_feat(key)}
@@ -1249,7 +1251,7 @@ def page_model(key):
                'additionalProperty': [{'@type': 'PropertyValue', 'name': k, 'value': f'{v}/10'} for k, v in m['notas'].items()] + [{'@type': 'PropertyValue', 'name': a, 'value': b} for a, b in spec],
                'countryOfOrigin': {'@type': 'Country', 'name': 'España'}, 'model': m['nombre'], 'audience': {'@type': 'BusinessAudience', 'name': m['uso']},
                'url': pg.canonical}
-    others = ''.join(model_card(pg, k, o) for k, o in MODELOS.items() if k != key)
+    others = ''.join(model_card(pg, k, o, compact=True) for k, o in MODELOS.items() if k != key)
     spec = [('Dimensiones de juego', '20 × 10 m (medidas reglamentarias)'), ('Fondos', '4 m de altura: 3 m de vidrio + 1 m de malla'),
             ('Laterales', 'Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central'),
             ('Estructura', m['estructura']), ('Color', 'Cualquier color de la carta RAL'), ('Vidrio', 'Templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), laminado 6+6 mm o Acoustic System'),
@@ -1305,7 +1307,7 @@ def page_model(key):
 
 <section class="soft"><div class="w" style="max-width:920px"><span class="eb">Preguntas frecuentes</span><h2>Sobre la {m['nombre']}</h2>{faq_html(faq)}</div></section>
 <section aria-labelledby="cmp-t"><div class="w"><span class="eb">Comparativa</span><h2 id="cmp-t">{m['nombre']} frente a los otros <em>modelos Berilio</em></h2>{compare(pg, key)}</div></section>
-<section style="padding-top:0"><div class="w"><h2 class="hp">Otros modelos Berilio</h2><div class="g3" style="grid-template-columns:repeat(2,1fr);margin-top:40px">{others}</div></div></section>
+<section style="padding-top:0"><div class="w"><h2 class="hp">Otros modelos Berilio</h2><div class="mcg">{others}</div></div></section>
 <section id="contacto" class="fx-con"><div class="w fx-cg">
 <div><h2>Contacto</h2><p>Diseña tu {m['nombre']} en 3D y recibe presupuesto en 24 h, o escríbenos directamente.</p><a class="btn b1" href="{pg.u('?modelo=' + key + '#configurador')}">Abrir configurador →</a></div>
 <ul class="fx-cl">

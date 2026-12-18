@@ -337,6 +337,7 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .trust{background:#fff;border-bottom:1px solid var(--line)}
 .trust .w{display:flex;gap:18px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;font-size:.86rem;font-weight:600;color:var(--g)}
 .trust .ti{display:flex;align-items:center;gap:10px;line-height:1.3}.trust img{height:38px;width:auto}
+.trust .tt{display:flex;gap:18px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%%}.tdu{display:none}@media(max-width:700px){.trust .w{padding-left:0;padding-right:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%%,#000 92%%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%%,#000 92%%,transparent)}.trust .tt{flex-wrap:nowrap;width:max-content;gap:0;animation:tmq 22s linear infinite}.trust .ti{padding-right:34px;white-space:nowrap;flex:none}.tdu{display:contents}@keyframes tmq{to{transform:translateX(-50%%)}}}@media(max-width:700px) and (prefers-reduced-motion:reduce){.trust .tt{animation:none}.trust .w{overflow-x:auto}}
 .trust .dot{width:8px;height:8px;border-radius:50%%;background:var(--grad)}
 /* grids */
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
@@ -1002,13 +1003,18 @@ def page_home():
 
 <section class="dark" style="padding:0" aria-label="GIMPADEL en cifras"><div class="w"><div class="cif">{cif}</div></div></section>
 
-<div class="trust" aria-label="Garantías"><div class="w">
+<div class="trust" aria-label="Garantías"><div class="w"><div class="tt">
 <span class="ti"><img src="{pg.a('brand/adok-iso-9001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 9001<br>Calidad</span>
 <span class="ti"><img src="{pg.a('brand/adok-iso-14001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 14001<br>Medio ambiente</span>
 <span class="ti"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Miembro del Clúster Internacional de Pádel" width="{round(CW*52/CH)}" height="52" style="height:52px"></span>
 <span class="ti"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards: Best Padel Club in Italy" width="140" height="36" style="height:36px;box-sizing:content-box;padding:5px 12px;background:#0a0a0b;border-radius:8px"></span>
 <span class="ti"><img src="{pg.a('img/made-in-spain.webp')}" alt="Made in Spain" width="64" height="47" style="height:47px">Fabricación<br>propia</span>
-</div></div>
+<span class="tdu" aria-hidden="true"><span class="ti"><img loading="lazy" src="{pg.a('brand/adok-iso-9001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 9001<br>Calidad</span>
+<span class="ti"><img loading="lazy" src="{pg.a('brand/adok-iso-14001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 14001<br>Medio ambiente</span>
+<span class="ti"><img loading="lazy" src="{pg.a('img/cluster-internacional-padel.webp')}" alt="" width="{round(CW*52/CH)}" height="52" style="height:52px"></span>
+<span class="ti"><img loading="lazy" src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="" width="140" height="36" style="height:36px;box-sizing:content-box;padding:5px 12px;background:#0a0a0b;border-radius:8px"></span>
+<span class="ti"><img loading="lazy" src="{pg.a('img/made-in-spain.webp')}" alt="" width="64" height="47" style="height:47px">Fabricación<br>propia</span>
+</span></div></div></div>
 
 <section id="empresa" aria-labelledby="emp-t">
 <div class="w g2">

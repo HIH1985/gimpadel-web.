@@ -1142,14 +1142,6 @@ def page_home():
 <a class="btn b2" href="#configurador">Pruébalo ya</a>
 </div></section>
 
-<section aria-labelledby="nor-t">
-<div class="w g2">
-<div><span class="eb">Normativa</span><h2 id="nor-t">Pistas conformes <em>a reglamento</em></h2>
-<p class="lead">Medidas oficiales de 20 × 10 m, cerramientos de 4 m en los fondos, vidrio templado de seguridad, pavimento e iluminación según las normas de referencia del sector.</p>
-<p style="margin-top:24px"><a class="btn b1" href="{pg.u('normativa-pistas-padel/')}">Guía de normativa de pistas de pádel</a></p></div>
-<div class="ph rv" style="aspect-ratio:4/3">{picture(pg, 'detalle-red-gimpadel', 'Red de pista de pádel con protección personalizada GIMPADEL', '(max-width:960px) 100vw, 600px')}</div>
-</div></section>
-
 <section id="distribuidores" class="dsw" aria-labelledby="dis-t">
 <div class="w dsg">
 <div class="dsh"><span class="eb">Red de distribución</span><h2 id="dis-t">¿Quieres distribuir <em>nuestras pistas?</em></h2>

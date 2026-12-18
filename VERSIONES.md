@@ -110,6 +110,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v103-modelos-impacto | 2026-12-18 | Páginas de modelo rehechas con el estilo de la web: portada a pantalla completa con foto real (Puls 5, Perugia, Arosa), render con valoraciones y rasgos, especificaciones clave en tarjetas con la ficha completa desplegable, proyectos, comparativa plegable y cierre con CTA. Portada: sección de premios compacta que integra el Italian Padel Awards (se elimina la sección duplicada), se quita «2 menciones especiales» de la barra de garantías la sección de sostenibilidad pasa al pie («Calidad y sostenibilidad») y se quita la sección de normativa de la portada (sigue la guía y la columna del pie). |
 | v104-faq-compacta | 2026-12-18 | Portada: preguntas frecuentes en dos columnas (título fijo a la izquierda), 5 visibles y el resto tras «Ver 6 preguntas más»; todas siguen en el HTML y en el schema FAQPage. |
 | v105-pie-contacto | 2026-12-18 | Pie de página: datos de contacto ordenados en líneas (correo, teléfono y dirección). |
+| v106-logos-premios-carrusel | 2026-12-18 | Premios: cada tarjeta con su trofeo o logo (trofeo Padelcyl, FELE Empresas de León, Italian Padel Awards). Carrusel de clientes con 9 logos (web anterior) en una fila y nombres en la otra. Sección del configurador 3D de la portada mucho más compacta. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -104,6 +104,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v97-fichas-diseno | 2026-12-18 | Páginas de modelo rediseñadas con el estilo de las fichas técnicas PDF (portada gris, título en mayúsculas, barras finas, especificaciones en lista con sellos ISO y Clúster, franja oscura de proyectos y bloque de contacto). Proyectos: Baroni con la pista completa y nuevos Padelta Milandia y Padelta Puls 5 (Zúrich). |
 | v98-otros-modelos-compactos | 2026-12-18 | Páginas de modelo: las tarjetas de «Otros modelos» se reducen a foto, nombre, eslogan y enlace a la ficha. |
 | v99-modelos-elegantes | 2026-12-18 | Páginas de modelo rediseñadas siguiendo la ficha técnica: portada oscura con foto de proyecto y bloque de título, lámina con valoraciones de colores, render y descripción, materiales en tarjetas, certificados fijos al hacer scroll, proyectos y contacto sobre foto en blanco y negro. |
+| v100-premios-padelite | 2026-12-18 | Sección «Reconocimientos» en portada (Mención Especial 2025 de la Federación de Pádel de Castilla y León y Mención Especial Sector Servicios de FELE, más Italian Padel Awards), «2 menciones especiales» en la barra de garantías, premios y sellos institucionales (ICE/Junta de Castilla y León, Pyme Digital/Fondos Europeos) en el pie, schema award, artículo de blog con los premios y nuevo proyecto Padelite (Burgos, 11 pistas) con fotos mejoradas. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

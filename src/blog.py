@@ -37,6 +37,29 @@ CSS += BLOG_CSS
 # ---------------------------------------------------------------- ARTÍCULOS
 # antiguo: URL de la web anterior (para la redirección 301). pub: fecha de publicación original o nueva.
 ARTICULOS = [
+dict(slug='premios-gimpadel-padelcyl-fele', cat='Noticias', img='premios-gimpadel', min=3, pub='2026-12-18',
+ titulo='GIMPADEL recibe las menciones especiales de Padelcyl y FELE',
+ h1='GIMPADEL, <em>doble mención especial</em> en Castilla y León',
+ desc='La Federación de Pádel de Castilla y León y FELE (Empresas de León) reconocen a GIMPADEL, fabricante leonés de pistas de pádel, con dos menciones especiales.',
+ resumen=['La <b>Federación de Pádel de Castilla y León</b> entregó a GIMPADEL la <b>Mención Especial 2025</b> en la Gala Padelcyl 2026.',
+          '<b>FELE · Empresas de León</b> distinguió a ARHAM Soluciones y Proyectos S.L. (GIMPADEL) con la <b>Mención Especial Sector Servicios</b> en el XXXIV Día de la Empresa.',
+          'Ambos reconocimientos se suman al premio <b>Best Padel Club in Italy</b> de los Italian Padel Awards, logrado por Padel Arena Perugia con pistas GIMPADEL.'],
+ cuerpo='''
+<h2 id="padelcyl">Mención Especial 2025 de la Federación de Pádel de Castilla y León</h2>
+<p>En la <b>Gala Padelcyl 2026</b>, la Federación de Pádel de Castilla y León reconoció a GIMPADEL con la <b>Mención Especial 2025</b>. La gala reúne cada año a jugadores, clubes, técnicos y empresas que impulsan el pádel en la comunidad.</p>
+<p>Para un fabricante nacido en León, que la federación de nuestra tierra valore el trabajo hecho en sus clubes es especialmente importante: muchas de nuestras pistas, como las de <a href="{{u:#proyectos}}">OLAMA o La Milla del Río</a>, se juegan cada día en Castilla y León.</p>
+<h2 id="fele">Mención Especial Sector Servicios de FELE</h2>
+<p>La Federación Leonesa de Empresarios (<b>FELE · Empresas de León</b>) celebró su <b>XXXIV Día de la Empresa</b>, en el que ARHAM Soluciones y Proyectos S.L., la empresa que está detrás de GIMPADEL, recibió la <b>Mención Especial Sector Servicios</b>.</p>
+<p>Este premio reconoce el crecimiento de una empresa que diseña, fabrica, instala y mantiene pistas de pádel desde León para <a href="{{u:#internacional}}">más de 20 países</a>.</p>
+<h2 id="que-significa">Qué significan estos premios para nuestros clientes</h2>
+<ul>
+<li><b>Fabricación propia y control de calidad:</b> sistema de gestión certificado ISO 9001 e ISO 14001 por ADOK Certificación.</li>
+<li><b>Experiencia internacional:</b> pistas en España, Italia, Suiza, Reino Unido, Estados Unidos, Kenia o Australia, entre otros países.</li>
+<li><b>Proyectos de referencia:</b> desde el Misano World Circuit hasta Padel Arena Perugia, elegido <b>Best Padel Club in Italy</b> en los Italian Padel Awards.</li>
+</ul>
+<p>Gracias a la Federación de Pádel de Castilla y León, a FELE y, sobre todo, a los clubes que confían en nosotros. Si estás pensando en tu próximo proyecto, puedes diseñar tu pista en el <a href="{{u:#configurador}}">configurador 3D</a> o ver nuestros modelos <a href="{{u:pistas/berilio-pro/}}">Berilio Pro</a>, <a href="{{u:pistas/berilio-panoramic/}}">Berilio Panoramic</a> y <a href="{{u:pistas/berilio-full-panoramic/}}">Berilio Full Panoramic</a>.</p>''',
+ faq=[('¿Qué premios ha recibido GIMPADEL?', 'La Mención Especial 2025 de la Federación de Pádel de Castilla y León (Gala Padelcyl 2026) y la Mención Especial Sector Servicios de FELE en el XXXIV Día de la Empresa. Además, Padel Arena Perugia, equipado con pistas GIMPADEL, fue elegido Best Padel Club in Italy en los Italian Padel Awards.'),
+      ('¿Dónde fabrica GIMPADEL sus pistas de pádel?', 'En España, en León, con producción propia y sistema de gestión certificado ISO 9001 e ISO 14001.')]),
 dict(slug='pista-panoramica-o-normal', cat='Guías de compra', img='berilio-full-panoramic-frontal', min=7, pub='2026-12-14',
  titulo='Pista de pádel panorámica o normal: cuál elegir',
  h1='Pista de pádel panorámica o normal: <em>diferencias y cuál elegir</em>',
@@ -309,7 +332,7 @@ dict(slug='internacionalizacion-del-padel', cat='Pádel en el mundo', img='proye
       ('¿Qué es Premier Padel?', 'Es el circuito profesional de pádel de referencia desde 2024, impulsado por la Federación Internacional de Pádel (FIP).')]),
 ]
 ART = {a['slug']: a for a in ARTICULOS}
-CATS = ['Guías de compra', 'Técnica', 'Negocio', 'Pádel en el mundo']
+CATS = ['Guías de compra', 'Técnica', 'Negocio', 'Pádel en el mundo', 'Noticias']
 
 def blog_links(pg, html_):
     return re.sub(r'\{\{u:([^}]*)\}\}', lambda m: pg.u(m.group(1)), html_)

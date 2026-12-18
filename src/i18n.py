@@ -22,7 +22,7 @@ UNITS = re.compile(r'^[\s\d.,:;+\-–−×x%/()°·~≈≥≤<>=mMWkKgcsnhlLuxRA
 KEEP = re.compile(r'^(GIMPADEL|Berilio( (Pro|Panoramic|Full Panoramic))?|Mondo|Realturf|ACT Sports?|Smartpadel|Playtomic|Ludipadel|WhatsApp|Email|'
                   r'(UNE-)?EN [\d\-: ]+|ISO \d+|RAL \d+|LED|WPT|Odoo|Line Club|Line Competition|Arena Competition|Arena Premier|VIROC|'
                   r'Padel Arena Perugia|Padel Club Village Napoli|ABD Padel|Anxa Sport Sintra|Roca Llisa|Treseizero Indoor Padel Club|Fabs Padel Center|Quadrifoglio Padel Center|'
-                  r'Passione Paddle|Padelprix León|Misano World Circuit|OLAMA|Colors Play District|Club Sport House Baroni|Padelta Thun|Excelsior T\.C\.|Italian Padel Awards|'
+                  r'Passione Paddle|Padelprix León|Bamvolea León|Bamvolea|Misano World Circuit|OLAMA|Colors Play District|Club Sport House Baroni|Padelta Thun|Excelsior T\.C\.|Italian Padel Awards|'
                   r'Worldwide|sales|Portugal|Cookies|Eurocódigos?|ADOK Certificación|Award to THE BEST PADEL CLUB IN ITALY|(© \d{4} )?(GIMPADEL · )?Top padel courts for top padel clubs|'
                   r'\d{1,2} de [a-z]+ de \d{4}|\d{1,2}\.? [^\W\d]+ \d{4}( г\.)?|UNE[- ][\w\-/ ]+|'
                   r'LED \d+ W [A-Za-z ]+|Instagram|LinkedIn|YouTube|Facebook|[A-Z]{2}|[A-Z]{2} (English|Español|Deutsch|Français|Italiano|Nederlands|Русский))$')

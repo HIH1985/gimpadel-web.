@@ -100,7 +100,7 @@ FICHA_LENGUAS = [('es', 'Español'), ('en', 'English'), ('fr', 'Français'), ('d
 
 PROYECTOS = [
     ('proyecto-misano-world-circuit', 'Misano World Circuit', 'Misano, Italia', 'Pista de exhibición en el circuito de MotoGP.'),
-    ('proyecto-olama-leon', 'OLAMA', 'León, España', 'Club indoor de alto rendimiento.'),
+    ('proyecto-olama-leon', 'Bamvolea León', 'León, España', 'Club indoor de alto rendimiento de Bamvolea (antes Padelprix).'),
     ('proyecto-colors-play-district', 'Colors Play District', 'Montesilvano, Italia', 'Instalación de 8 pistas cubiertas.'),
     ('proyecto-sport-house-baroni', 'Club Sport House Baroni', 'Penne, Pescara, Italia', 'Pistas bajo cubierta de madera laminada.'),
     ('proyecto-padelta-thun', 'Padelta Thun', 'Dierikon, Lucerna, Suiza', 'Centro indoor multipista.'),
@@ -122,7 +122,7 @@ MUNDO = [   # fotos de la sección «GIMPADEL en el mundo» (de la carpeta de pr
     ('mundo-red-reino-unido', 'Bill Dixon Racquet Club', 'Workington, Reino Unido', 'Red y césped de competición'),
 ]
 MAPA_PTS = {"España":[237,522],"Portugal":[149,520],"Francia":[366,375],"Italia":[546,469],"Suiza":[465,372],"Alemania":[496,263],"Austria":[571,346],"Bélgica":[406,276],"Países Bajos":[423,236],"Hungría":[655,345],"Reino Unido":[311,208],"Irlanda":[218,189],"Isla de Man":[275,172],"Luxemburgo":[430,299],"Grecia":[738,531],"Rumanía":[755,358]}   # posición de cada país en assets/mapa/europa.svg (viewBox 1000 × 640)
-MAPA_INFO = {'España': 'OLAMA y La Milla del Río (León) y Padelite (Burgos, 11 pistas), entre otros proyectos', 'Portugal': 'Requião, Vila Nova de Famalicão',
+MAPA_INFO = {'España': 'Bamvolea y La Milla del Río (León) y Padelite (Burgos, 11 pistas), entre otros proyectos', 'Portugal': 'Requião, Vila Nova de Famalicão',
     'Italia': 'Padel Arena Perugia, Misano World Circuit, Colors Play District, Milano Urban Padel, Passione Padel…',
     'Suiza': 'Padelta Baden City, Padelta Thun y Padelta Arosa (pista flotante en el lago)', 'Países Bajos': 'Lawn Tennis Club Tonido, Baarlo',
     'Bélgica': 'Excelsior T.C., Hasselt', 'Reino Unido': 'Bill Dixon Racquet Club, Workington', 'Kenia': '254 Racquet Club'}
@@ -155,7 +155,7 @@ CLIENTES_LOGO = [('padel-arena-perugia', 'Padel Arena Perugia', 58, 72), ('el-so
                  ('5-stelle-montesilvano', 'Centro Sportivo 5 Stelle Montesilvano', 156, 72), ('hawaii-pescara', 'Club Hawaii Pescara', 128, 72),
                  ('enjoy-oviedo', 'Enjoy Oviedo', 319, 72), ('pala-padel-terni', 'Pala Padel Terni', 72, 72)]
 CLUBES = ['Padel Arena Perugia', 'Padel Club Village Napoli', 'ABD Padel', 'Anxa Sport Sintra', 'Roca Llisa',
-          'Treseizero Indoor Padel Club', 'Fabs Padel Center', 'Quadrifoglio Padel Center', 'Passione Paddle', 'Padelprix León']
+          'Treseizero Indoor Padel Club', 'Fabs Padel Center', 'Quadrifoglio Padel Center', 'Passione Paddle', 'Bamvolea León']
 
 # Normativa de referencia (VALIDAR con el departamento técnico antes de publicar)
 NORMAS = [
@@ -1165,7 +1165,7 @@ def page_home():
 <div class="fql">{faq_html(FAQ_HOME[:5])}<details class="fqm"><summary>Ver {len(FAQ_HOME) - 5} preguntas más</summary>{faq_html(FAQ_HOME[5:])}</details></div>
 </div></section>
 
-<div class="cta"><div class="ctab">{picture(pg, 'proyecto-olama-leon', '', '100vw')}</div><div class="w"><div><span class="eb">OLAMA, León · Pistas GIMPADEL</span><h2>¿Tienes un proyecto de pádel? <em>Hablemos.</em></h2></div><div class="ctas" style="margin:0"><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a><a class="btn b3" href="{pg.u('contacto/')}">Contactar</a></div></div></div>
+<div class="cta"><div class="ctab">{picture(pg, 'proyecto-olama-leon', '', '100vw')}</div><div class="w"><div><span class="eb">Bamvolea, León · Pistas GIMPADEL</span><h2>¿Tienes un proyecto de pádel? <em>Hablemos.</em></h2></div><div class="ctas" style="margin:0"><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a><a class="btn b3" href="{pg.u('contacto/')}">Contactar</a></div></div></div>
 </main>
 {footer(pg)}
 {BASE_JS}

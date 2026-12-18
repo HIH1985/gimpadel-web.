@@ -47,7 +47,7 @@ dict(slug='premios-gimpadel-padelcyl-fele', cat='Noticias', img='premios-gimpade
  cuerpo='''
 <h2 id="padelcyl">Mención Especial 2025 de la Federación de Pádel de Castilla y León</h2>
 <p>En la <b>Gala Padelcyl 2026</b>, la Federación de Pádel de Castilla y León reconoció a GIMPADEL con la <b>Mención Especial 2025</b>. La gala reúne cada año a jugadores, clubes, técnicos y empresas que impulsan el pádel en la comunidad.</p>
-<p>Para un fabricante nacido en León, que la federación de nuestra tierra valore el trabajo hecho en sus clubes es especialmente importante: muchas de nuestras pistas, como las de <a href="{{u:#proyectos}}">OLAMA o La Milla del Río</a>, se juegan cada día en Castilla y León.</p>
+<p>Para un fabricante nacido en León, que la federación de nuestra tierra valore el trabajo hecho en sus clubes es especialmente importante: muchas de nuestras pistas, como las de <a href="{{u:#proyectos}}">Bamvolea León o La Milla del Río</a>, se juegan cada día en Castilla y León.</p>
 <h2 id="fele">Mención Especial Sector Servicios de FELE</h2>
 <p>La Federación Leonesa de Empresarios (<b>FELE · Empresas de León</b>) celebró su <b>XXXIV Día de la Empresa</b>, en el que ARHAM Soluciones y Proyectos S.L., la empresa que está detrás de GIMPADEL, recibió la <b>Mención Especial Sector Servicios</b>.</p>
 <p>Este premio reconoce el crecimiento de una empresa que diseña, fabrica, instala y mantiene pistas de pádel desde León para <a href="{{u:#internacional}}">más de 20 países</a>.</p>

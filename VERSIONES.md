@@ -111,6 +111,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v104-faq-compacta | 2026-12-18 | Portada: preguntas frecuentes en dos columnas (título fijo a la izquierda), 5 visibles y el resto tras «Ver 6 preguntas más»; todas siguen en el HTML y en el schema FAQPage. |
 | v105-pie-contacto | 2026-12-18 | Pie de página: datos de contacto ordenados en líneas (correo, teléfono y dirección). |
 | v106-logos-premios-carrusel | 2026-12-18 | Premios: cada tarjeta con su trofeo o logo (trofeo Padelcyl, FELE Empresas de León, Italian Padel Awards). Carrusel de clientes con 9 logos (web anterior) en una fila y nombres en la otra. Sección del configurador 3D de la portada mucho más compacta. |
+| v107-baroni-bamvolea | 2026-12-18 | Foto nueva de Sport House Baroni (vista frontal bajo los arcos de madera). La obra de Padelprix León (antes OLAMA) pasa a llamarse Bamvolea León en proyectos, carrusel, mapa, CTA y blog. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

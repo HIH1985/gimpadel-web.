@@ -99,6 +99,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v92-mapa-interactivo | 2026-12-18 | Sección Internacional: mapa interactivo de Europa (SVG ligero, carga diferida) con insertos de Kenia y Australia, marcadores animados, chips por país y ficha de proyectos al pasar el ratón o pulsar. |
 | v93-modelos-sin-tabla | 2026-12-18 | Inicio: se elimina la tabla comparativa de modelos; sus datos (cristal sin montantes, sin pilares 360°, ideal para) pasan a las tarjetas y lo común a los tres queda en una línea bajo ellas. |
 | v94-sellos-carrusel | 2026-12-18 | Móvil: la franja de sellos (ISO 9001, ISO 14001, Clúster, Italian Padel Awards, Made in Spain) pasa a una sola línea en carrusel continuo; en escritorio sin cambios. |
+| v95-mapa-mas-paises | 2026-12-18 | Mapa internacional: se añaden Estados Unidos (nuevo recuadro), Irlanda, Isla de Man, Luxemburgo, Grecia y Rumanía; Europa se amplía hacia el este. Listas de países actualizadas en FAQ y llms. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

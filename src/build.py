@@ -75,6 +75,22 @@ MODELOS = {
         meta='Pista de pádel Berilio Full Panoramic (antes Super Panoramic): sin pilares en las esquinas, visión 360° y LED lineal. La pista para torneos de GIMPADEL.', ilum='LED lineal: 2 luminarias de 240 W asimétricas por báculo en Z, 8 por pista (o proyector de 200 W)'),
 }
 
+# Lista de materiales de la estructura, tal cual las fichas técnicas oficiales (PDF en web/api/fichas/)
+FICHA_MAT = {
+    'pro': [('Pilares de esquina', '4 · doble pilar 100 × 50 × 2 mm'), ('Chapas de unión de esquina con logo', '4 · chapa 4000 × 3 mm'),
+            ('Pilares de 4 m', '12 · 120 × 60 × 2 mm'), ('Pilares de 3 m', '14 · 100 × 50 × 2 mm'), ('Báculos rectos de 3 m', '4 · 100 × 50 × 2 mm'),
+            ('Refuerzos de chapa en pilar', '14 · 850 × 100 × 2 mm'), ('Paneles de malla de fondo', '14 · 1994 × 995 mm'),
+            ('Paneles de malla intermedios', '10 · 1994 × 2995 mm'), ('Paneles de malla de puerta', '2 · 1155 × 2000 mm')],
+    'panoramic': [('Fondos panorámicos', '2 · perfil 100 × 100 × 3 mm'), ('Pilares de 3 m', '8 · 80 × 60 × 2 mm'), ('Báculos de 3 m', '4 · 80 × 60 × 2 mm'),
+            ('Refuerzos de chapa en pilar', '8 · 850 × 100 × 2 mm'), ('Paneles de malla de fondo', '14 · 1994 × 995 mm'),
+            ('Paneles de malla intermedios', '8 · 1994 × 2995 mm'), ('Paneles de malla de puerta', '4 · 1155 × 2000 mm'), ('Paneles de malla sobre puerta', '2 · 1994 × 995 mm')],
+    'full': [('Fondos superiores panorámicos', '2 · perfil 200 × 100 × 3 mm'), ('Fondos inferiores panorámicos', '2 · perfil 100 × 100 × 3 mm'),
+            ('Pilares de 3 m', '8 · 80 × 60 × 2 mm'), ('Báculos en Z o C de 3 m', '4 · 80 × 60 × 2 mm'), ('Refuerzos de chapa en pilar', '8 · 850 × 100 × 2 mm'),
+            ('Paneles de malla de fondo', '14 · 1994 × 995 mm'), ('Paneles de malla intermedios', '8 · 1994 × 2995 mm'),
+            ('Paneles de malla de puerta', '4 · 1155 × 2000 mm'), ('Paneles de malla sobre puerta', '2 · 1994 × 995 mm')],
+}
+FICHA_LENGUAS = [('es', 'Español'), ('en', 'English'), ('fr', 'Français'), ('de', 'Deutsch'), ('it', 'Italiano'), ('pt', 'Português')]
+
 PROYECTOS = [
     ('proyecto-misano-world-circuit', 'Misano World Circuit', 'Misano, Italia', 'Pista de exhibición en el circuito de MotoGP.'),
     ('proyecto-olama-leon', 'OLAMA', 'León, España', 'Club indoor de alto rendimiento.'),
@@ -677,7 +693,7 @@ def compare(pg, cur=None):
     body = ''.join(f'<tr><th scope="row">{a}</th>' + ''.join(f'<td{" class=\"cur\"" if k == cur else ""}>{esc(MODELOS[k][b])}</td>' for k in ks) + '</tr>' for a, b in rows)
     for n in ['Solidez', 'Estética', 'Rebotes', 'Ritmo de juego']:
         body += f'<tr><th scope="row">{n}</th>' + ''.join(f'<td{" class=\"cur\"" if k == cur else ""}>{MODELOS[k]["notas"][n]}/10</td>' for k in ks) + '</tr>'
-    common = '<tr><th scope="row">Común a los tres</th><td colspan="3">20 × 10 m reglamentaria · vidrio templado de 10 o 12 mm · cualquier color RAL · césped fibrilado o texturizado (WPT) · interior y exterior</td></tr>'
+    common = '<tr><th scope="row">Común a los tres</th><td colspan="3">20 × 10 m reglamentaria · vidrio templado de 10 o 12 mm, laminado 6+6 mm o Acoustic · cualquier color RAL · césped fibrilado o texturizado (WPT) · interior y exterior</td></tr>'
     return f'<div class="scroll"><table class="cmp2"><caption class="hp">Comparativa de pistas de pádel Berilio Pro, Berilio Panoramic y Berilio Full Panoramic</caption><thead><tr><td></td>{th}</tr></thead><tbody>{body}{common}</tbody></table></div>'
 
 def faq_html(items):
@@ -1004,7 +1020,7 @@ def page_home():
 <tr><td>Medidas reglamentarias 20 × 10 m</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td>Cristal sin montantes</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td>Sin pilares en las esquinas (360°)</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
-<tr><td>Vidrio templado 10 o 12 mm</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Vidrio 10 mm, 12 mm, 6+6 mm o Acoustic</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td>Ideal para</td><td>Clubes y exportación</td><td>Clubes premium</td><td>Torneos y pistas centrales</td></tr>
 </tbody></table></div>
 </div></section>
@@ -1082,6 +1098,64 @@ def page_home():
 </body></html>'''
     return pg, head(pg, title, desc, schema, extra=hero_pre) + body
 
+FICHA_CSS = """
+.fic{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.fic .fpv{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(10,10,11,.16);transform:rotate(-1.5deg);margin:6px 0 26px;background:#fff}
+.cfm form[hidden]{display:none}.fic .fpv span{position:absolute;bottom:14px;right:14px;background:var(--k);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.35rem .7rem;border-radius:999px}
+.fic ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}.fic li{display:flex;gap:10px;align-items:baseline}.fic li:before{content:'';flex:none;width:8px;height:8px;border-radius:50%%;background:var(--cyan);transform:translateY(-1px)}
+.fic .fmeta{margin-top:16px;font-size:.85rem;color:var(--mut)}
+.fdl{display:none}.fdl.on{display:block}.fdl p{margin:0 0 14px}.flg{display:flex;flex-wrap:wrap;gap:8px}
+.flg a{display:inline-flex;align-items:center;gap:6px;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.88rem;transition:all .2s}
+.flg a:hover,.flg a.cur{background:var(--k);border-color:var(--k);color:#fff}
+.mat td{font-variant-numeric:tabular-nums}
+@media(max-width:900px){.fic{grid-template-columns:1fr;gap:20px}.fic .fpv{transform:none}}
+"""
+CSS += FICHA_CSS
+
+FICHA_JS = r"""<script>
+(function(){var f=document.getElementById('ff');if(!f)return;var m=document.getElementById('fmsg'),b=document.getElementById('fsend'),lb=b.textContent,dl=document.getElementById('fdl'),M=f.dataset.modelo,K='gp_ficha';
+var demo=location.protocol==='file:';
+function pase(){try{var p=JSON.parse(localStorage.getItem(K)||'null');return p&&p.exp*1000>Date.now()?p.pase:null}catch(e){return null}}
+function url(l,p){return '/api/ficha.php?f='+M+'-'+l+'&p='+p}
+function show(p,l){f.hidden=true;dl.classList.add('on');dl.querySelectorAll('a[data-l]').forEach(function(a){a.href=demo?'#ficha':url(a.dataset.l,p);a.classList.toggle('cur',a.dataset.l===l)})}
+var p0=pase();if(p0)show(p0,'');
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
+m.className='msg';b.disabled=true;b.textContent='Preparando la descarga…';
+var d=Object.fromEntries(new FormData(f));d.modelo=M;d.origen=location.href;d.utm=Object.fromEntries(new URLSearchParams(location.search));
+(demo?Promise.reject({demo:1}):fetch('/api/ficha.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j;return j})}))
+.then(function(j){try{localStorage.setItem(K,JSON.stringify({pase:j.pase,exp:j.exp}))}catch(e){}show(j.pase,d.lengua);location.href=j.url;window.gtag&&gtag('event','generate_lead',{form:'ficha_tecnica',modelo:M})})
+.catch(function(err){b.disabled=false;b.textContent=lb;
+if(err&&err.demo){m.className='msg ok';m.textContent='Modo demo: en el servidor se crea un lead en Odoo con la etiqueta «Descarga ficha técnica» y se descarga el PDF al momento.';return}
+m.className='msg err';m.textContent=(err&&err.error)||'No hemos podido preparar la descarga. Escríbenos a sales@gimpadel.com o por WhatsApp.'})})})();
+</script>"""
+
+def ficha_block(pg, key, m):
+    po = '<option value="" disabled selected>Selecciona tu país</option>' + ''.join(f'<option value="{c}">{n}</option>' for c, n in CON_PAISES if c) + '<option value="XX">Otro país</option>'
+    lo = ''.join(f'<option value="{c}">{n}</option>' for c, n in FICHA_LENGUAS)
+    lk = ''.join(f'<a data-l="{c}" href="#ficha" download>{c.upper()} · {n}</a>' for c, n in FICHA_LENGUAS)
+    return f"""<section id="ficha" class="soft" aria-labelledby="fic-t"><div class="w fic">
+<div><span class="eb">Descarga gratuita</span><h2 id="fic-t">Ficha técnica de la {m['nombre']} <em>en PDF</em></h2>
+<div class="fpv">{picture(pg, 'ficha-' + m['slug'], f'Portada de la ficha técnica en PDF de la pista de pádel {m["nombre"]}', '(max-width:900px) 100vw, 560px')}<span>PDF</span></div>
+<ul><li>Especificaciones y lista de materiales de la estructura</li><li>Valoración técnica: solidez, estética, rebotes y ritmo de juego</li><li>Proyectos realizados con este modelo</li><li>Disponible en español, inglés, francés, alemán, italiano y portugués</li></ul>
+<p class="fmeta">PDF · 5 páginas · menos de 2 MB</p></div>
+<div class="cfm"><h3 style="font-size:1.35rem;margin-bottom:6px">Recíbela al momento</h3><p class="sm2" style="margin-bottom:18px;white-space:normal">Déjanos tus datos y la descarga empieza en el acto. Los campos con * son obligatorios.</p>
+<form id="ff" data-modelo="{m['slug']}" novalidate>
+<div><label class="l" for="f2-n">Nombre *</label><input id="f2-n" name="nombre" required autocomplete="name"></div>
+<div><label class="l" for="f2-e">Club o empresa</label><input id="f2-e" name="empresa" autocomplete="organization"></div>
+<div><label class="l" for="f2-m">Email *</label><input id="f2-m" name="email" type="email" required autocomplete="email"></div>
+<div><label class="l" for="f2-t">Teléfono / WhatsApp</label><input id="f2-t" name="telefono" type="tel" autocomplete="tel"></div>
+<div><label class="l" for="f2-p">País *</label><select id="f2-p" name="pais" required>{po}</select></div>
+<div><label class="l" for="f2-l">Idioma de la ficha</label><select id="f2-l" name="lengua">{lo}</select></div>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="ck full"><input type="checkbox" name="rgpd" value="1" required><span>Acepto la <a href="{pg.u('politica-de-privacidad/')}">política de privacidad</a> y que GIMPADEL me contacte sobre mi proyecto.</span></label>
+<button class="btn b1 full" type="submit" id="fsend">Descargar ficha técnica (PDF)</button>
+<div class="msg full" id="fmsg" role="status" aria-live="polite"></div>
+</form>
+<div class="fdl" id="fdl"><p><b>¡Listo! Tu descarga ha comenzado.</b><br>Puedes volver a descargarla en cualquier idioma:</p><div class="flg">{lk}</div>
+<p class="sm2" style="margin-top:16px;white-space:normal">¿Quieres el precio con tu configuración? <a href="{pg.u('?modelo=' + key + '#configurador')}">Diséñala en 3D</a> y te enviamos presupuesto.</p></div>
+</div>
+</div></section>"""
+
 def page_model(key):
     m = MODELOS[key]
     pg = Page(f'pistas/{m["slug"]}/')
@@ -1089,7 +1163,7 @@ def page_model(key):
     if len(title) > 60: title = f'Pista de Pádel {m["nombre"]} | GIMPADEL'
     desc = m['meta']
     faq = [(f'¿Para qué tipo de instalación es la {m["nombre"]}?', m['ideal']),
-           (f'¿Qué vidrio lleva la {m["nombre"]}?', 'Vidrio templado de seguridad de 10 o 12 mm de espesor, a elegir según el uso de la pista.'),
+           (f'¿Qué vidrio lleva la {m["nombre"]}?', 'Vidrio templado de seguridad de 10 o 12 mm, laminado 6+6 mm o vidrio Acoustic System, a elegir según el uso de la pista.'),
            (f'¿Puedo elegir el color de la {m["nombre"]}?', 'Sí: la estructura se fabrica en cualquier color de la carta RAL, y el césped está disponible en azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono azul claro / azul oscuro (según fabricante).'),
            (f'¿Cuánto tarda la instalación de una {m["nombre"]}?', 'Al fabricar en nuestras propias instalaciones controlamos los plazos de entrega. Te confirmamos el plazo exacto de fabricación, transporte y montaje en el presupuesto.'),
            (f'¿La {m["nombre"]} es una pista reglamentaria?', 'Sí. Tiene las medidas oficiales de 20 × 10 m y los cerramientos que fija el Reglamento de Juego de la FIP: fondos de 4 m (3 m de vidrio y 1 m de malla) y laterales escalonados de vidrio con malla central.'),
@@ -1105,13 +1179,18 @@ def page_model(key):
     others = ''.join(model_card(pg, k, o) for k, o in MODELOS.items() if k != key)
     spec = [('Dimensiones de juego', '20 × 10 m (medidas reglamentarias)'), ('Fondos', '4 m de altura: 3 m de vidrio + 1 m de malla'),
             ('Laterales', 'Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central'),
-            ('Estructura', m['estructura']), ('Color', 'Cualquier color de la carta RAL'), ('Vidrio', 'Templado de seguridad de 10 mm o 12 mm'),
+            ('Estructura', m['estructura']), ('Color', 'Cualquier color de la carta RAL'), ('Vidrio', 'Templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), laminado 6+6 mm o Acoustic System'),
             ('Césped artificial', 'Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono'),
             ('Iluminación', m['ilum'] + '. Opciones (8 luminarias): LED 200 W · 579 lx · Clase II, 240 W · 697 lx · Clase II o 320 W · 788 lx · Clase I; o LED perimetral · 1.000 lx · Clase I'),
             ('LED lineal 240 W', '240 W · 40.800 lm · 170 lm/W · 5.000 K · IRC > 80 · IP66 · IK08 · 50.000 h · driver regulable 0-10 V · sin parpadeo'),
             ('Personalización', 'Logo en la protección de la red y en la entrada' + (', y en las aletas de las esquinas' if key == 'full' else '')),
             ('Accesorios', 'Bancos, marcadores de juego, césped exterior e interior'), ('Soluciones técnicas', 'Pistas móviles para eventos'),
             ('Instalación', 'Interior y exterior, en cualquier país')]
+    if key != 'pro': spec.insert(6, ('Fijación del vidrio', 'Sistema GIM-PAR®'))
+    spec += [('Tornillería', 'Pasante de cabeza redonda, zincada anti-óxido'), ('Anclaje', 'Tacos expansivos'),
+             ('Accesos', 'Entradas y salidas con medidas reglamentarias para el juego exterior'),
+             ('Calidad', 'Fabricación con sistema de gestión ISO 9001 e ISO 14001')]
+    mat_html = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in FICHA_MAT[key])
     spec_html = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in spec)
     body = f'''{header(pg, 'pistas', solid=True)}
 <main id="main">
@@ -1119,20 +1198,22 @@ def page_model(key):
 <div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span><a href="{pg.u('#modelos')}">Pistas</a><span>/</span>{m['nombre']}</nav>
 <span class="eb">{m['tag']}</span><h1>Pista de pádel <em>{m['nombre']}</em></h1>
 <p class="lead">{m['corto']}</p>
-<div class="ctas"><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Configurar en 3D</a><a class="btn b3" href="https://wa.me/{EMPRESA['tel_link']}?text={esc('Hola, quiero información sobre la pista ' + m['nombre'])}">Consultar por WhatsApp</a></div></div>
+<div class="ctas"><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Configurar en 3D</a><a class="btn b3" href="#ficha">Ficha técnica (PDF)</a></div></div>
 <div class="ph" style="background:#fff;aspect-ratio:3/2">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 620px', eager=True)}</div>
 </div></section>
 
 <section><div class="w g2" style="align-items:start">
 <div><span class="eb">Descripción</span><h2>Así es la {m['nombre']}</h2>
-<p class="tldr"><b>En resumen:</b> la {m['nombre']} es una pista de pádel reglamentaria de 20 × 10 m diseñada y fabricada en España por GIMPADEL. {m['estructura']}, vidrio templado de seguridad de 10 o 12 mm, {m['ilum'].replace('LED tipo', 'iluminación LED tipo').replace('LED lineal', 'iluminación LED lineal')} y estructura en cualquier color RAL. Recomendada para: {m['uso'][0].lower() + m['uso'][1:]}.</p>
+<p class="tldr"><b>En resumen:</b> la {m['nombre']} es una pista de pádel reglamentaria de 20 × 10 m diseñada y fabricada en España por GIMPADEL. {m['estructura']}, vidrio templado de seguridad de 10 o 12 mm (también laminado 6+6 mm o Acoustic System), {m['ilum'].replace('LED tipo', 'iluminación LED tipo').replace('LED lineal', 'iluminación LED lineal')} y estructura en cualquier color RAL. Recomendada para: {m['uso'][0].lower() + m['uso'][1:]}.</p>
 <p class="lead">{m['largo']}</p>
 <ul class="pill" style="list-style:none">{''.join(f'<li><h3>{esc(r)}</h3></li>' for r in m['rasgos'])}</ul>
 <h3 style="margin:40px 0 4px">Valoración técnica</h3>{bars(m['notas'])}
 <p class="sm2"><b>Ideal para:</b> {m['ideal']}</p></div>
 <div><span class="eb">Ficha técnica</span><h2>Especificaciones</h2><table class="spec"><caption class="hp">Ficha técnica {m['nombre']}</caption><tbody>{spec_html}</tbody></table>
+<h3 style="margin:40px 0 4px">Estructura y materiales</h3><table class="spec mat"><caption class="hp">Lista de materiales de la estructura {m['nombre']}</caption><tbody>{mat_html}</tbody></table>
 <div class="ph" style="margin-top:32px;background:#fff;aspect-ratio:3/2">{picture(pg, m['img2'], f'Pista de pádel GIMPADEL {m["nombre"]}, vista alternativa', '(max-width:960px) 100vw, 620px')}</div></div>
 </div></section>
+{ficha_block(pg, key, m)}
 
 <section class="soft"><div class="w" style="max-width:920px"><span class="eb">Preguntas frecuentes</span><h2>Sobre la {m['nombre']}</h2>{faq_html(faq)}</div></section>
 <section aria-labelledby="cmp-t"><div class="w"><span class="eb">Comparativa</span><h2 id="cmp-t">{m['nombre']} frente a los otros <em>modelos Berilio</em></h2>{compare(pg, key)}</div></section>
@@ -1141,6 +1222,7 @@ def page_model(key):
 </main>
 {footer(pg)}
 {BASE_JS}
+{FICHA_JS}
 </body></html>'''
     schema = [product(spec), faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Pistas', '#modelos'), (m['nombre'], pg.path)])]
     return pg, head(pg, title, desc, schema, og_img=m['img']) + body
@@ -1232,7 +1314,7 @@ def llms_txt():
 
 Datos clave: {cif}. Sistema de gestión certificado ISO 9001 (calidad) e ISO 14001 (medio ambiente) por ADOK Certificación. Miembro del Clúster Internacional de Pádel. Distribuidor oficial de césped Mondo, Realturf y ACT Sport, y partner tecnológico oficial de Smartpadel y Playtomic. Pistas en más de 20 países, entre ellos España, Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Hungría, Reino Unido, Kenia y Australia, entre ellas Padel Arena Perugia (Best Padel Club in Italy, Italian Padel Awards) y el Misano World Circuit.
 
-Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), estructura de acero en cualquier color RAL, césped fibrilado o texturizado (WPT) en nueve colores, bitono incluido (Mondo, Realturf o ACT Sport) e iluminación LED de 200, 240 o 320 W (579, 697 y 788 lux con 8 luminarias) o LED perimetral (1.000 lux). Personalización con logo en la red, la entrada y, en la Full Panoramic, las aletas de las esquinas.
+Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), laminado 6+6 mm o Acoustic System, estructura de acero en cualquier color RAL, césped fibrilado o texturizado (WPT) en nueve colores, bitono incluido (Mondo, Realturf o ACT Sport) e iluminación LED de 200, 240 o 320 W (579, 697 y 788 lux con 8 luminarias) o LED perimetral (1.000 lux). Personalización con logo en la red, la entrada y, en la Full Panoramic, las aletas de las esquinas.
 
 ## Modelos de pistas de pádel
 {mod}

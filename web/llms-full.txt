@@ -39,7 +39,7 @@ Berilio Full Panoramic
 Medidas reglamentarias 20 × 10 m
 Cristal sin montantes
 Sin pilares en las esquinas (360°)
-Vidrio templado 10 o 12 mm
+Vidrio 10 mm, 12 mm, 6+6 mm o Acoustic
 Ideal para
 Clubes y exportación
 Clubes premium
@@ -149,7 +149,7 @@ URL: https://www.gimpadel.com/pistas/berilio-pro/
 ### Pista de pádel Berilio Pro
 Diseñada para economizar tu inversión con una calidad y un diseño excelentes. Versátil, personalizable y perfecta para la exportación.
 #### Así es la Berilio Pro
-En resumen: la Berilio Pro es una pista de pádel reglamentaria de 20 × 10 m diseñada y fabricada en España por GIMPADEL. Montantes cada 2 m en todo el perímetro, vidrio templado de seguridad de 10 o 12 mm, iluminación LED tipo proyector de 200 W sobre báculo recto, o iluminación LED lineal de 240 W y estructura en cualquier color RAL. Recomendada para: clubes, polideportivos, hoteles y exportación.
+En resumen: la Berilio Pro es una pista de pádel reglamentaria de 20 × 10 m diseñada y fabricada en España por GIMPADEL. Montantes cada 2 m en todo el perímetro, vidrio templado de seguridad de 10 o 12 mm (también laminado 6+6 mm o Acoustic System), iluminación LED tipo proyector de 200 W sobre báculo recto, o iluminación LED lineal de 240 W y estructura en cualquier color RAL. Recomendada para: clubes, polideportivos, hoteles y exportación.
 El modelo GIMPADEL Berilio Pro es un innovador tipo de pista diseñado para economizar tu inversión sin renunciar a una calidad y un diseño excelentes. Con diseño personalizable y una gran versatilidad, está dirigido a todo tipo de instalaciones y es perfecto para la exportación.
 - Estructura de acero con montantes cada 2 m
 - Focos LED dobles sobre báculo recto
@@ -168,7 +168,7 @@ Montantes cada 2 m en todo el perímetro
 Color
 Cualquier color de la carta RAL
 Vidrio
-Templado de seguridad de 10 mm o 12 mm
+Templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), laminado 6+6 mm o Acoustic System
 Césped artificial
 Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono
 Iluminación
@@ -183,9 +183,44 @@ Soluciones técnicas
 Pistas móviles para eventos
 Instalación
 Interior y exterior, en cualquier país
+Tornillería
+Pasante de cabeza redonda, zincada anti-óxido
+Anclaje
+Tacos expansivos
+Accesos
+Entradas y salidas con medidas reglamentarias para el juego exterior
+Calidad
+Fabricación con sistema de gestión ISO 9001 e ISO 14001
+##### Estructura y materiales
+Pilares de esquina
+4 · doble pilar 100 × 50 × 2 mm
+Chapas de unión de esquina con logo
+4 · chapa 4000 × 3 mm
+Pilares de 4 m
+12 · 120 × 60 × 2 mm
+Pilares de 3 m
+14 · 100 × 50 × 2 mm
+Báculos rectos de 3 m
+4 · 100 × 50 × 2 mm
+Refuerzos de chapa en pilar
+14 · 850 × 100 × 2 mm
+Paneles de malla de fondo
+14 · 1994 × 995 mm
+Paneles de malla intermedios
+10 · 1994 × 2995 mm
+Paneles de malla de puerta
+2 · 1155 × 2000 mm
+#### Ficha técnica de la Berilio Pro en PDF
+- Especificaciones y lista de materiales de la estructura
+- Valoración técnica: solidez, estética, rebotes y ritmo de juego
+- Proyectos realizados con este modelo
+- Disponible en español, inglés, francés, alemán, italiano y portugués
+PDF · 5 páginas · menos de 2 MB
+##### Recíbela al momento
+¡Listo! Tu descarga ha comenzado.Puedes volver a descargarla en cualquier idioma:
 #### Sobre la Berilio Pro
 Clubes que amplían pistas, polideportivos municipales, urbanizaciones, hoteles y proyectos de exportación.
-Vidrio templado de seguridad de 10 o 12 mm de espesor, a elegir según el uso de la pista.
+Vidrio templado de seguridad de 10 o 12 mm, laminado 6+6 mm o vidrio Acoustic System, a elegir según el uso de la pista.
 Sí: la estructura se fabrica en cualquier color de la carta RAL, y el césped está disponible en azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono azul claro / azul oscuro (según fabricante).
 Al fabricar en nuestras propias instalaciones controlamos los plazos de entrega. Te confirmamos el plazo exacto de fabricación, transporte y montaje en el presupuesto.
 Sí. Tiene las medidas oficiales de 20 × 10 m y los cerramientos que fija el Reglamento de Juego de la FIP: fondos de 4 m (3 m de vidrio y 1 m de malla) y laterales escalonados de vidrio con malla central.
@@ -229,7 +264,7 @@ Ritmo de juego
 8/10
 10/10
 Común a los tres
-20 × 10 m reglamentaria · vidrio templado de 10 o 12 mm · cualquier color RAL · césped fibrilado o texturizado (WPT) · interior y exterior
+20 × 10 m reglamentaria · vidrio templado de 10 o 12 mm, laminado 6+6 mm o Acoustic · cualquier color RAL · césped fibrilado o texturizado (WPT) · interior y exterior
 #### Otros modelos Berilio
 ##### Berilio Panoramic
 Una pista de pádel única, diseñada con precisión milimétrica. Perfecta para jugadores y organizaciones que buscan una pista premium.
@@ -245,7 +280,7 @@ URL: https://www.gimpadel.com/pistas/berilio-panoramic/
 ### Pista de pádel Berilio Panoramic
 Una pista de pádel única, diseñada con precisión milimétrica. Perfecta para jugadores y organizaciones que buscan una pista premium.
 #### Así es la Berilio Panoramic
-En resumen: la Berilio Panoramic es una pista de pádel reglamentaria de 20 × 10 m diseñada y fabricada en España por GIMPADEL. Cristal sin montantes, viga perimetral y pilares en las 4 esquinas, vidrio templado de seguridad de 10 o 12 mm, iluminación LED tipo proyector de 200 W sobre báculo curvo, o iluminación LED lineal de 240 W y estructura en cualquier color RAL. Recomendada para: clubes premium y pistas de exhibición.
+En resumen: la Berilio Panoramic es una pista de pádel reglamentaria de 20 × 10 m diseñada y fabricada en España por GIMPADEL. Cristal sin montantes, viga perimetral y pilares en las 4 esquinas, vidrio templado de seguridad de 10 o 12 mm (también laminado 6+6 mm o Acoustic System), iluminación LED tipo proyector de 200 W sobre báculo curvo, o iluminación LED lineal de 240 W y estructura en cualquier color RAL. Recomendada para: clubes premium y pistas de exhibición.
 El modelo GIMPADEL Berilio Panoramic es un tipo de pista de pádel único, diseñado con precisión milimétrica. Sus cristales sin montantes, enmarcados por una viga perimetral, ofrecen una visión panorámica limpia para jugadores y público. Perfecta para jugadores y organizaciones que buscan una pista premium.
 - Cristal panorámico sin montantes
 - Viga perimetral y pilares en las 4 esquinas
@@ -264,7 +299,9 @@ Cristal sin montantes, viga perimetral y pilares en las 4 esquinas
 Color
 Cualquier color de la carta RAL
 Vidrio
-Templado de seguridad de 10 mm o 12 mm
+Templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), laminado 6+6 mm o Acoustic System
+Fijación del vidrio
+Sistema GIM-PAR®
 Césped artificial
 Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono
 Iluminación
@@ -279,9 +316,42 @@ Soluciones técnicas
 Pistas móviles para eventos
 Instalación
 Interior y exterior, en cualquier país
+Tornillería
+Pasante de cabeza redonda, zincada anti-óxido
+Anclaje
+Tacos expansivos
+Accesos
+Entradas y salidas con medidas reglamentarias para el juego exterior
+Calidad
+Fabricación con sistema de gestión ISO 9001 e ISO 14001
+##### Estructura y materiales
+Fondos panorámicos
+2 · perfil 100 × 100 × 3 mm
+Pilares de 3 m
+8 · 80 × 60 × 2 mm
+Báculos de 3 m
+4 · 80 × 60 × 2 mm
+Refuerzos de chapa en pilar
+8 · 850 × 100 × 2 mm
+Paneles de malla de fondo
+14 · 1994 × 995 mm
+Paneles de malla intermedios
+8 · 1994 × 2995 mm
+Paneles de malla de puerta
+4 · 1155 × 2000 mm
+Paneles de malla sobre puerta
+2 · 1994 × 995 mm
+#### Ficha técnica de la Berilio Panoramic en PDF
+- Especificaciones y lista de materiales de la estructura
+- Valoración técnica: solidez, estética, rebotes y ritmo de juego
+- Proyectos realizados con este modelo
+- Disponible en español, inglés, francés, alemán, italiano y portugués
+PDF · 5 páginas · menos de 2 MB
+##### Recíbela al momento
+¡Listo! Tu descarga ha comenzado.Puedes volver a descargarla en cualquier idioma:
 #### Sobre la Berilio Panoramic
 Clubes premium, pistas de exhibición y organizaciones que buscan la mejor experiencia de juego y de público.
-Vidrio templado de seguridad de 10 o 12 mm de espesor, a elegir según el uso de la pista.
+Vidrio templado de seguridad de 10 o 12 mm, laminado 6+6 mm o vidrio Acoustic System, a elegir según el uso de la pista.
 Sí: la estructura se fabrica en cualquier color de la carta RAL, y el césped está disponible en azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono azul claro / azul oscuro (según fabricante).
 Al fabricar en nuestras propias instalaciones controlamos los plazos de entrega. Te confirmamos el plazo exacto de fabricación, transporte y montaje en el presupuesto.
 Sí. Tiene las medidas oficiales de 20 × 10 m y los cerramientos que fija el Reglamento de Juego de la FIP: fondos de 4 m (3 m de vidrio y 1 m de malla) y laterales escalonados de vidrio con malla central.
@@ -325,7 +395,7 @@ Ritmo de juego
 8/10
 10/10
 Común a los tres
-20 × 10 m reglamentaria · vidrio templado de 10 o 12 mm · cualquier color RAL · césped fibrilado o texturizado (WPT) · interior y exterior
+20 × 10 m reglamentaria · vidrio templado de 10 o 12 mm, laminado 6+6 mm o Acoustic · cualquier color RAL · césped fibrilado o texturizado (WPT) · interior y exterior
 #### Otros modelos Berilio
 ##### Berilio Pro
 Diseñada para economizar tu inversión con una calidad y un diseño excelentes. Versátil, personalizable y perfecta para la exportación.
@@ -341,7 +411,7 @@ URL: https://www.gimpadel.com/pistas/berilio-full-panoramic/
 ### Pista de pádel Berilio Full Panoramic
 Diseño minimalista que elimina por completo los pilares de las esquinas: visión panorámica de 360° sin obstáculos. Perfecta para torneos y exhibiciones.
 #### Así es la Berilio Full Panoramic
-En resumen: la Berilio Full Panoramic es una pista de pádel reglamentaria de 20 × 10 m diseñada y fabricada en España por GIMPADEL. Sin pilares en las esquinas, aletas aerodinámicas superiores, vidrio templado de seguridad de 10 o 12 mm, iluminación LED lineal: 2 luminarias de 240 W asimétricas por báculo en Z, 8 por pista (o proyector de 200 W) y estructura en cualquier color RAL. Recomendada para: pistas centrales, torneos y exhibiciones.
+En resumen: la Berilio Full Panoramic es una pista de pádel reglamentaria de 20 × 10 m diseñada y fabricada en España por GIMPADEL. Sin pilares en las esquinas, aletas aerodinámicas superiores, vidrio templado de seguridad de 10 o 12 mm (también laminado 6+6 mm o Acoustic System), iluminación LED lineal: 2 luminarias de 240 W asimétricas por báculo en Z, 8 por pista (o proyector de 200 W) y estructura en cualquier color RAL. Recomendada para: pistas centrales, torneos y exhibiciones.
 El modelo GIMPADEL Berilio Full Panoramic (antes Super Panoramic) es nuestra pista de referencia. Su diseño minimalista elimina por completo los pilares de las esquinas, proporcionando una visión panorámica de 360 grados sin obstáculos visuales. Es la pista elegida para torneos, exhibiciones y pistas centrales, como las de Padel Arena Perugia o Padelprix León.
 - Sin pilares en las esquinas: visión 360°
 - Aletas de esquina aerodinámicas con tu logo
@@ -360,7 +430,9 @@ Sin pilares en las esquinas, aletas aerodinámicas superiores
 Color
 Cualquier color de la carta RAL
 Vidrio
-Templado de seguridad de 10 mm o 12 mm
+Templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), laminado 6+6 mm o Acoustic System
+Fijación del vidrio
+Sistema GIM-PAR®
 Césped artificial
 Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono
 Iluminación
@@ -375,9 +447,44 @@ Soluciones técnicas
 Pistas móviles para eventos
 Instalación
 Interior y exterior, en cualquier país
+Tornillería
+Pasante de cabeza redonda, zincada anti-óxido
+Anclaje
+Tacos expansivos
+Accesos
+Entradas y salidas con medidas reglamentarias para el juego exterior
+Calidad
+Fabricación con sistema de gestión ISO 9001 e ISO 14001
+##### Estructura y materiales
+Fondos superiores panorámicos
+2 · perfil 200 × 100 × 3 mm
+Fondos inferiores panorámicos
+2 · perfil 100 × 100 × 3 mm
+Pilares de 3 m
+8 · 80 × 60 × 2 mm
+Báculos en Z o C de 3 m
+4 · 80 × 60 × 2 mm
+Refuerzos de chapa en pilar
+8 · 850 × 100 × 2 mm
+Paneles de malla de fondo
+14 · 1994 × 995 mm
+Paneles de malla intermedios
+8 · 1994 × 2995 mm
+Paneles de malla de puerta
+4 · 1155 × 2000 mm
+Paneles de malla sobre puerta
+2 · 1994 × 995 mm
+#### Ficha técnica de la Berilio Full Panoramic en PDF
+- Especificaciones y lista de materiales de la estructura
+- Valoración técnica: solidez, estética, rebotes y ritmo de juego
+- Proyectos realizados con este modelo
+- Disponible en español, inglés, francés, alemán, italiano y portugués
+PDF · 5 páginas · menos de 2 MB
+##### Recíbela al momento
+¡Listo! Tu descarga ha comenzado.Puedes volver a descargarla en cualquier idioma:
 #### Sobre la Berilio Full Panoramic
 Pistas centrales, torneos, exhibiciones, clubes de referencia y eventos con público.
-Vidrio templado de seguridad de 10 o 12 mm de espesor, a elegir según el uso de la pista.
+Vidrio templado de seguridad de 10 o 12 mm, laminado 6+6 mm o vidrio Acoustic System, a elegir según el uso de la pista.
 Sí: la estructura se fabrica en cualquier color de la carta RAL, y el césped está disponible en azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono azul claro / azul oscuro (según fabricante).
 Al fabricar en nuestras propias instalaciones controlamos los plazos de entrega. Te confirmamos el plazo exacto de fabricación, transporte y montaje en el presupuesto.
 Sí. Tiene las medidas oficiales de 20 × 10 m y los cerramientos que fija el Reglamento de Juego de la FIP: fondos de 4 m (3 m de vidrio y 1 m de malla) y laterales escalonados de vidrio con malla central.
@@ -421,7 +528,7 @@ Ritmo de juego
 8/10
 10/10
 Común a los tres
-20 × 10 m reglamentaria · vidrio templado de 10 o 12 mm · cualquier color RAL · césped fibrilado o texturizado (WPT) · interior y exterior
+20 × 10 m reglamentaria · vidrio templado de 10 o 12 mm, laminado 6+6 mm o Acoustic · cualquier color RAL · césped fibrilado o texturizado (WPT) · interior y exterior
 #### Otros modelos Berilio
 ##### Berilio Pro
 Diseñada para economizar tu inversión con una calidad y un diseño excelentes. Versátil, personalizable y perfecta para la exportación.
@@ -714,7 +821,7 @@ URL: https://www.gimpadel.com/normativa-pistas-padel/
 
 ### Normativa de pistas de pádel: medidas y normas UNE
 Todo lo que debe cumplir una pista de pádel en Europa: dimensiones oficiales, cerramientos, vidrio, pavimento, césped, iluminación y estructura.
-Por el equipo técnico de GIMPADEL · Actualizado el 17 de diciembre de 2026
+Por el equipo técnico de GIMPADEL · Actualizado el 18 de diciembre de 2026
 #### Medidas de una pista de pádel reglamentaria
 La pista es un rectángulo de 20 × 10 m (medidas interiores), dividido por una red. Las líneas de saque se sitúan a 6,95 m de la red y la línea central de saque divide en dos mitades iguales la zona entre la red y las líneas de saque.
 La red mide 10 m de largo y tiene una altura de 0,88 m en el centro y 0,92 m en los extremos.
@@ -1225,7 +1332,7 @@ Cómo iluminar una pista de pádel: lux según la norma UNE-EN 12193, proyector 
 URL: https://www.gimpadel.com/aviso-legal/
 
 ### Aviso legal
-Última actualización: 17 de diciembre de 2026
+Última actualización: 18 de diciembre de 2026
 #### 1. Datos identificativos
 En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que este sitio web, gimpadel.com, es titularidad de:
 Titular
@@ -1257,7 +1364,7 @@ Estas condiciones se rigen por la legislación española. Para cualquier controv
 URL: https://www.gimpadel.com/politica-de-privacidad/
 
 ### Política de privacidad
-Última actualización: 17 de diciembre de 2026
+Última actualización: 18 de diciembre de 2026
 #### 1. Responsable del tratamiento
 ARHAM SOLUCIONES Y PROYECTOS S.L. (GIMPADEL) · CIF B24674590 · C/ Hospicio, 4 Bajo – 24003 León (España) · Email: sales@gimpadel.com
 #### 2. Qué datos tratamos
@@ -1294,7 +1401,7 @@ Aplicamos medidas técnicas y organizativas adecuadas: conexión cifrada (HTTPS)
 URL: https://www.gimpadel.com/politica-de-cookies/
 
 ### Política de cookies
-Última actualización: 17 de diciembre de 2026
+Última actualización: 18 de diciembre de 2026
 #### 1. ¿Qué son las cookies?
 Son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita.
 #### 2. Cookies que usa este sitio

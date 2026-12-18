@@ -96,6 +96,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v89-internacional | 2026-12-17 | Inicio: nueva sección «Pistas GIMPADEL en más de 20 países» con 13 países y un mosaico de 6 fotos (Suiza, Portugal, Países Bajos, Italia, Kenia, Reino Unido) en AVIF/WebP ligeras; FAQ, llms.txt y pie con los países |
 | v90-fichas-tecnicas | 2026-12-18 | Fichas técnicas en PDF (3 modelos × 6 idiomas, comprimidas de 5-10 MB a menos de 2 MB) descargables tras un formulario corto: lead en Odoo con la etiqueta «Descarga ficha técnica» y pase de 30 días para el resto de idiomas (`api/ficha.php`, PDF en carpeta bloqueada). Páginas de modelo: lista de materiales de la estructura, sistema GIM-PAR®, tornillería, anclaje, ISO 9001/14001 y vidrio 6+6 / Acoustic; cliente de Odoo separado en `api/odoo-lib.php` |
 | v91-fotos-proyectos | 2026-12-18 | Proyectos del inicio con mejores fotos: Colors Play District (vista aérea profesional), Club Sport House Baroni (foto completa con el arco de madera), Misano World Circuit (cielo azul en lugar de gris). Padel Arena Perugia y Milano Urban Padel sustituyen a Pistas móviles y Ludipadel |
+| v92-mapa-interactivo | 2026-12-18 | Sección Internacional: mapa interactivo de Europa (SVG ligero, carga diferida) con insertos de Kenia y Australia, marcadores animados, chips por país y ficha de proyectos al pasar el ratón o pulsar. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -99,8 +99,8 @@ PROYECTOS = [
     ('proyecto-padelta-thun', 'Padelta Thun', 'Dierikon, Lucerna, Suiza', 'Centro indoor multipista.'),
     ('proyecto-excelsior-hasselt', 'Excelsior T.C.', 'Hasselt, Bélgica', 'Pistas exteriores en club de tenis.'),
     ('proyecto-la-milla-del-rio', 'La Milla del Río', 'León, España', 'Pista con cubierta Line Club.'),
-    ('proyecto-pistas-moviles-leon', 'Pistas móviles', 'León, España', 'Pista desmontable para eventos en el centro histórico.'),
-    ('proyecto-ludipadel', 'Ludipadel', 'Club indoor', 'Pistas cubiertas con 2 luminarias LED lineales por báculo.'),
+    ('proyecto-padel-arena-perugia', 'Padel Arena Perugia', 'Perugia, Italia', 'Best Padel Club in Italy (Italian Padel Awards).'),
+    ('proyecto-milano-urban-padel', 'Milano Urban Padel', 'Milán, Italia', 'Club indoor con pistas panorámicas.'),
     ('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Arosa, Suiza', 'Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).'),
 ]
 MUNDO = [   # fotos de la sección «GIMPADEL en el mundo» (de la carpeta de proyectos por países)

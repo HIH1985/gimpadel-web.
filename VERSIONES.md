@@ -97,6 +97,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v90-fichas-tecnicas | 2026-12-18 | Fichas técnicas en PDF (3 modelos × 6 idiomas, comprimidas de 5-10 MB a menos de 2 MB) descargables tras un formulario corto: lead en Odoo con la etiqueta «Descarga ficha técnica» y pase de 30 días para el resto de idiomas (`api/ficha.php`, PDF en carpeta bloqueada). Páginas de modelo: lista de materiales de la estructura, sistema GIM-PAR®, tornillería, anclaje, ISO 9001/14001 y vidrio 6+6 / Acoustic; cliente de Odoo separado en `api/odoo-lib.php` |
 | v91-fotos-proyectos | 2026-12-18 | Proyectos del inicio con mejores fotos: Colors Play District (vista aérea profesional), Club Sport House Baroni (foto completa con el arco de madera), Misano World Circuit (cielo azul en lugar de gris). Padel Arena Perugia y Milano Urban Padel sustituyen a Pistas móviles y Ludipadel |
 | v92-mapa-interactivo | 2026-12-18 | Sección Internacional: mapa interactivo de Europa (SVG ligero, carga diferida) con insertos de Kenia y Australia, marcadores animados, chips por país y ficha de proyectos al pasar el ratón o pulsar. |
+| v93-modelos-sin-tabla | 2026-12-18 | Inicio: se elimina la tabla comparativa de modelos; sus datos (cristal sin montantes, sin pilares 360°, ideal para) pasan a las tarjetas y lo común a los tres queda en una línea bajo ellas. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

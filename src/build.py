@@ -380,7 +380,7 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .mc .im{aspect-ratio:3/2;background:#fff;position:relative;overflow:hidden}.mc .im img{width:100%%;height:100%%;object-fit:contain;padding:6px}
 .mc .bd{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
 .mc h3{font-size:1.55rem}.mc .tg{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--steel);margin:.2rem 0 .8rem}
-.mc p{font-size:.95rem;color:var(--mut)}
+.mc p{font-size:.95rem;color:var(--mut)}.mcf{list-style:none;padding:0;margin:0 0 18px;font-size:.88rem;display:grid;gap:5px}.mcf li{list-style:none}.mcf .y{color:var(--ink);font-weight:600}.mcf .n{color:#9aa3ad}.mcf .u{margin-top:4px;padding-top:9px;border-top:1px solid var(--line);color:var(--mut)}.mcf .u b{color:var(--ink);margin-right:4px}.mcc{margin-top:26px;text-align:center;font-size:.9rem;color:var(--mut)}
 .bars{display:grid;gap:9px;margin:20px 0 24px}
 .bar{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:10px;font-size:.82rem;font-weight:600}
 .bar i{display:block;height:6px;border-radius:6px;background:#e7eaf0;position:relative;overflow:hidden}.bar i:after{content:"";position:absolute;inset:0;width:var(--v);background:var(--grad);border-radius:6px}
@@ -684,10 +684,17 @@ var mq=document.getElementById('mq');if(mq){var mb2=mq.querySelector('.mqp');mb2
 def bars(notas):
     return '<div class="bars">' + ''.join(f'<div class="bar"><span style="text-align:left;color:inherit">{k}</span><i style="--v:{v*10}%"></i><span>{v}/10</span></div>' for k, v in notas.items()) + '</div>'
 
+MC_FEAT = {'pro': (False, False, 'Clubes y exportación'), 'panoramic': (True, False, 'Clubes premium'), 'full': (True, True, 'Torneos y pistas centrales')}
+
+def mc_feat(key):
+    a, b, u = MC_FEAT[key]
+    f = lambda ok, t: f'<li class="{"y" if ok else "n"}">{"✓" if ok else "—"} {t}</li>'
+    return f'<ul class="mcf">{f(a, "Cristal sin montantes")}{f(b, "Sin pilares en las esquinas (360°)")}<li class="u"><b>Ideal para</b> {u}</li></ul>'
+
 def model_card(pg, key, m, h='h3'):
     return f'''<article class="mc rv">
 <div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 400px')}</div>
-<div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p>{m['corto']}</p>{bars(m['notas'])}
+<div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p>{m['corto']}</p>{bars(m['notas'])}{mc_feat(key)}
 <div class="ac"><a class="btn b1 sm c3d" href="{pg.u('?modelo=' + key + '#configurador') if pg.path else '#configurador'}" data-cfg="{key}"><svg class="cu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z M3.5 7.3L12 12l8.5-4.7M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Configurar en 3D</a><a class="btn b4 sm fdt" href="{pg.u('pistas/' + m['slug'] + '/')}"><svg class="pl" viewBox="0 0 26 16" aria-hidden="true"><rect x="1" y="1" width="24" height="14" rx=".5"/><path d="M13 1v14M6.2 1v14M19.8 1v14M6.2 8h13.6"/></svg>Ficha técnica<span class="hp"> {m['nombre']}</span></a></div></div>
 </article>'''
 
@@ -1020,14 +1027,7 @@ def page_home():
 <h2 id="mod-t">Pistas <em>totalmente</em> configurables</h2>
 <p class="lead">Tres modelos sobre la misma ingeniería Berilio. Uno de nuestros mayores puntos fuertes es la flexibilidad para adaptar el catálogo a los requisitos de cada proyecto.</p>
 <div class="g3" style="margin-top:36px">{cards}</div>
-<div class="sx"><table class="cmp"><caption class="hp">Comparativa de modelos de pistas de pádel GIMPADEL</caption>
-<thead><tr><th scope="col">Característica</th><th scope="col">Berilio Pro</th><th scope="col">Berilio Panoramic</th><th scope="col">Berilio Full Panoramic</th></tr></thead><tbody>
-<tr><td>Medidas reglamentarias 20 × 10 m</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-<tr><td>Cristal sin montantes</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-<tr><td>Sin pilares en las esquinas (360°)</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
-<tr><td>Vidrio 10 mm, 12 mm, 6+6 mm o Acoustic</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-<tr><td>Ideal para</td><td>Clubes y exportación</td><td>Clubes premium</td><td>Torneos y pistas centrales</td></tr>
-</tbody></table></div>
+<p class="mcc">Los tres modelos: medidas reglamentarias 20 × 10 m · vidrio de 10 mm, 12 mm, laminado 6+6 mm o Acoustic · cualquier color RAL</p>
 </div></section>
 
 {configurador(pg)}

@@ -70,46 +70,26 @@ Protecciones con tu logo, bancos, papeleras y marcadores a juego con la pista.
 - RALa elegir
 ##### Cada pista, dibujada con luz
 Líneas LED suspendidas que marcan el contorno de cada pista. La imagen premium que hace que tu club se recuerde.
-#### Clubes que juegan en primera
-De un circuito de MotoGP a una pista flotante en un lago de los Alpes, centros indoor en Suiza o pistas desmontables en el centro histórico de León. Algunos de nuestros proyectos en Europa.
-##### Misano World Circuit
-Misano, Italia · Pista de exhibición en el circuito de MotoGP.
-##### Bamvolea León
-León, España · Club indoor de alto rendimiento de Bamvolea (antes Padelprix).
-##### Colors Play District
-Montesilvano, Italia · Instalación de 8 pistas cubiertas.
-##### Club Sport House Baroni
-Penne, Pescara, Italia · Pistas bajo cubierta de madera laminada.
-##### Padelta Thun
-Dierikon, Lucerna, Suiza · Centro indoor multipista.
-##### Excelsior T.C.
-Hasselt, Bélgica · Pistas exteriores en club de tenis.
-##### La Milla del Río
-León, España · Pista con cubierta Line Club.
-##### Padel Arena Perugia
-Perugia, Italia · Best Padel Club in Italy (Italian Padel Awards).
-##### Milano Urban Padel
-Milán, Italia · Club indoor con pistas panorámicas.
-##### Padelta Milandia
-Zúrich, Suiza · Centro indoor bajo cubierta de madera laminada.
-##### Padelta Puls 5
-Zúrich, Suiza · Pistas en una antigua nave industrial.
-##### Padelite
-Burgos, España · Club indoor de 11 pistas.
+#### Clubes que juegan en primera, en más de 20 países
+Fabricamos en España y enviamos e instalamos en cualquier país: de un circuito de MotoGP a una pista flotante en un lago de los Alpes, de Suiza a Kenia o Australia. Nuestro equipo de logística y montaje se encarga de todo.
 ##### Padelta Arosa
 Arosa, Suiza · Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).
+##### Misano World Circuit
+Misano, Italia · Pista de exhibición en el circuito de MotoGP.
+##### Padel Arena Perugia
+Perugia, Italia · Best Padel Club in Italy (Italian Padel Awards).
+##### Bamvolea León
+León, España · Club indoor de alto rendimiento de Bamvolea (antes Padelprix).
+##### Padelite
+Burgos, España · Club indoor de 11 pistas.
+Ver todos los proyectos →
++20países con pistasGIMPADEL instaladas
 ##### Clubes y proyectos que confían en GIMPADEL
 #### Premiados en casa y fuera
 Leer la noticia →
 - Mención Especial 2025Federación de Pádel de Castilla y León
 - Mención Especial Sector ServiciosFELE · Empresas de León
 - Best Padel Club in ItalyItalian Padel Awards · Padel Arena Perugia, 9 pistas Berilio Full Panoramic
-#### Pistas GIMPADEL en más de 20 países
-Fabricamos en España y enviamos e instalamos en cualquier país: de Suiza a Kenia, de Portugal a Australia. Nuestro equipo de logística y montaje se encarga de todo el proceso.
-+20países con pistasGIMPADEL instaladas
-Configurador 3D GIMPADEL · en tiempo real
-#### Tu pista, diseñada al detalle antes de fabricarla
-Modelo, color RAL, césped, vidrio e iluminación. Lo ves en 3D y recibes un presupuesto cerrado en 24 h.
 #### ¿Quieres distribuir nuestras pistas?
 Buscamos profesionales para crecer juntos en nuevos mercados. Te damos producto diferencial, formación y apoyo comercial para una relación en la que ganamos todos.
 - 01Formación en fábricaVisitas a nuestra planta de León y formación continua de producto e instalación.
@@ -145,7 +125,6 @@ El modelo GIMPADEL Berilio Pro es un innovador tipo de pista diseñado para econ
 - Cualquier color de la carta RAL
 - Interior y exterior
 #### Lo esencial, de un vistazo
-Clubes que amplían pistas, polideportivos municipales, urbanizaciones, hoteles y proyectos de exportación.
 Dimensiones de juego
 20 × 10 m (medidas reglamentarias)
 Fondos
@@ -190,7 +169,6 @@ Estructura y materiales
 - 14 Paneles de malla de fondo1994 × 995 mm
 - 10 Paneles de malla intermedios1994 × 2995 mm
 - 2 Paneles de malla de puerta1155 × 2000 mm
-#### La Berilio Pro en clubes reales
 #### Ficha técnica de la Berilio Pro en PDF
 - Especificaciones y lista de materiales de la estructura
 - Valoración técnica: solidez, estética, rebotes y ritmo de juego
@@ -265,7 +243,6 @@ El modelo GIMPADEL Berilio Panoramic es un tipo de pista de pádel única, dise�
 - Báculos curvos con proyector LED
 - Interior y exterior
 #### Lo esencial, de un vistazo
-Clubes premium, pistas de exhibición y organizaciones que buscan la mejor experiencia de juego y de público.
 Dimensiones de juego
 20 × 10 m (medidas reglamentarias)
 Fondos
@@ -311,7 +288,6 @@ Estructura y materiales
 - 8 Paneles de malla intermedios1994 × 2995 mm
 - 4 Paneles de malla de puerta1155 × 2000 mm
 - 2 Paneles de malla sobre puerta1994 × 995 mm
-#### La Berilio Panoramic en clubes reales
 #### Ficha técnica de la Berilio Panoramic en PDF
 - Especificaciones y lista de materiales de la estructura
 - Valoración técnica: solidez, estética, rebotes y ritmo de juego
@@ -386,7 +362,6 @@ El modelo GIMPADEL Berilio Full Panoramic es la mejor pista del mercado. Su dise
 - 2 luminarias LED lineales de 240 W por báculo
 - Interior y exterior
 #### Lo esencial, de un vistazo
-Pistas centrales, torneos, exhibiciones, clubes de referencia y eventos con público.
 Dimensiones de juego
 20 × 10 m (medidas reglamentarias)
 Fondos
@@ -433,7 +408,6 @@ Estructura y materiales
 - 8 Paneles de malla intermedios1994 × 2995 mm
 - 4 Paneles de malla de puerta1155 × 2000 mm
 - 2 Paneles de malla sobre puerta1994 × 995 mm
-#### La Berilio Full Panoramic en clubes reales
 #### Ficha técnica de la Berilio Full Panoramic en PDF
 - Especificaciones y lista de materiales de la estructura
 - Valoración técnica: solidez, estética, rebotes y ritmo de juego
@@ -779,7 +753,7 @@ URL: https://www.gimpadel.com/normativa-pistas-padel/
 
 ### Normativa de pistas de pádel: medidas y normas UNE
 Todo lo que debe cumplir una pista de pádel en Europa: dimensiones oficiales, cerramientos, vidrio, pavimento, césped, iluminación y estructura.
-Por el equipo técnico de GIMPADEL · Actualizado el 18 de diciembre de 2026
+Por el equipo técnico de GIMPADEL · Actualizado el 19 de diciembre de 2026
 #### Medidas de una pista de pádel reglamentaria
 La pista es un rectángulo de 20 × 10 m (medidas interiores), dividido por una red. Las líneas de saque se sitúan a 6,95 m de la red y la línea central de saque divide en dos mitades iguales la zona entre la red y las líneas de saque.
 La red mide 10 m de largo y tiene una altura de 0,88 m en el centro y 0,92 m en los extremos.
@@ -817,6 +791,44 @@ En la Unión Europea el vidrio debe ser templado de seguridad conforme a la norm
 La referencia en Europa es la norma UNE-EN 12193 de iluminación de instalaciones deportivas, que fija niveles de iluminancia y uniformidad según la clase de competición.
 Según el informe UNE 41958 IN de pavimentos deportivos, en pavimentos no drenantes la pendiente transversal máxima es del 1 % y la planeidad debe ser inferior a 3 mm medidos con regla de 3 m.
 Diseña tu pista conforme a reglamento →
+
+---
+
+## Proyectos de pistas de pádel en más de 20 países | GIMPADEL
+URL: https://www.gimpadel.com/proyectos-pistas-padel/
+
+### Proyectos de pistas de pádel en más de 20 países
+Clubes, circuitos, hoteles y centros indoor que juegan en pistas GIMPADEL, fabricadas en León (España) e instaladas por nuestro propio equipo.
+#### Clubes que juegan en primera
+##### Misano World Circuit
+Misano, Italia · Pista de exhibición en el circuito de MotoGP.
+##### Bamvolea León
+León, España · Club indoor de alto rendimiento de Bamvolea (antes Padelprix).
+##### Colors Play District
+Montesilvano, Italia · Instalación de 8 pistas cubiertas.
+##### Club Sport House Baroni
+Penne, Pescara, Italia · Pistas bajo cubierta de madera laminada.
+##### Padelta Thun
+Dierikon, Lucerna, Suiza · Centro indoor multipista.
+##### Excelsior T.C.
+Hasselt, Bélgica · Pistas exteriores en club de tenis.
+##### La Milla del Río
+León, España · Pista con cubierta Line Club.
+##### Padel Arena Perugia
+Perugia, Italia · Best Padel Club in Italy (Italian Padel Awards).
+##### Milano Urban Padel
+Milán, Italia · Club indoor con pistas panorámicas.
+##### Padelta Milandia
+Zúrich, Suiza · Centro indoor bajo cubierta de madera laminada.
+##### Padelta Puls 5
+Zúrich, Suiza · Pistas en una antigua nave industrial.
+##### Padelite
+Burgos, España · Club indoor de 11 pistas.
+##### Padelta Arosa
+Arosa, Suiza · Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).
+#### GIMPADEL en el mundo
+De Suiza a Kenia, de Portugal al Reino Unido: algunos de los clubes que hemos equipado fuera de España.
+Diseña tu pista en 3D →
 
 ---
 
@@ -1328,7 +1340,7 @@ Diferencias entre pista de pádel normal (con montantes), panorámica y full pan
 URL: https://www.gimpadel.com/aviso-legal/
 
 ### Aviso legal
-Última actualización: 18 de diciembre de 2026
+Última actualización: 19 de diciembre de 2026
 #### 1. Datos identificativos
 En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que este sitio web, gimpadel.com, es titularidad de:
 Titular
@@ -1360,7 +1372,7 @@ Estas condiciones se rigen por la legislación española. Para cualquier controv
 URL: https://www.gimpadel.com/politica-de-privacidad/
 
 ### Política de privacidad
-Última actualización: 18 de diciembre de 2026
+Última actualización: 19 de diciembre de 2026
 #### 1. Responsable del tratamiento
 ARHAM SOLUCIONES Y PROYECTOS S.L. (GIMPADEL) · CIF B24674590 · C/ Hospicio, 4 Bajo – 24003 León (España) · Email: sales@gimpadel.com
 #### 2. Qué datos tratamos
@@ -1397,7 +1409,7 @@ Aplicamos medidas técnicas y organizativas adecuadas: conexión cifrada (HTTPS)
 URL: https://www.gimpadel.com/politica-de-cookies/
 
 ### Política de cookies
-Última actualización: 18 de diciembre de 2026
+Última actualización: 19 de diciembre de 2026
 #### 1. ¿Qué son las cookies?
 Son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita.
 #### 2. Cookies que usa este sitio

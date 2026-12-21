@@ -130,16 +130,12 @@ URL: https://www.gimpadel.com/pistas/berilio-pro/
 
 ### Pista de pádel Berilio Pro
 La mejor relación calidad-precio
-01Césped artificialMondo, ACT Sport o Realturf.
-02Vidrio templado10 o 12 mm, 6+6 mm o Acoustic, por dentro de la estructura.
-03Iluminación LED200, 240 o 320 W (hasta 788 lx) u opción perimetral de 1.000 lx.
-04Báculos rectos4 báculos de 3 m, perfil 100 × 50 × 2 mm, montados sobre los pilares. LED tipo proyector de 200 W sobre báculo recto, o LED lineal de 240 W.
-05Perfiles y vigas de acero4 × chapas de unión de esquina con logo: chapa 4000 × 3 mm; 14 × refuerzos de chapa en pilar: 850 × 100 × 2 mm. Montantes cada 2 m en todo el perímetro.
-06Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 10 × paneles de malla intermedios: 1994 × 2995 mm; 2 × paneles de malla de puerta: 1155 × 2000 mm.
-07Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 4 × pilares de esquina: doble pilar 100 × 50 × 2 mm; 12 × pilares de 4 m: 120 × 60 × 2 mm; 14 × pilares de 3 m: 100 × 50 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
-08Red de juegoRed de alta calidad a 0,88 m en el centro, con protección personalizable con el logo del club.
-09Postes de tensar la red2 postes de acero que tensan la red a 0,92 m en los extremos, como marca el reglamento.
-00/09
+01Césped, vidrio y LEDSalen y se ocultan para dejar la estructura a la vista: vidrio de 10 o 12 mm, 6+6 o Acoustic; césped Mondo, ACT Sport o Realturf; LED de 200 a 320 W o perimetral.
+02Báculos y perfilesBáculos rectos de 3 m sobre los pilares, y perfiles y vigas de acero galvanizado. Montantes cada 2 m en todo el perímetro.
+03Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 10 × paneles de malla intermedios: 1994 × 2995 mm; 2 × paneles de malla de puerta: 1155 × 2000 mm.
+04Red y postesRed a 0,88 m en el centro y 2 postes de acero que la tensan a 0,92 m en los extremos, como marca el reglamento.
+05Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 4 × pilares de esquina: doble pilar 100 × 50 × 2 mm; 12 × pilares de 4 m: 120 × 60 × 2 mm; 14 × pilares de 3 m: 100 × 50 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
+00/05
 #### Berilio Pro
 El modelo GIMPADEL Berilio Pro es un innovador tipo de pista diseñado para economizar su inversión con una calidad y un diseño excelentes. Con diseño personalizable y una gran versatilidad, está dirigida a todo tipo de instalaciones y es perfecta para la exportación.
 - Estructura de acero galvanizado con montantes cada 2 m
@@ -260,16 +256,12 @@ URL: https://www.gimpadel.com/pistas/berilio-panoramic/
 
 ### Pista de pádel Berilio Panoramic
 Precisión milimétrica
-01Césped artificialMondo, ACT Sport o Realturf.
-02Vidrio templado10 o 12 mm, 6+6 mm o Acoustic, por dentro de la estructura.
-03Iluminación LED200, 240 o 320 W (hasta 788 lx) u opción perimetral de 1.000 lx.
-04Báculos curvos4 báculos de 3 m, perfil 80 × 60 × 2 mm, montados sobre los pilares. LED tipo proyector de 200 W sobre báculo curvo, o LED lineal de 240 W.
-05Perfiles y vigas de acero2 × fondos panorámicos: perfil 100 × 100 × 3 mm; 8 × refuerzos de chapa en pilar: 850 × 100 × 2 mm. Cristal sin montantes, viga perimetral y pilares en las 4 esquinas.
-06Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 8 × paneles de malla intermedios: 1994 × 2995 mm; 4 × paneles de malla de puerta: 1155 × 2000 mm; 2 × paneles de malla sobre puerta: 1994 × 995 mm.
-07Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 8 × pilares de 3 m: 80 × 60 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
-08Red de juegoRed de alta calidad a 0,88 m en el centro, con protección personalizable con el logo del club.
-09Postes de tensar la red2 postes de acero que tensan la red a 0,92 m en los extremos, como marca el reglamento.
-00/09
+01Césped, vidrio y LEDSalen y se ocultan para dejar la estructura a la vista: vidrio de 10 o 12 mm, 6+6 o Acoustic; césped Mondo, ACT Sport o Realturf; LED de 200 a 320 W o perimetral.
+02Báculos y perfilesBáculos curvos de 3 m sobre los pilares, y perfiles y vigas de acero galvanizado. Cristal sin montantes, viga perimetral y pilares en las 4 esquinas.
+03Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 8 × paneles de malla intermedios: 1994 × 2995 mm; 4 × paneles de malla de puerta: 1155 × 2000 mm; 2 × paneles de malla sobre puerta: 1994 × 995 mm.
+04Red y postesRed a 0,88 m en el centro y 2 postes de acero que la tensan a 0,92 m en los extremos, como marca el reglamento.
+05Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 8 × pilares de 3 m: 80 × 60 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
+00/05
 #### Berilio Panoramic
 El modelo GIMPADEL Berilio Panoramic es un tipo de pista de pádel única, diseñada con precisión milimétrica. Perfecta para jugadores y organizaciones que buscan una pista premium.
 - Cristal panorámico sin montantes
@@ -391,16 +383,12 @@ URL: https://www.gimpadel.com/pistas/berilio-full-panoramic/
 
 ### Pista de pádel Berilio Full Panoramic
 La mejor pista del mercado
-01Césped artificialMondo, ACT Sport o Realturf.
-02Vidrio templado10 o 12 mm, 6+6 mm o Acoustic, por dentro de la estructura.
-03Iluminación LED200, 240 o 320 W (hasta 788 lx) u opción perimetral de 1.000 lx.
-04Báculos en Z o C4 báculos de 3 m, perfil 80 × 60 × 2 mm, montados sobre los pilares. LED lineal: 2 luminarias de 240 W asimétricas por báculo en Z, 8 por pista (o proyector de 200 W).
-05Perfiles y vigas de acero2 × fondos superiores panorámicos: perfil 200 × 100 × 3 mm; 2 × fondos inferiores panorámicos: perfil 100 × 100 × 3 mm; 8 × refuerzos de chapa en pilar: 850 × 100 × 2 mm. Sin pilares en las esquinas, aletas aerodinámicas superiores.
-06Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 8 × paneles de malla intermedios: 1994 × 2995 mm; 4 × paneles de malla de puerta: 1155 × 2000 mm; 2 × paneles de malla sobre puerta: 1994 × 995 mm.
-07Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 8 × pilares de 3 m: 80 × 60 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
-08Red de juegoRed de alta calidad a 0,88 m en el centro, con protección personalizable con el logo del club.
-09Postes de tensar la red2 postes de acero que tensan la red a 0,92 m en los extremos, como marca el reglamento.
-00/09
+01Césped, vidrio y LEDSalen y se ocultan para dejar la estructura a la vista: vidrio de 10 o 12 mm, 6+6 o Acoustic; césped Mondo, ACT Sport o Realturf; LED de 200 a 320 W o perimetral.
+02Báculos y perfilesBáculos en Z o C de 3 m sobre los pilares, y perfiles y vigas de acero galvanizado. Sin pilares en las esquinas, aletas aerodinámicas superiores.
+03Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 8 × paneles de malla intermedios: 1994 × 2995 mm; 4 × paneles de malla de puerta: 1155 × 2000 mm; 2 × paneles de malla sobre puerta: 1994 × 995 mm.
+04Red y postesRed a 0,88 m en el centro y 2 postes de acero que la tensan a 0,92 m en los extremos, como marca el reglamento.
+05Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 8 × pilares de 3 m: 80 × 60 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
+00/05
 #### Berilio Full Panoramic
 El modelo GIMPADEL Berilio Full Panoramic es la mejor pista del mercado. Su diseño minimalista elimina por completo los pilares en las esquinas y proporciona una visión panorámica de 360 grados sin obstáculos visuales. Perfecta para torneos y exhibiciones.
 - Sin pilares en las esquinas: visión 360°

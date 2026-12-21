@@ -37,6 +37,32 @@ CSS += BLOG_CSS
 # ---------------------------------------------------------------- ARTÍCULOS
 # antiguo: URL de la web anterior (para la redirección 301). pub: fecha de publicación original o nueva.
 ARTICULOS = [
+dict(slug='padelta-campeon-one-point-challenge-tour', cat='Noticias', img='proyecto-padelta-milandia', min=3, pub='2026-12-21',
+ titulo='Padelta, partner de GIMPADEL, gana la One Point Challenge Tour',
+ h1='Nuestro partner en Suiza, <em>campeón del mundo</em> en Múnich',
+ desc='José Manuel Blánquez Montoya, de Padelta Academy, partner estratégico de GIMPADEL en Suiza, gana en Múnich la World Final de la One Point Challenge Tour.',
+ resumen=['<b>José Manuel Blánquez Montoya</b>, director de la <b>Padelta Academy</b>, ganó en <b>Múnich</b> la <b>World Final de la One Point Challenge Tour</b>, junto al entrenador de Padelta David Antolín.',
+          'En la One Point Challenge Tour un solo punto decide cada eliminatoria: no hay segunda oportunidad. En juego, <b>100.000 euros</b> en premios.',
+          '<b>Padelta</b> es nuestro partner estratégico en Suiza: sus clubes de Thun, Zúrich (Milandia y Puls 5) y Chur juegan sobre pistas GIMPADEL.'],
+ cuerpo='''
+<h2 id="la-victoria">Un punto, ninguna segunda oportunidad</h2>
+<p>El pasado sábado, en <b>Múnich</b>, <b>José Manuel Blánquez Montoya</b> se proclamó campeón de la <b>World Final de la One Point Challenge Tour (OPCT)</b>, acompañado por <b>David Antolín</b>, entrenador de Padelta. La OPCT es un formato único: <b>cada eliminatoria se decide a un solo punto</b>, sin margen de error, con <b>100.000 euros</b> en juego.</p>
+<p>José necesitó <b>cinco puntos</b> para ser campeón del mundo. Padelta forma parte de este circuito internacional, y la victoria es también un orgullo para todos los que trabajamos con ellos.</p>
+<h2 id="la-historia">Del primer empleado al título mundial</h2>
+<p>Como contó Yannick Moser, cofundador de Padelta, en <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7540828474022731778/" rel="noopener" target="_blank">su publicación en LinkedIn</a>, José fue el <b>primer empleado</b> de Padelta hace casi seis años, cuando el proyecto era «una idea con más valor que plan». Hoy dirige la <b>Padelta Academy</b>, con <b>25 entrenadores</b>.</p>
+<p>Una historia de suizos y españoles que han acabado creando su propio idioma entre el alemán, el suizo alemán y el español. Y, como dice José, el resultado es «nada malo».</p>
+<h2 id="padelta-gimpadel">Padelta y GIMPADEL: partners estratégicos en Suiza</h2>
+<p><b>Padelta</b> es uno de los grandes operadores de pádel indoor de Suiza y nuestro <b>partner estratégico</b> en el país. Sus centros están equipados con pistas fabricadas en León por GIMPADEL:</p>
+<ul>
+<li><b>Padelta Thun</b>, centro indoor multipista.</li>
+<li><b>Padelta Milandia</b> (Zúrich), bajo una cubierta de madera laminada.</li>
+<li><b>Padelta Puls 5</b> (Zúrich), en una antigua nave industrial.</li>
+<li><b>Padelta Chur City</b>, con zona lounge.</li>
+</ul>
+<p>Puedes ver estos y otros clubes en nuestros <a href="{{u:proyectos-pistas-padel/}}">proyectos</a> o en el <a href="{{u:#internacional}}">mapa de países</a>. ¡Enhorabuena, José, David y todo el equipo de Padelta!</p>
+<p>¿Quieres que tu club sea el siguiente? Diseña tu pista en el <a href="{{u:#configurador}}">configurador 3D</a> o descubre los modelos <a href="{{u:pistas/berilio-pro/}}">Berilio Pro</a>, <a href="{{u:pistas/berilio-panoramic/}}">Berilio Panoramic</a> y <a href="{{u:pistas/berilio-full-panoramic/}}">Berilio Full Panoramic</a>.</p>''',
+ faq=[('¿Quién ha ganado la World Final de la One Point Challenge Tour?', 'José Manuel Blánquez Montoya, director de la Padelta Academy, acompañado por el entrenador David Antolín, ganó la World Final de la One Point Challenge Tour en Múnich.'),
+      ('¿Qué relación tiene Padelta con GIMPADEL?', 'Padelta es el partner estratégico de GIMPADEL en Suiza. Sus clubes de Thun, Zúrich (Milandia y Puls 5) y Chur están equipados con pistas de pádel GIMPADEL.')]),
 dict(slug='premios-gimpadel-padelcyl-fele', cat='Noticias', img='premios-gimpadel', min=3, pub='2026-12-18',
  titulo='GIMPADEL recibe las menciones especiales de Padelcyl y FELE',
  h1='GIMPADEL, <em>doble mención especial</em> en Castilla y León',

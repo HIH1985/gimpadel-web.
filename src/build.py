@@ -273,12 +273,12 @@ def hero3d(pg):
                 f'<source type="image/avif" srcset="{ss(slug,"avif")}" sizes="100vw"><source type="image/webp" srcset="{ss(slug,"webp")}" sizes="100vw">'
                 f'<img src="{pg.a(f"img/{slug}-{IMG[slug][3][0]}.webp")}" alt="" width="1920" height="1080" decoding="async"{extra}></picture></div>')
     return (f'<div class="h3l h3b" data-d="0.25"><picture>'
-            f'<source media="{m}" type="image/avif" srcset="{ss("hero3d-movil","avif")}" sizes="100vw">'
-            f'<source media="{m}" type="image/webp" srcset="{ss("hero3d-movil","webp")}" sizes="100vw">'
-            f'<source type="image/avif" srcset="{ss("hero3d-cielo-b","avif")}" sizes="100vw">'
-            f'<source type="image/webp" srcset="{ss("hero3d-cielo-b","webp")}" sizes="100vw">'
-            f'<img src="{pg.a("img/hero3d-cielo-b-1600.webp")}" alt="{alt}" width="1600" height="900" fetchpriority="high" decoding="async"></picture></div>'
-            + capa('hero3d-tierra-b', 'h3t', '0.6', ' fetchpriority="high"') + capa('hero3d-pista-b', 'h3p', '0.82') + capa('hero3d-niebla-b', 'h3m', '-2.2'))
+            f'<source media="{m}" type="image/avif" srcset="{ss("hero3d-movil-c","avif")}" sizes="100vw">'
+            f'<source media="{m}" type="image/webp" srcset="{ss("hero3d-movil-c","webp")}" sizes="100vw">'
+            f'<source type="image/avif" srcset="{ss("hero3d-cielo-c","avif")}" sizes="100vw">'
+            f'<source type="image/webp" srcset="{ss("hero3d-cielo-c","webp")}" sizes="100vw">'
+            f'<img src="{pg.a("img/hero3d-cielo-c-1920.webp")}" alt="{alt}" width="1920" height="1080" fetchpriority="high" decoding="async"></picture></div>'
+            + capa('hero3d-tierra-c', 'h3t', '0.6', ' fetchpriority="high"') + capa('hero3d-pista-c', 'h3p', '0.82') + capa('hero3d-niebla-c', 'h3m', '-2.2'))
 
 def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '</script>'
 
@@ -1051,8 +1051,8 @@ def page_home():
     schema = [{'@context': 'https://schema.org', '@graph': [ORG,
                {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'GIMPADEL', 'inLanguage': LANG, 'publisher': {'@id': SITE + '/#org'}},
                {'@type': 'ItemList', 'name': 'Pistas de pádel GIMPADEL', 'itemListElement': items}]}, faq_ld(FAQ_HOME)]
-    hero_pre = (f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width:768px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-movil-{x}.avif")} {x}w" for x in IMG["hero3d-movil"][3])}" imagesizes="100vw">'
-                f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width:769px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-tierra-b-{x}.avif")} {x}w" for x in IMG["hero3d-tierra-b"][3])}" imagesizes="100vw">')
+    hero_pre = (f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width:768px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-movil-c-{x}.avif")} {x}w" for x in IMG["hero3d-movil-c"][3])}" imagesizes="100vw">'
+                f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width:769px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-tierra-c-{x}.avif")} {x}w" for x in IMG["hero3d-tierra-c"][3])}" imagesizes="100vw">')
     def _num(n):
         m = re.match(r'(\+?)([\d.]+)(.*)', n)
         return f'<b data-n="{m.group(2).replace(".", "")}" data-p="{m.group(1)}" data-s="{esc(m.group(3))}">{n}</b>' if m else f'<b>{n}</b>'

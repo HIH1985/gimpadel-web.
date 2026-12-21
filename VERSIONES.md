@@ -130,6 +130,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v123-franja-iphone | 2026-12-21 | La franja de certificados se mueve en iPhone aunque esté activado «Reducir movimiento» (más lenta) y se pausa al tocarla |
 | v124-carruseles-iphone | 2026-12-21 | Los carruseles de logos (clubes, césped, partners) siguen en una fila y en movimiento con «Reducir movimiento» activado (más lentos, con botón de pausa) |
 | v125-portada-movimiento | 2026-12-21 | El efecto 3D de la portada (zoom en móvil, parallax con scroll y ratón) funciona también con «Reducir movimiento» activado |
+| v126-hero-4k | 2026-12-21 | Portada con las imágenes 4K: capas sacadas de la imagen 4K (hasta 3200 px en retina), móvil nuevo de 1080 px (LCP 4G 1,65 s) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

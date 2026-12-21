@@ -208,6 +208,7 @@ SLUGS = {  # ruta neutra (español) -> ruta localizada
     'plataforma-portatil-pista-padel/': {'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
     'plataforma-flotante-pista-padel/': {'en': 'floating-padel-court-platform/', 'de': 'schwimmende-padel-plattform/', 'fr': 'plateforme-flottante-terrain-padel/', 'it': 'piattaforma-galleggiante-campo-padel/', 'nl': 'drijvend-padelplatform/', 'ru': 'plavuchaya-platforma-dlya-korta-padel/'},
     'proyectos-pistas-padel/': {'en': 'padel-court-projects/', 'de': 'padelplatz-projekte/', 'fr': 'projets-terrains-padel/', 'it': 'progetti-campi-padel/', 'nl': 'padelbaan-projecten/', 'ru': 'proekty-kortov-padel/'},
+    'configurador-pista-padel-3d/': {'en': 'padel-court-3d-configurator/', 'de': 'padelplatz-3d-konfigurator/', 'fr': 'configurateur-3d-terrain-padel/', 'it': 'configuratore-3d-campo-padel/', 'nl': 'padelbaan-3d-configurator/', 'ru': 'konfigurator-3d-korta-padel/'},
     'normativa-pistas-padel/': {'en': 'padel-court-regulations/', 'de': 'padelplatz-normen/', 'fr': 'normes-terrains-padel/', 'it': 'normativa-campi-padel/', 'nl': 'padelbaan-normen/', 'ru': 'normy-kortov-padel/'},
 }
 def loc(key, lang=None):
@@ -227,6 +228,8 @@ def fecha_es(iso):
     return {'es': f'{d} de {mm} de {y}', 'en': f'{d} {mm} {y}', 'de': f'{d}. {mm} {y}', 'ru': f'{d} {mm} {y} г.'}.get(LANG, f'{d} {mm} {y}')
 def esc(s): return html.escape(str(s), quote=True)
 
+CFG_KEY = 'configurador-pista-padel-3d/'
+
 class Page:
     def __init__(self, key):  # key (ruta neutra en español): '' (home) | 'pistas/berilio-pro/' | '404.html'
         self.key = key
@@ -242,6 +245,9 @@ class Page:
         anchor = query = ''
         if '#' in target: target, anchor = target.split('#', 1); anchor = '#' + anchor
         if target.startswith('?'): query, target = target, ''
+        if target == '' and anchor == '#configurador' and self.key != '':   # fuera de la home, el configurador tiene su propia página
+            if self.key == CFG_KEY: return (query or '') + anchor
+            target, anchor = CFG_KEY, ''
         if target == '' and not query and anchor and self.key == '': return anchor
         rel = '../' * self.depth + loc(target)
         if PREVIEW and (rel == '' or rel.endswith('/')): rel += 'index.html'
@@ -264,10 +270,13 @@ def picture(pg, slug, alt, sizes, eager=False, cls='', ratio=None):
 
 DSP_GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'despiece.json')))
 # Despiece: (grupo, capas, desplazamiento vertical (fracción de la altura), salida hacia fuera (fracción del ancho), principal)
-DSP_GRUPOS = [('luz', ['luz'], -.66, 0, False), ('baculo', ['baculo'], -.48, 0, True), ('perfil', ['perfil'], -.3, 0, True),
-              ('vidrio', ['vidrio-xp', 'vidrio-xn', 'vidrio-zp', 'vidrio-zn'], -.14, .05, False),
-              ('malla', ['malla-xp', 'malla-xn', 'malla-zp', 'malla-zn'], -.02, .15, True), ('pilar', ['pilar'], .1, 0, True),
-              ('red', ['red'], .2, 0, True), ('poste', ['poste'], .34, 0, True), ('cesped', ['cesped'], .42, 0, False)]
+# Todo se mueve en el espacio de la cámara isométrica: en vertical real (dy) o hacia fuera por el eje de su pared (u de despiece.json).
+# Césped y vidrios salen primero y se desvanecen al final (DSP_OCULTA), para que solo quede la estructura.
+DSP_GRUPOS = [('cesped', ['cesped'], .3, 0, False), ('vidrio', [], -.06, .07, False),
+              ('luz', ['luz'], -.46, 0, False), ('baculo', ['baculo'], -.33, 0, True), ('perfil', ['perfil'], -.19, 0, True),
+              ('malla', ['malla-xp', 'malla-xn', 'malla-zp', 'malla-zn'], -.05, .1, True), ('pilar', ['pilar'], .07, 0, True),
+              ('red', ['red'], .15, 0, True), ('poste', ['poste'], .23, 0, True)]
+DSP_OCULTA = ('cesped', 'vidrio')
 DSP_Z = ['cesped', 'red', 'poste', 'vidrio-xp', 'vidrio-zn', 'malla-xp', 'malla-zn', 'pilar', 'perfil', 'baculo', 'vidrio-xn', 'vidrio-zp', 'malla-xn', 'malla-zp', 'luz']
 def _mat(key, *pref):
     """Piezas de FICHA_MAT cuyo nombre empieza por alguno de los prefijos: (nombre, nº, resto)."""
@@ -287,8 +296,8 @@ def _dsp_fichas(key):
         'baculo': (tipo, f'{bac[1]} báculos de 3 m, perfil {bac[2]}, montados sobre los pilares. {m["ilum"]}.'),
         'perfil': ('Perfiles y vigas de acero', (lista(_mat(key, 'Fondos', 'Chapas', 'Refuerzos')) + f'. {m["estructura"]}.')),
         'vidrio': ('Vidrio templado', '10 o 12 mm, 6+6 mm o Acoustic, por dentro de la estructura.'),
-        'malla': ('Mallas electrosoldadas', lista(_mat(key, 'Paneles de malla')) + '.'),
-        'pilar': ('Pilares y montantes', lista(_mat(key, 'Pilares')) + '. Pintados en cualquier color RAL, tornillería zincada anti-óxido.'),
+        'malla': ('Mallas · marco y malla', 'Cada panel es una pieza: marco de acero y malla electrosoldada. ' + lista(_mat(key, 'Paneles de malla')) + '.'),
+        'pilar': ('Pilares · base y orejetas', 'Cada pilar es una pieza con su placa base y sus orejetas. ' + lista(_mat(key, 'Pilares')) + '. Pintados en cualquier color RAL, tornillería zincada anti-óxido.'),
         'red': ('Red de juego', 'Red de alta calidad a 0,88 m en el centro, con protección personalizable con el logo del club.'),
         'poste': ('Postes de tensar la red', '2 postes de acero que tensan la red a 0,92 m en los extremos, como marca el reglamento.'),
         'cesped': ('Césped artificial', 'Mondo, ACT Sport o Realturf.'),
@@ -299,55 +308,60 @@ def despiece(pg, key):
     fich = _dsp_fichas(key)
     capas, notas = '', ''
     for gi, (grp, lays, dy, out, main) in enumerate(DSP_GRUPOS):
+        if grp == 'vidrio':   # un vidrio por capa: cada luna sale por separado, con un pequeño retardo
+            lays = sorted((c for c in g['l'] if c.startswith('vidrio-')), key=lambda c: (c.split('-')[1], float(c.split('-')[2].replace('_', '.'))))
         for c in lays:
             if c not in g['l']:
                 continue
             l, t, w, h = g['l'][c]
             ux, uy = g['u'][c.split('-')[1]] if '-' in c else (0, 0)
+            lado = [x for x in lays if x.split('-')[:2] == c.split('-')[:2]]
+            kk = round(lado.index(c) / max(1, len(lado) - 1), 3) if grp == 'vidrio' else 0
+            zc = '-'.join(c.split('-')[:2])
             slug = f'despiece-{key}-{c}'
             s_, W_, H_, ws = IMG[slug]
             mid = ws[min(1, len(ws) - 1)]
             sz = f'(max-width:1000px) {max(1, round(w * 100))}vw, {max(24, round(w * 760))}px'
             first = c == 'cesped'
             alt = f'Despiece de la pista de pádel GIMPADEL {m["nombre"]}: estructura, báculos, mallas, red y postes' if first else ''
-            load = 'fetchpriority="high" decoding="async"' if first else 'loading="lazy" decoding="async"'
+            load = 'fetchpriority="high" decoding="async"' if first else 'decoding="async"'   # la pista montada se ve al entrar: nada en diferido
             pic = (f'<picture><source type="image/avif" srcset="{", ".join(pg.a(f"img/{slug}-{x}.avif") + f" {x}w" for x in ws)}" sizes="{sz}">'
                    f'<source type="image/webp" srcset="{", ".join(pg.a(f"img/{slug}-{x}.webp") + f" {x}w" for x in ws)}" sizes="{sz}">'
                    f'<img src="{pg.a(f"img/{slug}-{mid}.webp")}" alt="{esc(alt)}"{"" if alt else " aria-hidden=\"true\""} width="{mid}" height="{round(mid * H_ / W_)}" {load}></picture>')
-            capas += (f'<div class="dsp-l" data-g="{gi}" data-s="{DSP_ESC.get(grp, 1)}" data-dy="{dy}" data-ox="{round(ux * out, 4)}" data-oy="{round(uy * out, 4)}" '
-                      f'style="left:{l * 100:.2f}%;top:{t * 100:.2f}%;width:{w * 100:.2f}%;height:{h * 100:.2f}%;z-index:{DSP_Z.index(c)}">{pic}</div>')
+            capas += (f'<div class="dsp-l" data-g="{gi}"{" data-h=\"1\"" if grp in DSP_OCULTA else ""} data-k="{kk}" data-s="{DSP_ESC.get(grp, 1)}" data-dy="{dy}" data-ox="{round(ux * out, 4)}" data-oy="{round(uy * out, 4)}" '
+                      f'style="left:{l * 100:.2f}%;top:{t * 100:.2f}%;width:{w * 100:.2f}%;height:{h * 100:.2f}%;z-index:{DSP_Z.index(zc)}">{pic}</div>')
         tt, tx = fich[grp]
-        notas += f'<p class="dsp-c{"" if main else " dsp-c2"}" data-g="{gi}"><b>{gi + 1:02d}</b><span><strong>{esc(tt)}</strong>{esc(tx)}</span></p>'
+        notas += f'<p class="dsp-c{"" if main else " dsp-c2"}" data-g="{gi}"{" data-h=\"1\"" if grp in DSP_OCULTA else ""}><b>{gi + 1:02d}</b><span><strong>{esc(tt)}</strong>{esc(tx)}</span></p>'
     n = len(DSP_GRUPOS)
-    chips = ''.join(f'<button type="button" class="dsp-b" data-g="{gi}" aria-pressed="false">{esc(DSP_CHIP[grp])}</button>'
+    chips = ''.join(f'<button type="button" class="dsp-b" data-g="{gi}"{" data-h=\"1\"" if grp in DSP_OCULTA else ""} aria-pressed="false">{esc(DSP_CHIP[grp])}</button>'
                     for grp in DSP_ORDEN_CHIPS for gi, (g2, *_r) in enumerate(DSP_GRUPOS) if g2 == grp)
     ui = (f'<div class="dsp-ui"><div class="dsp-r1"><p class="dsp-n" aria-live="polite"><b>00</b>/{n:02d}</p>'
           f'<label class="dsp-sl"><span>Montada</span><input type="range" min="0" max="100" value="0" step="1" aria-label="Grado de despiece de la pista, de montada a despiece completo"><span>Despiece</span>'
           f'<i class="dsp-hi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.3 14.3a1.6 1.6 0 0 1 2.4-2.1L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></label></div>'
           f'<div class="dsp-ch" role="group" aria-label="Ver una pieza">{chips}</div></div>')
-    js = '<script>' + DSP_JS.replace('__G__', str(n)) + '</script>'
+    js = '<script>' + DSP_JS.replace('__G__', str(n)).replace('__P__', str([x[0] for x in DSP_GRUPOS].index('poste'))) + '</script>'
     return (f'<div class="dsp" aria-label="Despiece de la pista {esc(m["nombre"])}"><div class="dsp-s">'
             f'<div class="dsp-k" style="aspect-ratio:{g["ar"][0]}/{g["ar"][1]}">{capas}</div><div class="dsp-cs">{notas}</div>{ui}</div></div>{js}')
 
-DSP_ESC = {'red': 1.5, 'poste': 1.7}
-DSP_CHIP = {'luz': 'LED', 'baculo': 'Báculo', 'perfil': 'Perfiles', 'vidrio': 'Vidrio', 'malla': 'Mallas', 'pilar': 'Pilares',
+DSP_ESC = {}   # sin escalar piezas: todas en la misma perspectiva
+DSP_CHIP = {'luz': 'LED', 'baculo': 'Báculo', 'perfil': 'Perfiles', 'vidrio': 'Vidrio', 'malla': 'Mallas · marco y malla', 'pilar': 'Pilares · base y orejetas',
             'red': 'Red', 'poste': 'Poste de red', 'cesped': 'Césped'}
 DSP_ORDEN_CHIPS = ['pilar', 'perfil', 'baculo', 'poste', 'red', 'malla', 'vidrio', 'cesped', 'luz']
 DSP_JS = r"""(function(){var t=document.querySelector(".dsp");if(!t)return;
 var S=t.querySelector(".dsp-s"),K=t.querySelector(".dsp-k"),L=[].slice.call(t.querySelectorAll(".dsp-l")),C=[].slice.call(t.querySelectorAll(".dsp-c")),
-B=[].slice.call(t.querySelectorAll(".dsp-b")),R=t.querySelector(".dsp-sl input"),N=t.querySelector(".dsp-n b"),G=__G__,P=0,F=-1,man=false,y0=0,k=0,lc=-2,
+B=[].slice.call(t.querySelectorAll(".dsp-b")),R=t.querySelector(".dsp-sl input"),N=t.querySelector(".dsp-n b"),G=__G__,PO=__P__,P=0,F=-1,man=false,y0=0,k=0,lc=-2,
 mob=matchMedia("(max-width:768px)"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function sm(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
 function ap(){var W=K.offsetWidth,H=K.offsetHeight,E=[],i,p=P;for(i=0;i<G;i++)E.push(sm((p-.04-i*.07)/.3));
-var tf="scale("+(1-.2*sm(p/.5))+")";if(F>=0){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(function(l){var d=l.dataset;if(+d.g!==F)return;var e=E[F],z=1+(d.s-1)*e,
+var hd=sm((p-.66)/.2),q=sm(p/.5),tf=(mob.matches?"":"translateY("+(.34*H*q).toFixed(1)+"px) ")+"scale("+(1-.14*q)+")";if(F>=0){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(function(l){var d=l.dataset;if(+d.g!==F)return;var e=E[F],z=1+(d.s-1)*e,
 w=parseFloat(l.style.width)/100*W*z,h=parseFloat(l.style.height)/100*H*z,cx=(parseFloat(l.style.left)/100+parseFloat(l.style.width)/200)*W+d.ox*W*e,cy=(parseFloat(l.style.top)/100+parseFloat(l.style.height)/200)*H+(d.dy*H+d.oy*W)*e;
 x0=Math.min(x0,cx-w/2);x1=Math.max(x1,cx+w/2);y0=Math.min(y0,cy-h/2);y1=Math.max(y1,cy+h/2)});
-var Z=Math.max(.8,Math.min(mob.matches?2.4:1.6,.8*W/(x1-x0),.8*H/(y1-y0)));tf="translate("+(-Z*((x0+x1)/2-W/2)).toFixed(1)+"px,"+(-Z*((y0+y1)/2-H/2)).toFixed(1)+"px) scale("+Z.toFixed(3)+")"}
-K.style.transition=lc!==F?"transform .5s cubic-bezier(.2,.7,.2,1)":"none";K.style.transform=tf;
-L.forEach(function(l){var d=l.dataset,e=E[+d.g];l.style.transform="translate3d("+(d.ox*W*e).toFixed(1)+"px,"+((d.dy*H+d.oy*W)*e).toFixed(1)+"px,0) scale("+(1+(d.s-1)*e).toFixed(3)+")";l.classList.toggle("dim",F>=0&&+d.g!==F)});
-var on=0,cur=-1;C.forEach(function(c){var g=+c.dataset.g;if(E[g]>.55){on++;cur=g}});if(F>=0)cur=F;
+var Z=Math.max(.8,Math.min((mob.matches?2.4:1.6)*(F===PO?1.35:1),.8*W/(x1-x0),.8*H/(y1-y0)));tf="translate("+(-Z*((x0+x1)/2-W/2)).toFixed(1)+"px,"+(-Z*((y0+y1)/2-H/2)).toFixed(1)+"px) scale("+Z.toFixed(3)+")"}
+K.style.transition=lc!==F?"transform "+(F===PO?".95s":".6s")+" cubic-bezier(.2,.7,.2,1)":"none";K.style.transform=tf;
+L.forEach(function(l){var d=l.dataset,e=+d.k?sm((p-.04-d.g*.07-d.k*.1)/.3):E[+d.g];l.style.transform="translate3d("+(d.ox*W*e).toFixed(1)+"px,"+((d.dy*H+d.oy*W)*e).toFixed(1)+"px,0) scale("+(1+(d.s-1)*e).toFixed(3)+")";var dm=F>=0&&+d.g!==F;l.style.opacity=((d.h&&F!==+d.g?1-hd:1)*(dm?.13:1)).toFixed(3)});
+var on=0,cur=-1;C.forEach(function(c){var g=+c.dataset.g;if(E[g]>.55){on++;if(!(c.dataset.h&&hd>.5))cur=g}});if(F>=0)cur=F;
 C.forEach(function(c){var a=+c.dataset.g===cur;c.classList.toggle("on",a);c.classList.toggle("cur",a)});t.classList.toggle("dsp-0",cur<0);
-B.forEach(function(b){var a=+b.dataset.g===F;b.setAttribute("aria-pressed",a?"true":"false");if(a&&lc!==F&&mob.matches){var r=b.parentNode;r.scrollTo({left:b.offsetLeft-r.offsetWidth/2+b.offsetWidth/2,behavior:"smooth"})}});lc=F;
+B.forEach(function(b){var a=+b.dataset.g===F;b.classList.toggle("dsp-off",!!b.dataset.h&&hd>.5&&!a);b.setAttribute("aria-pressed",a?"true":"false");if(a&&lc!==F&&mob.matches){var r=b.parentNode;r.scrollTo({left:b.offsetLeft-r.offsetWidth/2+b.offsetWidth/2,behavior:"smooth"})}});lc=F;
 if(N)N.textContent=F>=0?(F<9?"0":"")+(F+1):(on<10?"0":"")+on;R.value=Math.round(P*100);if(!mob.matches)place()}
 function place(){var r=S.getBoundingClientRect(),last=[-1e9,-1e9];C.forEach(function(c,i){if(!c.classList.contains("on"))return;
 var g=c.dataset.g,y=0,n=0;L.forEach(function(l){if(l.dataset.g===g){var q=l.getBoundingClientRect();y+=q.top+q.height/2;n++}});
@@ -609,13 +623,15 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .mh-kv{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px;margin-top:44px}
 .mh-kv div{padding:14px 18px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#aab2bd}
 .mh-kv b{display:block;margin-top:4px;font-size:1.05rem;letter-spacing:0;text-transform:none;color:#fff}
-.mh-mod{background:linear-gradient(180deg,#eef0f3,#fff 70%%);padding:96px 0 80px;overflow:hidden}#descripcion.mh-mod{overflow:clip}#descripcion .mh-g>*{min-width:0}@media(max-width:768px){.dsp .dsp-ch{padding-right:84px;scroll-padding-right:84px}}#descripcion .mh-g{align-items:start}@media(min-width:1001px){#descripcion .mh-g>div:last-child{position:sticky;top:22vh}}.dsp{position:relative;height:340vh}.dsp-s{position:sticky;top:76px;height:calc(100vh - 76px);display:flex;flex-direction:column;align-items:center;justify-content:center}.dsp-k{position:relative;width:100%%;max-width:calc((100vh - 330px) * 1.64);margin:min(26%%,22vh) 0 min(15%%,13vh);transform-origin:50%% 50%%}.dsp-l{position:absolute;will-change:transform;transition:opacity .35s}.dsp-l.dim{opacity:.13}.dsp-l picture,.dsp-l img{display:block;width:100%%;height:100%%}.dsp-cs{position:absolute;inset:0;pointer-events:none;z-index:30}.dsp-c{position:absolute;top:0;right:-3%%;margin:0;display:flex;gap:10px;align-items:flex-start;width:265px;font-size:.78rem;line-height:1.38;color:var(--g);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:0 8px 24px rgba(10,20,40,.09);opacity:0;transition:opacity .35s,transform .35s}.dsp-c:nth-of-type(even){right:auto;left:-3%%}.dsp-c.on{opacity:1}.dsp-c b{font-size:.72rem;letter-spacing:.08em;color:var(--b,#3f6fbf)}.dsp-c strong{display:block;color:var(--k,#0a0a0b);font-size:.9rem;margin-bottom:3px}.dsp-c2{width:200px;font-size:.7rem;padding:8px 11px;background:rgba(255,255,255,.8)}.dsp-c2 strong{font-size:.78rem}.dsp-ui{position:relative;z-index:31;width:100%%;max-width:560px}.dsp-r1{display:flex;align-items:center;gap:16px}.dsp-n{margin:0;font-size:.8rem;letter-spacing:.1em;color:var(--g);white-space:nowrap;min-width:64px}.dsp-n b{font-size:1.5rem;color:var(--k,#0a0a0b);letter-spacing:0}.dsp-sl{position:relative;flex:1;display:flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}.dsp-sl input{flex:1;min-width:0;height:34px;accent-color:var(--b,#3f6fbf);cursor:pointer}.dsp-hi{position:absolute;left:calc(50%% - 11px);top:24px;color:var(--b,#3f6fbf);pointer-events:none;animation:dhi 1.8s ease-in-out infinite}@keyframes dhi{0%%,100%%{transform:translateX(-46px);opacity:0}20%%,80%%{opacity:1}50%%{transform:translateX(46px)}}.dsp-u .dsp-hi{display:none}.dsp-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dsp-b{flex:none;font:inherit;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--k,#0a0a0b);cursor:pointer;transition:background .2s,color .2s}.dsp-b:hover{border-color:var(--b,#3f6fbf)}.dsp-b[aria-pressed=true]{background:var(--k,#0a0a0b);color:#fff;border-color:var(--k,#0a0a0b)}.dsp-b:focus-visible{outline:2px solid var(--b,#3f6fbf);outline-offset:2px}.dsp-rm{height:auto}.dsp-rm .dsp-s{position:relative;height:auto;min-height:calc(100vh - 76px)}.dsp-rm .dsp-hi{display:none}@media(max-width:768px){.dsp{height:260svh}.dsp-s{top:60px;height:calc(100svh - 60px);justify-content:center;gap:0;padding:0 0 10px}.dsp-k{width:100vw;max-width:none;margin:23%% 0 9%%}.dsp-cs{position:relative;inset:auto;width:100%%;display:grid;pointer-events:auto}.dsp-c,.dsp-c:nth-of-type(even){position:relative;grid-area:1/1;left:auto;right:auto;top:auto!important;width:auto;box-sizing:border-box;font-size:.74rem;padding:12px 14px;background:#fff;box-shadow:0 6px 18px rgba(10,20,40,.07);transform:translate3d(0,10px,0)}.dsp-c.on{opacity:0}.dsp-c.cur{opacity:1;transform:none}.dsp-c2,.dsp-c2 strong{font-size:inherit}.dsp-c2 strong{font-size:.9rem}.dsp-0 .dsp-cs:before{content:"Arrastra la barra o elige una pieza";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:12px;font-size:.78rem;color:var(--g)}.dsp-ui{max-width:none;margin-top:10px}.dsp-r1{gap:10px}.dsp-n{min-width:52px}.dsp-n b{font-size:1.25rem}.dsp-sl{gap:6px;font-size:.6rem}.dsp-sl input{height:44px}.dsp-ch{flex-wrap:nowrap;overflow-x:auto;margin:6px -20px 0;padding:2px 20px 4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}.dsp-ch::-webkit-scrollbar{display:none}.dsp-b{scroll-snap-align:center;font-size:.76rem;padding:9px 13px}.dsp-rm .dsp-s{height:auto;min-height:0}}
+.mh-mod{background:linear-gradient(180deg,#eef0f3,#fff 70%%);padding:96px 0 80px;overflow:hidden}#descripcion.mh-mod{overflow:clip}@media(min-width:769px){#descripcion.mh-mod{padding-top:48px}}#descripcion .mh-g>*{min-width:0}@media(max-width:768px){.dsp .dsp-ch{padding-right:84px;scroll-padding-right:84px}}#descripcion .mh-g{align-items:start}@media(min-width:1001px){#descripcion .mh-g>div:last-child{position:sticky;top:22vh}}.dsp{position:relative;height:340vh}.dsp-s{position:sticky;top:76px;height:calc(100vh - 76px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;box-sizing:border-box}.dsp-k{position:relative;width:100%%;max-width:calc((100vh - 300px) * 1.64);margin:0 0 min(10%%,9vh);transform-origin:50%% 50%%}.dsp-b.dsp-off{color:var(--g);border-style:dashed;background:transparent}@media(min-width:769px){.dsp-ui{margin-top:auto;padding-bottom:14px}}.dsp-l{position:absolute;will-change:transform;transition:opacity .35s}.dsp-l.dim{opacity:.13}.dsp-l picture,.dsp-l img{display:block;width:100%%;height:100%%}.dsp-cs{position:absolute;inset:0;pointer-events:none;z-index:30}.dsp-c{position:absolute;top:0;right:-3%%;margin:0;display:flex;gap:10px;align-items:flex-start;width:265px;font-size:.78rem;line-height:1.38;color:var(--g);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:0 8px 24px rgba(10,20,40,.09);opacity:0;transition:opacity .35s,transform .35s}.dsp-c:nth-of-type(even){right:auto;left:-3%%}.dsp-c.on{opacity:1}.dsp-c b{font-size:.72rem;letter-spacing:.08em;color:var(--b,#3f6fbf)}.dsp-c strong{display:block;color:var(--k,#0a0a0b);font-size:.9rem;margin-bottom:3px}.dsp-c2{width:200px;font-size:.7rem;padding:8px 11px;background:rgba(255,255,255,.8)}.dsp-c2 strong{font-size:.78rem}.dsp-ui{position:relative;z-index:31;width:100%%;max-width:560px}.dsp-r1{display:flex;align-items:center;gap:16px}.dsp-n{margin:0;font-size:.8rem;letter-spacing:.1em;color:var(--g);white-space:nowrap;min-width:64px}.dsp-n b{font-size:1.5rem;color:var(--k,#0a0a0b);letter-spacing:0}.dsp-sl{position:relative;flex:1;display:flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}.dsp-sl input{flex:1;min-width:0;height:34px;accent-color:var(--b,#3f6fbf);cursor:pointer}.dsp-hi{position:absolute;left:calc(50%% - 11px);top:24px;color:var(--b,#3f6fbf);pointer-events:none;animation:dhi 1.8s ease-in-out infinite}@keyframes dhi{0%%,100%%{transform:translateX(-46px);opacity:0}20%%,80%%{opacity:1}50%%{transform:translateX(46px)}}.dsp-u .dsp-hi{display:none}.dsp-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dsp-b{flex:none;font:inherit;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--k,#0a0a0b);cursor:pointer;transition:background .2s,color .2s}.dsp-b:hover{border-color:var(--b,#3f6fbf)}.dsp-b[aria-pressed=true]{background:var(--k,#0a0a0b);color:#fff;border-color:var(--k,#0a0a0b)}.dsp-b:focus-visible{outline:2px solid var(--b,#3f6fbf);outline-offset:2px}.dsp-rm{height:auto}.dsp-rm .dsp-s{position:relative;height:auto;min-height:calc(100vh - 76px)}.dsp-rm .dsp-hi{display:none}@media(max-width:768px){.dsp{height:260svh}.dsp-s{top:60px;height:calc(100svh - 60px);justify-content:center;gap:0;padding:0 0 10px}.dsp-k{width:100vw;max-width:none;margin:24%% 0 5%%}.dsp-cs{position:relative;inset:auto;width:100%%;display:grid;pointer-events:auto}.dsp-c,.dsp-c:nth-of-type(even){position:relative;grid-area:1/1;left:auto;right:auto;top:auto!important;width:auto;box-sizing:border-box;font-size:.74rem;padding:12px 14px;background:#fff;box-shadow:0 6px 18px rgba(10,20,40,.07);transform:translate3d(0,10px,0)}.dsp-c.on{opacity:0}.dsp-c.cur{opacity:1;transform:none}.dsp-c2,.dsp-c2 strong{font-size:inherit}.dsp-c2 strong{font-size:.9rem}.dsp-0 .dsp-cs:before{content:"Arrastra la barra o elige una pieza";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:12px;font-size:.78rem;color:var(--g)}.dsp-ui{max-width:none;margin-top:10px}.dsp-r1{gap:10px}.dsp-n{min-width:52px}.dsp-n b{font-size:1.25rem}.dsp-sl{gap:6px;font-size:.6rem}.dsp-sl input{height:44px}.dsp-ch{flex-wrap:nowrap;overflow-x:auto;margin:6px -20px 0;padding:2px 20px 4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}.dsp-ch::-webkit-scrollbar{display:none}.dsp-b{scroll-snap-align:center;font-size:.76rem;padding:9px 13px}.dsp-rm .dsp-s{height:auto;min-height:0}}
 .mh-g{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
 .mh-r img{width:100%%;height:auto;mix-blend-mode:multiply;transform:scale(1.08)}
 .mh-d{font-size:1.1rem;line-height:1.7;color:#374151;margin:18px 0 26px}.mh-d b{color:var(--k)}
 .mh-rt{display:grid;gap:16px;max-width:420px}.mh-rt div{display:grid;grid-template-columns:1fr auto;font-size:.82rem;font-weight:600;color:#374151}
 .mh-rt i{grid-column:1/-1;height:6px;margin-top:6px;border-radius:6px;background:#e3e6eb;position:relative;overflow:hidden}.mh-rt i:after{content:"";position:absolute;inset:0;width:var(--v);background:var(--c);border-radius:6px}
-.mh-ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none;padding:0}.mh-ch li{list-style:none;padding:8px 14px;border-radius:999px;background:var(--k);color:#fff;font-size:.82rem;font-weight:600}
+.mh-fq{padding:52px 0}.mh-fq .w{max-width:760px}.mh-fq h2{font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:10px}.mh-fq details{padding:13px 0}.mh-fq summary{font-size:.95rem}.mh-fq details p{font-size:.9rem;margin-top:8px}.mh-fq .fqm{border-bottom:0}.mh-fq .fqm>summary{color:var(--steel,#3f6fb0);font-weight:700}
+.mh-fx>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:26px 30px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,20,40,.06);transition:border-color .25s,box-shadow .25s}.mh-fx>summary::-webkit-details-marker{display:none}.mh-fx>summary:after,.mh-fx>summary:before{display:none!important}.mh-fx>summary:hover{border-color:#2baae2;box-shadow:0 16px 38px rgba(10,20,40,.1)}.mh-fx>summary h2{margin:4px 0 6px}.mh-fxs{display:block;color:var(--g);font-size:.95rem}.mh-fxb{flex:none;display:inline-flex;align-items:center;gap:10px;padding:.85rem 1.4rem;border-radius:999px;background:var(--k,#0a0a0b);color:#fff;font-weight:700;font-size:.9rem}.mh-fxb:after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s}.mh-fx[open] .mh-fxb:after{transform:translateY(2px) rotate(225deg)}.mh-fx[open]>summary{margin-bottom:28px}.mh-fx[open] .mh-fxb{background:#fff;color:var(--k,#0a0a0b);box-shadow:inset 0 0 0 1px var(--line)}.mh-fx .mh-fd{margin-top:22px}
+.mh-ch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px;list-style:none;padding:0}.mh-ch li{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--k,#0a0a0b);font-size:.84rem;font-weight:600;line-height:1.3;box-shadow:0 6px 18px rgba(10,20,40,.05);transition:transform .25s,box-shadow .25s,border-color .25s}.mh-ch li:hover{transform:translateY(-2px);border-color:#2baae2;box-shadow:0 12px 26px rgba(10,20,40,.1)}.mh-ch .ic{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#0d1b2e,#0a0a0b)}.mh-ch svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mh-ch svg .a{stroke:#2baae2}@media(max-width:560px){.mh-ch{grid-template-columns:1fr}}
 .mh-ch h3{font:inherit;margin:0}
 .mh-sp{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .mh-sp div{padding:18px 22px;border-left:1px solid var(--line);white-space:nowrap;min-width:0}.mh-sp div:first-child{border-left:0}
@@ -656,7 +672,7 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 @media(max-width:700px){.ctab::after{background:linear-gradient(0deg,rgba(10,10,11,.92) 15%%,rgba(10,10,11,.55) 100%%)}}
 .cta .eb{color:var(--cyan)}.cta h2 em{color:var(--cyan)}.cta h2{margin:0;max-width:720px}
 /* páginas interiores */
-.ph-hero{padding:150px 0 70px;background:var(--k);color:#fff}
+.cfgp #configurador{padding-top:120px}.cfgp #configurador .crumb{margin-bottom:14px}.cfgp #configurador h1{font-size:clamp(1.9rem,4.4vw,3.4rem)}.cfgp #configurador .crumb+.eb{display:none}@media(max-width:768px){.cfgp #configurador{padding-top:92px}.cfgp #configurador .lead{display:none}.cfgp #configurador .nocfg{margin-top:8px}}.ph-hero{padding:150px 0 70px;background:var(--k);color:#fff}
 .crumb{font-size:.8rem;color:#9aa1ab;margin-bottom:18px}.crumb a:hover{color:#fff}.crumb span{margin:0 8px}
 .ph-hero h1{font-size:clamp(2.3rem,5vw,4.2rem);margin-bottom:1rem}
 .spec{width:100%%;border-collapse:collapse;font-size:.95rem}.spec th,.spec td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}.spec th{width:38%%;color:var(--mut);font-weight:600}
@@ -686,6 +702,15 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 .tc .pl{font-size:.8rem;margin-bottom:6px}.tc .pl b{color:#fff}
 .une{list-style:none;display:grid;gap:6px;font-size:.8rem}.une b{color:#fff;font-weight:700}
 .lgl{border-top:1px solid #26282d;margin-top:44px;padding-top:22px;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.iab{position:fixed;right:86px;bottom:22px;z-index:60;height:48px;display:flex;align-items:center;gap:8px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(135deg,#0d1b2e,#0a0a0b 60%%);color:#fff;font:700 .9rem/1 inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 1px rgba(43,170,226,.25);transition:transform .2s,box-shadow .2s}.iab:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.32),inset 0 0 0 1px rgba(43,170,226,.6)}.iab svg{width:20px;height:20px;fill:#2baae2;animation:iag 3s ease-in-out infinite}@keyframes iag{50%%{filter:drop-shadow(0 0 6px rgba(43,170,226,.9));transform:rotate(8deg)}}
+.iap{position:fixed;right:18px;bottom:84px;z-index:70;width:min(400px,calc(100vw - 36px));height:min(600px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(10,10,11,.35);animation:iai .28s cubic-bezier(.2,.7,.2,1)}.iap[hidden]{display:none}@keyframes iai{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.iah{display:flex;align-items:center;gap:12px;padding:16px 16px 16px 18px;background:linear-gradient(135deg,#0d1b2e,#0a0a0b);color:#fff}.iah b{display:block;font-size:1rem}.iah span{display:block;font-size:.75rem;line-height:1.35;opacity:.7}.iao{flex:none;width:38px;height:38px;border-radius:50%%;display:grid;place-items:center;background:rgba(43,170,226,.15);box-shadow:inset 0 0 0 1px rgba(43,170,226,.5)}.iao svg{width:20px;height:20px;fill:#2baae2}.iah .iax{margin-left:auto;background:none;border:0;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;opacity:.75;padding:4px 6px}.iah .iax:hover{opacity:1}
+.ial{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;background:#f5f6f8;overscroll-behavior:contain}.iam{max-width:88%%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.iam.a{align-self:flex-start;background:#fff;color:#0a0a0b;border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(10,10,11,.06)}.iam.u{align-self:flex-end;background:#0a0a0b;color:#fff;border-bottom-right-radius:6px}.iam a{color:#1677b8;font-weight:700;text-decoration:underline}.iam.w:after{content:'';display:inline-block;width:6px;height:14px;margin-left:3px;background:#2baae2;vertical-align:-2px;animation:iak .8s steps(2) infinite}@keyframes iak{50%%{opacity:0}}
+.ias{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.ias button{border:1px solid #d7dbe2;background:#fff;border-radius:999px;padding:.5rem .9rem;font:600 .82rem/1.3 inherit;color:#0a0a0b;cursor:pointer;text-align:left}.ias button:hover{border-color:#2baae2;color:#1677b8}
+.iaf{display:flex;gap:8px;padding:12px;border-top:1px solid #e6e8ec;background:#fff}.iaf textarea{flex:1;resize:none;border:1px solid #d7dbe2;border-radius:14px;padding:.65rem .85rem;font:inherit;font-size:.92rem;max-height:120px}.iaf textarea:focus{outline:2px solid #2baae2;border-color:transparent}.iaf button{flex:none;width:44px;border:0;border-radius:14px;background:#0a0a0b;cursor:pointer}.iaf button svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.iaf button:disabled{opacity:.4}
+.iar{margin:4px 0 0;font-size:.75rem;color:#6b7280}.iad{margin:0;padding:0 14px 10px;background:#fff;font-size:.7rem;color:#6b7280}.iad a{color:inherit;text-decoration:underline}
+@media(max-width:768px){.iab{right:82px;bottom:22px;height:46px;padding:0 15px 0 12px}.iap{inset:0;width:auto;height:auto;border-radius:0;bottom:0;right:0}}
+@media(max-width:768px){.iab,.wa{transition:opacity .3s,transform .3s}body.nofab .iab,body.nofab .wa{opacity:0;transform:translateY(20px);pointer-events:none}}@media(max-width:380px){.iab span{display:none}.iab{padding:0 13px}}
 .wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;border-radius:999px;width:56px;height:56px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}.wa svg{width:28px;height:28px;fill:#fff}
 .rv{opacity:1}.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
 .hd .w{position:relative}.dd{position:static}
@@ -714,7 +739,7 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 @media(max-width:1240px){.nav{gap:18px;font-size:.86rem}}
 .lgm{border:0!important;padding:0!important}.lgm summary:after{content:none!important}.nav a{white-space:nowrap}
 @media(max-width:600px){.btn{white-space:normal;text-align:center;max-width:100%%}h1,h2,h3{overflow-wrap:break-word;hyphens:auto}.g2>*,.g3>*{min-width:0}}
-.hero>picture{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}@keyframes cin{from{transform:scale(1.08)}to{transform:none}}@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.hero>picture img{animation:cz linear both;animation-timeline:scroll(root);animation-range:0 100vh}@keyframes cz{to{transform:scale(1.16) translateY(5%%)}}.hero .w{animation:cw linear both;animation-timeline:scroll(root);animation-range:0 85vh}@keyframes cw{to{opacity:0;transform:translateY(-10vh)}}.mh-r{perspective:1400px}.mh-r picture{display:block;transform-origin:50%% 100%%;animation:c3 linear both;animation-timeline:view();animation-range:entry 0%% cover 42%%}@keyframes c3{from{transform:rotateX(30deg) scale(.84);opacity:.35}to{transform:none;opacity:1}}.pj a{animation:cp linear both;animation-timeline:view();animation-range:entry 0%% entry 95%%}@keyframes cp{from{transform:translateY(70px) scale(.94);clip-path:inset(14%% 6%% 0 6%% round 18px)}to{transform:none;clip-path:inset(0 round 18px)}}.pj a img{animation:cpi linear both;animation-timeline:view();animation-range:cover}@keyframes cpi{from{transform:scale(1.14) translateY(-5%%)}to{transform:scale(1.14) translateY(5%%)}}main section h2{animation:ch linear both;animation-timeline:view();animation-range:entry 5%% cover 28%%}@keyframes ch{from{clip-path:inset(0 0 100%% 0);transform:translateY(.45em)}to{clip-path:inset(-10%% -5%% -25%% -5%%);transform:none}}}}
+.hero>picture{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}@keyframes cin{from{transform:scale(1.08)}to{transform:none}}@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.hero>picture img{animation:cz linear both;animation-timeline:scroll(root);animation-range:0 100vh}@keyframes cz{to{transform:scale(1.16) translateY(5%%)}}.hero .w{animation:cw linear both;animation-timeline:scroll(root);animation-range:0 85vh}@keyframes cw{to{opacity:0;transform:translateY(-10vh)}}.mh-r{perspective:1400px}.mh-r picture{display:block;transform-origin:50%% 100%%;animation:c3 linear both;animation-timeline:view();animation-range:entry 0%% cover 42%%}@keyframes c3{from{transform:rotateX(30deg) scale(.84);opacity:.35}to{transform:none;opacity:1}}.pj a{animation:cp linear both;animation-timeline:view();animation-range:entry 0%% entry 95%%}@keyframes cp{from{transform:translateY(70px) scale(.94);clip-path:inset(14%% 6%% 0 6%% round 18px)}to{transform:none;clip-path:inset(0 round 18px)}}.pj a img{animation:cpi linear both;animation-timeline:view();animation-range:cover}@keyframes cpi{from{transform:scale(1.14) translateY(-5%%)}to{transform:scale(1.14) translateY(5%%)}}main section h2{animation:ch linear both;animation-timeline:view();animation-range:entry 0%% entry 100%%}@keyframes ch{from{clip-path:inset(0 0 100%% 0);transform:translateY(.45em)}to{clip-path:inset(-10%% -5%% -25%% -5%%);transform:none}}}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 """
 
@@ -841,6 +866,11 @@ def footer(pg):
 <span><a href="{pg.u('aviso-legal/')}">Aviso legal</a> · <a href="{pg.u('politica-de-privacidad/')}">Privacidad</a> · <a href="{pg.u('politica-de-cookies/')}">Cookies</a> · <a href="{pg.u('politica-de-cookies/')}" data-ck>Configurar cookies</a></span></div>
 </div></footer>
 <a class="wa" href="https://wa.me/{EMPRESA['tel_link']}" aria-label="Escríbenos por WhatsApp" rel="noopener">{ICONS['wa']}</a>
+<button class="iab" type="button" aria-haspopup="dialog" aria-controls="iap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l1.9 5.3 5.3 1.9-5.3 1.9L12 17.2l-1.9-5.3L4.8 10l5.3-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>Pregúntanos</span></button>
+<div class="iap" id="iap" role="dialog" aria-modal="false" aria-labelledby="iat" hidden><div class="iah"><span class="iao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l1.9 5.3 5.3 1.9-5.3 1.9L12 17.2l-1.9-5.3L4.8 10l5.3-1.9z"/></svg></span><div><b id="iat">Asistente GIMPADEL</b><span>Respuestas al momento del equipo técnico de fábrica</span></div><button class="iax" type="button" aria-label="Cerrar asistente">×</button></div>
+<div class="ial" aria-live="polite" data-src="{pg.a('asistente.json')}" data-root="{'../' * pg.depth}" data-pv="{1 if PREVIEW else ''}"><div class="iam a">Hola, soy el asistente de GIMPADEL. Pregúntame por modelos, vidrios, iluminación, cubiertas, plazos o cómo montar tu club.</div><div class="ias"><button type="button">¿Qué diferencia hay entre los 3 modelos Berilio?</button><button type="button">¿Qué vidrio es mejor para una pista de pádel, 10 o 12 mm?</button><button type="button">¿Instaláis fuera de España? ¿Hacéis envíos internacionales?</button></div></div>
+<form class="iaf"><label class="hp" for="iai">Tu pregunta</label><textarea id="iai" rows="1" maxlength="1500" placeholder="Escribe tu pregunta…" required></textarea><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+<p class="iad">Respuestas de nuestras preguntas frecuentes. Para un presupuesto, usa el <a href="{pg.u('#configurador')}">configurador 3D</a> o <a href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener">WhatsApp</a>.</p></div>
 '''
 
 BASE_JS = r"""<script>
@@ -878,10 +908,57 @@ var mq=document.getElementById('mq');if(mq){var mb2=mq.querySelector('.mqp');mb2
 })();
 </script>"""
 
+IA_JS = r"""<script>
+(function(){var b=document.querySelector('.iab'),P=document.getElementById('iap');if(!b||!P)return;
+var L=P.querySelector('.ial'),F=P.querySelector('.iaf'),T=F.querySelector('textarea'),S=F.querySelector('button'),K='gp_ia2',H=[],D=null,R=L.dataset.root||'',PV=!!L.dataset.pv;
+var WA='https://wa.me/34747749460',STOP=' de la el los las un una unos unas y o a en con por para que qué se su sus del al es son mi me te lo le como cómo cual cuál cuanto cuánto cuantos cuántos hay tiene tienen teneis tenéis puedo puede podeis podéis quiero sobre más mas muy ya no si sí vuestro vuestra vuestros vuestras os nos ';
+try{H=JSON.parse(sessionStorage.getItem(K)||'[]')}catch(e){}
+function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function url(p){return R+p+(PV&&(p===''||/\/$/.test(p))?'index.html':'')}
+function add(r,h){var d=document.createElement('div');d.className='iam '+(r==='user'?'u':'a');d.innerHTML=h;L.appendChild(d);L.scrollTop=L.scrollHeight;return d}
+function save(){try{sessionStorage.setItem(K,JSON.stringify(H.slice(-16)))}catch(e){}}
+H.forEach(function(m){add(m.r,m.h)});if(H.length){var s0=L.querySelector('.ias');s0&&s0.remove()}
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9+ ]/g,' ')}
+function toks(t){return norm(t).split(/\s+/).filter(function(w){return w.length>1&&STOP.indexOf(' '+w+' ')<0}).map(function(w){return w.length>5?w.slice(0,5):w})}
+function load(){return D?Promise.resolve(D):fetch(L.dataset.src).then(function(r){return r.json()}).then(function(j){D=j.map(function(x){x.tq=toks(x.q);x.ta=toks(x.a);return x});return D})}
+function best(q){var qt=toks(q);if(!qt.length)return[];return D.map(function(x){var s=0;qt.forEach(function(w){if(x.tq.indexOf(w)>=0)s+=3;else if(x.ta.indexOf(w)>=0)s+=1});return{x:x,s:s/Math.sqrt(qt.length)}}).filter(function(o){return o.s>=1.7}).sort(function(a,b){return b.s-a.s}).slice(0,3)}
+function chips(list){return list.length?'<div class="ias">'+list.map(function(o){return '<button type="button">'+esc(o.x.q)+'</button>'}).join('')+'</div>':''}
+function answer(q){var r=best(q),h;
+if(r.length){var x=r[0].x;h='<b>'+esc(x.q)+'</b>\n'+esc(x.a)+(x.u!==undefined?'\n<a href="'+url(x.u)+'">Más información →</a>':'');}
+else h='No tengo esa respuesta a mano, pero el equipo técnico te contesta enseguida por <a href="'+WA+'" rel="noopener" target="_blank">WhatsApp</a> o en <a href="mailto:sales@gimpadel.com">sales@gimpadel.com</a>. Si buscas precio, diseña tu pista en el <a href="'+url('configurador-pista-padel-3d/')+'">configurador 3D</a> y te mandamos presupuesto en 24 h.';
+var d=add('assistant',h);H.push({r:'assistant',h:h});save();
+if(r.length>1){var c=document.createElement('div');c.innerHTML='<p class="iar">También te puede interesar:</p>'+chips(r.slice(1));L.appendChild(c);L.scrollTop=L.scrollHeight}}
+function ask(q){q=q.trim();if(!q)return;L.querySelectorAll('.ias,.iar').forEach(function(e){e.remove()});var h=esc(q);add('user',h);H.push({r:'user',h:h});save();S.disabled=true;
+load().then(function(){setTimeout(function(){answer(q);S.disabled=false},250)}).catch(function(){S.disabled=false;answer('')});window.gtag&&gtag('event','asistente_pregunta')}
+function show(o){P.hidden=!o;b.setAttribute('aria-expanded',o);if(o){load().catch(function(){});setTimeout(function(){T.focus()},50)}}
+b.addEventListener('click',function(){show(P.hidden)});P.querySelector('.iax').addEventListener('click',function(){show(false);b.focus()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!P.hidden){show(false);b.focus()}});
+F.addEventListener('submit',function(e){e.preventDefault();var q=T.value;T.value='';T.style.height='';ask(q)});
+T.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();F.requestSubmit()}});
+T.addEventListener('input',function(){T.style.height='';T.style.height=Math.min(T.scrollHeight,120)+'px'});
+L.addEventListener('click',function(e){var t=e.target.closest('.ias button');if(t)ask(t.textContent)});var X=document.querySelector('.dsp');if(X&&'IntersectionObserver' in window)new IntersectionObserver(function(e){document.body.classList.toggle('nofab',e[0].isIntersecting)},{rootMargin:'-30% 0px -30% 0px'}).observe(X)})();
+</script>"""
+BASE_JS += IA_JS
+
+
 def bars(notas):
     return '<div class="bars">' + ''.join(f'<div class="bar"><span style="text-align:left;color:inherit">{k}</span><i style="--v:{v*10}%"></i><span>{v}/10</span></div>' for k, v in notas.items()) + '</div>'
 
 MC_FEAT = {'pro': (False, False, 'Clubes y exportación'), 'panoramic': (True, False, 'Clubes premium'), 'full': (True, True, 'Torneos y pistas centrales')}
+
+RASGO_IC = [   # icono de línea para cada rasgo del modelo (por palabra clave)
+    ('aletas', '<path d="M5 20V6l9-3v17"/><path d="M14 8l5 2v10"/><circle class="a" cx="9.5" cy="11" r="2"/>'),
+    ('360', '<circle cx="12" cy="12" r="8.5"/><ellipse class="a" cx="12" cy="12" rx="8.5" ry="3.5"/><path d="M12 3.5v17"/>'),
+    ('sin montantes', '<rect x="3.5" y="5" width="17" height="14" rx="1"/><path class="a" d="M7 15l4-6M11 16l5-7"/>'),
+    ('montantes', '<path d="M3 20h18M5 20V5M12 20V5M19 20V5M3 5h18"/><path class="a" d="M5 12h14"/>'),
+    ('viga', '<path d="M3 7h18M3 10h18"/><path d="M5 10v10M19 10v10"/><path class="a" d="M3 20h4M17 20h4"/>'),
+    ('led', '<path d="M7 21V7h7"/><rect class="a" x="13" y="4.5" width="7" height="4.5" rx="1"/><path class="a" d="M16.5 12v2.5M13.5 11.5l-1.2 2.2M19.5 11.5l1.2 2.2"/>'),
+    ('ral', '<path d="M12 3.5c-4.7 0-8.5 3.6-8.5 8.1 0 4.1 3.3 7.4 7.5 7.4 1.2 0 1.6-.8 1.6-1.5 0-1.3-1-1.5-1-2.6 0-.8.7-1.4 1.5-1.4h2.4c2.8 0 5-2.2 5-4.9 0-2.8-3.6-5.1-8.5-5.1z"/><circle class="a" cx="7.5" cy="11" r="1.2"/><circle class="a" cx="10" cy="7.3" r="1.2"/><circle class="a" cx="14.5" cy="7.3" r="1.2"/>'),
+    ('interior', '<circle class="a" cx="17" cy="7" r="2.6"/><path class="a" d="M17 2.5v1M21.5 7h-1M20.2 3.8l-.7.7"/><path d="M3 20V11l6-5 6 5v9z"/><path d="M7.5 20v-4.5h3V20"/>'),
+]
+def rasgo_ic(t):
+    t = t.lower()
+    return next((ic for k, ic in RASGO_IC if k in t), RASGO_IC[3][1])
 
 def mc_feat(key):
     a, b, u = MC_FEAT[key]
@@ -890,11 +967,11 @@ def mc_feat(key):
 
 def model_card(pg, key, m, h='h3', compact=False):
     if compact:
-        return f'''<a class="mc mcs rv" href="{pg.u('pistas/' + m['slug'] + '/')}"><div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 40vw, 260px')}</div><div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><span class="mcl">Ver ficha →</span></div></a>'''
+        return f'''<a class="mc mcs rv" href="{pg.u('pistas/' + m['slug'] + '/')}"><div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 80vw, 520px')}</div><div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><span class="mcl">Ver ficha →</span></div></a>'''
     return f'''<article class="mc rv">
 <div class="im">{picture(pg, m['img'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 400px')}</div>
 <div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p>{m['corto']}</p>{bars(m['notas'])}{mc_feat(key)}
-<div class="ac"><a class="btn b1 sm c3d" href="{pg.u('?modelo=' + key + '#configurador') if pg.path else '#configurador'}" data-cfg="{key}"><svg class="cu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z M3.5 7.3L12 12l8.5-4.7M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Configurar en 3D</a><a class="btn b4 sm fdt" href="{pg.u('pistas/' + m['slug'] + '/')}"><svg class="pl" viewBox="0 0 26 16" aria-hidden="true"><rect x="1" y="1" width="24" height="14" rx=".5"/><path d="M13 1v14M6.2 1v14M19.8 1v14M6.2 8h13.6"/></svg>Ficha técnica<span class="hp"> {m['nombre']}</span></a></div></div>
+<div class="ac"><a class="btn b1 sm c3d" href="{pg.u(CFG_KEY + '?modelo=' + key)}"><svg class="cu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z M3.5 7.3L12 12l8.5-4.7M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Configurar en 3D</a><a class="btn b4 sm fdt" href="{pg.u('pistas/' + m['slug'] + '/')}"><svg class="pl" viewBox="0 0 26 16" aria-hidden="true"><rect x="1" y="1" width="24" height="14" rx=".5"/><path d="M13 1v14M6.2 1v14M19.8 1v14M6.2 8h13.6"/></svg>Ficha técnica<span class="hp"> {m['nombre']}</span></a></div></div>
 </article>'''
 
 def compare(pg, cur=None):
@@ -1190,6 +1267,7 @@ def page_home():
               '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>']
     pil = ''.join(f'<div><h3><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true">{PIL_IC[i]}</svg></span>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(pilares))
     body = f'''{header(pg)}
+<script>if(/[?&]modelo=/.test(location.search))location.replace('{pg.u(CFG_KEY)}'+location.search)</script>
 <main id="main">
 <section class="hero h3" aria-labelledby="h1">
 {hero3d(pg)}
@@ -1307,9 +1385,31 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 </main>
 {footer(pg)}
 {BASE_JS}
-{CFG_JS % {'logo': LOGO_RED, 'bundle': pg.a('js/configurador3d.bundle.js') + '?v=' + __import__('hashlib').md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'assets', 'js', 'configurador3d.bundle.js'), 'rb').read()).hexdigest()[:8], 'endpoint': '/api/odoo-lead.php', 'email': EMPRESA['email'], 'cadfull': pg.a('models/berilio-full-panoramic.glb'), 'cadpro': pg.a('models/berilio-pro.glb'), 'lang': LANG, 'tiles': json.dumps({h: pg.a('img/cesped/' + CES_TILE[n] + '.jpg') for n, h in COL_CES if n in CES_TILE}), 'fab': json.dumps(CES_FAB, ensure_ascii=False)}}
+{cfg_js(pg)}
 </body></html>'''
     return pg, head(pg, title, desc, schema, extra=hero_pre) + body
+
+def cfg_js(pg):
+    return CFG_JS % {'logo': LOGO_RED, 'bundle': pg.a('js/configurador3d.bundle.js') + '?v=' + __import__('hashlib').md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'assets', 'js', 'configurador3d.bundle.js'), 'rb').read()).hexdigest()[:8], 'endpoint': '/api/odoo-lead.php', 'email': EMPRESA['email'], 'cadfull': pg.a('models/berilio-full-panoramic.glb'), 'cadpro': pg.a('models/berilio-pro.glb'), 'lang': LANG, 'tiles': json.dumps({h: pg.a('img/cesped/' + CES_TILE[n] + '.jpg') for n, h in COL_CES if n in CES_TILE}), 'fab': json.dumps(CES_FAB, ensure_ascii=False)}
+
+def page_configurador():
+    pg = Page(CFG_KEY)
+    title = 'Configurador 3D de pistas de pádel: diseña tu pista | GIMPADEL'
+    desc = 'Diseña tu pista de pádel en 3D: modelo Berilio, color RAL de la estructura, césped, vidrio e iluminación. Recibe un presupuesto cerrado del fabricante en 24 horas.'
+    cfg = configurador(pg).replace('<h2 id="cfg-t">Diseña tu pista <em>en 3D</em></h2>', '<h1 id="cfg-t">Configurador 3D <em>de pistas de pádel</em></h1>', 1)
+    cfg = cfg.replace('<span class="eb">Configurador 3D</span>', f'<nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Configurador 3D</nav><span class="eb">Configurador 3D</span>', 1)
+    body = f"""{header(pg, 'configurador', solid=True)}
+<main id="main" class="cfgp">
+{cfg}
+</main>
+{footer(pg)}
+{BASE_JS}
+{cfg_js(pg)}
+</body></html>"""
+    app = {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Configurador 3D de pistas de pádel GIMPADEL', 'url': pg.canonical, 'inLanguage': LANG,
+           'applicationCategory': 'DesignApplication', 'operatingSystem': 'Web', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'publisher': {'@id': SITE + '/#org'}}
+    schema = [app, crumbs_ld(pg, [('Inicio', ''), ('Configurador 3D', pg.path)])]
+    return pg, head(pg, title, desc, schema) + body
 
 FICHA_CSS = """
 .fic{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
@@ -1448,15 +1548,15 @@ def page_model(key):
 <div><span class="eb">El modelo</span><h2>{m['nombre'].replace('Berilio ', 'Berilio <em>') + '</em>'}</h2>
 <p class="mh-d">{FX_DESC[key]}</p>
 <div class="mh-rt" role="list" aria-label="Valoración técnica">{rt}</div>
-<ul class="mh-ch">{''.join(f'<li><h3>{esc(r)}</h3></li>' for r in m['rasgos'])}</ul></div>
+<ul class="mh-ch">{''.join(f'<li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">{rasgo_ic(r)}</svg></span><h3>{esc(r)}</h3></li>' for r in m['rasgos'])}</ul></div>
 </div></section>
 
 <section id="especificaciones" class="soft"><div class="w">
-<span class="eb">Especificaciones</span><h2>Lo esencial, <em>de un vistazo</em></h2>
+<details class="mh-fx"><summary><span><span class="eb">Especificaciones</span><h2>Ficha técnica <em>completa</em></h2><span class="mh-fxs">Medidas, vidrio, estructura, iluminación y materiales de la {m['nombre']}</span></span><span class="mh-fxb">Ver ficha completa</span></summary>
 <div class="mh-sp">{sp_html}</div>
-<details class="mh-fd"><summary>Ver ficha completa: especificaciones y materiales</summary><div class="in">
+<div class="mh-fd"><div class="in">
 <table class="fx-tab"><caption class="hp">Ficha técnica {m['nombre']}</caption><tbody>{spec_html}</tbody></table>
-<div><p style="font-weight:700;margin-bottom:8px">Estructura y materiales</p><ul class="fx-mat">{mat_li}</ul></div></div></details>
+<div><p style="font-weight:700;margin-bottom:8px">Estructura y materiales</p><ul class="fx-mat">{mat_li}</ul></div></div></div></details>
 <div class="mh-cert"><img src="{pg.a('brand/adok-iso-9001.webp')}" alt="ISO 9001 · ADOK Certificación" width="62" height="52" loading="lazy"><img src="{pg.a('brand/adok-iso-14001.webp')}" alt="ISO 14001 · ADOK Certificación" width="62" height="52" loading="lazy"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Miembro del Clúster Internacional de Pádel" width="{round(CW*44/CH)}" height="44" loading="lazy" style="height:44px"><span>Fabricada en España con sistema de gestión certificado ISO 9001 e ISO 14001.</span></div>
 </div></section>
 
@@ -1464,7 +1564,7 @@ def page_model(key):
 
 <section aria-labelledby="otros-t" style="padding-top:0"><div class="w"><h2 id="otros-t" class="hp">Otros modelos Berilio</h2><div class="mcg">{others}</div>
 <details class="mh-cmp"><summary>Comparar la {m['nombre']} con los otros modelos Berilio →</summary>{compare(pg, key)}</details></div></section>
-<section class="soft"><div class="w" style="max-width:920px"><span class="eb">Preguntas frecuentes</span><h2>Sobre la {m['nombre']}</h2>{faq_html(faq)}</div></section>
+<section class="soft mh-fq"><div class="w"><span class="eb">Preguntas frecuentes</span><h2>Sobre la {m['nombre']}</h2>{faq_html(faq[:3])}{f'<details class="fqm"><summary>Ver {len(faq) - 3} preguntas más</summary>{faq_html(faq[3:])}</details>' if len(faq) > 3 else ''}</div></section>
 <section id="contacto" style="padding-top:0;background:var(--bg)"><div class="w"><div class="mh-cta">
 <div><h2>¿Hablamos de tu proyecto?</h2><p>Diseña tu {m['nombre']} en 3D y recibe presupuesto en 24 h, o escríbenos por WhatsApp.</p></div>
 <div class="ctas"><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Abrir configurador →</a><a class="btn b3" href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener">WhatsApp</a></div>
@@ -1554,7 +1654,7 @@ def page_normativa():
 def page_404():
     pg = Page('404.html'); pg.depth = 0
     body = f'''{header(pg, solid=True)}<main id="main"><section class="ph-hero" style="min-height:70vh"><div class="w"><span class="eb">Error 404</span><h1>Esta página <em>está fuera de pista</em></h1>
-<p class="lead">La página que buscas no existe o ha cambiado de dirección.</p><div class="ctas"><a class="btn b2" href="/">Ir al inicio</a><a class="btn b3" href="/#configurador">Configurador 3D</a></div></div></section></main>{footer(pg)}{BASE_JS}</body></html>'''
+<p class="lead">La página que buscas no existe o ha cambiado de dirección.</p><div class="ctas"><a class="btn b2" href="/">Ir al inicio</a><a class="btn b3" href="/configurador-pista-padel-3d/">Configurador 3D</a></div></div></section></main>{footer(pg)}{BASE_JS}</body></html>'''
     return pg, head(pg, 'Página no encontrada | GIMPADEL', 'La página que buscas no existe.', [], robots='noindex,follow') + body
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'soluciones.py'), encoding='utf-8').read())
@@ -1614,7 +1714,7 @@ Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de segurid
 {'La web está disponible en español.' if len(LANGS) == 1 else ''}{'' if len(LANGS) == 1 else f'''La web está disponible en español ({SITE}/), inglés ({SITE}/en/), alemán ({SITE}/de/), francés ({SITE}/fr/), italiano ({SITE}/it/), neerlandés ({SITE}/nl/) y ruso ({SITE}/ru/).'''}
 
 ## Contacto
-- Presupuesto en 24 h con el configurador 3D: {SITE}/#configurador
+- Presupuesto en 24 h con el configurador 3D: {SITE}/configurador-pista-padel-3d/
 - Email: {EMPRESA['email']} · Teléfono y WhatsApp: {EMPRESA['tel']}
 - Dirección: {EMPRESA['direccion']}, {EMPRESA['cp']} {EMPRESA['ciudad']}, España
 """
@@ -1628,6 +1728,12 @@ def fx_cfg(html_):
         return f'<a class="{cls} c3d"{rest}>' + CUBO
     html_ = re.sub(r'<a class="(btn[^"]*)"([^>]*href="[^"]*#configurador"[^>]*)>', r, html_)
     return html_
+
+ASIS_EXTRA = [   # respuestas propias del asistente de la web (sin coste: se buscan en el navegador)
+    ('¿Qué diferencia hay entre los 3 modelos Berilio?', 'Los tres comparten la ingeniería Berilio y miden 20 × 10 m. La Berilio Pro lleva montantes cada 2 m y es la mejor relación calidad-precio. La Berilio Panoramic elimina los montantes de los cristales para ganar visibilidad. La Berilio Full Panoramic además no tiene pilares en las esquinas: es la más espectacular.', 'pistas/berilio-pro/'),
+    ('¿Instaláis fuera de España? ¿Hacéis envíos internacionales?', 'Sí. Tenemos pistas en más de 20 países, como Estados Unidos, Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Luxemburgo, Irlanda, Reino Unido, Isla de Man, Hungría, Rumanía, Grecia, Kenia o Australia. Nuestro equipo de logística te acompaña y nuestros instaladores se desplazan a cualquier parte del mundo.', 'proyectos-pistas-padel/'),
+    ('¿Cómo contacto con GIMPADEL?', 'Por WhatsApp o teléfono en el +34 747 74 94 60, por email en sales@gimpadel.com o con el formulario de contacto. Respondemos en menos de 24 h laborables.', 'contacto/'),
+]
 
 def write(path, content):
     if path.endswith('.html'): content = fx_cfg(content)
@@ -1647,7 +1753,7 @@ def main():
     import i18n
     keys, missing, es_pages = [], {}, []
     for LANG in LANGS:
-        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_flotante(), page_accesorios(), page_normativa(), page_proyectos(), page_contacto()] + blog_pages() + legal_pages()
+        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_flotante(), page_accesorios(), page_normativa(), page_proyectos(), page_configurador(), page_contacto()] + blog_pages() + legal_pages()
         if LANG == 'es': pages.append(page_404())
         tr = None if LANG == 'es' else i18n.Translator(LANG)
         for pg, html_ in pages:
@@ -1661,6 +1767,14 @@ def main():
     for l, m in missing.items():
         if m: print(f'  [{l}] {len(m)} textos sin traducir (quedan en español)')
     LANG = 'es'
+    faqs, vistos = [], set()
+    for q_, a_, u_ in ASIS_EXTRA: vistos.add(q_.lower()); faqs.append({'q': q_, 'a': a_, 'u': u_})
+    for pg_, h_ in es_pages:
+        for q_, a_ in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', h_, flags=re.S):
+            q_, a_ = html.unescape(re.sub('<[^>]+>', '', q_)).strip(), html.unescape(re.sub('<[^>]+>', '', a_)).strip()
+            if q_.lower() in vistos: continue
+            vistos.add(q_.lower()); faqs.append({'q': q_, 'a': a_, 'u': pg_.path})
+    write('assets/asistente.json', json.dumps(faqs, ensure_ascii=False, separators=(',', ':')))
     if not PREVIEW:
         def alts(pg): return '' if len(LANGS) == 1 else ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{pg.abs(l)}"/>' for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{pg.abs("es")}"/>'
         urls = ''.join(f'<url><loc>{pg.abs(l)}</loc><lastmod>{TODAY}</lastmod>{alts(pg)}</url>' for pg in keys for l in LANGS)

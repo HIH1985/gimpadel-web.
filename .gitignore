@@ -5,3 +5,4 @@ api/odoo-config.php
 *.zip
 web-preview/
 __pycache__/
+

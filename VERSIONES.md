@@ -128,6 +128,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v121-hero-cache | 2026-12-21 | Hero de prueba: capas renombradas (-b) para que el navegador no muestre las de la v119 guardadas en caché, que tenían halo. |
 | v122-hero-movil-iphone | 2026-12-21 | Hero en móvil: zoom lento continuo (CSS) y parallax al hacer scroll con JS, que funcionan también en iPhone (Safari no admite animaciones ligadas al scroll). |
 | v123-franja-iphone | 2026-12-21 | La franja de certificados se mueve en iPhone aunque esté activado «Reducir movimiento» (más lenta) y se pausa al tocarla |
+| v124-carruseles-iphone | 2026-12-21 | Los carruseles de logos (clubes, césped, partners) siguen en una fila y en movimiento con «Reducir movimiento» activado (más lentos, con botón de pausa) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

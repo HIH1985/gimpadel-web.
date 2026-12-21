@@ -133,6 +133,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v126-hero-4k | 2026-12-21 | Portada con las imágenes 4K: capas sacadas de la imagen 4K (hasta 3200 px en retina), móvil nuevo de 1080 px (LCP 4G 1,65 s) |
 | v127-hero-luces-movil3d | 2026-12-21 | Portada: los focos se encienden (con parpadeo y resplandor) al acercar el ratón; en móvil, la imagen vertical separada en 3 capas (cielo, acantilado, pista) con movimiento 3D automático, al hacer scroll y con el giroscopio en Android |
 | v128-despiece-logo | 2026-12-21 | Fichas Berilio Pro, Panoramic y Full Panoramic: el render de la descripción pasa a ser un despiece por capas (iluminación, vidrio, estructura, césped) que se separa al hacer scroll, con datos técnicos. Portada: fuera el encendido de focos; el logo G de la pista se ilumina al acercar el ratón; capa de la pista con más calidad |
+| v129-despiece-estructura | 2026-12-21 | Despiece de las 3 Berilio con 9 piezas y la estructura como protagonista (pilares, perfiles, báculos, poste de red, red, mallas + vidrio, césped, LED), vidrio por dentro, sin halo, barra Montada/Despiece y chips por pieza, móvil rehecho. Portada más nítida (2560 px en pantallas de 1920, más calidad). Proyecto Roza Rossa (Estepona) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

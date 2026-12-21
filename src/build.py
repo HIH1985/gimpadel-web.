@@ -101,6 +101,7 @@ FICHA_LENGUAS = [('es', 'Español'), ('en', 'English'), ('fr', 'Français'), ('d
 PROYECTOS = [
     ('proyecto-misano-world-circuit', 'Misano World Circuit', 'Misano, Italia', 'Pista de exhibición en el circuito de MotoGP.'),
     ('proyecto-olama-leon', 'Bamvolea León', 'León, España', 'Club indoor de alto rendimiento de Bamvolea (antes Padelprix).'),
+    ('proyecto-roza-rossa-estepona', 'Roza Rossa', 'Estepona, Málaga, España', 'Club con pistas GIMPADEL en gris con detalles en rosa.'),
     ('proyecto-colors-play-district', 'Colors Play District', 'Montesilvano, Italia', 'Instalación de 8 pistas cubiertas.'),
     ('proyecto-sport-house-baroni', 'Club Sport House Baroni', 'Penne, Pescara, Italia', 'Pistas bajo cubierta de madera laminada.'),
     ('proyecto-padelta-thun', 'Padelta Thun', 'Dierikon, Lucerna, Suiza', 'Centro indoor multipista.'),
@@ -261,40 +262,103 @@ def picture(pg, slug, alt, sizes, eager=False, cls='', ratio=None):
             f'<source type="image/webp" srcset="{wb}" sizes="{sizes}">'
             f'<img src="{pg.a(f"img/{slug}-{mid}.webp")}" alt="{esc(alt)}" width="{mid}" height="{hh}" {load}></picture>')
 
-DSP_CAPAS = [  # (capa, desplazamiento vertical (porcentaje de la altura) al abrir, nº, título)
-    ('luz', -50, '01', 'Iluminación LED'),
-    ('vidrio', -25, '02', 'Vidrio templado'),
-    ('estructura', -8, '03', 'Estructura de acero'),
-    ('cesped', 24, '04', 'Césped artificial'),
-]
-def despiece(pg, key):
-    """Despiece de la pista por capas (césped, estructura, vidrio, luz) que se separan al hacer scroll."""
+DSP_GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'despiece.json')))
+# Despiece: (grupo, capas, desplazamiento vertical (fracción de la altura), salida hacia fuera (fracción del ancho), principal)
+DSP_GRUPOS = [('luz', ['luz'], -.66, 0, False), ('baculo', ['baculo'], -.48, 0, True), ('perfil', ['perfil'], -.3, 0, True),
+              ('vidrio', ['vidrio-xp', 'vidrio-xn', 'vidrio-zp', 'vidrio-zn'], -.14, .05, False),
+              ('malla', ['malla-xp', 'malla-xn', 'malla-zp', 'malla-zn'], -.02, .15, True), ('pilar', ['pilar'], .1, 0, True),
+              ('red', ['red'], .2, 0, True), ('poste', ['poste'], .34, 0, True), ('cesped', ['cesped'], .42, 0, False)]
+DSP_Z = ['cesped', 'red', 'poste', 'vidrio-xp', 'vidrio-zn', 'malla-xp', 'malla-zn', 'pilar', 'perfil', 'baculo', 'vidrio-xn', 'vidrio-zp', 'malla-xn', 'malla-zp', 'luz']
+def _mat(key, *pref):
+    """Piezas de FICHA_MAT cuyo nombre empieza por alguno de los prefijos: (nombre, nº, resto)."""
+    out = []
+    for n, v in FICHA_MAT[key]:
+        if n.startswith(pref):
+            c, _, r = v.partition(' · ')
+            out.append((n, c, r))
+    return out
+def _dsp_fichas(key):
     m = MODELOS[key]
-    txt = {
-        'luz': '8 proyectores LED: 200 W · 579 lx, 240 W · 697 lx o 320 W · 788 lx. Opción perimetral 1.000 lx.',
-        'vidrio': 'Templado de 10 mm o 12 mm, laminado 6+6 mm o Acoustic.',
-        'estructura': f"{m['estructura']}. Acero galvanizado y pintado en cualquier color RAL.",
-        'cesped': 'Mondo, ACT Sport o Realturf, en azul, verde, teja, negro y más colores.',
+    bac = _mat(key, 'Báculos')[0]
+    tipo = {'pro': 'Báculos rectos', 'panoramic': 'Báculos curvos', 'full': 'Báculos en Z o C'}[key]
+    lista = lambda items: '; '.join(f'{c} × {n[0].lower() + n[1:]}: {r}' for n, c, r in items)
+    return {
+        'luz': ('Iluminación LED', '200, 240 o 320 W (hasta 788 lx) u opción perimetral de 1.000 lx.'),
+        'baculo': (tipo, f'{bac[1]} báculos de 3 m, perfil {bac[2]}, montados sobre los pilares. {m["ilum"]}.'),
+        'perfil': ('Perfiles y vigas de acero', (lista(_mat(key, 'Fondos', 'Chapas', 'Refuerzos')) + f'. {m["estructura"]}.')),
+        'vidrio': ('Vidrio templado', '10 o 12 mm, 6+6 mm o Acoustic, por dentro de la estructura.'),
+        'malla': ('Mallas electrosoldadas', lista(_mat(key, 'Paneles de malla')) + '.'),
+        'pilar': ('Pilares y montantes', lista(_mat(key, 'Pilares')) + '. Pintados en cualquier color RAL, tornillería zincada anti-óxido.'),
+        'red': ('Red de juego', 'Red de alta calidad a 0,88 m en el centro, con protección personalizable con el logo del club.'),
+        'poste': ('Postes de tensar la red', '2 postes de acero que tensan la red a 0,92 m en los extremos, como marca el reglamento.'),
+        'cesped': ('Césped artificial', 'Mondo, ACT Sport o Realturf.'),
     }
-    capas = ''
-    for i, (c, dy, n, t) in enumerate(DSP_CAPAS):
-        slug = f'despiece-{key}-{c}'
-        alt = f'Despiece de la pista de pádel GIMPADEL {m["nombre"]} por componentes' if c == 'estructura' else ''
-        pic = picture(pg, slug, alt, '(max-width:1000px) 100vw, 760px', eager=(c == 'estructura'))
-        if not alt:
-            pic = pic.replace('alt=""', 'alt="" aria-hidden="true"')
-        capas += (f'<div class="dsp-l dsp-{c}" data-dy="{dy}" style="z-index:{4 - i if c != "cesped" else 0}">{pic}'
-                  f'<p class="dsp-c" data-i="{i}"><b>{n}</b><span><strong>{t}</strong>{esc(txt[c])}</span></p></div>')
-    js = ('<script>(function(){var t=document.querySelector(".dsp");if(!t)return;var L=t.querySelectorAll(".dsp-l"),C=t.querySelectorAll(".dsp-c"),N=t.querySelector(".dsp-n b"),k=0,v=-1;'
-          'function ap(e){L.forEach(function(l){var d=+l.dataset.dy;l.style.transform="translate3d(0,"+(d*e)+"%,0) scale("+(1-.1*e)+")"});'
-          'var n=0;C.forEach(function(c,i){var on=e>.18+i*.19;c.classList.toggle("on",on);if(on)n++});if(N)N.textContent="0"+n}'
-          'if(matchMedia("(prefers-reduced-motion: reduce)").matches){t.classList.add("dsp-rm");ap(1);return}'
-          'function f(){k=0;var r=t.getBoundingClientRect(),h=r.height-innerHeight,p=h>0?Math.min(1,Math.max(0,-r.top/h)):0;'
-          'var e=p<.12?0:p>.85?1:(p-.12)/.73;e=e*e*(3-2*e);if(Math.abs(e-v)>.001){v=e;ap(e)}}'
-          'function q(){if(!k)k=requestAnimationFrame(f)}addEventListener("scroll",q,{passive:true});addEventListener("resize",q);f()})()</script>')
-    return (f'<div class="dsp" aria-label="Componentes de la pista {esc(m["nombre"])}"><div class="dsp-s">'
-            f'<p class="dsp-n" aria-hidden="true"><b>00</b>/04</p><div class="dsp-k">{capas}</div>'
-            f'<p class="dsp-h" aria-hidden="true">Desliza para ver los componentes</p></div></div>{js}')
+def despiece(pg, key):
+    """Despiece de la pista por piezas que se separan al hacer scroll (la estructura, protagonista)."""
+    m, g = MODELOS[key], DSP_GEO[key]
+    fich = _dsp_fichas(key)
+    capas, notas = '', ''
+    for gi, (grp, lays, dy, out, main) in enumerate(DSP_GRUPOS):
+        for c in lays:
+            if c not in g['l']:
+                continue
+            l, t, w, h = g['l'][c]
+            ux, uy = g['u'][c.split('-')[1]] if '-' in c else (0, 0)
+            slug = f'despiece-{key}-{c}'
+            s_, W_, H_, ws = IMG[slug]
+            mid = ws[min(1, len(ws) - 1)]
+            sz = f'(max-width:1000px) {max(1, round(w * 100))}vw, {max(24, round(w * 760))}px'
+            first = c == 'cesped'
+            alt = f'Despiece de la pista de pádel GIMPADEL {m["nombre"]}: estructura, báculos, mallas, red y postes' if first else ''
+            load = 'fetchpriority="high" decoding="async"' if first else 'loading="lazy" decoding="async"'
+            pic = (f'<picture><source type="image/avif" srcset="{", ".join(pg.a(f"img/{slug}-{x}.avif") + f" {x}w" for x in ws)}" sizes="{sz}">'
+                   f'<source type="image/webp" srcset="{", ".join(pg.a(f"img/{slug}-{x}.webp") + f" {x}w" for x in ws)}" sizes="{sz}">'
+                   f'<img src="{pg.a(f"img/{slug}-{mid}.webp")}" alt="{esc(alt)}"{"" if alt else " aria-hidden=\"true\""} width="{mid}" height="{round(mid * H_ / W_)}" {load}></picture>')
+            capas += (f'<div class="dsp-l" data-g="{gi}" data-s="{DSP_ESC.get(grp, 1)}" data-dy="{dy}" data-ox="{round(ux * out, 4)}" data-oy="{round(uy * out, 4)}" '
+                      f'style="left:{l * 100:.2f}%;top:{t * 100:.2f}%;width:{w * 100:.2f}%;height:{h * 100:.2f}%;z-index:{DSP_Z.index(c)}">{pic}</div>')
+        tt, tx = fich[grp]
+        notas += f'<p class="dsp-c{"" if main else " dsp-c2"}" data-g="{gi}"><b>{gi + 1:02d}</b><span><strong>{esc(tt)}</strong>{esc(tx)}</span></p>'
+    n = len(DSP_GRUPOS)
+    chips = ''.join(f'<button type="button" class="dsp-b" data-g="{gi}" aria-pressed="false">{esc(DSP_CHIP[grp])}</button>'
+                    for grp in DSP_ORDEN_CHIPS for gi, (g2, *_r) in enumerate(DSP_GRUPOS) if g2 == grp)
+    ui = (f'<div class="dsp-ui"><div class="dsp-r1"><p class="dsp-n" aria-live="polite"><b>00</b>/{n:02d}</p>'
+          f'<label class="dsp-sl"><span>Montada</span><input type="range" min="0" max="100" value="0" step="1" aria-label="Grado de despiece de la pista, de montada a despiece completo"><span>Despiece</span>'
+          f'<i class="dsp-hi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.3 14.3a1.6 1.6 0 0 1 2.4-2.1L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></label></div>'
+          f'<div class="dsp-ch" role="group" aria-label="Ver una pieza">{chips}</div></div>')
+    js = '<script>' + DSP_JS.replace('__G__', str(n)) + '</script>'
+    return (f'<div class="dsp" aria-label="Despiece de la pista {esc(m["nombre"])}"><div class="dsp-s">'
+            f'<div class="dsp-k" style="aspect-ratio:{g["ar"][0]}/{g["ar"][1]}">{capas}</div><div class="dsp-cs">{notas}</div>{ui}</div></div>{js}')
+
+DSP_ESC = {'red': 1.5, 'poste': 1.7}
+DSP_CHIP = {'luz': 'LED', 'baculo': 'Báculo', 'perfil': 'Perfiles', 'vidrio': 'Vidrio', 'malla': 'Mallas', 'pilar': 'Pilares',
+            'red': 'Red', 'poste': 'Poste de red', 'cesped': 'Césped'}
+DSP_ORDEN_CHIPS = ['pilar', 'perfil', 'baculo', 'poste', 'red', 'malla', 'vidrio', 'cesped', 'luz']
+DSP_JS = r"""(function(){var t=document.querySelector(".dsp");if(!t)return;
+var S=t.querySelector(".dsp-s"),K=t.querySelector(".dsp-k"),L=[].slice.call(t.querySelectorAll(".dsp-l")),C=[].slice.call(t.querySelectorAll(".dsp-c")),
+B=[].slice.call(t.querySelectorAll(".dsp-b")),R=t.querySelector(".dsp-sl input"),N=t.querySelector(".dsp-n b"),G=__G__,P=0,F=-1,man=false,y0=0,k=0,lc=-2,
+mob=matchMedia("(max-width:768px)"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sm(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+function ap(){var W=K.offsetWidth,H=K.offsetHeight,E=[],i,p=P;for(i=0;i<G;i++)E.push(sm((p-.04-i*.07)/.3));
+var tf="scale("+(1-.2*sm(p/.5))+")";if(F>=0){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(function(l){var d=l.dataset;if(+d.g!==F)return;var e=E[F],z=1+(d.s-1)*e,
+w=parseFloat(l.style.width)/100*W*z,h=parseFloat(l.style.height)/100*H*z,cx=(parseFloat(l.style.left)/100+parseFloat(l.style.width)/200)*W+d.ox*W*e,cy=(parseFloat(l.style.top)/100+parseFloat(l.style.height)/200)*H+(d.dy*H+d.oy*W)*e;
+x0=Math.min(x0,cx-w/2);x1=Math.max(x1,cx+w/2);y0=Math.min(y0,cy-h/2);y1=Math.max(y1,cy+h/2)});
+var Z=Math.max(.8,Math.min(mob.matches?2.4:1.6,.8*W/(x1-x0),.8*H/(y1-y0)));tf="translate("+(-Z*((x0+x1)/2-W/2)).toFixed(1)+"px,"+(-Z*((y0+y1)/2-H/2)).toFixed(1)+"px) scale("+Z.toFixed(3)+")"}
+K.style.transition=lc!==F?"transform .5s cubic-bezier(.2,.7,.2,1)":"none";K.style.transform=tf;
+L.forEach(function(l){var d=l.dataset,e=E[+d.g];l.style.transform="translate3d("+(d.ox*W*e).toFixed(1)+"px,"+((d.dy*H+d.oy*W)*e).toFixed(1)+"px,0) scale("+(1+(d.s-1)*e).toFixed(3)+")";l.classList.toggle("dim",F>=0&&+d.g!==F)});
+var on=0,cur=-1;C.forEach(function(c){var g=+c.dataset.g;if(E[g]>.55){on++;cur=g}});if(F>=0)cur=F;
+C.forEach(function(c){var a=+c.dataset.g===cur;c.classList.toggle("on",a);c.classList.toggle("cur",a)});t.classList.toggle("dsp-0",cur<0);
+B.forEach(function(b){var a=+b.dataset.g===F;b.setAttribute("aria-pressed",a?"true":"false");if(a&&lc!==F&&mob.matches){var r=b.parentNode;r.scrollTo({left:b.offsetLeft-r.offsetWidth/2+b.offsetWidth/2,behavior:"smooth"})}});lc=F;
+if(N)N.textContent=F>=0?(F<9?"0":"")+(F+1):(on<10?"0":"")+on;R.value=Math.round(P*100);if(!mob.matches)place()}
+function place(){var r=S.getBoundingClientRect(),last=[-1e9,-1e9];C.forEach(function(c,i){if(!c.classList.contains("on"))return;
+var g=c.dataset.g,y=0,n=0;L.forEach(function(l){if(l.dataset.g===g){var q=l.getBoundingClientRect();y+=q.top+q.height/2;n++}});
+var s=i%2,top=Math.max(y/n-r.top-c.offsetHeight/2,last[s]+8,8);top=Math.min(top,r.height-c.offsetHeight-8);c.style.top=top+"px";last[s]=top+c.offsetHeight})}
+function take(){if(!man){man=true;t.classList.add("dsp-u")}y0=scrollY}
+R.addEventListener("input",function(){take();F=-1;P=R.value/100;ap()});
+B.forEach(function(b){b.addEventListener("click",function(){take();var g=+b.dataset.g;F=F===g?-1:g;if(F>=0)P=1;ap()})});
+if(rm){t.classList.add("dsp-rm");P=1;ap();addEventListener("resize",ap);return}
+function f(){k=0;if(man){if(Math.abs(scrollY-y0)>innerHeight*.6){man=false;F=-1}else return}
+var r=t.getBoundingClientRect(),h=r.height-innerHeight,p=h>0?Math.min(1,Math.max(0,-r.top/h)):0;if(Math.abs(p-P)>.0005||F>=0){P=p;ap()}}
+function q(){if(!k)k=requestAnimationFrame(f)}addEventListener("scroll",q,{passive:true});addEventListener("resize",function(){ap();q()});ap();f()})()"""
 
 def hero3d(pg):
     """Hero con capas: cielo/mar, acantilado, pista, focos apagados y niebla (ordenador); cielo, acantilado y pista verticales (móvil)."""
@@ -308,11 +372,11 @@ def hero3d(pg):
                 f'<source media="{m}" type="image/webp" srcset="{ss(slug,"webp")}" sizes="100vw">')
     def capa(slug, cls, d, mslug=None, extra='', w=1920, h=1080):
         return (f'<div class="h3l {cls}" data-d="{d}" aria-hidden="true"><picture>{mob(mslug)}'
-                f'<source type="image/avif" srcset="{ss(slug,"avif")}" sizes="100vw"><source type="image/webp" srcset="{ss(slug,"webp")}" sizes="100vw">'
+                f'<source type="image/avif" srcset="{ss(slug,"avif")}" sizes="108vw"><source type="image/webp" srcset="{ss(slug,"webp")}" sizes="108vw">'
                 f'<img src="{pg.a(f"img/{slug}-{IMG[slug][3][0]}.webp")}" alt="" width="{w}" height="{h}" decoding="async"{extra}></picture></div>')
     return (f'<div class="h3l h3b" data-d="0.25"><picture>{mob("hero3d-m0")}'
-            f'<source type="image/avif" srcset="{ss("hero3d-cielo-c","avif")}" sizes="100vw">'
-            f'<source type="image/webp" srcset="{ss("hero3d-cielo-c","webp")}" sizes="100vw">'
+            f'<source type="image/avif" srcset="{ss("hero3d-cielo-c","avif")}" sizes="108vw">'
+            f'<source type="image/webp" srcset="{ss("hero3d-cielo-c","webp")}" sizes="108vw">'
             f'<img src="{pg.a("img/hero3d-cielo-c-1920.webp")}" alt="{alt}" width="1920" height="1080" fetchpriority="high" decoding="async"></picture></div>'
             + capa('hero3d-tierra-c', 'h3t', '0.6', 'hero3d-m1', ' fetchpriority="high"') + capa('hero3d-pista-c', 'h3p', '0.82', 'hero3d-m2')
             + capa('hero3d-logo', 'h3g', '0.82', extra=' loading="lazy"') + capa('hero3d-niebla-c', 'h3m', '-2.2'))
@@ -545,7 +609,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .mh-kv{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px;margin-top:44px}
 .mh-kv div{padding:14px 18px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#aab2bd}
 .mh-kv b{display:block;margin-top:4px;font-size:1.05rem;letter-spacing:0;text-transform:none;color:#fff}
-.mh-mod{background:linear-gradient(180deg,#eef0f3,#fff 70%%);padding:96px 0 80px;overflow:hidden}#descripcion.mh-mod{overflow:clip}#descripcion .mh-g{align-items:start}@media(min-width:1001px){#descripcion .mh-g>div:last-child{position:sticky;top:22vh}}.dsp{position:relative;height:230vh}.dsp-s{position:sticky;top:76px;height:calc(100vh - 76px);display:flex;align-items:center;justify-content:center}.dsp-k{position:relative;width:100%%;aspect-ratio:2126/1249}.dsp-l{position:absolute;inset:0;will-change:transform;transition:transform .08s linear}.dsp-l picture,.dsp-l img{display:block;width:100%%;height:100%%}.dsp-c{position:absolute;right:-2%%;top:30%%;margin:0;display:flex;gap:10px;align-items:flex-start;max-width:250px;font-size:.78rem;line-height:1.35;color:var(--g);background:rgba(255,255,255,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(10,20,40,.08);opacity:0;transform:translate3d(12px,0,0);transition:opacity .4s,transform .4s;pointer-events:none}.dsp-c.on{opacity:1;transform:none}.dsp-c b{font-size:.72rem;letter-spacing:.08em;color:var(--b,#3f6fbf)}.dsp-c strong{display:block;color:var(--k,#0a0a0b);font-size:.86rem;margin-bottom:2px}.dsp-luz .dsp-c{top:10%%}.dsp-vidrio .dsp-c{top:34%%;right:auto;left:-2%%}.dsp-estructura .dsp-c{top:58%%}.dsp-cesped .dsp-c{top:78%%;right:auto;left:2%%}.dsp-n{position:absolute;top:4vh;left:0;margin:0;font-size:.8rem;letter-spacing:.12em;color:var(--g)}.dsp-n b{font-size:1.6rem;color:var(--k,#0a0a0b);letter-spacing:0}.dsp-h{position:absolute;bottom:8vh;left:0;right:0;text-align:center;margin:0;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g);opacity:.7}.dsp-rm{height:auto}.dsp-rm .dsp-s{position:relative;height:auto;padding:22%% 0 16%%}.dsp-rm .dsp-h{display:none}.dsp-rm .dsp-l{transition:none}@media(max-width:1000px){.dsp{height:190vh}.dsp-s{top:64px;height:calc(100svh - 64px)}.dsp-n{top:12px}.dsp-c{max-width:46%%;font-size:.68rem;padding:7px 9px;gap:6px}.dsp-c strong{font-size:.74rem}.dsp-luz .dsp-c{top:-4%%}}
+.mh-mod{background:linear-gradient(180deg,#eef0f3,#fff 70%%);padding:96px 0 80px;overflow:hidden}#descripcion.mh-mod{overflow:clip}#descripcion .mh-g>*{min-width:0}@media(max-width:768px){.dsp .dsp-ch{padding-right:84px;scroll-padding-right:84px}}#descripcion .mh-g{align-items:start}@media(min-width:1001px){#descripcion .mh-g>div:last-child{position:sticky;top:22vh}}.dsp{position:relative;height:340vh}.dsp-s{position:sticky;top:76px;height:calc(100vh - 76px);display:flex;flex-direction:column;align-items:center;justify-content:center}.dsp-k{position:relative;width:100%%;max-width:calc((100vh - 330px) * 1.64);margin:min(26%%,22vh) 0 min(15%%,13vh);transform-origin:50%% 50%%}.dsp-l{position:absolute;will-change:transform;transition:opacity .35s}.dsp-l.dim{opacity:.13}.dsp-l picture,.dsp-l img{display:block;width:100%%;height:100%%}.dsp-cs{position:absolute;inset:0;pointer-events:none;z-index:30}.dsp-c{position:absolute;top:0;right:-3%%;margin:0;display:flex;gap:10px;align-items:flex-start;width:265px;font-size:.78rem;line-height:1.38;color:var(--g);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:0 8px 24px rgba(10,20,40,.09);opacity:0;transition:opacity .35s,transform .35s}.dsp-c:nth-of-type(even){right:auto;left:-3%%}.dsp-c.on{opacity:1}.dsp-c b{font-size:.72rem;letter-spacing:.08em;color:var(--b,#3f6fbf)}.dsp-c strong{display:block;color:var(--k,#0a0a0b);font-size:.9rem;margin-bottom:3px}.dsp-c2{width:200px;font-size:.7rem;padding:8px 11px;background:rgba(255,255,255,.8)}.dsp-c2 strong{font-size:.78rem}.dsp-ui{position:relative;z-index:31;width:100%%;max-width:560px}.dsp-r1{display:flex;align-items:center;gap:16px}.dsp-n{margin:0;font-size:.8rem;letter-spacing:.1em;color:var(--g);white-space:nowrap;min-width:64px}.dsp-n b{font-size:1.5rem;color:var(--k,#0a0a0b);letter-spacing:0}.dsp-sl{position:relative;flex:1;display:flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}.dsp-sl input{flex:1;min-width:0;height:34px;accent-color:var(--b,#3f6fbf);cursor:pointer}.dsp-hi{position:absolute;left:calc(50%% - 11px);top:24px;color:var(--b,#3f6fbf);pointer-events:none;animation:dhi 1.8s ease-in-out infinite}@keyframes dhi{0%%,100%%{transform:translateX(-46px);opacity:0}20%%,80%%{opacity:1}50%%{transform:translateX(46px)}}.dsp-u .dsp-hi{display:none}.dsp-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dsp-b{flex:none;font:inherit;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--k,#0a0a0b);cursor:pointer;transition:background .2s,color .2s}.dsp-b:hover{border-color:var(--b,#3f6fbf)}.dsp-b[aria-pressed=true]{background:var(--k,#0a0a0b);color:#fff;border-color:var(--k,#0a0a0b)}.dsp-b:focus-visible{outline:2px solid var(--b,#3f6fbf);outline-offset:2px}.dsp-rm{height:auto}.dsp-rm .dsp-s{position:relative;height:auto;min-height:calc(100vh - 76px)}.dsp-rm .dsp-hi{display:none}@media(max-width:768px){.dsp{height:260svh}.dsp-s{top:60px;height:calc(100svh - 60px);justify-content:center;gap:0;padding:0 0 10px}.dsp-k{width:100vw;max-width:none;margin:23%% 0 9%%}.dsp-cs{position:relative;inset:auto;width:100%%;display:grid;pointer-events:auto}.dsp-c,.dsp-c:nth-of-type(even){position:relative;grid-area:1/1;left:auto;right:auto;top:auto!important;width:auto;box-sizing:border-box;font-size:.74rem;padding:12px 14px;background:#fff;box-shadow:0 6px 18px rgba(10,20,40,.07);transform:translate3d(0,10px,0)}.dsp-c.on{opacity:0}.dsp-c.cur{opacity:1;transform:none}.dsp-c2,.dsp-c2 strong{font-size:inherit}.dsp-c2 strong{font-size:.9rem}.dsp-0 .dsp-cs:before{content:"Arrastra la barra o elige una pieza";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:12px;font-size:.78rem;color:var(--g)}.dsp-ui{max-width:none;margin-top:10px}.dsp-r1{gap:10px}.dsp-n{min-width:52px}.dsp-n b{font-size:1.25rem}.dsp-sl{gap:6px;font-size:.6rem}.dsp-sl input{height:44px}.dsp-ch{flex-wrap:nowrap;overflow-x:auto;margin:6px -20px 0;padding:2px 20px 4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}.dsp-ch::-webkit-scrollbar{display:none}.dsp-b{scroll-snap-align:center;font-size:.76rem;padding:9px 13px}.dsp-rm .dsp-s{height:auto;min-height:0}}
 .mh-g{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
 .mh-r img{width:100%%;height:auto;mix-blend-mode:multiply;transform:scale(1.08)}
 .mh-d{font-size:1.1rem;line-height:1.7;color:#374151;margin:18px 0 26px}.mh-d b{color:var(--k)}
@@ -1090,7 +1154,7 @@ def page_home():
                {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'GIMPADEL', 'inLanguage': LANG, 'publisher': {'@id': SITE + '/#org'}},
                {'@type': 'ItemList', 'name': 'Pistas de pádel GIMPADEL', 'itemListElement': items}]}, faq_ld(FAQ_HOME)]
     hero_pre = (f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width:768px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-m1-{x}.avif")} {x}w" for x in IMG["hero3d-m1"][3])}" imagesizes="100vw">'
-                f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width:769px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-tierra-c-{x}.avif")} {x}w" for x in IMG["hero3d-tierra-c"][3])}" imagesizes="100vw">')
+                f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width:769px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-tierra-c-{x}.avif")} {x}w" for x in IMG["hero3d-tierra-c"][3])}" imagesizes="108vw">')
     def _num(n):
         m = re.match(r'(\+?)([\d.]+)(.*)', n)
         return f'<b data-n="{m.group(2).replace(".", "")}" data-p="{m.group(1)}" data-s="{esc(m.group(3))}">{n}</b>' if m else f'<b>{n}</b>'

@@ -261,6 +261,22 @@ def picture(pg, slug, alt, sizes, eager=False, cls='', ratio=None):
             f'<source type="image/webp" srcset="{wb}" sizes="{sizes}">'
             f'<img src="{pg.a(f"img/{slug}-{mid}.webp")}" alt="{esc(alt)}" width="{mid}" height="{hh}" {load}></picture>')
 
+def hero3d(pg):
+    """Hero con profundidad: fondo + bruma en primer plano (ordenador) o imagen vertical (móvil)."""
+    def ss(slug, ext): return ', '.join(f"{pg.a(f'img/{slug}-{x}.{ext}')} {x}w" for x in IMG[slug][3])
+    m = '(max-width:768px)'
+    gif = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+    alt = 'Recreación de una pista de pádel panorámica GIMPADEL sobre un acantilado al atardecer'
+    return (f'<div class="h3l h3b"><picture>'
+            f'<source media="{m}" type="image/avif" srcset="{ss("hero3d-movil","avif")}" sizes="100vw">'
+            f'<source media="{m}" type="image/webp" srcset="{ss("hero3d-movil","webp")}" sizes="100vw">'
+            f'<source type="image/avif" srcset="{ss("hero3d-fondo","avif")}" sizes="100vw">'
+            f'<source type="image/webp" srcset="{ss("hero3d-fondo","webp")}" sizes="100vw">'
+            f'<img src="{pg.a("img/hero3d-fondo-1600.webp")}" alt="{alt}" width="1600" height="900" fetchpriority="high" decoding="async"></picture></div>'
+            f'<div class="h3l h3m" aria-hidden="true"><picture><source media="{m}" srcset="{gif}">'
+            f'<source type="image/avif" srcset="{pg.a("img/hero3d-bruma-800.avif")}">'
+            f'<img src="{pg.a("img/hero3d-bruma-800.webp")}" alt="" width="800" height="450" decoding="async"></picture></div>')
+
 def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '</script>'
 
 ORG = {
@@ -331,6 +347,7 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .hero p.sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:#d5dae2;max-width:600px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap;margin:2.2rem 0 0}
 .hero .cap{position:absolute;right:24px;bottom:20px;z-index:2;font-size:.75rem;color:#aab2bd}
+.h3l{position:absolute;inset:-2%%;will-change:transform}.h3m{pointer-events:none}.h3b{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}.hero.h3 .h3b img{object-position:60%% 50%%}.hero.h3:after{background:linear-gradient(90deg,rgba(10,10,11,.8) 0%%,rgba(10,10,11,.45) 42%%,rgba(10,10,11,0) 72%%),linear-gradient(0deg,rgba(10,10,11,.75) 0%%,transparent 40%%)}@media(max-width:768px){.h3m{display:none}.hero.h3 .h3b img{object-position:50%% 100%%}.hero.h3:after{background:linear-gradient(180deg,rgba(10,10,11,.82) 0%%,rgba(10,10,11,.55) 45%%,rgba(10,10,11,.1) 70%%,rgba(10,10,11,.6) 100%%)}}@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.hero.h3 .h3b img{animation:cz linear both;animation-timeline:scroll(root);animation-range:0 100vh}}}
 /* cifras */
 .cif{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #26282d}
 .cif a{position:relative;display:block;padding:34px 18px;border-right:1px solid #26282d;color:inherit;text-decoration:none;overflow:hidden;transition:background .35s}
@@ -1031,7 +1048,8 @@ def page_home():
     schema = [{'@context': 'https://schema.org', '@graph': [ORG,
                {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'GIMPADEL', 'inLanguage': LANG, 'publisher': {'@id': SITE + '/#org'}},
                {'@type': 'ItemList', 'name': 'Pistas de pádel GIMPADEL', 'itemListElement': items}]}, faq_ld(FAQ_HOME)]
-    hero_pre = f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{", ".join(f"{pg.a(f"img/hero-full-panoramic-{x}.avif")} {x}w" for x in IMG["hero-full-panoramic"][3])}" imagesizes="100vw">'
+    hero_pre = (f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width:768px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-movil-{x}.avif")} {x}w" for x in IMG["hero3d-movil"][3])}" imagesizes="100vw">'
+                f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width:769px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-fondo-{x}.avif")} {x}w" for x in IMG["hero3d-fondo"][3])}" imagesizes="100vw">')
     def _num(n):
         m = re.match(r'(\+?)([\d.]+)(.*)', n)
         return f'<b data-n="{m.group(2).replace(".", "")}" data-p="{m.group(1)}" data-s="{esc(m.group(3))}">{n}</b>' if m else f'<b>{n}</b>'
@@ -1068,15 +1086,22 @@ def page_home():
     pil = ''.join(f'<div><h3><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true">{PIL_IC[i]}</svg></span>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(pilares))
     body = f'''{header(pg)}
 <main id="main">
-<section class="hero" aria-labelledby="h1">
-{picture(pg, 'hero-full-panoramic', 'Pista de pádel GIMPADEL Berilio Full Panoramic bajo cubierta', '100vw', eager=True)}
+<section class="hero h3" aria-labelledby="h1">
+{hero3d(pg)}
 <div class="w">
 <span class="eb" style="color:#9fd8f3">{EMPRESA['eslogan']}</span>
 <h1 id="h1">Fabricante de pistas de pádel <em>para clubes de primera</em></h1>
 <p class="sub">Diseñamos, fabricamos e instalamos pistas de pádel extraordinarias en cualquier parte del mundo. Producción propia en España, cualquier color RAL y un único partner desde el proyecto hasta el mantenimiento.</p>
 <div class="ctas"><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a><a class="btn b3" href="#modelos">Ver modelos</a></div>
-</div><span class="cap">Berilio Full Panoramic con cubierta</span>
+</div><span class="cap">Recreación ilustrativa</span>
 </section>
+<script>(function(){{var h=document.querySelector('.hero.h3');if(!h||!matchMedia('(min-width:769px) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var b=h.querySelector('.h3b'),m=h.querySelector('.h3m'),tx=0,ty=0,x=0,y=0,r=0,v=1;
+function f(){{x+=(tx-x)*.08;y+=(ty-y)*.08;b.style.transform='translate3d('+(x*-12).toFixed(2)+'px,'+(y*-7).toFixed(2)+'px,0)';m.style.transform='translate3d('+(x*30).toFixed(2)+'px,'+(y*18).toFixed(2)+'px,0) scale(1.08)';r=(v&&(Math.abs(tx-x)>.001||Math.abs(ty-y)>.001))?requestAnimationFrame(f):0}}
+function g(){{if(!r&&v)r=requestAnimationFrame(f)}}
+h.addEventListener('pointermove',function(e){{var q=h.getBoundingClientRect();tx=(e.clientX-q.left)/q.width*2-1;ty=(e.clientY-q.top)/q.height*2-1;g()}},{{passive:true}});
+h.addEventListener('pointerleave',function(){{tx=ty=0;g()}},{{passive:true}});
+new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h)}})();</script>
 
 <section class="dark" style="padding:0" aria-label="GIMPADEL en cifras"><div class="w"><div class="cif">{cif}</div></div></section>
 

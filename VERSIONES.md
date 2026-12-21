@@ -122,6 +122,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v115-carrusel-ancho-completo | 2026-12-21 | Portada: el carrusel «Clubes y proyectos que confían en GIMPADEL» ocupa todo el ancho de la pantalla. |
 | v116-foto-kenia | 2026-12-21 | Nueva foto del 254 Racquet Club (Kenia) en «Proyectos» y en el mapa de países (1360 px, antes 738). |
 | v117-milano-urban-padel | 2026-12-21 | Portada: Milano Urban Padel en «Proyectos» (11 fotos). Foto de fotógrafo a ancho completo en alta resolución (hasta 1600 px) también en la página de proyectos. |
+| v118-hero-3d-prueba | 2026-12-21 | PRUEBA: portada con el hero de Gemini optimizado (recreación de pista en acantilado). Ordenador: fondo + bruma en primer plano con parallax de ratón (JS < 1 KB). Móvil: imagen vertical propia sin capas. AVIF: 77 KB + 25 KB en ordenador, 34–75 KB en móvil. LCP en 4G: 1,6 s (antes 2,0 s). |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

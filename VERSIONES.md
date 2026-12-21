@@ -147,6 +147,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v140-proyectos-mapa | 2026-12-21 | Proyectos: mapa interactivo de países al final de la página |
 | v141-menu-productos | 2026-12-21 | Menú Productos: puente de hover más alto y cierre con 0,35 s de margen, para que no desaparezca al bajar con el ratón |
 | v142-menu-cursor | 2026-12-21 | Menú: el puente de hover ya no tapa Configurador 3D, Proyectos y Empresa (el cursor parpadeaba) |
+| v143-tarjetas-noche | 2026-12-21 | Tarjetas de modelo en modo noche (fondo azul oscuro, halo bajo la pista, sombra) y al pasar el ratón la pista se acerca, se ilumina y la recorre un brillo |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -262,23 +262,27 @@ def picture(pg, slug, alt, sizes, eager=False, cls='', ratio=None):
             f'<img src="{pg.a(f"img/{slug}-{mid}.webp")}" alt="{esc(alt)}" width="{mid}" height="{hh}" {load}></picture>')
 
 def hero3d(pg):
-    """Hero con 4 capas (cielo/mar, acantilado, pista, niebla) en ordenador; imagen vertical en móvil."""
+    """Hero con capas: cielo/mar, acantilado, pista, focos apagados y niebla (ordenador); cielo, acantilado y pista verticales (móvil)."""
     def ss(slug, ext): return ', '.join(f"{pg.a(f'img/{slug}-{x}.{ext}')} {x}w" for x in IMG[slug][3])
     m = '(max-width:768px)'
     gif = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
     alt = 'Recreación de una pista de pádel panorámica GIMPADEL sobre un acantilado al atardecer'
-    def capa(slug, cls, d, extra=''):
-        mob = f'<source media="{m}" srcset="{gif}">'
-        return (f'<div class="h3l {cls}" data-d="{d}" aria-hidden="true"><picture>{mob}'
+    def mob(slug):
+        if not slug: return f'<source media="{m}" srcset="{gif}">'
+        return (f'<source media="{m}" type="image/avif" srcset="{ss(slug,"avif")}" sizes="100vw">'
+                f'<source media="{m}" type="image/webp" srcset="{ss(slug,"webp")}" sizes="100vw">')
+    def capa(slug, cls, d, mslug=None, extra='', w=1920, h=1080):
+        return (f'<div class="h3l {cls}" data-d="{d}" aria-hidden="true"><picture>{mob(mslug)}'
                 f'<source type="image/avif" srcset="{ss(slug,"avif")}" sizes="100vw"><source type="image/webp" srcset="{ss(slug,"webp")}" sizes="100vw">'
-                f'<img src="{pg.a(f"img/{slug}-{IMG[slug][3][0]}.webp")}" alt="" width="1920" height="1080" decoding="async"{extra}></picture></div>')
-    return (f'<div class="h3l h3b" data-d="0.25"><picture>'
-            f'<source media="{m}" type="image/avif" srcset="{ss("hero3d-movil-c","avif")}" sizes="100vw">'
-            f'<source media="{m}" type="image/webp" srcset="{ss("hero3d-movil-c","webp")}" sizes="100vw">'
+                f'<img src="{pg.a(f"img/{slug}-{IMG[slug][3][0]}.webp")}" alt="" width="{w}" height="{h}" decoding="async"{extra}></picture></div>')
+    luces = ''.join(capa(f'hero3d-off-{k}', 'h3o', '0.82', extra=' loading="lazy"') for k in 'abcd')
+    return (f'<div class="h3l h3b" data-d="0.25"><picture>{mob("hero3d-m0")}'
             f'<source type="image/avif" srcset="{ss("hero3d-cielo-c","avif")}" sizes="100vw">'
             f'<source type="image/webp" srcset="{ss("hero3d-cielo-c","webp")}" sizes="100vw">'
             f'<img src="{pg.a("img/hero3d-cielo-c-1920.webp")}" alt="{alt}" width="1920" height="1080" fetchpriority="high" decoding="async"></picture></div>'
-            + capa('hero3d-tierra-c', 'h3t', '0.6', ' fetchpriority="high"') + capa('hero3d-pista-c', 'h3p', '0.82') + capa('hero3d-niebla-c', 'h3m', '-2.2'))
+            + capa('hero3d-tierra-c', 'h3t', '0.6', 'hero3d-m1', ' fetchpriority="high"') + capa('hero3d-pista-c', 'h3p', '0.82', 'hero3d-m2')
+            + luces + '<div class="h3g" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' + capa('hero3d-niebla-c', 'h3m', '-2.2'))
+
 
 def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '</script>'
 
@@ -350,7 +354,7 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .hero p.sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:#d5dae2;max-width:600px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap;margin:2.2rem 0 0}
 .hero .cap{position:absolute;right:24px;bottom:20px;z-index:2;font-size:.75rem;color:#aab2bd}
-.h3l{position:absolute;inset:-4%%;will-change:transform}.h3m{pointer-events:none}.h3l img{object-position:60%% 50%%}.h3b picture{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}.hero.h3:after{background:linear-gradient(90deg,rgba(10,10,11,.8) 0%%,rgba(10,10,11,.45) 42%%,rgba(10,10,11,0) 72%%),linear-gradient(0deg,rgba(10,10,11,.75) 0%%,transparent 40%%)}@media(max-width:768px){.h3t,.h3p,.h3m{display:none}.hero.h3 .h3b img{object-position:50%% 100%%}.hero.h3:after{background:linear-gradient(180deg,rgba(10,10,11,.82) 0%%,rgba(10,10,11,.55) 45%%,rgba(10,10,11,.1) 70%%,rgba(10,10,11,.6) 100%%)}}@media(max-width:768px){.hero.h3 .h3b img{animation:kb 14s ease-in-out infinite alternate!important;will-change:transform}@keyframes kb{from{transform:scale(1.05) translate3d(-1.5%%,1%%,0)}to{transform:scale(1.17) translate3d(1.5%%,-2%%,0)}}}
+.h3l{position:absolute;inset:-4%%;will-change:transform}.h3m{pointer-events:none}.h3l img{object-position:60%% 50%%}.h3l picture{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}.h3o{mix-blend-mode:multiply;opacity:0;pointer-events:none}.h3g{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;overflow:hidden}.h3g i{position:absolute;left:0;top:0;width:24vw;height:24vw;margin:-12vw 0 0 -12vw;border-radius:50%%;background:radial-gradient(circle,rgba(255,252,240,.85) 0,rgba(200,222,255,.32) 12%%,rgba(160,190,255,.1) 32%%,transparent 62%%);opacity:0;will-change:transform,opacity}.hero.h3:after{background:linear-gradient(90deg,rgba(10,10,11,.8) 0%%,rgba(10,10,11,.45) 42%%,rgba(10,10,11,0) 72%%),linear-gradient(0deg,rgba(10,10,11,.75) 0%%,transparent 40%%)}@media(max-width:768px){.h3m,.h3o,.h3g{display:none}.hero.h3 .h3l img{object-position:50%% 100%%}.hero.h3:after{background:linear-gradient(180deg,rgba(10,10,11,.82) 0%%,rgba(10,10,11,.55) 45%%,rgba(10,10,11,.1) 70%%,rgba(10,10,11,.6) 100%%)}}
 /* cifras */
 .cif{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #26282d}
 .cif a{position:relative;display:block;padding:34px 18px;border-right:1px solid #26282d;color:inherit;text-decoration:none;overflow:hidden;transition:background .35s}
@@ -1051,7 +1055,7 @@ def page_home():
     schema = [{'@context': 'https://schema.org', '@graph': [ORG,
                {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'GIMPADEL', 'inLanguage': LANG, 'publisher': {'@id': SITE + '/#org'}},
                {'@type': 'ItemList', 'name': 'Pistas de pádel GIMPADEL', 'itemListElement': items}]}, faq_ld(FAQ_HOME)]
-    hero_pre = (f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width:768px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-movil-c-{x}.avif")} {x}w" for x in IMG["hero3d-movil-c"][3])}" imagesizes="100vw">'
+    hero_pre = (f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width:768px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-m1-{x}.avif")} {x}w" for x in IMG["hero3d-m1"][3])}" imagesizes="100vw">'
                 f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width:769px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-tierra-c-{x}.avif")} {x}w" for x in IMG["hero3d-tierra-c"][3])}" imagesizes="100vw">')
     def _num(n):
         m = re.match(r'(\+?)([\d.]+)(.*)', n)
@@ -1098,17 +1102,27 @@ def page_home():
 <div class="ctas"><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a><a class="btn b3" href="#modelos">Ver modelos</a></div>
 </div><span class="cap">Recreación ilustrativa</span>
 </section>
-<script>(function(){{var h=document.querySelector('.hero.h3');if(!h)return;
-if(!matchMedia('(min-width:769px) and (pointer:fine)').matches){{var b=h.querySelector('.h3b'),w=h.querySelector('.w'),k=0;
-addEventListener('scroll',function(){{if(k)return;k=requestAnimationFrame(function(){{k=0;var y=Math.min(scrollY,h.offsetHeight);b.style.transform='translate3d(0,'+(y*.38).toFixed(1)+'px,0)';w.style.transform='translate3d(0,'+(-y*.18).toFixed(1)+'px,0)';w.style.opacity=(1-y/h.offsetHeight*1.1).toFixed(3)}})}},{{passive:true}});return}}
-var L=[].map.call(h.querySelectorAll('.h3l'),function(e){{return [e,+e.dataset.d]}}),tx=0,ty=0,x=0,y=0,sy=0,r=0,v=1;
-function f(){{x+=(tx-x)*.07;y+=(ty-y)*.07;for(var i=0;i<L.length;i++){{var d=L[i][1],e=L[i][0];e.style.transform='translate3d('+(-x*28*d).toFixed(2)+'px,'+(-y*16*d-sy*.12*Math.abs(d)).toFixed(2)+'px,0)'+(d<0?' scale(1.12)':'')}}
-r=(v&&(Math.abs(tx-x)>.001||Math.abs(ty-y)>.001))?requestAnimationFrame(f):0}}
+<script>(function(){{var h=document.querySelector('.hero.h3');if(!h)return;var v=1,r=0,sy=scrollY;
+if(!matchMedia('(min-width:769px) and (pointer:fine)').matches){{var M=[].map.call(h.querySelectorAll('.h3b,.h3t,.h3p'),function(e,i){{return [e,[.35,.8,1][i],[.3,.24,.21][i]]}}),w=h.querySelector('.w'),t0=performance.now(),gx=0,gy=0;
+function fm(t){{var s=(t-t0)/1e3,ax=Math.sin(s*.45)*7+gx,ay=Math.cos(s*.33)*5+gy,z=(1.06+Math.sin(s*.21)*.03).toFixed(4),hh=h.offsetHeight,y=Math.min(sy,hh);
+for(var i=0;i<M.length;i++){{var m=M[i];m[0].style.transform='translate3d('+(ax*m[1]).toFixed(2)+'px,'+(ay*m[1]+y*m[2]).toFixed(2)+'px,0) scale('+z+')'}}
+w.style.transform='translate3d(0,'+(-y*.18).toFixed(1)+'px,0)';w.style.opacity=(1-y/hh*1.1).toFixed(3);r=v?requestAnimationFrame(fm):0}}
+addEventListener('scroll',function(){{sy=scrollY}},{{passive:true}});
+addEventListener('deviceorientation',function(e){{if(e.gamma==null)return;gx=Math.max(-20,Math.min(20,e.gamma))*.35;gy=Math.max(-20,Math.min(20,e.beta-45))*.25}},{{passive:true}});
+new IntersectionObserver(function(e){{v=e[0].isIntersecting;if(v&&!r)r=requestAnimationFrame(fm)}}).observe(h);return}}
+var L=[].map.call(h.querySelectorAll('.h3l'),function(e){{return [e,+e.dataset.d]}}),tx=0,ty=0,x=0,y=0,
+O=[].slice.call(h.querySelectorAll('.h3o')),G=[].slice.call(h.querySelectorAll('.h3g i')),P=[[1020,346],[1251,362],[1541,316],[1705,342]],on=[0,0,0,0],tg=[0,0,0,0],fl=[0,0,0,0],px=-1e5,py=-1e5,b=0,bt=0;
+function lit(t){{var k=0;if(!bt)bt=t;b=Math.min(1,(t-bt)/1400);if(b<1)k=1;
+for(var i=0;i<O.length;i++){{var q=O[i].firstChild.lastChild.getBoundingClientRect(),c=Math.max(q.width/1920,q.height/1080),X=q.left+(q.width-1920*c)*.6+P[i][0]*c,Y=q.top+(q.height-1080*c)*.5+P[i][1]*c,R=q.width*.2,d=Math.hypot(px-X,py-Y);
+tg[i]=Math.max(0,Math.min(1,1-(d-R*.35)/R));var o=on[i];on[i]+=(tg[i]-o)*.1;if(o<.5&&on[i]>=.5&&t-fl[i]>1500)fl[i]=t;
+var e=t-fl[i],a=on[i];if(e<420){{a*=[1,.15,.9,.3,1,.6,1][Math.floor(e/60)];k=1}}if(Math.abs(tg[i]-on[i])>.004)k=1;O[i].style.opacity=(b*(1-a)).toFixed(3);var hq=h.getBoundingClientRect();G[i].style.transform='translate3d('+(X-hq.left).toFixed(1)+'px,'+(Y-hq.top).toFixed(1)+'px,0)';G[i].style.opacity=(b*a*.85).toFixed(3)}}return k}}
+function f(t){{x+=(tx-x)*.07;y+=(ty-y)*.07;for(var i=0;i<L.length;i++){{var d=L[i][1],e=L[i][0];e.style.transform='translate3d('+(-x*28*d).toFixed(2)+'px,'+(-y*16*d-sy*.12*Math.abs(d)).toFixed(2)+'px,0)'+(d<0?' scale(1.12)':'')}}
+var k=lit(t);r=(v&&(k||Math.abs(tx-x)>.001||Math.abs(ty-y)>.001))?requestAnimationFrame(f):0}}
 function g(){{if(!r&&v)r=requestAnimationFrame(f)}}
-h.addEventListener('pointermove',function(e){{var q=h.getBoundingClientRect();tx=(e.clientX-q.left)/q.width*2-1;ty=(e.clientY-q.top)/q.height*2-1;g()}},{{passive:true}});
-h.addEventListener('pointerleave',function(){{tx=ty=0;g()}},{{passive:true}});
+h.addEventListener('pointermove',function(e){{var q=h.getBoundingClientRect();px=e.clientX;py=e.clientY;tx=(e.clientX-q.left)/q.width*2-1;ty=(e.clientY-q.top)/q.height*2-1;g()}},{{passive:true}});
+h.addEventListener('pointerleave',function(){{tx=ty=0;px=py=-1e5;g()}},{{passive:true}});
 addEventListener('scroll',function(){{sy=scrollY;g()}},{{passive:true}});
-new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h)}})();</script>
+new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);addEventListener('load',function(){{setTimeout(g,600)}})}})();</script>
 
 <section class="dark" style="padding:0" aria-label="GIMPADEL en cifras"><div class="w"><div class="cif">{cif}</div></div></section>
 

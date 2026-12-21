@@ -1598,10 +1598,10 @@ def page_model(key):
 PROY_MODELO = {'proyecto-medina-sport-center': 'full', 'proyecto-arosa-lago-flotante': 'full'}   # modelo Berilio, solo donde lo sabemos seguro
 PROY_CSS = """
 .pjh{position:relative;overflow:hidden;min-height:min(78vh,720px);display:flex;align-items:flex-end;padding:150px 0 56px}
-.pjh>picture{position:absolute;inset:0}.pjh>picture img{width:100%%;height:100%%;object-fit:cover;object-position:50%% 60%%}
-.pjh:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.55) 0,rgba(10,10,11,.15) 35%%,rgba(10,10,11,.88) 100%%)}
-.pjh .w{position:relative;z-index:1;width:100%%}.pjh h1 em{color:var(--cyan)}.pjh .lead{color:#d6dae0;max-width:640px}
-.pjh .tag{position:absolute;right:max(20px,calc((100vw - 1240px)/2));top:118px;z-index:1;font-size:.75rem;color:#d6dae0;background:rgba(10,10,11,.5);backdrop-filter:blur(6px);padding:.4rem .8rem;border-radius:999px}
+.pjh>picture{position:absolute;inset:0;overflow:hidden}.pjh>picture img{width:100%%;height:100%%;object-fit:cover;object-position:50%% 60%%;filter:blur(1px) saturate(1.2) contrast(1.08) brightness(1.08);transform:scale(1.04);animation:pjk 26s ease-in-out infinite alternate}@keyframes pjk{to{transform:scale(1.12) translate(-1.5%%,-1%%)}}@media(prefers-reduced-motion:reduce){.pjh>picture img{animation:none}}.pjh:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle,rgba(4,6,10,.42) .8px,transparent 1.2px) 0 0/3px 3px}
+.pjh:after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,11,.55) 0,rgba(10,10,11,.15) 35%%,rgba(10,10,11,.88) 100%%)}
+.pjh .w{position:relative;z-index:2;width:100%%}.pjh h1 em{color:var(--cyan)}.pjh .lead{color:#d6dae0;max-width:640px}
+.pjh .tag{position:absolute;right:max(20px,calc((100vw - 1240px)/2));top:118px;z-index:2;font-size:.75rem;color:#d6dae0;background:rgba(10,10,11,.5);backdrop-filter:blur(6px);padding:.4rem .8rem;border-radius:999px}
 .pjn{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:30px}.pjn p{margin:0;display:flex;flex-direction:column}
 .pjn b{font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}.pjn span{font-size:.85rem;color:#b6bcc6;margin-top:6px}
 .pjf{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}

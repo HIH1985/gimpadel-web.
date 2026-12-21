@@ -142,6 +142,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v135-medina-full | 2026-12-21 | Medina Sport Center: pistas Berilio Full Panoramic; descripción del proyecto actualizada. |
 | v136-proyectos-configurador | 2026-12-21 | Proyectos: cabecera con Arosa y contadores, filtros por país y galería con «Quiero una como esta»; todos los botones del configurador (también los de la portada) llevan a su página propia |
 | v137-datos-iconos | 2026-12-21 | Fichas de los 3 modelos: medidas, vidrio, color y fabricación suben bajo el título como fila de iconos compacta |
+| v138-proyectos-foto | 2026-12-21 | Cabecera de proyectos: trama de puntos, desenfoque suave y zoom lento para disimular la baja resolución de la foto de Arosa |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

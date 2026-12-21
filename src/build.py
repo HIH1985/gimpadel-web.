@@ -628,6 +628,11 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .mh-hero .crumb{color:#9aa1ab}.mh-hero .crumb a{color:#d5dae2}
 .mh-hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.98;text-transform:uppercase;letter-spacing:-.01em;margin:.8rem 0 .6rem}
 .mh-tag{font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:#a9c3ea;font-weight:600;margin-bottom:1.4rem}
+.mh-ik{list-style:none;padding:0;margin:22px 0 30px;display:flex;flex-wrap:wrap;gap:10px 26px}
+.mh-ik li{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:.95rem}
+.mh-ik svg{width:34px;height:34px;padding:7px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);fill:none;stroke:#9fd8f3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mh-ik span{display:flex;flex-direction:column;line-height:1.15}.mh-ik small{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#aab2bd;font-weight:600}
+@media(max-width:640px){.mh-ik{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
 .mh-kv{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px;margin-top:44px}
 .mh-kv div{padding:14px 18px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#aab2bd}
 .mh-kv b{display:block;margin-top:4px;font-size:1.05rem;letter-spacing:0;text-transform:none;color:#fff}
@@ -1496,6 +1501,11 @@ FX_PROY = {'pro': ['proyecto-excelsior-hasselt', 'proyecto-padelta-puls5', 'proy
            'panoramic': ['proyecto-padel-arena-perugia', 'proyecto-milano-urban-padel', 'proyecto-padelta-milandia'],
            'full': ['proyecto-misano-world-circuit', 'proyecto-arosa-lago-flotante', 'proyecto-medina-sport-center']}
 
+_IK = [('Medidas', '20 × 10 m', '<path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>'),
+       ('Vidrio', '10 o 12 mm', '<path d="M6 3h12v18H6z"/><path d="M9 7l3-3M9 12l6-6"/>'),
+       ('Color', 'Cualquier RAL', '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1-2-.7-1.1 0-2.5 1.4-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'),
+       ('Fabricación', 'España', '<path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M12 17h2M17 17h2"/>')]
+MH_IK = ''.join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg><span><small>{a}</small>{b}</span></li>' for a, b, p in _IK)
 def page_model(key):
     m = MODELOS[key]
     pg = Page(f'pistas/{m["slug"]}/')
@@ -1546,8 +1556,8 @@ def page_model(key):
 <span class="eb" style="color:#9fd8f3">Pista de pádel GIMPADEL</span>
 <h1><span class="hp">Pista de pádel </span>{m['nombre']}</h1>
 <p class="mh-tag">{m['tag']}</p>
+<ul class="mh-ik" aria-label="Datos clave">{MH_IK}</ul>
 <div class="ctas"><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Configúrala en 3D →</a><a class="btn b3" href="#ficha">Ficha técnica (PDF)</a></div>
-<div class="mh-kv"><div>Medidas<b>20 × 10 m</b></div><div>Vidrio<b>10 o 12 mm</b></div><div>Color<b>Cualquier RAL</b></div><div>Fabricación<b>España</b></div></div>
 </div>
 </section>
 

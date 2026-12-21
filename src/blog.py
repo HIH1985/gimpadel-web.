@@ -45,7 +45,7 @@ dict(slug='padelta-campeon-one-point-challenge-tour', cat='Noticias', img='notic
  resumen=['<b>José Manuel Blánquez Montoya</b>, director de la <b>Padelta Academy</b>, y el entrenador de Padelta <b>David Antolín</b> ganaron en <b>Múnich</b> la <b>World Final de la One Point Challenge Tour</b>.',
           'Son <b>un leonés y un almeriense</b> que han hecho su carrera deportiva dentro del proyecto suizo de Padelta.',
           'En la One Point Challenge Tour un solo punto decide cada eliminatoria: no hay segunda oportunidad. En juego, <b>100.000 euros</b> en premios.',
-          '<b>Padelta</b> es nuestro partner estratégico en Suiza: sus clubes de Thun, Zúrich (Milandia y Puls 5) y Chur juegan sobre pistas GIMPADEL.'],
+          '<b>Padelta</b> es nuestro partner estratégico en Suiza: su red de clubes por todo el país juega sobre pistas GIMPADEL.'],
  cuerpo='''
 <h2 id="la-victoria">Un punto, ninguna segunda oportunidad</h2>
 <p>El sábado 19 de diciembre, en <b>Múnich</b>, <b>José Manuel Blánquez Montoya</b> y <b>David Antolín</b>, de Padelta, se proclamaron campeones de la <b>World Final de la One Point Challenge Tour (OPCT)</b>. La OPCT es un formato único: <b>cada eliminatoria se decide a un solo punto</b>, sin margen de error, con <b>100.000 euros</b> en juego.</p>
@@ -57,17 +57,16 @@ dict(slug='padelta-campeon-one-point-challenge-tour', cat='Noticias', img='notic
 <p>La pareja campeona es, además, muy nuestra: <b>un leonés y un almeriense</b> que han desarrollado su carrera deportiva en Suiza dentro del proyecto de Padelta, entrenando y dando clase en clubes equipados con pistas fabricadas en León. Que el talento español del pádel crezca en Suiza, sobre pistas GIMPADEL, es la mejor muestra de lo que significa esta alianza.</p>
 <p>Una historia de suizos y españoles que han acabado creando su propio idioma entre el alemán, el suizo alemán y el español. Y, como dice José, el resultado es «nada malo».</p>
 <h2 id="padelta-gimpadel">Padelta y GIMPADEL: partners estratégicos en Suiza</h2>
-<p><b>Padelta</b> es uno de los grandes operadores de pádel indoor de Suiza y nuestro <b>partner estratégico</b> en el país. Sus centros están equipados con pistas fabricadas en León por GIMPADEL:</p>
+<p><b>Padelta</b> es uno de los grandes operadores de pádel indoor de Suiza y nuestro <b>partner estratégico</b> en el país. Juntos hemos equipado <b>muchos clubes por toda Suiza</b> con pistas fabricadas en León por GIMPADEL. Algunos ejemplos:</p>
 <ul>
-<li><b>Padelta Thun</b>, centro indoor multipista.</li>
-<li><b>Padelta Milandia</b> (Zúrich), bajo una cubierta de madera laminada.</li>
-<li><b>Padelta Puls 5</b> (Zúrich), en una antigua nave industrial.</li>
-<li><b>Padelta Chur City</b>, con zona lounge.</li>
+<li><b>Padelta Arosa</b>, una Berilio Full Panoramic sobre plataforma flotante en el lago.</li>
+<li><b>Padelta Milandia</b> y <b>Padelta Puls 5</b>, en Zúrich.</li>
+<li><b>Padelta Chur City</b>, <b>Padelta Baden City</b> y <b>Padelta Thun</b>, centros indoor multipista.</li>
 </ul>
 <p>Puedes ver estos y otros clubes en nuestros <a href="{{u:proyectos-pistas-padel/}}">proyectos</a> o en el <a href="{{u:#internacional}}">mapa de países</a>. ¡Enhorabuena, José, David y todo el equipo de Padelta!</p>
 <p>¿Quieres que tu club sea el siguiente? Diseña tu pista en el <a href="{{u:#configurador}}">configurador 3D</a> o descubre los modelos <a href="{{u:pistas/berilio-pro/}}">Berilio Pro</a>, <a href="{{u:pistas/berilio-panoramic/}}">Berilio Panoramic</a> y <a href="{{u:pistas/berilio-full-panoramic/}}">Berilio Full Panoramic</a>.</p>''',
  faq=[('¿Quién ha ganado la World Final de la One Point Challenge Tour?', 'José Manuel Blánquez Montoya, director de la Padelta Academy, y el entrenador David Antolín ganaron la World Final de la One Point Challenge Tour en Múnich el 19 de diciembre de 2026. Son un leonés y un almeriense que han hecho su carrera deportiva en el proyecto suizo de Padelta.'),
-      ('¿Qué relación tiene Padelta con GIMPADEL?', 'Padelta es el partner estratégico de GIMPADEL en Suiza. Sus clubes de Thun, Zúrich (Milandia y Puls 5) y Chur están equipados con pistas de pádel GIMPADEL.')]),
+      ('¿Qué relación tiene Padelta con GIMPADEL?', 'Padelta es el partner estratégico de GIMPADEL en Suiza. Juntos han equipado muchos clubes por toda Suiza con pistas de pádel GIMPADEL, como Padelta Arosa, Milandia, Puls 5, Chur City, Baden City o Thun.')]),
 dict(slug='premios-gimpadel-padelcyl-fele', cat='Noticias', img='premios-gimpadel', min=3, pub='2026-12-18',
  titulo='GIMPADEL recibe las menciones especiales de Padelcyl y FELE',
  h1='GIMPADEL, <em>doble mención especial</em> en Castilla y León',

@@ -117,6 +117,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v110-efectos-cine | 2026-12-21 | Efectos de cine con scroll solo con CSS (sin librerías ni peso extra): zoom y desvanecido de la portada al bajar, render de los modelos que se levanta en 3D, proyectos que entran con perspectiva y parallax, y títulos que aparecen al hacer scroll. Se desactivan con «reducir movimiento» y en navegadores sin soporte se ve la web normal. |
 | v111-proyectos-padelta-padelcity | 2026-12-21 | Portada: 9 proyectos destacados en lugar de 5, con obras de Padelta (Chur City, Milandia, Arosa) y Padel City (Alemania y Karlsruhe). Tres proyectos nuevos desde Drive (Padelta Chur City, Padel City y Padel City Karlsruhe), sin personas, también en /proyectos-pistas-padel/. |
 | v112-portada-capas-3d | 2026-12-21 | Prueba de portada en capas 3D: la pista recortada (capa delantera) y la nave sin pista (capa trasera) se mueven a distinta velocidad con el scroll y el ratón. Las capas se cargan después de la foto principal, así que la velocidad de carga no cambia (+~100 KB). Proyecto nuevo Club VG (Bruselas) en portada y en /proyectos-pistas-padel/. |
+| v113-sin-capas-3d | 2026-12-21 | Quitado el efecto de capas 3D de la portada (vuelve la foto normal con el zoom de cine de la v110). Se mantiene Club VG en proyectos. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

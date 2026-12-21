@@ -1604,6 +1604,21 @@ def page_model(key):
 
 PROY_MODELO = {'proyecto-medina-sport-center': 'full', 'proyecto-arosa-lago-flotante': 'full'}   # modelo Berilio, solo donde lo sabemos seguro
 PROY_CSS = """
+.pjx{background:#06080c;color:#fff;overflow:hidden;padding:120px 0 0;position:relative}
+.pjx:before{content:'';position:absolute;inset:0;background:radial-gradient(60%% 70%% at 80%% 30%%,rgba(0,155,219,.22),transparent 70%%);pointer-events:none}
+.pjx-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;min-height:min(86vh,820px);position:relative}
+.pjx-t{padding-bottom:70px}.pjx h1{font-size:clamp(2.3rem,4.6vw,4rem);margin-bottom:1rem}.pjx h1 em{color:var(--cyan)}.pjx .lead{color:#c3c8d0}.pjx .crumb{color:#9aa1ab}.pjx .crumb a{color:#d5dae2}.pjx .eb{color:var(--cyan)}
+.pjx-m{align-self:stretch;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:100%%;max-height:820px;transform:perspective(1400px) rotateY(-14deg) rotateX(6deg) rotateZ(4deg) scale(1.12);transform-origin:30%% 50%%;-webkit-mask:linear-gradient(180deg,transparent,#000 14%%,#000 86%%,transparent);mask:linear-gradient(180deg,transparent,#000 14%%,#000 86%%,transparent)}
+.pjx-c{overflow:hidden;height:100%%}.pjx-r{display:flex;flex-direction:column;gap:14px;animation:pjup 70s linear infinite}.pjx-c:nth-child(2) .pjx-r{animation-duration:90s;animation-direction:reverse}.pjx-c:nth-child(3) .pjx-r{animation-duration:80s}
+.pjx-r picture{display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#14171c}.pjx-r img{width:100%%;height:100%%;object-fit:cover}
+@keyframes pjup{to{transform:translateY(calc(-50%% - 7px))}}@media(prefers-reduced-motion:reduce){.pjx-r{animation:none}}
+.pjs{padding-top:clamp(70px,9vw,120px)}.pjs-i{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:72px}.pjs-i:nth-of-type(even) .pjs-p{order:2}
+.pjs-p{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 30px 70px rgba(10,10,11,.18)}.pjs-p picture{display:block;height:100%%}.pjs-p img{width:100%%;height:100%%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.pjs-i:hover .pjs-p img{transform:scale(1.04)}
+.pjs-n{position:absolute;left:22px;bottom:10px;font-size:clamp(3.5rem,7vw,6rem);font-weight:800;line-height:1;color:#fff;opacity:.92;text-shadow:0 6px 30px rgba(0,0,0,.45);letter-spacing:-.04em}
+.pjs-k{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin:0 0 8px}.pjs-b h3{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1;margin:0 0 14px}.pjs-b>p:not(.pjs-k){color:var(--mut)}
+.pjs-b ul{list-style:none;padding:0;margin:18px 0 26px;display:flex;flex-wrap:wrap;gap:8px}.pjs-b li{font-size:.8rem;font-weight:600;padding:.4rem .8rem;border-radius:999px;background:var(--soft,#f1f3f6);border:1px solid var(--line)}
+.pjc{color:#d6dae0;max-width:520px;margin-top:10px}
+@media(max-width:900px){.pjx{padding-top:96px}.pjx-g{grid-template-columns:1fr;gap:10px;min-height:0}.pjx-t{padding-bottom:10px}.pjx-m{height:300px;transform:none;-webkit-mask:linear-gradient(90deg,transparent,#000 10%%,#000 90%%,transparent);mask:linear-gradient(90deg,transparent,#000 10%%,#000 90%%,transparent);margin:0 -20px 30px}.pjs-i{grid-template-columns:1fr;gap:22px;margin-top:48px}.pjs-i:nth-of-type(even) .pjs-p{order:0}}
 .pjh{position:relative;overflow:hidden;min-height:min(78vh,720px);display:flex;align-items:flex-end;padding:150px 0 56px}
 .pjh>picture{position:absolute;inset:0;overflow:hidden}.pjh>picture img{width:100%%;height:100%%;object-fit:cover;object-position:50%% 60%%;filter:blur(1px) saturate(1.2) contrast(1.08) brightness(1.08);transform:scale(1.04);animation:pjk 26s ease-in-out infinite alternate}@keyframes pjk{to{transform:scale(1.12) translate(-1.5%%,-1%%)}}@media(prefers-reduced-motion:reduce){.pjh>picture img{animation:none}}.pjh:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle,rgba(4,6,10,.42) .8px,transparent 1.2px) 0 0/3px 3px}
 .pjh:after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,11,.55) 0,rgba(10,10,11,.15) 35%%,rgba(10,10,11,.88) 100%%)}
@@ -1675,16 +1690,30 @@ def page_proyectos():
     nums = ''.join(f'<p>{_num(n)}<span>{esc(t)}</span></p>' for n, t in CIFRAS[:3])
     pais = ''.join(f'<li><button type="button" data-c="{esc(x)}" aria-pressed="false" title="{esc(x)}"><svg aria-hidden="true"><use href="#f-{BANDERA[x]}"/></svg><span class="hp">{esc(x)}</span></button></li>' for x in PAISES)
     mun = ''.join(f'<figure class="m{i + 1} rv">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:900px) " + ("50vw" if i in (0, 2) else "100vw") + ", " + ("320px" if i in (0, 2) else "640px"))}<figcaption><i>{esc(l.split(", ")[-1])}</i><b>{esc(t)}</b>{esc(d)}</figcaption></figure>' for i, (s, t, l, d) in enumerate(MUNDO))
+    _wl = [p[0] for p in PROYECTOS if p[0] != 'proyecto-colors-play-district'] + [m[0] for m in MUNDO]
+    cols = [_wl[0::3], _wl[1::3], _wl[2::3]]
+    wall = ''.join('<div class="pjx-c"><div class="pjx-r">' + ''.join(picture(pg, x, '', '(max-width:900px) 40vw, 260px', eager=(ci == 1 and j < 2)) for j, x in enumerate(c + c)) + '</div></div>' for ci, c in enumerate(cols))
+    DEST = [('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Una pista de pádel sobre el lago', 'Una Berilio Full Panoramic montada sobre la plataforma flotante GIMPADEL en el lago de Arosa, en los Alpes suizos. Se juega sobre el agua, con las montañas de fondo.', ['Suiza', 'Pista flotante', 'Berilio Full Panoramic', '2025'], pg.u('plataforma-flotante-pista-padel/'), 'Ver la plataforma flotante →'),
+            ('proyecto-misano-world-circuit', 'Misano World Circuit', 'Pádel en un circuito de MotoGP', 'Pista de exhibición en el Misano World Circuit, en Italia: el pádel llevado a un escenario del motor, con montaje y desmontaje a cargo de nuestro equipo.', ['Italia', 'Exhibición', 'Circuito de MotoGP'], pg.u('#configurador'), 'Quiero una como esta →'),
+            ('proyecto-padel-arena-perugia', 'Padel Arena Perugia', 'Mejor club de pádel de Italia', 'Padel Arena Perugia recibió el premio Best Padel Club in Italy de los Italian Padel Awards. Sus pistas son GIMPADEL.', ['Italia', 'Club indoor', 'Italian Padel Awards'], pg.u('#configurador'), 'Quiero una como esta →')]
+    dest = ''.join(f'<article class="pjs-i rv"><div class="pjs-p">{picture(pg, s_, f"{t}: {h}", "(max-width:900px) 100vw, 760px")}<span class="pjs-n">{i + 1:02d}</span></div>'
+                   f'<div class="pjs-b"><p class="pjs-k">{esc(t)}</p><h3>{esc(h)}</h3><p>{esc(d)}</p><ul>{"".join(f"<li>{esc(c)}</li>" for c in ch)}</ul><a class="btn b1" href="{u}">{b_}</a></div></article>'
+                   for i, (s_, t, h, d, ch, u, b_) in enumerate(DEST))
     items = [{'@type': 'ListItem', 'position': n + 1, 'name': f'{t} ({l})', 'description': d} for n, (_, t, l, d) in enumerate(PROYECTOS + MUNDO)]
     body = f'''{header(pg, 'proyectos', solid=True)}
 <main id="main">
-<section class="ph-hero pjh">{picture(pg, 'proyecto-arosa-lago-flotante', 'Pista de pádel Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago de Arosa, Suiza', '100vw', eager=True)}<span class="tag">Padelta Arosa · Suiza · pista flotante</span>
-<div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Proyectos</nav>
+<section class="pjx"><div class="w pjx-g">
+<div class="pjx-t"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Proyectos</nav>
 <span class="eb">Proyectos en todo el mundo</span><h1>Proyectos de pistas de pádel <em>en más de 20 países</em></h1>
 <p class="lead">Clubes, circuitos, hoteles y centros indoor que juegan en pistas GIMPADEL, fabricadas en León (España) e instaladas por nuestro propio equipo.</p>
-<div class="pjn">{nums}</div></div></section>
-<section><div class="w">
-<span class="eb">Trabajos seleccionados</span><h2>Clubes que juegan <em>en primera</em></h2>
+<div class="pjn">{nums}</div>
+<div class="ctas"><a class="btn b2" href="#lista">Ver los proyectos ↓</a><a class="btn b3" href="{pg.u('#configurador')}">Diseña la tuya en 3D →</a></div></div>
+<div class="pjx-m" aria-hidden="true">{wall}</div></div></section>
+<section class="pjs"><div class="w">
+<span class="eb">Proyectos destacados</span><h2>Tres pistas <em>que cuentan quiénes somos</em></h2>
+{dest}</div></section>
+<section id="lista"><div class="w">
+<span class="eb">Todos los proyectos</span><h2>Clubes que juegan <em>en primera</em></h2>
 <div class="pjf" role="group" aria-label="Filtrar proyectos por país">{fil}</div>
 <div class="pj">{proj}</div></div></section>
 <dialog class="pjd" aria-label="Proyecto"><div class="ph"><button type="button" class="nv pv" aria-label="Proyecto anterior">‹</button><button type="button" class="nv nx" aria-label="Proyecto siguiente">›</button></div>
@@ -1708,7 +1737,8 @@ def page_proyectos():
 <ul class="pai fl" aria-label="Algunos países con pistas GIMPADEL">{pais}</ul>
 <div class="mpd" id="mpd" aria-live="polite"></div></div>
 </div></div>
-<p style="margin-top:40px"><a class="btn b1" href="{pg.u('#configurador')}">Diseña tu pista en 3D →</a></p></div></section>
+</div></section>
+<div class="cta"><div class="ctab">{picture(pg, 'proyecto-club-vg-bruselas', '', '100vw')}</div><div class="w"><div><span class="eb">Tu proyecto</span><h2>¿Tu club es <em>el siguiente?</em></h2><p class="pjc">Diseña tu pista en 3D y te enviamos el presupuesto en menos de 24 h. Fabricamos en León e instalamos en cualquier país.</p></div><div class="ctas" style="margin:0"><a class="btn b2" href="{pg.u('#configurador')}">Diseña tu pista en 3D →</a><a class="btn b3" href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener" target="_blank">WhatsApp</a></div></div></div>
 </main>
 {footer(pg)}
 {BASE_JS}

@@ -117,7 +117,7 @@ PROYECTOS = [
     ('proyecto-club-vg-bruselas', 'Club VG', 'Bruselas, Bélgica', 'Club indoor de pistas panorámicas con césped terracota y pasarela elevada.'),
     ('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Arosa, Suiza', 'Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).'),
 ]
-PROY_HOME = ['proyecto-arosa-lago-flotante', 'proyecto-padelta-chur', 'proyecto-padelcity-alemania', 'proyecto-misano-world-circuit', 'proyecto-padel-arena-perugia', 'proyecto-padelta-milandia', 'proyecto-club-vg-bruselas', 'proyecto-olama-leon', 'proyecto-padelite-burgos', 'mundo-254-racquet-kenia']   # destacados en la portada
+PROY_HOME = ['proyecto-arosa-lago-flotante', 'proyecto-padelta-chur', 'proyecto-padelcity-alemania', 'proyecto-misano-world-circuit', 'proyecto-padel-arena-perugia', 'proyecto-padelta-milandia', 'proyecto-club-vg-bruselas', 'proyecto-olama-leon', 'proyecto-milano-urban-padel', 'proyecto-padelite-burgos', 'mundo-254-racquet-kenia']   # destacados en la portada
 MUNDO = [   # fotos de la sección «GIMPADEL en el mundo» (de la carpeta de proyectos por países)
     ('mundo-baden-suiza', 'Padelta Baden City', 'Baden, Suiza', 'Centro indoor en una antigua nave industrial'),
     ('mundo-requiao-portugal', 'Requião', 'Vila Nova de Famalicão, Portugal', 'Pista Berilio Panoramic con cubierta'),
@@ -475,7 +475,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .pj{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px;margin-top:48px}
 .pj a{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:#222}
 .pj a:first-child{grid-column:span 2;grid-row:span 2}.pj a:nth-child(4){grid-column:span 2}.pj a:nth-child(7){grid-column:span 2;grid-row:span 2}.pj a:nth-child(10),.pj a:nth-child(11){grid-column:span 2}.pj a:nth-child(12),.pj a:nth-child(13){grid-column:span 2;grid-row:span 2}
-.pj.pj5 a{grid-column:auto;grid-row:auto}.pj.pj5 a:first-child{grid-column:span 2;grid-row:span 2}@media(min-width:901px){.pj.pj5 a:nth-child(7),.pj.pj5 a:nth-child(9),.pj.pj5 a:nth-child(10){grid-column:span 2}}.pjm{margin-top:22px}.int{margin-top:56px}
+.pj.pj5 a{grid-column:auto;grid-row:auto}.pj.pj5 a:first-child{grid-column:span 2;grid-row:span 2}@media(min-width:901px){.pj.pj5 a:nth-child(7),.pj.pj5 a:nth-child(9){grid-column:span 2}}@media(min-width:561px) and (max-width:900px){.pj.pj5 a:nth-child(11){grid-column:span 2}}.pjm{margin-top:22px}.int{margin-top:56px}
 .pj picture,.ph picture{height:100%%}.pj img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.pj a:hover img{transform:scale(1.05)}
 .pj .tx{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent)}
 .pj h3{font-size:1.08rem}.pj p{font-size:.8rem;color:#d0d5dc}
@@ -1038,7 +1038,7 @@ def page_home():
     cif = ''.join(f'<a href="{pg.u(h)}">{_num(n)}<span>{t}</span><small>{d} <i>→</i></small></a>' for (n, t), (d, h) in zip(CIFRAS, CIFRAS_DET))
     cards = ''.join(model_card(pg, k, m) for k, m in MODELOS.items())
     _dest = {p[0]: p for p in PROYECTOS + MUNDO}
-    proj = ''.join(f'<a href="{pg.u("plataforma-flotante-pista-padel/") if "flotante" in s else pg.u("proyectos-pistas-padel/")}" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("640px" if i in (0, 6, 8, 9) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(_dest[k] for k in PROY_HOME))
+    proj = ''.join(f'<a href="{pg.u("plataforma-flotante-pista-padel/") if "flotante" in s else pg.u("proyectos-pistas-padel/")}" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("640px" if i in (0, 6, 8) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(_dest[k] for k in PROY_HOME))
     clubs = ''.join(f'<span>{esc(c)}</span>' for c in CLUBES)
     pais = ''.join(f'<li><button type="button" data-c="{esc(x)}" aria-pressed="false" title="{esc(x)}"><svg aria-hidden="true"><use href="#f-{BANDERA[x]}"/></svg><span class="hp">{esc(x)}</span></button></li>' for x in PAISES)
     def _mq_row(items, rev=False):

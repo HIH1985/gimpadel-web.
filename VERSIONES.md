@@ -121,6 +121,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v114-proyecto-kenia | 2026-12-21 | Portada: 254 Racquet Club (Kenia, césped violeta) en «Proyectos»; 10 fotos en 4 filas completas. |
 | v115-carrusel-ancho-completo | 2026-12-21 | Portada: el carrusel «Clubes y proyectos que confían en GIMPADEL» ocupa todo el ancho de la pantalla. |
 | v116-foto-kenia | 2026-12-21 | Nueva foto del 254 Racquet Club (Kenia) en «Proyectos» y en el mapa de países (1360 px, antes 738). |
+| v117-milano-urban-padel | 2026-12-21 | Portada: Milano Urban Padel en «Proyectos» (11 fotos). Foto de fotógrafo a ancho completo en alta resolución (hasta 1600 px) también en la página de proyectos. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

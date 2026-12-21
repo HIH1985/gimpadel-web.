@@ -84,8 +84,8 @@ Misano, Italia · Pista de exhibición en el circuito de MotoGP.
 Perugia, Italia · Best Padel Club in Italy (Italian Padel Awards).
 ##### Padelta Milandia
 Zúrich, Suiza · Centro indoor bajo cubierta de madera laminada.
-##### Padel City Karlsruhe
-Karlsruhe, Alemania · Club indoor multipista.
+##### Club VG
+Bruselas, Bélgica · Club indoor de pistas panorámicas con césped terracota y pasarela elevada.
 ##### Bamvolea León
 León, España · Club indoor de alto rendimiento de Bamvolea (antes Padelprix).
 ##### Padelite
@@ -838,6 +838,8 @@ Chur, Suiza · Centro indoor en una antigua nave industrial, con zona lounge.
 Alemania · Pistas panorámicas bajo arcos de madera laminada.
 ##### Padel City Karlsruhe
 Karlsruhe, Alemania · Club indoor multipista.
+##### Club VG
+Bruselas, Bélgica · Club indoor de pistas panorámicas con césped terracota y pasarela elevada.
 ##### Padelta Arosa
 Arosa, Suiza · Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).
 #### GIMPADEL en el mundo

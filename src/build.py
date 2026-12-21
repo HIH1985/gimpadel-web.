@@ -157,7 +157,7 @@ def partner(pg, name, h=30):
             return f'<span class="b lg"><img src="{pg.a(f"partners/{slug}.{ext}")}" alt="{esc(name)}" width="{round(w * k)}" height="{round(h * k)}"{f' style="height:{round(h * k)}px"' if k != 1 else ''} loading="lazy"></span>'
     return f'<span class="b">{esc(name)}</span>'
 # Logos de clientes (de la web anterior), en monocromo transparente: (slug, nombre, ancho, alto)
-CLIENTES_LOGO = [('bamvolea', 'Bamvolea León', 72, 72), ('padelta', 'Padelta', 458, 72), ('padel-city', 'Padel City', 190, 72), ('gofit', 'GO fit', 239, 72), ('momento', 'Momento', 368, 72), ('padel-arena-perugia', 'Padel Arena Perugia', 58, 72), ('el-soho', 'El Soho', 247, 72), ('getfit', 'GetFit Lifestyle', 191, 72),
+CLIENTES_LOGO = [('bamvolea', 'Bamvolea León', 133, 72), ('padelta', 'Padelta', 458, 72), ('padel-city', 'Padel City', 190, 72), ('gofit', 'GO fit', 239, 72), ('momento', 'Momento', 368, 72), ('padel-arena-perugia', 'Padel Arena Perugia', 58, 72), ('el-soho', 'El Soho', 247, 72), ('getfit', 'GetFit Lifestyle', 191, 72),
                  ('tennispark-de-oude-eik', 'Tennispark de Oude Eik', 251, 72), ('magister-colors-village', 'Magister Colors Village', 194, 72),
                  ('5-stelle-montesilvano', 'Centro Sportivo 5 Stelle Montesilvano', 156, 72), ('hawaii-pescara', 'Club Hawaii Pescara', 128, 72),
                  ('enjoy-oviedo', 'Enjoy Oviedo', 319, 72), ('pala-padel-terni', 'Pala Padel Terni', 72, 72)]
@@ -1266,7 +1266,7 @@ def page_home():
         return f'<div class="tr{" r" if rev else ""}"><div class="it">{one}</div><div class="it" aria-hidden="true">{one}</div></div>'
     _wm = lambda i, t: f'<span class="wm w{i % 4}">{esc(t)}</span>'
     _logos = CESPED + TECNO
-    fila1 = [f'<img class="cl" src="{pg.a(f"img/clientes/{sl}.webp")}" alt="{esc(n)}" title="{esc(n)}" width="{round(w * 34 / h)}" height="34" loading="lazy">' for sl, n, w, h in CLIENTES_LOGO]
+    fila1 = [f'<img class="cl" src="{pg.a(f"img/clientes/{sl}.webp")}" alt="{esc(n)}" title="{esc(n)}" width="{round(w * 34 / h)}" height="34"{' style="height:44px"' if sl == 'bamvolea' else ''} loading="lazy">' for sl, n, w, h in CLIENTES_LOGO]
     _conlogo = {n for _, n, _, _ in CLIENTES_LOGO}
     fila2 = [_wm(i, c) for i, c in enumerate(CLUBES) if c not in _conlogo]
     for i, (sl, t, l, d) in enumerate(PROYECTOS):

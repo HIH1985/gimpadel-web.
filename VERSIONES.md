@@ -126,6 +126,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v119-hero-4-capas | 2026-12-21 | PRUEBA: hero con 4 capas sacadas de la imagen final de Gemini (cielo y mar, acantilado, pista, niebla), con relleno por detrás. Todas se mueven con el ratón y el scroll a distinto ritmo; la niebla, al contrario y más densa. Más calidad de imagen. Móvil: imagen vertical. |
 | v120-hero-sin-halo | 2026-12-21 | Hero de prueba: quitado el halo alrededor de la pista y del acantilado (el relleno de detrás ya no asoma; en reposo la imagen es idéntica al original). |
 | v121-hero-cache | 2026-12-21 | Hero de prueba: capas renombradas (-b) para que el navegador no muestre las de la v119 guardadas en caché, que tenían halo. |
+| v122-hero-movil-iphone | 2026-12-21 | Hero en móvil: zoom lento continuo (CSS) y parallax al hacer scroll con JS, que funcionan también en iPhone (Safari no admite animaciones ligadas al scroll). |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

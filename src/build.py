@@ -350,7 +350,7 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .hero p.sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:#d5dae2;max-width:600px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap;margin:2.2rem 0 0}
 .hero .cap{position:absolute;right:24px;bottom:20px;z-index:2;font-size:.75rem;color:#aab2bd}
-.h3l{position:absolute;inset:-4%%;will-change:transform}.h3m{pointer-events:none}.h3l img{object-position:60%% 50%%}.h3b picture{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}.hero.h3:after{background:linear-gradient(90deg,rgba(10,10,11,.8) 0%%,rgba(10,10,11,.45) 42%%,rgba(10,10,11,0) 72%%),linear-gradient(0deg,rgba(10,10,11,.75) 0%%,transparent 40%%)}@media(max-width:768px){.h3t,.h3p,.h3m{display:none}.hero.h3 .h3b img{object-position:50%% 100%%}.hero.h3:after{background:linear-gradient(180deg,rgba(10,10,11,.82) 0%%,rgba(10,10,11,.55) 45%%,rgba(10,10,11,.1) 70%%,rgba(10,10,11,.6) 100%%)}}@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference) and (max-width:768px){.hero.h3 .h3b img{animation:cz linear both;animation-timeline:scroll(root);animation-range:0 100vh}}}
+.h3l{position:absolute;inset:-4%%;will-change:transform}.h3m{pointer-events:none}.h3l img{object-position:60%% 50%%}.h3b picture{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}.hero.h3:after{background:linear-gradient(90deg,rgba(10,10,11,.8) 0%%,rgba(10,10,11,.45) 42%%,rgba(10,10,11,0) 72%%),linear-gradient(0deg,rgba(10,10,11,.75) 0%%,transparent 40%%)}@media(max-width:768px){.h3t,.h3p,.h3m{display:none}.hero.h3 .h3b img{object-position:50%% 100%%}.hero.h3:after{background:linear-gradient(180deg,rgba(10,10,11,.82) 0%%,rgba(10,10,11,.55) 45%%,rgba(10,10,11,.1) 70%%,rgba(10,10,11,.6) 100%%)}}@media(prefers-reduced-motion:no-preference) and (max-width:768px){.hero.h3 .h3b img{animation:kb 14s ease-in-out infinite alternate;will-change:transform}@keyframes kb{from{transform:scale(1.05) translate3d(-1.5%%,1%%,0)}to{transform:scale(1.17) translate3d(1.5%%,-2%%,0)}}}
 /* cifras */
 .cif{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #26282d}
 .cif a{position:relative;display:block;padding:34px 18px;border-right:1px solid #26282d;color:inherit;text-decoration:none;overflow:hidden;transition:background .35s}
@@ -1098,7 +1098,9 @@ def page_home():
 <div class="ctas"><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a><a class="btn b3" href="#modelos">Ver modelos</a></div>
 </div><span class="cap">Recreación ilustrativa</span>
 </section>
-<script>(function(){{var h=document.querySelector('.hero.h3');if(!h||!matchMedia('(min-width:769px) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+<script>(function(){{var h=document.querySelector('.hero.h3');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!matchMedia('(min-width:769px) and (pointer:fine)').matches){{var b=h.querySelector('.h3b'),w=h.querySelector('.w'),k=0;
+addEventListener('scroll',function(){{if(k)return;k=requestAnimationFrame(function(){{k=0;var y=Math.min(scrollY,h.offsetHeight);b.style.transform='translate3d(0,'+(y*.38).toFixed(1)+'px,0)';w.style.transform='translate3d(0,'+(-y*.18).toFixed(1)+'px,0)';w.style.opacity=(1-y/h.offsetHeight*1.1).toFixed(3)}})}},{{passive:true}});return}}
 var L=[].map.call(h.querySelectorAll('.h3l'),function(e){{return [e,+e.dataset.d]}}),tx=0,ty=0,x=0,y=0,sy=0,r=0,v=1;
 function f(){{x+=(tx-x)*.07;y+=(ty-y)*.07;for(var i=0;i<L.length;i++){{var d=L[i][1],e=L[i][0];e.style.transform='translate3d('+(-x*28*d).toFixed(2)+'px,'+(-y*16*d-sy*.12*Math.abs(d)).toFixed(2)+'px,0)'+(d<0?' scale(1.12)':'')}}
 r=(v&&(Math.abs(tx-x)>.001||Math.abs(ty-y)>.001))?requestAnimationFrame(f):0}}

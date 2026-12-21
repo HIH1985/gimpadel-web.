@@ -150,6 +150,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v143-tarjetas-noche | 2026-12-21 | Tarjetas de modelo en modo noche (fondo azul oscuro, halo bajo la pista, sombra) y al pasar el ratón la pista se acerca, se ilumina y la recorre un brillo |
 | v144-tarjetas-blanco | 2026-12-21 | Tarjetas de modelo vuelven al fondo blanco; solo queda un zoom suave al pasar el ratón |
 | v145-proyectos-premium | 2026-12-21 | Proyectos: portada con muro de fotos en movimiento, 3 proyectos destacados (Arosa, Misano, Perugia) y cierre «¿Tu club es el siguiente?» |
+| v146-logos-clientes | 2026-12-21 | Banda de clubes: logos nuevos de Padelta, Padel City, GO fit y Momento; logo de Bamvolea actualizado |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

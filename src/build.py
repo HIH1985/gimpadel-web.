@@ -112,7 +112,7 @@ PROYECTOS = [
     ('proyecto-padelta-milandia', 'Padelta Milandia', 'Zúrich, Suiza', 'Centro indoor bajo cubierta de madera laminada.'),
     ('proyecto-padelta-puls5', 'Padelta Puls 5', 'Zúrich, Suiza', 'Pistas en una antigua nave industrial.'),
     ('proyecto-padelite-burgos', 'Padelite', 'Burgos, España', 'Club indoor de 11 pistas.'),
-    ('proyecto-medina-sport-center', 'Medina Sport Center', 'Medina del Campo, Valladolid, España', 'Club indoor con pistas panorámicas, báculos curvos y zona lounge.'),
+    ('proyecto-medina-sport-center', 'Medina Sport Center', 'Medina del Campo, Valladolid, España', 'Club indoor con pistas Berilio Full Panoramic y zona lounge.'),
     ('proyecto-padelta-chur', 'Padelta Chur City', 'Chur, Suiza', 'Centro indoor en una antigua nave industrial, con zona lounge.'),
     ('proyecto-padelcity-alemania', 'Padel City', 'Alemania', 'Pistas panorámicas bajo arcos de madera laminada.'),
     ('proyecto-padelcity-karlsruhe', 'Padel City Karlsruhe', 'Karlsruhe, Alemania', 'Club indoor multipista.'),
@@ -1494,7 +1494,7 @@ sel('España')})();
 
 FX_PROY = {'pro': ['proyecto-excelsior-hasselt', 'proyecto-padelta-puls5', 'proyecto-la-milla-del-rio'],
            'panoramic': ['proyecto-padel-arena-perugia', 'proyecto-milano-urban-padel', 'proyecto-padelta-milandia'],
-           'full': ['proyecto-misano-world-circuit', 'proyecto-arosa-lago-flotante', 'proyecto-sport-house-baroni']}
+           'full': ['proyecto-misano-world-circuit', 'proyecto-arosa-lago-flotante', 'proyecto-medina-sport-center']}
 
 def page_model(key):
     m = MODELOS[key]

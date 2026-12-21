@@ -134,7 +134,7 @@ La mejor relación calidad-precio
 02Báculos y perfilesBáculos rectos de 3 m sobre los pilares, y perfiles y vigas de acero galvanizado. Montantes cada 2 m en todo el perímetro.
 03Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 10 × paneles de malla intermedios: 1994 × 2995 mm; 2 × paneles de malla de puerta: 1155 × 2000 mm.
 04Red y postesRed a 0,88 m en el centro y 2 postes de acero que la tensan a 0,92 m en los extremos, como marca el reglamento.
-05Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 4 × pilares de esquina: doble pilar 100 × 50 × 2 mm; 12 × pilares de 4 m: 120 × 60 × 2 mm; 14 × pilares de 3 m: 100 × 50 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
+05Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas, de acero galvanizado lacado en cualquier color RAL. Se quedan en su sitio: son el esqueleto de la pista.
 00/05
 #### Berilio Pro
 El modelo GIMPADEL Berilio Pro es un innovador tipo de pista diseñado para economizar su inversión con una calidad y un diseño excelentes. Con diseño personalizable y una gran versatilidad, está dirigida a todo tipo de instalaciones y es perfecta para la exportación.
@@ -260,7 +260,7 @@ Precisión milimétrica
 02Báculos y perfilesBáculos curvos de 3 m sobre los pilares, y perfiles y vigas de acero galvanizado. Cristal sin montantes, viga perimetral y pilares en las 4 esquinas.
 03Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 8 × paneles de malla intermedios: 1994 × 2995 mm; 4 × paneles de malla de puerta: 1155 × 2000 mm; 2 × paneles de malla sobre puerta: 1994 × 995 mm.
 04Red y postesRed a 0,88 m en el centro y 2 postes de acero que la tensan a 0,92 m en los extremos, como marca el reglamento.
-05Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 8 × pilares de 3 m: 80 × 60 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
+05Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas, de acero galvanizado lacado en cualquier color RAL. Se quedan en su sitio: son el esqueleto de la pista.
 00/05
 #### Berilio Panoramic
 El modelo GIMPADEL Berilio Panoramic es un tipo de pista de pádel única, diseñada con precisión milimétrica. Perfecta para jugadores y organizaciones que buscan una pista premium.
@@ -387,7 +387,7 @@ La mejor pista del mercado
 02Báculos y perfilesBáculos en Z o C de 3 m sobre los pilares, y perfiles y vigas de acero galvanizado. Sin pilares en las esquinas, aletas aerodinámicas superiores.
 03Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 8 × paneles de malla intermedios: 1994 × 2995 mm; 4 × paneles de malla de puerta: 1155 × 2000 mm; 2 × paneles de malla sobre puerta: 1994 × 995 mm.
 04Red y postesRed a 0,88 m en el centro y 2 postes de acero que la tensan a 0,92 m en los extremos, como marca el reglamento.
-05Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 8 × pilares de 3 m: 80 × 60 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
+05Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas, de acero galvanizado lacado en cualquier color RAL. Se quedan en su sitio: son el esqueleto de la pista.
 00/05
 #### Berilio Full Panoramic
 El modelo GIMPADEL Berilio Full Panoramic es la mejor pista del mercado. Su diseño minimalista elimina por completo los pilares en las esquinas y proporciona una visión panorámica de 360 grados sin obstáculos visuales. Perfecta para torneos y exhibiciones.

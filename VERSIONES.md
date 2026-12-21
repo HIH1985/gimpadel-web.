@@ -120,6 +120,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v113-sin-capas-3d | 2026-12-21 | Quitado el efecto de capas 3D de la portada (vuelve la foto normal con el zoom de cine de la v110). Se mantiene Club VG en proyectos. |
 | v114-proyecto-kenia | 2026-12-21 | Portada: 254 Racquet Club (Kenia, césped violeta) en «Proyectos»; 10 fotos en 4 filas completas. |
 | v115-carrusel-ancho-completo | 2026-12-21 | Portada: el carrusel «Clubes y proyectos que confían en GIMPADEL» ocupa todo el ancho de la pantalla. |
+| v116-foto-kenia | 2026-12-21 | Nueva foto del 254 Racquet Club (Kenia) en «Proyectos» y en el mapa de países (1360 px, antes 738). |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

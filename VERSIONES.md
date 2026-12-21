@@ -146,6 +146,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v139-despiece-pro | 2026-12-21 | Despiece Berilio Pro en 4 pasos: sin el paso «Báculos y perfiles»; báculos y perfiles van con los pilares en el paso «Estructura» |
 | v140-proyectos-mapa | 2026-12-21 | Proyectos: mapa interactivo de países al final de la página |
 | v141-menu-productos | 2026-12-21 | Menú Productos: puente de hover más alto y cierre con 0,35 s de margen, para que no desaparezca al bajar con el ratón |
+| v142-menu-cursor | 2026-12-21 | Menú: el puente de hover ya no tapa Configurador 3D, Proyectos y Empresa (el cursor parpadeaba) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

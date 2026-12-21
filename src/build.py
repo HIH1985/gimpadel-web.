@@ -1673,6 +1673,7 @@ def page_proyectos():
         m = re.match(r'(\+?)([\d.]+)(.*)', n)
         return f'<b data-n="{m.group(2).replace(".", "")}" data-p="{m.group(1)}" data-s="{esc(m.group(3))}">{n}</b>'
     nums = ''.join(f'<p>{_num(n)}<span>{esc(t)}</span></p>' for n, t in CIFRAS[:3])
+    pais = ''.join(f'<li><button type="button" data-c="{esc(x)}" aria-pressed="false" title="{esc(x)}"><svg aria-hidden="true"><use href="#f-{BANDERA[x]}"/></svg><span class="hp">{esc(x)}</span></button></li>' for x in PAISES)
     mun = ''.join(f'<figure class="m{i + 1} rv">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:900px) " + ("50vw" if i in (0, 2) else "100vw") + ", " + ("320px" if i in (0, 2) else "640px"))}<figcaption><i>{esc(l.split(", ")[-1])}</i><b>{esc(t)}</b>{esc(d)}</figcaption></figure>' for i, (s, t, l, d) in enumerate(MUNDO))
     items = [{'@type': 'ListItem', 'position': n + 1, 'name': f'{t} ({l})', 'description': d} for n, (_, t, l, d) in enumerate(PROYECTOS + MUNDO)]
     body = f'''{header(pg, 'proyectos', solid=True)}
@@ -1694,11 +1695,25 @@ def page_proyectos():
 <span class="eb">Internacional</span><h2>GIMPADEL <em>en el mundo</em></h2>
 <p class="lead">De Suiza a Kenia, de Portugal al Reino Unido: algunos de los clubes que hemos equipado fuera de España.</p>
 <div class="mun">{mun}</div>
-<p style="margin-top:36px"><a class="btn b1" href="{pg.u('#configurador')}">Diseña tu pista en 3D →</a></p></div></section>
+</div></section>
+<section id="internacional"><div class="w">
+<span class="eb">Mapa</span><h2>Dónde juegan <em>nuestras pistas</em></h2>
+<p class="lead">Pulsa un país para ver algunos de los clubes que hemos equipado allí.</p>
+<div class="int" style="margin-top:32px"><div class="mpw">
+<div class="mpa" id="mapa" role="group" aria-label="Mapa interactivo de países con pistas GIMPADEL" data-base="{pg.a('mapa/')}" data-info='{esc(json.dumps(MAPA_INFO, ensure_ascii=False))}'>
+<div class="mpe" data-f="europa.svg" data-pts='{esc(json.dumps(MAPA_PTS, ensure_ascii=False))}'></div>
+<div class="mpi"><div class="mpx" data-f="estados-unidos.svg" data-c="Estados Unidos"><span>EE. UU.</span></div><div class="mpx" data-f="kenia.svg" data-c="Kenia"><span>Kenia</span></div><div class="mpx" data-f="australia.svg" data-c="Australia"><span>Australia</span></div></div>
+</div>
+<div><p class="mpn"><b>+20</b><span>países con pistas<br>GIMPADEL instaladas</span></p>
+<ul class="pai fl" aria-label="Algunos países con pistas GIMPADEL">{pais}</ul>
+<div class="mpd" id="mpd" aria-live="polite"></div></div>
+</div></div>
+<p style="margin-top:40px"><a class="btn b1" href="{pg.u('#configurador')}">Diseña tu pista en 3D →</a></p></div></section>
 </main>
 {footer(pg)}
 {BASE_JS}
 {PROY_JS}
+{MAPA_JS}
 </body></html>'''
     col = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Proyectos de pistas de pádel GIMPADEL', 'inLanguage': LANG, 'url': pg.canonical,
            'publisher': {'@id': SITE + '/#org'}, 'mainEntity': {'@type': 'ItemList', 'name': 'Proyectos de pistas de pádel GIMPADEL', 'itemListElement': items}}

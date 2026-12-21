@@ -26,6 +26,7 @@ BLOG_CSS = """
 .toc ol{padding-left:1.1rem;display:grid;gap:8px}.toc a{color:var(--ink)}.toc a:hover{color:var(--steel)}
 .toc .tcta{display:block;margin-top:18px;padding:16px;border-radius:14px;background:var(--k);color:#fff;font-weight:700;font-size:.9rem}.toc .tcta span{display:block;font-weight:400;color:#b6bcc6;font-size:.8rem;margin-top:4px}
 .ahero{margin:0 0 28px;border-radius:20px;overflow:hidden;aspect-ratio:16/8}.ahero img{width:100%%;height:100%%;object-fit:cover}
+.afg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.4rem 0 1.8rem}.afi{margin:0}.afi picture{display:block;border-radius:16px;overflow:hidden;aspect-ratio:2/3}.afi img{width:100%%;height:100%%;object-fit:cover}.afi figcaption{font-size:.82rem;color:var(--mut);margin-top:8px}@media(max-width:640px){.afg{grid-template-columns:1fr}}
 .acta{margin:36px 0 8px;padding:28px;border-radius:20px;background:var(--k);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .acta h3{margin:0;font-size:1.3rem;color:#fff}.acta p{margin:4px 0 0!important;color:#b6bcc6!important;font-size:.92rem}
 .ameta{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:#b6bcc6;margin-top:18px}
@@ -37,19 +38,23 @@ CSS += BLOG_CSS
 # ---------------------------------------------------------------- ARTÍCULOS
 # antiguo: URL de la web anterior (para la redirección 301). pub: fecha de publicación original o nueva.
 ARTICULOS = [
-dict(slug='padelta-campeon-one-point-challenge-tour', cat='Noticias', img='proyecto-padelta-milandia', min=3, pub='2026-12-21',
+dict(slug='padelta-campeon-one-point-challenge-tour', cat='Noticias', img='noticia-opct-campeones', min=3, pub='2026-12-21',
  titulo='Padelta, partner de GIMPADEL, gana la One Point Challenge Tour',
  h1='Nuestro partner en Suiza, <em>campeón del mundo</em> en Múnich',
  desc='José Manuel Blánquez Montoya, de Padelta Academy, partner estratégico de GIMPADEL en Suiza, gana en Múnich la World Final de la One Point Challenge Tour.',
- resumen=['<b>José Manuel Blánquez Montoya</b>, director de la <b>Padelta Academy</b>, ganó en <b>Múnich</b> la <b>World Final de la One Point Challenge Tour</b>, junto al entrenador de Padelta David Antolín.',
+ resumen=['<b>José Manuel Blánquez Montoya</b>, director de la <b>Padelta Academy</b>, y el entrenador de Padelta <b>David Antolín</b> ganaron en <b>Múnich</b> la <b>World Final de la One Point Challenge Tour</b>.',
+          'Son <b>un leonés y un almeriense</b> que han hecho su carrera deportiva dentro del proyecto suizo de Padelta.',
           'En la One Point Challenge Tour un solo punto decide cada eliminatoria: no hay segunda oportunidad. En juego, <b>100.000 euros</b> en premios.',
           '<b>Padelta</b> es nuestro partner estratégico en Suiza: sus clubes de Thun, Zúrich (Milandia y Puls 5) y Chur juegan sobre pistas GIMPADEL.'],
  cuerpo='''
 <h2 id="la-victoria">Un punto, ninguna segunda oportunidad</h2>
-<p>El pasado sábado, en <b>Múnich</b>, <b>José Manuel Blánquez Montoya</b> se proclamó campeón de la <b>World Final de la One Point Challenge Tour (OPCT)</b>, acompañado por <b>David Antolín</b>, entrenador de Padelta. La OPCT es un formato único: <b>cada eliminatoria se decide a un solo punto</b>, sin margen de error, con <b>100.000 euros</b> en juego.</p>
-<p>José necesitó <b>cinco puntos</b> para ser campeón del mundo. Padelta forma parte de este circuito internacional, y la victoria es también un orgullo para todos los que trabajamos con ellos.</p>
+<p>El sábado 19 de diciembre, en <b>Múnich</b>, <b>José Manuel Blánquez Montoya</b> y <b>David Antolín</b>, de Padelta, se proclamaron campeones de la <b>World Final de la One Point Challenge Tour (OPCT)</b>. La OPCT es un formato único: <b>cada eliminatoria se decide a un solo punto</b>, sin margen de error, con <b>100.000 euros</b> en juego.</p>
+<div class="afg">{{img:noticia-opct-salida|José y David, con la equipación de Padelta, salen a la pista en Múnich.}}{{img:noticia-opct-cheque|José Blánquez con el trofeo y el cheque de 100.000 € de campeones del mundo.}}</div>
+<p>Les bastaron <b>cinco puntos</b> para ser campeones del mundo. Padelta forma parte de este circuito internacional, y la victoria es también un orgullo para todos los que trabajamos con ellos.</p>
 <h2 id="la-historia">Del primer empleado al título mundial</h2>
 <p>Como contó Yannick Moser, cofundador de Padelta, en <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7540828474022731778/" rel="noopener" target="_blank">su publicación en LinkedIn</a>, José fue el <b>primer empleado</b> de Padelta hace casi seis años, cuando el proyecto era «una idea con más valor que plan». Hoy dirige la <b>Padelta Academy</b>, con <b>25 entrenadores</b>.</p>
+<h2 id="leon-almeria">De León y Almería a Suiza</h2>
+<p>La pareja campeona es, además, muy nuestra: <b>un leonés y un almeriense</b> que han desarrollado su carrera deportiva en Suiza dentro del proyecto de Padelta, entrenando y dando clase en clubes equipados con pistas fabricadas en León. Que el talento español del pádel crezca en Suiza, sobre pistas GIMPADEL, es la mejor muestra de lo que significa esta alianza.</p>
 <p>Una historia de suizos y españoles que han acabado creando su propio idioma entre el alemán, el suizo alemán y el español. Y, como dice José, el resultado es «nada malo».</p>
 <h2 id="padelta-gimpadel">Padelta y GIMPADEL: partners estratégicos en Suiza</h2>
 <p><b>Padelta</b> es uno de los grandes operadores de pádel indoor de Suiza y nuestro <b>partner estratégico</b> en el país. Sus centros están equipados con pistas fabricadas en León por GIMPADEL:</p>
@@ -61,7 +66,7 @@ dict(slug='padelta-campeon-one-point-challenge-tour', cat='Noticias', img='proye
 </ul>
 <p>Puedes ver estos y otros clubes en nuestros <a href="{{u:proyectos-pistas-padel/}}">proyectos</a> o en el <a href="{{u:#internacional}}">mapa de países</a>. ¡Enhorabuena, José, David y todo el equipo de Padelta!</p>
 <p>¿Quieres que tu club sea el siguiente? Diseña tu pista en el <a href="{{u:#configurador}}">configurador 3D</a> o descubre los modelos <a href="{{u:pistas/berilio-pro/}}">Berilio Pro</a>, <a href="{{u:pistas/berilio-panoramic/}}">Berilio Panoramic</a> y <a href="{{u:pistas/berilio-full-panoramic/}}">Berilio Full Panoramic</a>.</p>''',
- faq=[('¿Quién ha ganado la World Final de la One Point Challenge Tour?', 'José Manuel Blánquez Montoya, director de la Padelta Academy, acompañado por el entrenador David Antolín, ganó la World Final de la One Point Challenge Tour en Múnich.'),
+ faq=[('¿Quién ha ganado la World Final de la One Point Challenge Tour?', 'José Manuel Blánquez Montoya, director de la Padelta Academy, y el entrenador David Antolín ganaron la World Final de la One Point Challenge Tour en Múnich el 19 de diciembre de 2026. Son un leonés y un almeriense que han hecho su carrera deportiva en el proyecto suizo de Padelta.'),
       ('¿Qué relación tiene Padelta con GIMPADEL?', 'Padelta es el partner estratégico de GIMPADEL en Suiza. Sus clubes de Thun, Zúrich (Milandia y Puls 5) y Chur están equipados con pistas de pádel GIMPADEL.')]),
 dict(slug='premios-gimpadel-padelcyl-fele', cat='Noticias', img='premios-gimpadel', min=3, pub='2026-12-18',
  titulo='GIMPADEL recibe las menciones especiales de Padelcyl y FELE',
@@ -361,6 +366,8 @@ ART = {a['slug']: a for a in ARTICULOS}
 CATS = ['Guías de compra', 'Técnica', 'Negocio', 'Pádel en el mundo', 'Noticias']
 
 def blog_links(pg, html_):
+    # {{img:slug|pie}} inserta una foto con pie (figura de dos columnas si van seguidas dentro de <div class="afg">)
+    html_ = re.sub(r'\{\{img:([^|}]*)\|([^}]*)\}\}', lambda m: f'<figure class="afi">{picture(pg, m.group(1), m.group(2), "(max-width:640px) 100vw, 430px")}<figcaption>{m.group(2)}</figcaption></figure>', html_)
     return re.sub(r'\{\{u:([^}]*)\}\}', lambda m: pg.u(m.group(1)), html_)
 
 def blog_card(pg, a, cls='', h='h3', sizes='(max-width:640px) 100vw, 400px'):

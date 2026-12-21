@@ -102,6 +102,8 @@ PROYECTOS = [
     ('proyecto-misano-world-circuit', 'Misano World Circuit', 'Misano, Italia', 'Pista de exhibición en el circuito de MotoGP.'),
     ('proyecto-olama-leon', 'Bamvolea León', 'León, España', 'Club indoor de alto rendimiento de Bamvolea (antes Padelprix).'),
     ('proyecto-roza-rossa-estepona', 'Roza Rossa', 'Estepona, Málaga, España', 'Club con pistas GIMPADEL en gris con detalles en rosa.'),
+    ('proyecto-padelino-suiza', 'Padelino', 'Suiza', 'Club indoor con pistas de césped negro y protecciones con la marca del club.'),
+    ('proyecto-padel-club-switzerland', 'Padel Club Switzerland', 'Bülach, Zúrich, Suiza', 'Pistas rojas montadas sobre la pista de hielo del Sportzentrum Bülach.'),
     ('proyecto-colors-play-district', 'Colors Play District', 'Montesilvano, Italia', 'Instalación de 8 pistas cubiertas.'),
     ('proyecto-sport-house-baroni', 'Club Sport House Baroni', 'Penne, Pescara, Italia', 'Pistas bajo cubierta de madera laminada.'),
     ('proyecto-padelta-thun', 'Padelta Thun', 'Dierikon, Lucerna, Suiza', 'Centro indoor multipista.'),
@@ -157,7 +159,7 @@ def partner(pg, name, h=30):
             return f'<span class="b lg"><img src="{pg.a(f"partners/{slug}.{ext}")}" alt="{esc(name)}" width="{round(w * k)}" height="{round(h * k)}"{f' style="height:{round(h * k)}px"' if k != 1 else ''} loading="lazy"></span>'
     return f'<span class="b">{esc(name)}</span>'
 # Logos de clientes (de la web anterior), en monocromo transparente: (slug, nombre, ancho, alto)
-CLIENTES_LOGO = [('bamvolea', 'Bamvolea León', 133, 72), ('padelta', 'Padelta', 458, 72), ('padel-city', 'Padel City', 190, 72), ('gofit', 'GO fit', 239, 72), ('momento', 'Momento', 368, 72), ('padel-arena-perugia', 'Padel Arena Perugia', 58, 72), ('el-soho', 'El Soho', 247, 72), ('getfit', 'GetFit Lifestyle', 191, 72),
+CLIENTES_LOGO = [('bamvolea', 'Bamvolea León', 133, 72), ('padelta', 'Padelta', 458, 72), ('padel-city', 'Padel City', 190, 72), ('padel-club-switzerland', 'Padel Club Switzerland', 72, 72), ('gofit', 'GO fit', 239, 72), ('momento', 'Momento', 368, 72), ('padel-arena-perugia', 'Padel Arena Perugia', 58, 72), ('el-soho', 'El Soho', 247, 72), ('getfit', 'GetFit Lifestyle', 191, 72),
                  ('tennispark-de-oude-eik', 'Tennispark de Oude Eik', 251, 72), ('magister-colors-village', 'Magister Colors Village', 194, 72),
                  ('5-stelle-montesilvano', 'Centro Sportivo 5 Stelle Montesilvano', 156, 72), ('hawaii-pescara', 'Club Hawaii Pescara', 128, 72),
                  ('enjoy-oviedo', 'Enjoy Oviedo', 319, 72), ('pala-padel-terni', 'Pala Padel Terni', 72, 72)]

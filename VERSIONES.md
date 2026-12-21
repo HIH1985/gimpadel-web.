@@ -153,6 +153,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v146-logos-clientes | 2026-12-21 | Banda de clubes: logos nuevos de Padelta, Padel City, GO fit y Momento; logo de Bamvolea actualizado |
 | v147-logo-bamvolea | 2026-12-21 | Logo de Bamvolea sin fondo, desde su SVG, y más grande en el carrusel de clientes |
 | v148-noticia-padelta | 2026-12-21 | Noticia en el blog: Padelta, partner estratégico en Suiza, gana la World Final de la One Point Challenge Tour en Múnich |
+| v149-suiza-proyectos | 2026-12-21 | Proyectos Padelino (césped negro) y Padel Club Switzerland (pistas rojas en Bülach); logo de Padel Club Switzerland; fotos de los campeones y ángulo León-Almería en la noticia de Padelta |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -111,9 +111,12 @@ PROYECTOS = [
     ('proyecto-padelta-milandia', 'Padelta Milandia', 'Zúrich, Suiza', 'Centro indoor bajo cubierta de madera laminada.'),
     ('proyecto-padelta-puls5', 'Padelta Puls 5', 'Zúrich, Suiza', 'Pistas en una antigua nave industrial.'),
     ('proyecto-padelite-burgos', 'Padelite', 'Burgos, España', 'Club indoor de 11 pistas.'),
+    ('proyecto-padelta-chur', 'Padelta Chur City', 'Chur, Suiza', 'Centro indoor en una antigua nave industrial, con zona lounge.'),
+    ('proyecto-padelcity-alemania', 'Padel City', 'Alemania', 'Pistas panorámicas bajo arcos de madera laminada.'),
+    ('proyecto-padelcity-karlsruhe', 'Padel City Karlsruhe', 'Karlsruhe, Alemania', 'Club indoor multipista.'),
     ('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Arosa, Suiza', 'Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).'),
 ]
-PROY_HOME = ['proyecto-arosa-lago-flotante', 'proyecto-misano-world-circuit', 'proyecto-padel-arena-perugia', 'proyecto-olama-leon', 'proyecto-padelite-burgos']   # destacados en la portada
+PROY_HOME = ['proyecto-arosa-lago-flotante', 'proyecto-padelta-chur', 'proyecto-padelcity-alemania', 'proyecto-misano-world-circuit', 'proyecto-padel-arena-perugia', 'proyecto-padelta-milandia', 'proyecto-padelcity-karlsruhe', 'proyecto-olama-leon', 'proyecto-padelite-burgos']   # destacados en la portada
 MUNDO = [   # fotos de la sección «GIMPADEL en el mundo» (de la carpeta de proyectos por países)
     ('mundo-baden-suiza', 'Padelta Baden City', 'Baden, Suiza', 'Centro indoor en una antigua nave industrial'),
     ('mundo-requiao-portugal', 'Requião', 'Vila Nova de Famalicão, Portugal', 'Pista Berilio Panoramic con cubierta'),
@@ -468,7 +471,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .fqs{padding:72px 0}.fqg{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}.fqh{position:sticky;top:100px}.fqh p{margin-top:14px;color:var(--mut);font-size:.95rem}.fqh a{color:var(--steel);font-weight:600}
 .fql details{padding:15px 0}.fql summary{font-size:.98rem}.fql .fqm{border:0;padding:0}.fql .fqm>summary{margin-top:16px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;display:inline-flex;font-size:.88rem;font-weight:700;color:var(--steel);cursor:pointer}.fql .fqm>summary:after{display:none}.fql .fqm[open]>summary{display:none}
 @media(max-width:900px){.fqg{grid-template-columns:1fr;gap:18px}.fqh{position:static}.fqs{padding:56px 0}}
-.pj{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px;margin-top:48px}
+.pj{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px;margin-top:48px}
 .pj a{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:#222}
 .pj a:first-child{grid-column:span 2;grid-row:span 2}.pj a:nth-child(4){grid-column:span 2}.pj a:nth-child(7){grid-column:span 2;grid-row:span 2}.pj a:nth-child(10),.pj a:nth-child(11){grid-column:span 2}.pj a:nth-child(12),.pj a:nth-child(13){grid-column:span 2;grid-row:span 2}
 .pj.pj5 a{grid-column:auto;grid-row:auto}.pj.pj5 a:first-child{grid-column:span 2;grid-row:span 2}.pjm{margin-top:22px}.int{margin-top:56px}

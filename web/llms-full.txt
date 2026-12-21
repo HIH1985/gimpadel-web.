@@ -74,10 +74,18 @@ Líneas LED suspendidas que marcan el contorno de cada pista. La imagen premium 
 Fabricamos en España y enviamos e instalamos en cualquier país: de un circuito de MotoGP a una pista flotante en un lago de los Alpes, de Suiza a Kenia o Australia. Nuestro equipo de logística y montaje se encarga de todo.
 ##### Padelta Arosa
 Arosa, Suiza · Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).
+##### Padelta Chur City
+Chur, Suiza · Centro indoor en una antigua nave industrial, con zona lounge.
+##### Padel City
+Alemania · Pistas panorámicas bajo arcos de madera laminada.
 ##### Misano World Circuit
 Misano, Italia · Pista de exhibición en el circuito de MotoGP.
 ##### Padel Arena Perugia
 Perugia, Italia · Best Padel Club in Italy (Italian Padel Awards).
+##### Padelta Milandia
+Zúrich, Suiza · Centro indoor bajo cubierta de madera laminada.
+##### Padel City Karlsruhe
+Karlsruhe, Alemania · Club indoor multipista.
 ##### Bamvolea León
 León, España · Club indoor de alto rendimiento de Bamvolea (antes Padelprix).
 ##### Padelite
@@ -824,6 +832,12 @@ Zúrich, Suiza · Centro indoor bajo cubierta de madera laminada.
 Zúrich, Suiza · Pistas en una antigua nave industrial.
 ##### Padelite
 Burgos, España · Club indoor de 11 pistas.
+##### Padelta Chur City
+Chur, Suiza · Centro indoor en una antigua nave industrial, con zona lounge.
+##### Padel City
+Alemania · Pistas panorámicas bajo arcos de madera laminada.
+##### Padel City Karlsruhe
+Karlsruhe, Alemania · Club indoor multipista.
 ##### Padelta Arosa
 Arosa, Suiza · Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).
 #### GIMPADEL en el mundo

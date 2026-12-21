@@ -313,8 +313,14 @@ def despiece(pg, key):
     m, g = MODELOS[key], DSP_GEO[key]
     fich = _dsp_fichas(key)
     capas, notas = '', ''
+    # En la Pro los báculos y perfiles van con los pilares (una sola estructura): sin paso propio
+    pasos = [p for p in DSP_PASOS if not (key == 'pro' and p[0] == 'alto')]
+    if key == 'pro': pasos = [(k, gs + ['baculo', 'perfil'] if k == 'pilar' else gs, mn) for k, gs, mn in pasos]
+    paso_de = {g_: i for i, (_, gs, _m) in enumerate(pasos) for g_ in gs}
+    dy_pilar = next(d for g_, _l, d, _o, _m in DSP_GRUPOS if g_ == 'pilar')
     for grp, lays, dy, out, main in DSP_GRUPOS:
-        gi = DSP_PASO_DE[grp]
+        gi = paso_de[grp]
+        if key == 'pro' and grp in ('baculo', 'perfil'): dy, out = dy_pilar, 0
         if grp == 'vidrio':   # un vidrio por capa: cada luna sale por separado, con un pequeño retardo
             lays = sorted((c for c in g['l'] if c.startswith('vidrio-')), key=lambda c: (c.split('-')[1], float(c.split('-')[2].replace('_', '.'))))
         for c in lays:
@@ -337,21 +343,22 @@ def despiece(pg, key):
                    f'<img src="{pg.a(f"img/{slug}-{mid}.webp")}" alt="{esc(alt)}"{"" if alt else " aria-hidden=\"true\""} width="{mid}" height="{round(mid * H_ / W_)}" {load}></picture>')
             capas += (f'<div class="dsp-l" data-g="{gi}"{" data-h=\"1\"" if grp in DSP_OCULTA else ""} data-k="{kk}" data-s="{DSP_ESC.get(grp, 1)}" data-dy="{dy}" data-ox="{round(ux * out, 4)}" data-oy="{round(uy * out, 4)}" '
                       f'style="left:{l * 100:.2f}%;top:{t * 100:.2f}%;width:{w * 100:.2f}%;height:{h * 100:.2f}%;z-index:{DSP_Z.index(zc)}">{pic}</div>')
-    n = len(DSP_PASOS)
-    for gi, (pk, gs, main) in enumerate(DSP_PASOS):
-        tt = DSP_PASO_TXT[pk]
+    n = len(pasos)
+    for gi, (pk, gs, main) in enumerate(pasos):
+        tt = 'Estructura · pilares, báculos y perfiles' if key == 'pro' and pk == 'pilar' else DSP_PASO_TXT[pk]
         tx = {'acabado': 'Salen y se ocultan para dejar la estructura a la vista: vidrio de 10 o 12 mm, 6+6 o Acoustic; césped Mondo, ACT Sport o Realturf; LED de 200 a 320 W o perimetral.',
               'alto': f'{fich["baculo"][0]} de 3 m sobre los pilares, y perfiles y vigas de acero galvanizado. {m["estructura"]}.',
               'red': 'Red a 0,88 m en el centro y 2 postes de acero que la tensan a 0,92 m en los extremos, como marca el reglamento.'}.get(pk) or fich[gs[0]][1]
+        if key == 'pro' and pk == 'pilar': tx = f'Pilares con placa base y orejetas, báculos rectos de 3 m y perfiles, todo de acero galvanizado lacado en cualquier color RAL. {m["estructura"]}.'
         hh = ' data-h="1"' if gi == 0 else ''
         notas += f'<p class="dsp-c{"" if main else " dsp-c2"}" data-g="{gi}"{hh}><b>{gi + 1:02d}</b><span><strong>{esc(tt)}</strong>{esc(tx)}</span></p>'
-    chips = ''.join(f'<button type="button" class="dsp-b" data-g="{gi}"{" data-h=\"1\"" if gi == 0 else ""} aria-pressed="false">{esc(DSP_PASO_CHIP[pk])}</button>'
-                    for gi, (pk, *_r) in enumerate(DSP_PASOS))
+    chips = ''.join(f'<button type="button" class="dsp-b" data-g="{gi}"{" data-h=\"1\"" if gi == 0 else ""} aria-pressed="false">{esc("Estructura" if key == "pro" and pk == "pilar" else DSP_PASO_CHIP[pk])}</button>'
+                    for gi, (pk, *_r) in enumerate(pasos))
     ui = (f'<div class="dsp-ui"><div class="dsp-r1"><p class="dsp-n" aria-live="polite"><b>00</b>/{n:02d}</p>'
           f'<label class="dsp-sl"><span>Montada</span><input type="range" min="0" max="100" value="0" step="1" aria-label="Grado de despiece de la pista, de montada a despiece completo"><span>Despiece</span>'
           f'<i class="dsp-hi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.3 14.3a1.6 1.6 0 0 1 2.4-2.1L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></label></div>'
           f'<div class="dsp-ch" role="group" aria-label="Ver una pieza">{chips}</div></div>')
-    js = '<script>' + DSP_JS.replace('__G__', str(n)).replace('__P__', str(DSP_PASO_DE['poste'])) + '</script>'
+    js = '<script>' + DSP_JS.replace('__G__', str(n)).replace('__P__', str(paso_de['poste'])) + '</script>'
     return (f'<div class="dsp" aria-label="Despiece de la pista {esc(m["nombre"])}"><div class="dsp-s">'
             f'<div class="dsp-k" style="aspect-ratio:{g["ar"][0]}/{g["ar"][1]}">{capas}</div><div class="dsp-cs">{notas}</div>{ui}</div></div>{js}')
 

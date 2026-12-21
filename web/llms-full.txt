@@ -135,11 +135,10 @@ La mejor relación calidad-precio
 - ColorCualquier RAL
 - FabricaciónEspaña
 01Césped, vidrio y LEDSalen y se ocultan para dejar la estructura a la vista: vidrio de 10 o 12 mm, 6+6 o Acoustic; césped Mondo, ACT Sport o Realturf; LED de 200 a 320 W o perimetral.
-02Báculos y perfilesBáculos rectos de 3 m sobre los pilares, y perfiles y vigas de acero galvanizado. Montantes cada 2 m en todo el perímetro.
-03Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 10 × paneles de malla intermedios: 1994 × 2995 mm; 2 × paneles de malla de puerta: 1155 × 2000 mm.
-04Red y postesRed a 0,88 m en el centro y 2 postes de acero que la tensan a 0,92 m en los extremos, como marca el reglamento.
-05Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas, de acero galvanizado lacado en cualquier color RAL. Se quedan en su sitio: son el esqueleto de la pista.
-00/05
+02Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 10 × paneles de malla intermedios: 1994 × 2995 mm; 2 × paneles de malla de puerta: 1155 × 2000 mm.
+03Red y postesRed a 0,88 m en el centro y 2 postes de acero que la tensan a 0,92 m en los extremos, como marca el reglamento.
+04Estructura · pilares, báculos y perfilesPilares con placa base y orejetas, báculos rectos de 3 m y perfiles, todo de acero galvanizado lacado en cualquier color RAL. Montantes cada 2 m en todo el perímetro.
+00/04
 #### Berilio Pro
 El modelo GIMPADEL Berilio Pro es un innovador tipo de pista diseñado para economizar su inversión con una calidad y un diseño excelentes. Con diseño personalizable y una gran versatilidad, está dirigida a todo tipo de instalaciones y es perfecta para la exportación.
 - Estructura de acero galvanizado con montantes cada 2 m

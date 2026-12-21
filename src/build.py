@@ -261,6 +261,41 @@ def picture(pg, slug, alt, sizes, eager=False, cls='', ratio=None):
             f'<source type="image/webp" srcset="{wb}" sizes="{sizes}">'
             f'<img src="{pg.a(f"img/{slug}-{mid}.webp")}" alt="{esc(alt)}" width="{mid}" height="{hh}" {load}></picture>')
 
+DSP_CAPAS = [  # (capa, desplazamiento vertical (porcentaje de la altura) al abrir, nº, título)
+    ('luz', -50, '01', 'Iluminación LED'),
+    ('vidrio', -25, '02', 'Vidrio templado'),
+    ('estructura', -8, '03', 'Estructura de acero'),
+    ('cesped', 24, '04', 'Césped artificial'),
+]
+def despiece(pg, key):
+    """Despiece de la pista por capas (césped, estructura, vidrio, luz) que se separan al hacer scroll."""
+    m = MODELOS[key]
+    txt = {
+        'luz': '8 proyectores LED: 200 W · 579 lx, 240 W · 697 lx o 320 W · 788 lx. Opción perimetral 1.000 lx.',
+        'vidrio': 'Templado de 10 mm o 12 mm, laminado 6+6 mm o Acoustic.',
+        'estructura': f"{m['estructura']}. Acero galvanizado y pintado en cualquier color RAL.",
+        'cesped': 'Mondo, ACT Sport o Realturf, en azul, verde, teja, negro y más colores.',
+    }
+    capas = ''
+    for i, (c, dy, n, t) in enumerate(DSP_CAPAS):
+        slug = f'despiece-{key}-{c}'
+        alt = f'Despiece de la pista de pádel GIMPADEL {m["nombre"]} por componentes' if c == 'estructura' else ''
+        pic = picture(pg, slug, alt, '(max-width:1000px) 100vw, 760px', eager=(c == 'estructura'))
+        if not alt:
+            pic = pic.replace('alt=""', 'alt="" aria-hidden="true"')
+        capas += (f'<div class="dsp-l dsp-{c}" data-dy="{dy}" style="z-index:{4 - i if c != "cesped" else 0}">{pic}'
+                  f'<p class="dsp-c" data-i="{i}"><b>{n}</b><span><strong>{t}</strong>{esc(txt[c])}</span></p></div>')
+    js = ('<script>(function(){var t=document.querySelector(".dsp");if(!t)return;var L=t.querySelectorAll(".dsp-l"),C=t.querySelectorAll(".dsp-c"),N=t.querySelector(".dsp-n b"),k=0,v=-1;'
+          'function ap(e){L.forEach(function(l){var d=+l.dataset.dy;l.style.transform="translate3d(0,"+(d*e)+"%,0) scale("+(1-.1*e)+")"});'
+          'var n=0;C.forEach(function(c,i){var on=e>.18+i*.19;c.classList.toggle("on",on);if(on)n++});if(N)N.textContent="0"+n}'
+          'if(matchMedia("(prefers-reduced-motion: reduce)").matches){t.classList.add("dsp-rm");ap(1);return}'
+          'function f(){k=0;var r=t.getBoundingClientRect(),h=r.height-innerHeight,p=h>0?Math.min(1,Math.max(0,-r.top/h)):0;'
+          'var e=p<.12?0:p>.85?1:(p-.12)/.73;e=e*e*(3-2*e);if(Math.abs(e-v)>.001){v=e;ap(e)}}'
+          'function q(){if(!k)k=requestAnimationFrame(f)}addEventListener("scroll",q,{passive:true});addEventListener("resize",q);f()})()</script>')
+    return (f'<div class="dsp" aria-label="Componentes de la pista {esc(m["nombre"])}"><div class="dsp-s">'
+            f'<p class="dsp-n" aria-hidden="true"><b>00</b>/04</p><div class="dsp-k">{capas}</div>'
+            f'<p class="dsp-h" aria-hidden="true">Desliza para ver los componentes</p></div></div>{js}')
+
 def hero3d(pg):
     """Hero con capas: cielo/mar, acantilado, pista, focos apagados y niebla (ordenador); cielo, acantilado y pista verticales (móvil)."""
     def ss(slug, ext): return ', '.join(f"{pg.a(f'img/{slug}-{x}.{ext}')} {x}w" for x in IMG[slug][3])
@@ -275,13 +310,12 @@ def hero3d(pg):
         return (f'<div class="h3l {cls}" data-d="{d}" aria-hidden="true"><picture>{mob(mslug)}'
                 f'<source type="image/avif" srcset="{ss(slug,"avif")}" sizes="100vw"><source type="image/webp" srcset="{ss(slug,"webp")}" sizes="100vw">'
                 f'<img src="{pg.a(f"img/{slug}-{IMG[slug][3][0]}.webp")}" alt="" width="{w}" height="{h}" decoding="async"{extra}></picture></div>')
-    luces = ''.join(capa(f'hero3d-off-{k}', 'h3o', '0.82', extra=' loading="lazy"') for k in 'abcd')
     return (f'<div class="h3l h3b" data-d="0.25"><picture>{mob("hero3d-m0")}'
             f'<source type="image/avif" srcset="{ss("hero3d-cielo-c","avif")}" sizes="100vw">'
             f'<source type="image/webp" srcset="{ss("hero3d-cielo-c","webp")}" sizes="100vw">'
             f'<img src="{pg.a("img/hero3d-cielo-c-1920.webp")}" alt="{alt}" width="1920" height="1080" fetchpriority="high" decoding="async"></picture></div>'
             + capa('hero3d-tierra-c', 'h3t', '0.6', 'hero3d-m1', ' fetchpriority="high"') + capa('hero3d-pista-c', 'h3p', '0.82', 'hero3d-m2')
-            + luces + '<div class="h3g" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' + capa('hero3d-niebla-c', 'h3m', '-2.2'))
+            + capa('hero3d-logo', 'h3g', '0.82', extra=' loading="lazy"') + capa('hero3d-niebla-c', 'h3m', '-2.2'))
 
 
 def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '</script>'
@@ -354,7 +388,7 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .hero p.sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:#d5dae2;max-width:600px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap;margin:2.2rem 0 0}
 .hero .cap{position:absolute;right:24px;bottom:20px;z-index:2;font-size:.75rem;color:#aab2bd}
-.h3l{position:absolute;inset:-4%%;will-change:transform}.h3m{pointer-events:none}.h3l img{object-position:60%% 50%%}.h3l picture{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}.h3o{mix-blend-mode:multiply;opacity:0;pointer-events:none}.h3g{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;overflow:hidden}.h3g i{position:absolute;left:0;top:0;width:24vw;height:24vw;margin:-12vw 0 0 -12vw;border-radius:50%%;background:radial-gradient(circle,rgba(255,252,240,.85) 0,rgba(200,222,255,.32) 12%%,rgba(160,190,255,.1) 32%%,transparent 62%%);opacity:0;will-change:transform,opacity}.hero.h3:after{background:linear-gradient(90deg,rgba(10,10,11,.8) 0%%,rgba(10,10,11,.45) 42%%,rgba(10,10,11,0) 72%%),linear-gradient(0deg,rgba(10,10,11,.75) 0%%,transparent 40%%)}@media(max-width:768px){.h3m,.h3o,.h3g{display:none}.hero.h3 .h3l img{object-position:50%% 100%%}.hero.h3:after{background:linear-gradient(180deg,rgba(10,10,11,.82) 0%%,rgba(10,10,11,.55) 45%%,rgba(10,10,11,.1) 70%%,rgba(10,10,11,.6) 100%%)}}
+.h3l{position:absolute;inset:-4%%;will-change:transform}.h3m{pointer-events:none}.h3l img{object-position:60%% 50%%}.h3l picture{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}.h3g{mix-blend-mode:screen;opacity:0;pointer-events:none}.hero.h3:after{background:linear-gradient(90deg,rgba(10,10,11,.8) 0%%,rgba(10,10,11,.45) 42%%,rgba(10,10,11,0) 72%%),linear-gradient(0deg,rgba(10,10,11,.75) 0%%,transparent 40%%)}@media(max-width:768px){.h3m,.h3g{display:none}.hero.h3 .h3l img{object-position:50%% 100%%}.hero.h3:after{background:linear-gradient(180deg,rgba(10,10,11,.82) 0%%,rgba(10,10,11,.55) 45%%,rgba(10,10,11,.1) 70%%,rgba(10,10,11,.6) 100%%)}}
 /* cifras */
 .cif{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #26282d}
 .cif a{position:relative;display:block;padding:34px 18px;border-right:1px solid #26282d;color:inherit;text-decoration:none;overflow:hidden;transition:background .35s}
@@ -511,7 +545,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .mh-kv{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px;margin-top:44px}
 .mh-kv div{padding:14px 18px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#aab2bd}
 .mh-kv b{display:block;margin-top:4px;font-size:1.05rem;letter-spacing:0;text-transform:none;color:#fff}
-.mh-mod{background:linear-gradient(180deg,#eef0f3,#fff 70%%);padding:96px 0 80px;overflow:hidden}
+.mh-mod{background:linear-gradient(180deg,#eef0f3,#fff 70%%);padding:96px 0 80px;overflow:hidden}#descripcion.mh-mod{overflow:clip}#descripcion .mh-g{align-items:start}@media(min-width:1001px){#descripcion .mh-g>div:last-child{position:sticky;top:22vh}}.dsp{position:relative;height:230vh}.dsp-s{position:sticky;top:76px;height:calc(100vh - 76px);display:flex;align-items:center;justify-content:center}.dsp-k{position:relative;width:100%%;aspect-ratio:2126/1249}.dsp-l{position:absolute;inset:0;will-change:transform;transition:transform .08s linear}.dsp-l picture,.dsp-l img{display:block;width:100%%;height:100%%}.dsp-c{position:absolute;right:-2%%;top:30%%;margin:0;display:flex;gap:10px;align-items:flex-start;max-width:250px;font-size:.78rem;line-height:1.35;color:var(--g);background:rgba(255,255,255,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(10,20,40,.08);opacity:0;transform:translate3d(12px,0,0);transition:opacity .4s,transform .4s;pointer-events:none}.dsp-c.on{opacity:1;transform:none}.dsp-c b{font-size:.72rem;letter-spacing:.08em;color:var(--b,#3f6fbf)}.dsp-c strong{display:block;color:var(--k,#0a0a0b);font-size:.86rem;margin-bottom:2px}.dsp-luz .dsp-c{top:10%%}.dsp-vidrio .dsp-c{top:34%%;right:auto;left:-2%%}.dsp-estructura .dsp-c{top:58%%}.dsp-cesped .dsp-c{top:78%%;right:auto;left:2%%}.dsp-n{position:absolute;top:4vh;left:0;margin:0;font-size:.8rem;letter-spacing:.12em;color:var(--g)}.dsp-n b{font-size:1.6rem;color:var(--k,#0a0a0b);letter-spacing:0}.dsp-h{position:absolute;bottom:8vh;left:0;right:0;text-align:center;margin:0;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g);opacity:.7}.dsp-rm{height:auto}.dsp-rm .dsp-s{position:relative;height:auto;padding:22%% 0 16%%}.dsp-rm .dsp-h{display:none}.dsp-rm .dsp-l{transition:none}@media(max-width:1000px){.dsp{height:190vh}.dsp-s{top:64px;height:calc(100svh - 64px)}.dsp-n{top:12px}.dsp-c{max-width:46%%;font-size:.68rem;padding:7px 9px;gap:6px}.dsp-c strong{font-size:.74rem}.dsp-luz .dsp-c{top:-4%%}}
 .mh-g{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
 .mh-r img{width:100%%;height:auto;mix-blend-mode:multiply;transform:scale(1.08)}
 .mh-d{font-size:1.1rem;line-height:1.7;color:#374151;margin:18px 0 26px}.mh-d b{color:var(--k)}
@@ -1110,17 +1144,12 @@ w.style.transform='translate3d(0,'+(-y*.18).toFixed(1)+'px,0)';w.style.opacity=(
 addEventListener('scroll',function(){{sy=scrollY}},{{passive:true}});
 addEventListener('deviceorientation',function(e){{if(e.gamma==null)return;gx=Math.max(-20,Math.min(20,e.gamma))*.35;gy=Math.max(-20,Math.min(20,e.beta-45))*.25}},{{passive:true}});
 new IntersectionObserver(function(e){{v=e[0].isIntersecting;if(v&&!r)r=requestAnimationFrame(fm)}}).observe(h);return}}
-var L=[].map.call(h.querySelectorAll('.h3l'),function(e){{return [e,+e.dataset.d]}}),tx=0,ty=0,x=0,y=0,
-O=[].slice.call(h.querySelectorAll('.h3o')),G=[].slice.call(h.querySelectorAll('.h3g i')),P=[[1020,346],[1251,362],[1541,316],[1705,342]],on=[0,0,0,0],tg=[0,0,0,0],fl=[0,0,0,0],px=-1e5,py=-1e5,b=0,bt=0;
-function lit(t){{var k=0;if(!bt)bt=t;b=Math.min(1,(t-bt)/1400);if(b<1)k=1;
-for(var i=0;i<O.length;i++){{var q=O[i].firstChild.lastChild.getBoundingClientRect(),c=Math.max(q.width/1920,q.height/1080),X=q.left+(q.width-1920*c)*.6+P[i][0]*c,Y=q.top+(q.height-1080*c)*.5+P[i][1]*c,R=q.width*.2,d=Math.hypot(px-X,py-Y);
-tg[i]=Math.max(0,Math.min(1,1-(d-R*.35)/R));var o=on[i];on[i]+=(tg[i]-o)*.1;if(o<.5&&on[i]>=.5&&t-fl[i]>1500)fl[i]=t;
-var e=t-fl[i],a=on[i];if(e<420){{a*=[1,.15,.9,.3,1,.6,1][Math.floor(e/60)];k=1}}if(Math.abs(tg[i]-on[i])>.004)k=1;O[i].style.opacity=(b*(1-a)).toFixed(3);var hq=h.getBoundingClientRect();G[i].style.transform='translate3d('+(X-hq.left).toFixed(1)+'px,'+(Y-hq.top).toFixed(1)+'px,0)';G[i].style.opacity=(b*a*.85).toFixed(3)}}return k}}
+var L=[].map.call(h.querySelectorAll('.h3l'),function(e){{return [e,+e.dataset.d]}}),tx=0,ty=0,x=0,y=0,G=h.querySelector('.h3g'),px=-1e5,py=-1e5,lo=0;
 function f(t){{x+=(tx-x)*.07;y+=(ty-y)*.07;for(var i=0;i<L.length;i++){{var d=L[i][1],e=L[i][0];e.style.transform='translate3d('+(-x*28*d).toFixed(2)+'px,'+(-y*16*d-sy*.12*Math.abs(d)).toFixed(2)+'px,0)'+(d<0?' scale(1.12)':'')}}
-var k=lit(t);r=(v&&(k||Math.abs(tx-x)>.001||Math.abs(ty-y)>.001))?requestAnimationFrame(f):0}}
+var q=G.firstChild.lastChild.getBoundingClientRect(),c=Math.max(q.width/1920,q.height/1080),X=q.left+(q.width-1920*c)*.6+1328*c,Y=q.top+(q.height-1080*c)*.5+518*c,R=q.width*.16,tg=Math.max(0,Math.min(1,1-(Math.hypot(px-X,py-Y)-R*.3)/R));lo+=(tg-lo)*.1;G.style.opacity=lo.toFixed(3);r=(v&&(Math.abs(tg-lo)>.003||Math.abs(tx-x)>.001||Math.abs(ty-y)>.001))?requestAnimationFrame(f):0}}
 function g(){{if(!r&&v)r=requestAnimationFrame(f)}}
-h.addEventListener('pointermove',function(e){{var q=h.getBoundingClientRect();px=e.clientX;py=e.clientY;tx=(e.clientX-q.left)/q.width*2-1;ty=(e.clientY-q.top)/q.height*2-1;g()}},{{passive:true}});
-h.addEventListener('pointerleave',function(){{tx=ty=0;px=py=-1e5;g()}},{{passive:true}});
+h.addEventListener('pointermove',function(e){{var q=h.getBoundingClientRect();px=e.clientX;py=e.clientY;px=e.clientX;py=e.clientY;tx=(e.clientX-q.left)/q.width*2-1;ty=(e.clientY-q.top)/q.height*2-1;g()}},{{passive:true}});
+h.addEventListener('pointerleave',function(){{tx=ty=0;px=py=-1e5;px=py=-1e5;g()}},{{passive:true}});
 addEventListener('scroll',function(){{sy=scrollY;g()}},{{passive:true}});
 new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);addEventListener('load',function(){{setTimeout(g,600)}})}})();</script>
 
@@ -1351,7 +1380,7 @@ def page_model(key):
 </section>
 
 <section id="descripcion" class="mh-mod"><div class="w mh-g">
-<div class="mh-r rv">{picture(pg, m['img'], f'Render de la pista de pádel GIMPADEL {m["nombre"]}', '(max-width:1000px) 100vw, 760px', eager=True)}</div>
+{despiece(pg, key)}
 <div><span class="eb">El modelo</span><h2>{m['nombre'].replace('Berilio ', 'Berilio <em>') + '</em>'}</h2>
 <p class="mh-d">{FX_DESC[key]}</p>
 <div class="mh-rt" role="list" aria-label="Valoración técnica">{rt}</div>

@@ -119,6 +119,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v112-portada-capas-3d | 2026-12-21 | Prueba de portada en capas 3D: la pista recortada (capa delantera) y la nave sin pista (capa trasera) se mueven a distinta velocidad con el scroll y el ratón. Las capas se cargan después de la foto principal, así que la velocidad de carga no cambia (+~100 KB). Proyecto nuevo Club VG (Bruselas) en portada y en /proyectos-pistas-padel/. |
 | v113-sin-capas-3d | 2026-12-21 | Quitado el efecto de capas 3D de la portada (vuelve la foto normal con el zoom de cine de la v110). Se mantiene Club VG en proyectos. |
 | v114-proyecto-kenia | 2026-12-21 | Portada: 254 Racquet Club (Kenia, césped violeta) en «Proyectos»; 10 fotos en 4 filas completas. |
+| v115-carrusel-ancho-completo | 2026-12-21 | Portada: el carrusel «Clubes y proyectos que confían en GIMPADEL» ocupa todo el ancho de la pantalla. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

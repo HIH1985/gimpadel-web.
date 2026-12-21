@@ -112,6 +112,7 @@ PROYECTOS = [
     ('proyecto-padelta-milandia', 'Padelta Milandia', 'Zúrich, Suiza', 'Centro indoor bajo cubierta de madera laminada.'),
     ('proyecto-padelta-puls5', 'Padelta Puls 5', 'Zúrich, Suiza', 'Pistas en una antigua nave industrial.'),
     ('proyecto-padelite-burgos', 'Padelite', 'Burgos, España', 'Club indoor de 11 pistas.'),
+    ('proyecto-medina-sport-center', 'Medina Sport Center', 'Medina del Campo, Valladolid, España', 'Club indoor con pistas panorámicas, báculos curvos y zona lounge.'),
     ('proyecto-padelta-chur', 'Padelta Chur City', 'Chur, Suiza', 'Centro indoor en una antigua nave industrial, con zona lounge.'),
     ('proyecto-padelcity-alemania', 'Padel City', 'Alemania', 'Pistas panorámicas bajo arcos de madera laminada.'),
     ('proyecto-padelcity-karlsruhe', 'Padel City Karlsruhe', 'Karlsruhe, Alemania', 'Club indoor multipista.'),
@@ -128,7 +129,7 @@ MUNDO = [   # fotos de la sección «GIMPADEL en el mundo» (de la carpeta de pr
     ('mundo-red-reino-unido', 'Bill Dixon Racquet Club', 'Workington, Reino Unido', 'Red y césped de competición'),
 ]
 MAPA_PTS = {"España":[237,522],"Portugal":[149,520],"Francia":[366,375],"Italia":[546,469],"Suiza":[465,372],"Alemania":[496,263],"Austria":[571,346],"Bélgica":[406,276],"Países Bajos":[423,236],"Hungría":[655,345],"Reino Unido":[311,208],"Irlanda":[218,189],"Isla de Man":[275,172],"Luxemburgo":[430,299],"Grecia":[738,531],"Rumanía":[755,358]}   # posición de cada país en assets/mapa/europa.svg (viewBox 1000 × 640)
-MAPA_INFO = {'España': 'Bamvolea y La Milla del Río (León) y Padelite (Burgos, 11 pistas), entre otros proyectos', 'Portugal': 'Requião, Vila Nova de Famalicão',
+MAPA_INFO = {'España': 'Bamvolea y La Milla del Río (León), Padelite (Burgos, 11 pistas) y Medina Sport Center (Medina del Campo), entre otros proyectos', 'Portugal': 'Requião, Vila Nova de Famalicão',
     'Italia': 'Padel Arena Perugia, Misano World Circuit, Colors Play District, Milano Urban Padel, Passione Padel…',
     'Suiza': 'Padelta Baden City, Padelta Thun y Padelta Arosa (pista flotante en el lago)', 'Países Bajos': 'Lawn Tennis Club Tonido, Baarlo',
     'Bélgica': 'Excelsior T.C., Hasselt', 'Reino Unido': 'Bill Dixon Racquet Club, Workington', 'Kenia': '254 Racquet Club'}
@@ -272,10 +273,10 @@ DSP_GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__))
 # Despiece: (grupo, capas, desplazamiento vertical (fracción de la altura), salida hacia fuera (fracción del ancho), principal)
 # Todo se mueve en el espacio de la cámara isométrica: en vertical real (dy) o hacia fuera por el eje de su pared (u de despiece.json).
 # Césped y vidrios salen primero y se desvanecen al final (DSP_OCULTA), para que solo quede la estructura.
-DSP_GRUPOS = [('cesped', ['cesped'], .22, 0, False), ('vidrio', [], -.04, .06, False),
-              ('luz', ['luz'], -.14, 0, False), ('baculo', ['baculo'], -.3, 0, True), ('perfil', ['perfil'], -.19, 0, True),
-              ('malla', ['malla-xp', 'malla-xn', 'malla-zp', 'malla-zn'], -.03, .11, True), ('pilar', ['pilar'], .04, 0, True),
-              ('red', ['red'], .17, 0, True), ('poste', ['poste'], .17, 0, True)]
+DSP_GRUPOS = [('cesped', ['cesped'], .1, 0, False), ('vidrio', [], -.03, .04, False),
+              ('luz', ['luz'], -.08, 0, False), ('baculo', ['baculo'], -.12, 0, True), ('perfil', ['perfil'], -.1, 0, True),
+              ('malla', ['malla-xp', 'malla-xn', 'malla-zp', 'malla-zn'], -.04, .06, True), ('pilar', ['pilar'], -.07, 0, True),
+              ('red', ['red'], -.09, 0, True), ('poste', ['poste'], -.09, 0, True)]
 # Pilares quietos (anclan la estructura); mallas con su marco salen solo hacia fuera; red y postes bajan juntos.
 DSP_OCULTA = ('cesped', 'vidrio', 'luz')
 # 5 pasos: cada paso agrupa varias piezas (data-g = paso). El primero (acabados) se oculta al final.
@@ -362,15 +363,12 @@ var S=t.querySelector(".dsp-s"),K=t.querySelector(".dsp-k"),L=[].slice.call(t.qu
 B=[].slice.call(t.querySelectorAll(".dsp-b")),R=t.querySelector(".dsp-sl input"),N=t.querySelector(".dsp-n b"),G=__G__,PO=__P__,P=0,F=-1,man=false,y0=0,k=0,lc=-2,
 mob=matchMedia("(max-width:768px)"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function sm(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
-function ap(){var W=K.offsetWidth,H=K.offsetHeight,E=[],i,p=P;for(i=0;i<G;i++)E.push(sm((p-.04-i*.12)/.3));
-var hd=sm((p-.4)/.2),q=sm(p/.5),tf=(mob.matches?"":"translateY("+(.07*H*q).toFixed(1)+"px) ")+"scale("+(1-(mob.matches?.14:.12)*q)+")";if(F>=0){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(function(l){var d=l.dataset;if(+d.g!==F)return;var e=E[F],z=1+(d.s-1)*e,
-w=parseFloat(l.style.width)/100*W*z,h=parseFloat(l.style.height)/100*H*z,cx=(parseFloat(l.style.left)/100+parseFloat(l.style.width)/200)*W+d.ox*W*e,cy=(parseFloat(l.style.top)/100+parseFloat(l.style.height)/200)*H+(d.dy*H+d.oy*W)*e;
-x0=Math.min(x0,cx-w/2);x1=Math.max(x1,cx+w/2);y0=Math.min(y0,cy-h/2);y1=Math.max(y1,cy+h/2)});
-var Z=Math.max(.8,Math.min((mob.matches?2.4:1.6)*(F===PO?1.35:1),.8*W/(x1-x0),.8*H/(y1-y0)));tf="translate("+(-Z*((x0+x1)/2-W/2)).toFixed(1)+"px,"+(-Z*((y0+y1)/2-H/2)).toFixed(1)+"px) scale("+Z.toFixed(3)+")"}
-K.style.transition=lc!==F?"transform "+(F===PO?".95s":".6s")+" cubic-bezier(.2,.7,.2,1)":"none";K.style.transform=tf;
-L.forEach(function(l){var d=l.dataset,e=+d.k?sm((p-.04-d.g*.12-d.k*.1)/.3):E[+d.g];l.style.transform="translate3d("+(d.ox*W*e).toFixed(1)+"px,"+((d.dy*H+d.oy*W)*e).toFixed(1)+"px,0) scale("+(1+(d.s-1)*e).toFixed(3)+")";var dm=F>=0&&+d.g!==F;l.style.opacity=((d.h&&F!==+d.g?1-hd:1)*(dm?.13:1)).toFixed(3)});
-var on=0,cur=-1;C.forEach(function(c){var g=+c.dataset.g;if(E[g]>.55){on++;if(!(c.dataset.h&&hd>.5))cur=g}});if(F>=0)cur=F;
-C.forEach(function(c){var a=+c.dataset.g===cur;c.classList.toggle("on",a);c.classList.toggle("cur",a)});t.classList.toggle("dsp-0",cur<0);
+function ap(){var W=K.offsetWidth,H=K.offsetHeight,p=P,s=1/G,E=[],i,cur=F>=0?F:(p<.02?-1:Math.min(G-1,Math.floor(p/s))),hd=F>=0?(F===0?0:1):sm(p/(s*.85));
+for(i=0;i<G;i++){var u=(p-i*s)/s;E.push(F>=0?(i===F?.75:0):(i===0?sm(u):sm(u/.3)*(1-sm((u-.72)/.28))))}
+var w=F>=0?1:(cur>=1?E[cur]:0);K.style.transition="none";K.style.transform="none";
+L.forEach(function(l){var d=l.dataset,g=+d.g,e=E[g];l.style.transform="translate3d("+(d.ox*W*e).toFixed(1)+"px,"+((d.dy*H+d.oy*W)*e).toFixed(1)+"px,0)";
+var o=(g===0&&F!==0?1-hd:1)*((F>=0||cur>=1)&&g!==cur?1-.82*w:1);l.style.opacity=o.toFixed(3)});
+var on=cur+1;C.forEach(function(c){var a=+c.dataset.g===cur;c.classList.toggle("on",a);c.classList.toggle("cur",a)});t.classList.toggle("dsp-0",cur<0);
 B.forEach(function(b){var a=+b.dataset.g===F;b.classList.toggle("dsp-off",!!b.dataset.h&&hd>.5&&!a);b.setAttribute("aria-pressed",a?"true":"false");if(a&&lc!==F&&mob.matches){var r=b.parentNode;r.scrollTo({left:b.offsetLeft-r.offsetWidth/2+b.offsetWidth/2,behavior:"smooth"})}});lc=F;
 if(N)N.textContent=F>=0?(F<9?"0":"")+(F+1):(on<10?"0":"")+on;R.value=Math.round(P*100);}
 function place(){var r=S.getBoundingClientRect(),last=[-1e9,-1e9];C.forEach(function(c,i){if(!c.classList.contains("on"))return;

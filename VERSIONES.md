@@ -114,6 +114,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v107-baroni-bamvolea | 2026-12-18 | Foto nueva de Sport House Baroni (vista frontal bajo los arcos de madera). La obra de Padelprix León (antes OLAMA) pasa a llamarse Bamvolea León en proyectos, carrusel, mapa, CTA y blog. |
 | v108-logo-bamvolea | 2026-12-18 | Logo oficial de Bamvolea (de bamvolea.com) el primero en la fila de logos del carrusel de clientes. |
 | v109-modelos-y-proyectos | 2026-12-19 | Páginas de modelo: cabecera con el fondo de puntos azules (sin foto), render en alta resolución, «Lo esencial» en una sola fila y ficha técnica con fondo negro en lugar de «en clubes reales». Portada: «Clubes que juegan en primera» e «Internacional» unificadas en una sección (5 proyectos destacados, mapa y carrusel) y quitada la sección «Tu pista, diseñada al detalle». Página nueva /proyectos-pistas-padel/ con todos los proyectos y la galería internacional (menú, pie, llms.txt y sitemap). |
+| v110-efectos-cine | 2026-12-21 | Efectos de cine con scroll solo con CSS (sin librerías ni peso extra): zoom y desvanecido de la portada al bajar, render de los modelos que se levanta en 3D, proyectos que entran con perspectiva y parallax, y títulos que aparecen al hacer scroll. Se desactivan con «reducir movimiento» y en navegadores sin soporte se ve la web normal. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -246,7 +246,7 @@ class Page:
         anchor = query = ''
         if '#' in target: target, anchor = target.split('#', 1); anchor = '#' + anchor
         if target.startswith('?'): query, target = target, ''
-        if target == '' and anchor == '#configurador' and self.key != '':   # fuera de la home, el configurador tiene su propia página
+        if target == '' and anchor == '#configurador':   # el configurador tiene su propia página (también desde la portada)
             if self.key == CFG_KEY: return (query or '') + anchor
             target, anchor = CFG_KEY, ''
         if target == '' and not query and anchor and self.key == '': return anchor
@@ -891,7 +891,7 @@ var dd=h.querySelector('.dd'),db=dd&&dd.querySelector('.ddb');function dc(o){dd.
 if(db){db.addEventListener('click',function(e){e.stopPropagation();dc(!dd.classList.contains('op'))});document.addEventListener('click',function(e){if(!dd.contains(e.target))dc(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('op')){dc(false);db.focus()}});dd.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dc(false)})})}
 if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
-(function(){var bs=document.querySelectorAll('.cif b[data-n]');if(!bs.length||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(function(){var bs=document.querySelectorAll('.cif b[data-n],.pjn b[data-n]');if(!bs.length||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function f(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function run(b){var n=+b.dataset.n,p=b.dataset.p,s=b.dataset.s,t0=null,d=1400;function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);b.textContent=p+f(Math.round(n*e))+s;if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
 var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);var i=[].indexOf.call(bs,e.target);setTimeout(function(){run(e.target)},i*90)}})},{threshold:.6});bs.forEach(function(b){o.observe(b)})})();
@@ -1283,7 +1283,7 @@ def page_home():
 <span class="eb" style="color:#9fd8f3">{EMPRESA['eslogan']}</span>
 <h1 id="h1">Fabricante de pistas de pádel <em>para clubes de primera</em></h1>
 <p class="sub">Diseñamos, fabricamos e instalamos pistas de pádel extraordinarias en cualquier parte del mundo. Producción propia en España, cualquier color RAL y un único partner desde el proyecto hasta el mantenimiento.</p>
-<div class="ctas"><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a><a class="btn b3" href="#modelos">Ver modelos</a></div>
+<div class="ctas"><a class="btn b2" href="{pg.u('#configurador')}">Diseña tu pista en 3D →</a><a class="btn b3" href="#modelos">Ver modelos</a></div>
 </div><span class="cap">Recreación ilustrativa</span>
 </section>
 <script>(function(){{var h=document.querySelector('.hero.h3');if(!h)return;var v=1,r=0,sy=scrollY;
@@ -1389,7 +1389,7 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 <div class="fql">{faq_html(FAQ_HOME[:5])}<details class="fqm"><summary>Ver {len(FAQ_HOME) - 5} preguntas más</summary>{faq_html(FAQ_HOME[5:])}</details></div>
 </div></section>
 
-<div class="cta"><div class="ctab">{picture(pg, 'proyecto-olama-leon', '', '100vw')}</div><div class="w"><div><span class="eb">Bamvolea, León · Pistas GIMPADEL</span><h2>¿Tienes un proyecto de pádel? <em>Hablemos.</em></h2></div><div class="ctas" style="margin:0"><a class="btn b2" href="#configurador">Diseña tu pista en 3D →</a><a class="btn b3" href="{pg.u('contacto/')}">Contactar</a></div></div></div>
+<div class="cta"><div class="ctab">{picture(pg, 'proyecto-olama-leon', '', '100vw')}</div><div class="w"><div><span class="eb">Bamvolea, León · Pistas GIMPADEL</span><h2>¿Tienes un proyecto de pádel? <em>Hablemos.</em></h2></div><div class="ctas" style="margin:0"><a class="btn b2" href="{pg.u('#configurador')}">Diseña tu pista en 3D →</a><a class="btn b3" href="{pg.u('contacto/')}">Contactar</a></div></div></div>
 </main>
 {footer(pg)}
 {BASE_JS}
@@ -1585,21 +1585,94 @@ def page_model(key):
     schema = [product(spec), faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Pistas', '#modelos'), (m['nombre'], pg.path)])]
     return pg, head(pg, title, desc, schema, og_img=m['img']) + body
 
+PROY_MODELO = {'proyecto-medina-sport-center': 'full', 'proyecto-arosa-lago-flotante': 'full'}   # modelo Berilio, solo donde lo sabemos seguro
+PROY_CSS = """
+.pjh{position:relative;overflow:hidden;min-height:min(78vh,720px);display:flex;align-items:flex-end;padding:150px 0 56px}
+.pjh>picture{position:absolute;inset:0}.pjh>picture img{width:100%%;height:100%%;object-fit:cover;object-position:50%% 60%%}
+.pjh:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.55) 0,rgba(10,10,11,.15) 35%%,rgba(10,10,11,.88) 100%%)}
+.pjh .w{position:relative;z-index:1;width:100%%}.pjh h1 em{color:var(--cyan)}.pjh .lead{color:#d6dae0;max-width:640px}
+.pjh .tag{position:absolute;right:max(20px,calc((100vw - 1240px)/2));top:118px;z-index:1;font-size:.75rem;color:#d6dae0;background:rgba(10,10,11,.5);backdrop-filter:blur(6px);padding:.4rem .8rem;border-radius:999px}
+.pjn{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:30px}.pjn p{margin:0;display:flex;flex-direction:column}
+.pjn b{font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}.pjn span{font-size:.85rem;color:#b6bcc6;margin-top:6px}
+.pjf{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pjf button{display:inline-flex;align-items:center;gap:7px;padding:.5rem .95rem;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pjf button svg{width:18px;height:18px;border-radius:50%%}.pjf button i{font-style:normal;font-weight:500;opacity:.6;font-size:.78rem}
+.pjf button:hover{border-color:var(--k)}.pjf button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.pj.fil a{grid-column:auto!important;grid-row:auto!important}.pj a[hidden]{display:none}
+.pj a .vr{position:absolute;top:14px;right:14px;z-index:1;font-size:.72rem;font-weight:700;background:rgba(10,10,11,.6);backdrop-filter:blur(6px);padding:.35rem .7rem;border-radius:999px;opacity:0;transform:translateY(-6px);transition:all .3s}
+.pj a:hover .vr,.pj a:focus-visible .vr{opacity:1;transform:none}
+.pjd{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:0;width:min(1180px,94vw);max-height:94vh;border-radius:20px;overflow:hidden;background:var(--k);color:#fff}
+.pjd::backdrop{background:rgba(6,6,8,.82);backdrop-filter:blur(4px)}
+.pjd[open]{display:grid;grid-template-columns:minmax(0,1fr) 340px;animation:pjo .35s cubic-bezier(.2,.7,.2,1)}@keyframes pjo{from{opacity:0;transform:scale(.96)}}
+.pjd .ph{position:relative;background:#000;min-height:0}.pjd .ph picture{display:block;height:100%%}.pjd .ph img{width:100%%;height:100%%;max-height:94vh;object-fit:cover;display:block}
+.pjd .in{padding:34px 28px 28px;display:flex;flex-direction:column;gap:12px}
+.pjd .pa{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--cyan);font-weight:700;letter-spacing:.06em;text-transform:uppercase}.pjd .pa svg{width:20px;height:20px;border-radius:50%%}
+.pjd h2{font-size:1.7rem;margin:0}.pjd .lc{color:#b6bcc6;margin:0;font-size:.92rem}.pjd .ds{margin:0;color:#e4e7eb}
+.pjd .md{font-size:.82rem;color:#b6bcc6}.pjd .md b{color:#fff}
+.pjd .btn{margin-top:auto;justify-content:center}.pjd .pwa{font-size:.85rem;color:#b6bcc6;text-align:center;margin:0}.pjd .pwa a{color:#fff;text-decoration:underline}
+.pjd .x,.pjd .nv{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%%;border:0;background:rgba(10,10,11,.6);backdrop-filter:blur(6px);color:#fff;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
+.pjd .x{top:14px;right:14px}.pjd .nv{top:50%%;transform:translateY(-50%%)}.pjd .pv{left:14px}.pjd .nx{right:14px}.pjd .x:hover,.pjd .nv:hover{background:var(--cyan);color:var(--k)}
+.pjd .ct{font-size:.78rem;color:#8a919c}
+@media(max-width:900px){.pjd[open]{grid-template-columns:1fr;overflow:auto}.pjd .ph img{max-height:56vh}.pjd .in{padding:22px 20px 24px}.pjd .x{top:10px;right:10px}}
+@media(max-width:768px){.pjh{min-height:70svh;padding:110px 0 36px}.pjh .tag{display:none}.pjh:after{background:linear-gradient(180deg,rgba(10,10,11,.6),rgba(10,10,11,.5) 40%%,rgba(10,10,11,.92))}.pjn{gap:10px 26px}}
+"""
+CSS += PROY_CSS
+PROY_JS = r"""<script>
+(function(){var g=document.querySelector('.pj'),D=document.querySelector('.pjd');if(!g)return;var A=[].slice.call(g.querySelectorAll('a')),cur=0;
+document.querySelectorAll('.pjf button').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.c;
+function go(){document.querySelectorAll('.pjf button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});g.classList.toggle('fil',c!=='');A.forEach(function(a){a.hidden=c!==''&&a.dataset.c!==c})}
+if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()})});
+if(!D||!D.showModal)return;var Ph=D.querySelector('.ph'),H=D.querySelector('h2'),L=D.querySelector('.lc'),S=D.querySelector('.ds'),P=D.querySelector('.pa'),M=D.querySelector('.md'),B=D.querySelector('.btn'),C=D.querySelector('.ct');
+function vis(){return A.filter(function(a){return!a.hidden})}
+function show(a){var v=vis();cur=v.indexOf(a);var pic=a.querySelector('picture').cloneNode(true);pic.querySelectorAll('source').forEach(function(x){x.sizes='(max-width:900px) 94vw, 840px'});var im=pic.querySelector('img');im.loading='eager';im.removeAttribute('style');
+Ph.querySelectorAll('picture').forEach(function(x){x.remove()});Ph.appendChild(pic);H.textContent=a.dataset.t;L.textContent=a.dataset.l;S.textContent=a.dataset.d;
+P.innerHTML='<svg aria-hidden="true"><use href="#f-'+a.dataset.f+'"/></svg>'+a.dataset.c;M.innerHTML=a.dataset.m?'Modelo: <b>'+a.dataset.m+'</b>':'';B.href=a.dataset.h;B.lastChild.textContent=a.dataset.b;C.textContent=(cur+1)+' / '+v.length}
+function mv(k){var v=vis();show(v[(cur+k+v.length)%v.length])}
+A.forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(a);D.showModal();window.gtag&&gtag('event','ver_proyecto',{proyecto:a.dataset.t})})});
+D.querySelector('.x').onclick=function(){D.close()};D.querySelector('.pv').onclick=function(){mv(-1)};D.querySelector('.nx').onclick=function(){mv(1)};
+D.addEventListener('click',function(e){if(e.target===D)D.close()});D.addEventListener('keydown',function(e){if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});
+var x0=null;Ph.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});Ph.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)mv(dx<0?1:-1);x0=null})})();
+</script>"""
+
 def page_proyectos():
     pg = Page('proyectos-pistas-padel/')
     title = 'Proyectos de pistas de pádel en más de 20 países | GIMPADEL'
     desc = 'Clubes con pistas de pádel GIMPADEL en España, Italia, Suiza, Bélgica, Reino Unido, Kenia y más de 20 países: fotos de proyectos reales, interior y exterior.'
-    proj = ''.join(f'<a href="{pg.u("plataforma-flotante-pista-padel/") if "flotante" in s else pg.u("#configurador")}" class="rv" aria-label="{esc(t)}, {esc(l)}">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("640px" if i in (0, 3, 6, 9, 10, 11, 12) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>' for i, (s, t, l, d) in enumerate(PROYECTOS))
+    MOD_N = {k: m['nombre'] for k, m in MODELOS.items()}
+    def card(i, s, t, l, d):
+        pais = l.split(', ')[-1]
+        mod = PROY_MODELO.get(s, '')
+        if 'flotante' in s: h, btxt = pg.u('plataforma-flotante-pista-padel/'), 'Ver la plataforma flotante →'
+        else: h, btxt = pg.u(('?modelo=' + mod if mod else '') + '#configurador'), 'Quiero una como esta →'
+        vr = f'<span class="vr">{esc(MOD_N[mod])}</span>' if mod else ''
+        return (f'<a href="{h}" class="rv" aria-label="{esc(t)}, {esc(l)}: ver proyecto" data-t="{esc(t)}" data-l="{esc(l)}" data-d="{esc(d)}" data-c="{esc(pais)}" data-f="{BANDERA.get(pais, "")}" data-m="{esc(MOD_N.get(mod, ""))}" data-h="{h}" data-b="{btxt}">{vr}'
+                f'{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("640px" if i in (0, 3, 6, 9, 10, 11, 12) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>')
+    proj = ''.join(card(i, *p) for i, p in enumerate(PROYECTOS))
+    cnt = {}
+    for _, _, l, _ in PROYECTOS: cnt[l.split(', ')[-1]] = cnt.get(l.split(', ')[-1], 0) + 1
+    fil = f'<button type="button" data-c="" aria-pressed="true">Todos <i>{len(PROYECTOS)}</i></button>' + ''.join(
+        f'<button type="button" data-c="{esc(c)}" aria-pressed="false"><svg aria-hidden="true"><use href="#f-{BANDERA[c]}"/></svg>{esc(c)} <i>{n}</i></button>' for c, n in sorted(cnt.items(), key=lambda x: (-x[1], x[0])))
+    def _num(n):
+        m = re.match(r'(\+?)([\d.]+)(.*)', n)
+        return f'<b data-n="{m.group(2).replace(".", "")}" data-p="{m.group(1)}" data-s="{esc(m.group(3))}">{n}</b>'
+    nums = ''.join(f'<p>{_num(n)}<span>{esc(t)}</span></p>' for n, t in CIFRAS[:3])
     mun = ''.join(f'<figure class="m{i + 1} rv">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:900px) " + ("50vw" if i in (0, 2) else "100vw") + ", " + ("320px" if i in (0, 2) else "640px"))}<figcaption><i>{esc(l.split(", ")[-1])}</i><b>{esc(t)}</b>{esc(d)}</figcaption></figure>' for i, (s, t, l, d) in enumerate(MUNDO))
     items = [{'@type': 'ListItem', 'position': n + 1, 'name': f'{t} ({l})', 'description': d} for n, (_, t, l, d) in enumerate(PROYECTOS + MUNDO)]
     body = f'''{header(pg, 'proyectos', solid=True)}
 <main id="main">
-<section class="ph-hero"><div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Proyectos</nav>
+<section class="ph-hero pjh">{picture(pg, 'proyecto-arosa-lago-flotante', 'Pista de pádel Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago de Arosa, Suiza', '100vw', eager=True)}<span class="tag">Padelta Arosa · Suiza · pista flotante</span>
+<div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Proyectos</nav>
 <span class="eb">Proyectos en todo el mundo</span><h1>Proyectos de pistas de pádel <em>en más de 20 países</em></h1>
-<p class="lead">Clubes, circuitos, hoteles y centros indoor que juegan en pistas GIMPADEL, fabricadas en León (España) e instaladas por nuestro propio equipo.</p></div></section>
+<p class="lead">Clubes, circuitos, hoteles y centros indoor que juegan en pistas GIMPADEL, fabricadas en León (España) e instaladas por nuestro propio equipo.</p>
+<div class="pjn">{nums}</div></div></section>
 <section><div class="w">
 <span class="eb">Trabajos seleccionados</span><h2>Clubes que juegan <em>en primera</em></h2>
+<div class="pjf" role="group" aria-label="Filtrar proyectos por país">{fil}</div>
 <div class="pj">{proj}</div></div></section>
+<dialog class="pjd" aria-label="Proyecto"><div class="ph"><button type="button" class="nv pv" aria-label="Proyecto anterior">‹</button><button type="button" class="nv nx" aria-label="Proyecto siguiente">›</button></div>
+<div class="in"><button type="button" class="x" aria-label="Cerrar">×</button><p class="pa"></p><h2></h2><p class="lc"></p><p class="ds"></p><p class="md"></p>
+<a class="btn b2" href="{pg.u('#configurador')}">Quiero una como esta →</a><p class="pwa">o cuéntanoslo por <a href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener" target="_blank">WhatsApp</a></p><p class="ct"></p></div></dialog>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">{BANDERAS_SVG}</svg>
 <section class="soft"><div class="w">
 <span class="eb">Internacional</span><h2>GIMPADEL <em>en el mundo</em></h2>
 <p class="lead">De Suiza a Kenia, de Portugal al Reino Unido: algunos de los clubes que hemos equipado fuera de España.</p>
@@ -1608,6 +1681,7 @@ def page_proyectos():
 </main>
 {footer(pg)}
 {BASE_JS}
+{PROY_JS}
 </body></html>'''
     col = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Proyectos de pistas de pádel GIMPADEL', 'inLanguage': LANG, 'url': pg.canonical,
            'publisher': {'@id': SITE + '/#org'}, 'mainEntity': {'@type': 'ItemList', 'name': 'Proyectos de pistas de pádel GIMPADEL', 'itemListElement': items}}

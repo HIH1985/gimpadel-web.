@@ -140,6 +140,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v133-despiece-visual | 2026-12-21 | Despiece más grande (casi 2/3 del ancho) y columna de texto compacta; mallas salen hacia fuera con su marco y la estructura por capas en vertical; ficha de cada paso debajo de la pista, sin tapar la explosión. Tarjetas de modelos (inicio y «Otros modelos») con el render montado del despiece. |
 | v134-despiece-capas-medina | 2026-12-21 | Despiece por capas: la pista queda montada y en cada paso solo se eleva y resalta su pieza (el resto se atenúa); césped, vidrio y LED se ocultan y al final queda la estructura limpia. Nuevo proyecto Medina Sport Center (Medina del Campo, Valladolid), con caras difuminadas. |
 | v135-medina-full | 2026-12-21 | Medina Sport Center: pistas Berilio Full Panoramic; descripción del proyecto actualizada. |
+| v136-proyectos-configurador | 2026-12-21 | Proyectos: cabecera con Arosa y contadores, filtros por país y galería con «Quiero una como esta»; todos los botones del configurador (también los de la portada) llevan a su página propia |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

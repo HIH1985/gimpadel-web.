@@ -53,10 +53,10 @@ MODELOS = {
         corto='Diseñada para economizar tu inversión con una calidad y un diseño excelentes. Versátil, personalizable y perfecta para la exportación.',
         largo='El modelo GIMPADEL Berilio Pro es un innovador tipo de pista diseñado para economizar tu inversión sin renunciar a una calidad y un diseño excelentes. Con diseño personalizable y una gran versatilidad, está dirigido a todo tipo de instalaciones y es perfecto para la exportación.',
         notas={'Solidez': 7, 'Estética': 9, 'Rebotes': 9, 'Ritmo de juego': 7},
-        rasgos=['Estructura de acero con montantes cada 2 m', 'Focos LED dobles sobre báculo recto', 'Cualquier color de la carta RAL', 'Interior y exterior'],
+        rasgos=['Estructura de acero galvanizado con montantes cada 2 m', 'Focos LED dobles sobre báculo recto', 'Cualquier color de la carta RAL', 'Interior y exterior'],
         ideal='Clubes que amplían pistas, polideportivos municipales, urbanizaciones, hoteles y proyectos de exportación.',
         estructura='Montantes cada 2 m en todo el perímetro', vis='Buena, con montantes entre cristales', uso='Clubes, polideportivos, hoteles y exportación',
-        meta='Pista de pádel Berilio Pro de GIMPADEL: estructura de acero con montantes cada 2 m, vidrio templado de 10 o 12 mm y cualquier color RAL. Ficha y presupuesto.', ilum='LED tipo proyector de 200 W sobre báculo recto, o LED lineal de 240 W'),
+        meta='Pista de pádel Berilio Pro de GIMPADEL: estructura de acero galvanizado con montantes cada 2 m, vidrio templado de 10 o 12 mm y cualquier color RAL. Ficha y presupuesto.', ilum='LED tipo proyector de 200 W sobre báculo recto, o LED lineal de 240 W'),
     'panoramic': dict(slug='berilio-panoramic', nombre='Berilio Panoramic', tag='Precisión milimétrica', img='berilio-panoramic', img2='berilio-panoramic-negro',
         corto='Una pista de pádel única, diseñada con precisión milimétrica. Perfecta para jugadores y organizaciones que buscan una pista premium.',
         largo='El modelo GIMPADEL Berilio Panoramic es un tipo de pista de pádel único, diseñado con precisión milimétrica. Sus cristales sin montantes, enmarcados por una viga perimetral, ofrecen una visión panorámica limpia para jugadores y público. Perfecta para jugadores y organizaciones que buscan una pista premium.',
@@ -296,8 +296,8 @@ def _dsp_fichas(key):
         'baculo': (tipo, f'{bac[1]} báculos de 3 m, perfil {bac[2]}, montados sobre los pilares. {m["ilum"]}.'),
         'perfil': ('Perfiles y vigas de acero', (lista(_mat(key, 'Fondos', 'Chapas', 'Refuerzos')) + f'. {m["estructura"]}.')),
         'vidrio': ('Vidrio templado', '10 o 12 mm, 6+6 mm o Acoustic, por dentro de la estructura.'),
-        'malla': ('Mallas · marco y malla', 'Cada panel es una pieza: marco de acero y malla electrosoldada. ' + lista(_mat(key, 'Paneles de malla')) + '.'),
-        'pilar': ('Pilares · base y orejetas', 'Cada pilar es una pieza con su placa base y sus orejetas. ' + lista(_mat(key, 'Pilares')) + '. Pintados en cualquier color RAL, tornillería zincada anti-óxido.'),
+        'malla': ('Mallas · marco y malla', 'Cada panel es una pieza: marco de acero galvanizado y malla electrosoldada. ' + lista(_mat(key, 'Paneles de malla')) + '.'),
+        'pilar': ('Pilares · base y orejetas', 'Cada pilar es una pieza con su placa base y sus orejetas. ' + lista(_mat(key, 'Pilares')) + '. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.'),
         'red': ('Red de juego', 'Red de alta calidad a 0,88 m en el centro, con protección personalizable con el logo del club.'),
         'poste': ('Postes de tensar la red', '2 postes de acero que tensan la red a 0,92 m en los extremos, como marca el reglamento.'),
         'cesped': ('Césped artificial', 'Mondo, ACT Sport o Realturf.'),
@@ -1511,14 +1511,14 @@ def page_model(key):
     others = ''.join(model_card(pg, k, o, compact=True) for k, o in MODELOS.items() if k != key)
     spec = [('Dimensiones de juego', '20 × 10 m (medidas reglamentarias)'), ('Fondos', '4 m de altura: 3 m de vidrio + 1 m de malla'),
             ('Laterales', 'Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central'),
-            ('Estructura', m['estructura']), ('Color', 'Cualquier color de la carta RAL'), ('Vidrio', 'Templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), laminado 6+6 mm o Acoustic System'),
+            ('Estructura', m['estructura']), ('Material', 'Acero galvanizado, lacado en el color elegido'), ('Color', 'Cualquier color de la carta RAL'), ('Vidrio', 'Templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), laminado 6+6 mm o Acoustic System'),
             ('Césped artificial', 'Fibrilado o texturizado (WPT) de Mondo, Realturf o ACT Sport (distribuidores oficiales) · azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono'),
             ('Iluminación', m['ilum'] + '. Opciones (8 luminarias): LED 200 W · 579 lx · Clase II, 240 W · 697 lx · Clase II o 320 W · 788 lx · Clase I; o LED perimetral · 1.000 lx · Clase I'),
             ('LED lineal 240 W', '240 W · 40.800 lm · 170 lm/W · 5.000 K · IRC > 80 · IP66 · IK08 · 50.000 h · driver regulable 0-10 V · sin parpadeo'),
             ('Personalización', 'Logo en la protección de la red y en la entrada' + (', y en las aletas de las esquinas' if key == 'full' else '')),
             ('Accesorios', 'Bancos, marcadores de juego, césped exterior e interior'), ('Soluciones técnicas', 'Pistas móviles para eventos'),
             ('Instalación', 'Interior y exterior, en cualquier país')]
-    if key != 'pro': spec.insert(6, ('Fijación del vidrio', 'Sistema GIM-PAR®'))
+    if key != 'pro': spec.insert(7, ('Fijación del vidrio', 'Sistema GIM-PAR®'))
     spec += [('Tornillería', 'Pasante de cabeza redonda, zincada anti-óxido'), ('Anclaje', 'Tacos expansivos'),
              ('Accesos', 'Entradas y salidas con medidas reglamentarias para el juego exterior'),
              ('Calidad', 'Fabricación con sistema de gestión ISO 9001 e ISO 14001')]
@@ -1693,7 +1693,7 @@ def llms_txt():
 
 Datos clave: {cif}. Sistema de gestión certificado ISO 9001 (calidad) e ISO 14001 (medio ambiente) por ADOK Certificación. Miembro del Clúster Internacional de Pádel. Mención Especial 2025 de la Federación de Pádel de Castilla y León (Gala Padelcyl 2026) y Mención Especial Sector Servicios de FELE (XXXIV Día de la Empresa). Distribuidor oficial de césped Mondo, Realturf y ACT Sport, y partner tecnológico oficial de Smartpadel y Playtomic. Pistas en más de 20 países, entre ellos España, Estados Unidos, Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Luxemburgo, Irlanda, Reino Unido, Isla de Man, Hungría, Rumanía, Grecia, Kenia y Australia, entre ellas Padel Arena Perugia (Best Padel Club in Italy, Italian Padel Awards) y el Misano World Circuit.
 
-Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), laminado 6+6 mm o Acoustic System, estructura de acero en cualquier color RAL, césped fibrilado o texturizado (WPT) en nueve colores, bitono incluido (Mondo, Realturf o ACT Sport) e iluminación LED de 200, 240 o 320 W (579, 697 y 788 lux con 8 luminarias) o LED perimetral (1.000 lux). Personalización con logo en la red, la entrada y, en la Full Panoramic, las aletas de las esquinas.
+Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de seguridad de 10 o 12 mm (UNE-EN 12150-1), laminado 6+6 mm o Acoustic System, estructura de acero galvanizado en cualquier color RAL, césped fibrilado o texturizado (WPT) en nueve colores, bitono incluido (Mondo, Realturf o ACT Sport) e iluminación LED de 200, 240 o 320 W (579, 697 y 788 lux con 8 luminarias) o LED perimetral (1.000 lux). Personalización con logo en la red, la entrada y, en la Full Panoramic, las aletas de las esquinas.
 
 ## Modelos de pistas de pádel
 {mod}

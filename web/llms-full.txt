@@ -135,14 +135,14 @@ La mejor relación calidad-precio
 03Iluminación LED200, 240 o 320 W (hasta 788 lx) u opción perimetral de 1.000 lx.
 04Báculos rectos4 báculos de 3 m, perfil 100 × 50 × 2 mm, montados sobre los pilares. LED tipo proyector de 200 W sobre báculo recto, o LED lineal de 240 W.
 05Perfiles y vigas de acero4 × chapas de unión de esquina con logo: chapa 4000 × 3 mm; 14 × refuerzos de chapa en pilar: 850 × 100 × 2 mm. Montantes cada 2 m en todo el perímetro.
-06Mallas · marco y mallaCada panel es una pieza: marco de acero y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 10 × paneles de malla intermedios: 1994 × 2995 mm; 2 × paneles de malla de puerta: 1155 × 2000 mm.
-07Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 4 × pilares de esquina: doble pilar 100 × 50 × 2 mm; 12 × pilares de 4 m: 120 × 60 × 2 mm; 14 × pilares de 3 m: 100 × 50 × 2 mm. Pintados en cualquier color RAL, tornillería zincada anti-óxido.
+06Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 10 × paneles de malla intermedios: 1994 × 2995 mm; 2 × paneles de malla de puerta: 1155 × 2000 mm.
+07Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 4 × pilares de esquina: doble pilar 100 × 50 × 2 mm; 12 × pilares de 4 m: 120 × 60 × 2 mm; 14 × pilares de 3 m: 100 × 50 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
 08Red de juegoRed de alta calidad a 0,88 m en el centro, con protección personalizable con el logo del club.
 09Postes de tensar la red2 postes de acero que tensan la red a 0,92 m en los extremos, como marca el reglamento.
 00/09
 #### Berilio Pro
 El modelo GIMPADEL Berilio Pro es un innovador tipo de pista diseñado para economizar su inversión con una calidad y un diseño excelentes. Con diseño personalizable y una gran versatilidad, está dirigida a todo tipo de instalaciones y es perfecta para la exportación.
-- Estructura de acero con montantes cada 2 m
+- Estructura de acero galvanizado con montantes cada 2 m
 - Focos LED dobles sobre báculo recto
 - Cualquier color de la carta RAL
 - Interior y exterior
@@ -155,6 +155,8 @@ Laterales
 Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central
 Estructura
 Montantes cada 2 m en todo el perímetro
+Material
+Acero galvanizado, lacado en el color elegido
 Color
 Cualquier color de la carta RAL
 Vidrio
@@ -263,8 +265,8 @@ Precisión milimétrica
 03Iluminación LED200, 240 o 320 W (hasta 788 lx) u opción perimetral de 1.000 lx.
 04Báculos curvos4 báculos de 3 m, perfil 80 × 60 × 2 mm, montados sobre los pilares. LED tipo proyector de 200 W sobre báculo curvo, o LED lineal de 240 W.
 05Perfiles y vigas de acero2 × fondos panorámicos: perfil 100 × 100 × 3 mm; 8 × refuerzos de chapa en pilar: 850 × 100 × 2 mm. Cristal sin montantes, viga perimetral y pilares en las 4 esquinas.
-06Mallas · marco y mallaCada panel es una pieza: marco de acero y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 8 × paneles de malla intermedios: 1994 × 2995 mm; 4 × paneles de malla de puerta: 1155 × 2000 mm; 2 × paneles de malla sobre puerta: 1994 × 995 mm.
-07Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 8 × pilares de 3 m: 80 × 60 × 2 mm. Pintados en cualquier color RAL, tornillería zincada anti-óxido.
+06Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 8 × paneles de malla intermedios: 1994 × 2995 mm; 4 × paneles de malla de puerta: 1155 × 2000 mm; 2 × paneles de malla sobre puerta: 1994 × 995 mm.
+07Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 8 × pilares de 3 m: 80 × 60 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
 08Red de juegoRed de alta calidad a 0,88 m en el centro, con protección personalizable con el logo del club.
 09Postes de tensar la red2 postes de acero que tensan la red a 0,92 m en los extremos, como marca el reglamento.
 00/09
@@ -283,6 +285,8 @@ Laterales
 Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central
 Estructura
 Cristal sin montantes, viga perimetral y pilares en las 4 esquinas
+Material
+Acero galvanizado, lacado en el color elegido
 Color
 Cualquier color de la carta RAL
 Vidrio
@@ -392,8 +396,8 @@ La mejor pista del mercado
 03Iluminación LED200, 240 o 320 W (hasta 788 lx) u opción perimetral de 1.000 lx.
 04Báculos en Z o C4 báculos de 3 m, perfil 80 × 60 × 2 mm, montados sobre los pilares. LED lineal: 2 luminarias de 240 W asimétricas por báculo en Z, 8 por pista (o proyector de 200 W).
 05Perfiles y vigas de acero2 × fondos superiores panorámicos: perfil 200 × 100 × 3 mm; 2 × fondos inferiores panorámicos: perfil 100 × 100 × 3 mm; 8 × refuerzos de chapa en pilar: 850 × 100 × 2 mm. Sin pilares en las esquinas, aletas aerodinámicas superiores.
-06Mallas · marco y mallaCada panel es una pieza: marco de acero y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 8 × paneles de malla intermedios: 1994 × 2995 mm; 4 × paneles de malla de puerta: 1155 × 2000 mm; 2 × paneles de malla sobre puerta: 1994 × 995 mm.
-07Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 8 × pilares de 3 m: 80 × 60 × 2 mm. Pintados en cualquier color RAL, tornillería zincada anti-óxido.
+06Mallas · marco y mallaCada panel es una pieza: marco de acero galvanizado y malla electrosoldada. 14 × paneles de malla de fondo: 1994 × 995 mm; 8 × paneles de malla intermedios: 1994 × 2995 mm; 4 × paneles de malla de puerta: 1155 × 2000 mm; 2 × paneles de malla sobre puerta: 1994 × 995 mm.
+07Pilares · base y orejetasCada pilar es una pieza con su placa base y sus orejetas. 8 × pilares de 3 m: 80 × 60 × 2 mm. Acero galvanizado, lacado en cualquier color RAL, tornillería zincada anti-óxido.
 08Red de juegoRed de alta calidad a 0,88 m en el centro, con protección personalizable con el logo del club.
 09Postes de tensar la red2 postes de acero que tensan la red a 0,92 m en los extremos, como marca el reglamento.
 00/09
@@ -412,6 +416,8 @@ Laterales
 Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central
 Estructura
 Sin pilares en las esquinas, aletas aerodinámicas superiores
+Material
+Acero galvanizado, lacado en el color elegido
 Color
 Cualquier color de la carta RAL
 Vidrio
@@ -1214,7 +1220,7 @@ URL: https://www.gimpadel.com/blog-pistas-de-padel/como-se-fabrica-una-pista-de-
 - El vidrio debe ser templado de seguridad (UNE-EN 12150-1), de 10 o 12 mm.
 - La calidad se juega en la precisión de fabricación y en el montaje: de eso depende el rebote.
 #### Las partes de una pista de pádel
-- Estructura: perfiles y pilares de acero, lacados en el color RAL elegido, que sostienen vidrio y malla.
+- Estructura: perfiles y pilares de acero galvanizado, lacados en el color RAL elegido, que sostienen vidrio y malla.
 - Vidrio: paneles de vidrio templado de seguridad en los fondos y en los primeros metros de los laterales.
 - Malla metálica: cierra el resto del perímetro hasta la altura reglamentaria.
 - Superficie de juego: césped artificial sobre una base plana de hormigón o similar.
@@ -1223,7 +1229,7 @@ URL: https://www.gimpadel.com/blog-pistas-de-padel/como-se-fabrica-una-pista-de-
 La zona de juego es un rectángulo de 20 × 10 m (medidas interiores) dividido por una red. Las líneas de saque están a 6,95 m de la red y las líneas tienen 5 cm de ancho. La red mide 10 m de largo y tiene una altura de 0,88 m en el centro y 0,92 m en los extremos. Los fondos tienen 4 m de altura: 3 m de vidrio y 1 m de malla. Todo el detalle está en nuestra guía de normativa.
 #### Fabricación en taller
 ##### Estructura de acero
-Los perfiles se cortan, se mecanizan y se sueldan con plantillas para que todas las piezas encajen al milímetro en obra. Después se tratan y se lacan en el color de la carta RAL que elija el cliente. En GIMPADEL fabricamos en nuestras propias instalaciones de 6.000 m², lo que nos permite controlar plazos y calidad.
+Los perfiles se cortan, se mecanizan y se sueldan con plantillas para que todas las piezas encajen al milímetro en obra. Después se galvanizan y se lacan en el color de la carta RAL que elija el cliente. En GIMPADEL fabricamos en nuestras propias instalaciones de 6.000 m², lo que nos permite controlar plazos y calidad.
 ##### Vidrio templado
 El vidrio es la pieza más delicada: debe ser templado térmicamente de seguridad conforme a la UNE-EN 12150-1, con cantos pulidos y taladros hechos antes del templado. Usamos espesores de 10 y 12 mm.
 ##### Malla, puertas y accesorios
@@ -1238,7 +1244,7 @@ Si el terreno no permite obra, la pista puede ir sobre una plataforma portátil 
 #### Orientación e iluminación
 En exterior se recomienda orientar el eje largo de la pista en dirección norte-sur (admitiendo una variación entre norte-noreste y norte-noroeste) para que el sol no deslumbre. La iluminación debe cumplir la norma UNE-EN 12193; te lo explicamos en iluminación de pistas de pádel.
 #### Preguntas frecuentes
-Estructura de acero lacado, vidrio templado de seguridad de 10 o 12 mm, malla metálica electrosoldada y césped artificial sobre una base plana.
+Estructura de acero galvanizado y lacado, vidrio templado de seguridad de 10 o 12 mm, malla metálica electrosoldada y césped artificial sobre una base plana.
 Con la base preparada, el montaje de una pista suele llevar pocos días. El plazo total depende sobre todo de la obra civil y de las licencias.
 Se recomienda que el eje largo de la pista vaya en dirección norte-sur, con una variación admisible entre norte-noreste y norte-noroeste.
 ##### ¿Tienes un proyecto?

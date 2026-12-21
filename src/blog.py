@@ -214,7 +214,7 @@ dict(slug='como-se-fabrica-una-pista-de-padel', cat='Técnica', img='fabrica-det
           'La calidad se juega en la precisión de fabricación y en el montaje: de eso depende el rebote.'],
  cuerpo='''
 <h2 id="partes">Las partes de una pista de pádel</h2>
-<ul><li><b>Estructura:</b> perfiles y pilares de acero, lacados en el color RAL elegido, que sostienen vidrio y malla.</li>
+<ul><li><b>Estructura:</b> perfiles y pilares de acero galvanizado, lacados en el color RAL elegido, que sostienen vidrio y malla.</li>
 <li><b>Vidrio:</b> paneles de vidrio templado de seguridad en los fondos y en los primeros metros de los laterales.</li>
 <li><b>Malla metálica:</b> cierra el resto del perímetro hasta la altura reglamentaria.</li>
 <li><b>Superficie de juego:</b> césped artificial sobre una base plana de hormigón o similar.</li>
@@ -223,7 +223,7 @@ dict(slug='como-se-fabrica-una-pista-de-padel', cat='Técnica', img='fabrica-det
 <p>La zona de juego es un rectángulo de <b>20 × 10 m</b> (medidas interiores) dividido por una red. Las líneas de saque están a <b>6,95 m</b> de la red y las líneas tienen 5 cm de ancho. La red mide 10 m de largo y tiene una altura de <b>0,88 m</b> en el centro y 0,92 m en los extremos. Los fondos tienen 4 m de altura: 3 m de vidrio y 1 m de malla. Todo el detalle está en nuestra <a href="{{u:normativa-pistas-padel/}}">guía de normativa</a>.</p>
 <h2 id="fabricacion">Fabricación en taller</h2>
 <h3>Estructura de acero</h3>
-<p>Los perfiles se cortan, se mecanizan y se sueldan con plantillas para que todas las piezas encajen al milímetro en obra. Después se tratan y se lacan en el color de la carta RAL que elija el cliente. En GIMPADEL fabricamos en nuestras propias instalaciones de 6.000 m², lo que nos permite controlar plazos y calidad.</p>
+<p>Los perfiles se cortan, se mecanizan y se sueldan con plantillas para que todas las piezas encajen al milímetro en obra. Después se galvanizan y se lacan en el color de la carta RAL que elija el cliente. En GIMPADEL fabricamos en nuestras propias instalaciones de 6.000 m², lo que nos permite controlar plazos y calidad.</p>
 <h3>Vidrio templado</h3>
 <p>El vidrio es la pieza más delicada: debe ser templado térmicamente de seguridad conforme a la <b>UNE-EN 12150-1</b>, con cantos pulidos y taladros hechos antes del templado. Usamos espesores de <b>10 y 12 mm</b>.</p>
 <h3>Malla, puertas y accesorios</h3>
@@ -237,7 +237,7 @@ dict(slug='como-se-fabrica-una-pista-de-padel', cat='Técnica', img='fabrica-det
 <p>Si el terreno no permite obra, la pista puede ir sobre una <a href="{{u:plataforma-portatil-pista-padel/}}">plataforma portátil</a> sin cimentación.</p>
 <h2 id="orientacion">Orientación e iluminación</h2>
 <p>En exterior se recomienda orientar el eje largo de la pista en dirección <b>norte-sur</b> (admitiendo una variación entre norte-noreste y norte-noroeste) para que el sol no deslumbre. La iluminación debe cumplir la norma UNE-EN 12193; te lo explicamos en <a href="{{u:blog-pistas-de-padel/iluminacion-pistas-de-padel/}}">iluminación de pistas de pádel</a>.</p>''',
- faq=[('¿De qué material es una pista de pádel?', 'Estructura de acero lacado, vidrio templado de seguridad de 10 o 12 mm, malla metálica electrosoldada y césped artificial sobre una base plana.'),
+ faq=[('¿De qué material es una pista de pádel?', 'Estructura de acero galvanizado y lacado, vidrio templado de seguridad de 10 o 12 mm, malla metálica electrosoldada y césped artificial sobre una base plana.'),
       ('¿Cuánto se tarda en montar una pista de pádel?', 'Con la base preparada, el montaje de una pista suele llevar pocos días. El plazo total depende sobre todo de la obra civil y de las licencias.'),
       ('¿Qué orientación debe tener una pista de pádel exterior?', 'Se recomienda que el eje largo de la pista vaya en dirección norte-sur, con una variación admisible entre norte-noreste y norte-noroeste.')]),
 

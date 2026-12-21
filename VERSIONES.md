@@ -140,3 +140,4 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.
 Las traducciones hechas se conservan en `src/i18n/`. Al terminar: `python3 src/build.py --idiomas` y se traduce solo lo nuevo
 (`python3 src/i18n.py extract` indica cuántos textos faltan por idioma).
+| v131-acero-galvanizado | 2026-12-21 | Acero galvanizado (lacado RAL) indicado en la ficha técnica de los 3 modelos, el despiece (pilares y mallas), Berilio Pro, blog de fabricación y llms.txt. |

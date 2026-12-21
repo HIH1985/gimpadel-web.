@@ -61,12 +61,12 @@ dict(slug='padelta-campeon-one-point-challenge-tour', cat='Noticias', img='notic
 <ul>
 <li><b>Padelta Arosa</b>, una Berilio Full Panoramic sobre plataforma flotante en el lago.</li>
 <li><b>Padelta Milandia</b> y <b>Padelta Puls 5</b>, en Zúrich.</li>
-<li><b>Padelta Chur City</b>, <b>Padelta Baden City</b> y <b>Padelta Thun</b>, centros indoor multipista.</li>
+<li><b>Padelta Chur City</b>, <b>Padelta Baden City</b>, <b>Padelta St. Gallen</b> y <b>Padelta Thun</b>, centros indoor multipista.</li>
 </ul>
 <p>Puedes ver estos y otros clubes en nuestros <a href="{{u:proyectos-pistas-padel/}}">proyectos</a> o en el <a href="{{u:#internacional}}">mapa de países</a>. ¡Enhorabuena, José, David y todo el equipo de Padelta!</p>
 <p>¿Quieres que tu club sea el siguiente? Diseña tu pista en el <a href="{{u:#configurador}}">configurador 3D</a> o descubre los modelos <a href="{{u:pistas/berilio-pro/}}">Berilio Pro</a>, <a href="{{u:pistas/berilio-panoramic/}}">Berilio Panoramic</a> y <a href="{{u:pistas/berilio-full-panoramic/}}">Berilio Full Panoramic</a>.</p>''',
  faq=[('¿Quién ha ganado la World Final de la One Point Challenge Tour?', 'José Manuel Blánquez Montoya, director de la Padelta Academy, y el entrenador David Antolín ganaron la World Final de la One Point Challenge Tour en Múnich el 19 de diciembre de 2026. Son un leonés y un almeriense que han hecho su carrera deportiva en el proyecto suizo de Padelta.'),
-      ('¿Qué relación tiene Padelta con GIMPADEL?', 'Padelta es el partner estratégico de GIMPADEL en Suiza. Juntos han equipado muchos clubes por toda Suiza con pistas de pádel GIMPADEL, como Padelta Arosa, Milandia, Puls 5, Chur City, Baden City o Thun.')]),
+      ('¿Qué relación tiene Padelta con GIMPADEL?', 'Padelta es el partner estratégico de GIMPADEL en Suiza. Juntos han equipado muchos clubes por toda Suiza con pistas de pádel GIMPADEL, como Padelta Arosa, Milandia, Puls 5, Chur City, Baden City, St. Gallen o Thun.')]),
 dict(slug='premios-gimpadel-padelcyl-fele', cat='Noticias', img='premios-gimpadel', min=3, pub='2026-12-18',
  titulo='GIMPADEL recibe las menciones especiales de Padelcyl y FELE',
  h1='GIMPADEL, <em>doble mención especial</em> en Castilla y León',

@@ -800,7 +800,7 @@ URL: https://www.gimpadel.com/normativa-pistas-padel/
 
 ### Normativa de pistas de pádel: medidas y normas UNE
 Todo lo que debe cumplir una pista de pádel en Europa: dimensiones oficiales, cerramientos, vidrio, pavimento, césped, iluminación y estructura.
-Por el equipo técnico de GIMPADEL · Actualizado el 21 de diciembre de 2026
+Por el equipo técnico de GIMPADEL · Actualizado el 23 de diciembre de 2026
 #### Medidas de una pista de pádel reglamentaria
 La pista es un rectángulo de 20 × 10 m (medidas interiores), dividido por una red. Las líneas de saque se sitúan a 6,95 m de la red y la línea central de saque divide en dos mitades iguales la zona entre la red y las líneas de saque.
 La red mide 10 m de largo y tiene una altura de 0,88 m en el centro y 0,92 m en los extremos.
@@ -1492,7 +1492,7 @@ La Federación de Pádel de Castilla y León y FELE (Empresas de León) reconoce
 URL: https://www.gimpadel.com/aviso-legal/
 
 ### Aviso legal
-Última actualización: 21 de diciembre de 2026
+Última actualización: 23 de diciembre de 2026
 #### 1. Datos identificativos
 En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que este sitio web, gimpadel.com, es titularidad de:
 Titular
@@ -1524,7 +1524,7 @@ Estas condiciones se rigen por la legislación española. Para cualquier controv
 URL: https://www.gimpadel.com/politica-de-privacidad/
 
 ### Política de privacidad
-Última actualización: 21 de diciembre de 2026
+Última actualización: 23 de diciembre de 2026
 #### 1. Responsable del tratamiento
 ARHAM SOLUCIONES Y PROYECTOS S.L. (GIMPADEL) · CIF B24674590 · C/ Hospicio, 4 Bajo – 24003 León (España) · Email: sales@gimpadel.com
 #### 2. Qué datos tratamos
@@ -1561,7 +1561,7 @@ Aplicamos medidas técnicas y organizativas adecuadas: conexión cifrada (HTTPS)
 URL: https://www.gimpadel.com/politica-de-cookies/
 
 ### Política de cookies
-Última actualización: 21 de diciembre de 2026
+Última actualización: 23 de diciembre de 2026
 #### 1. ¿Qué son las cookies?
 Son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita.
 #### 2. Cookies que usa este sitio

@@ -1604,6 +1604,7 @@ def page_model(key):
     schema = [product(spec), faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Pistas', '#modelos'), (m['nombre'], pg.path)])]
     return pg, head(pg, title, desc, schema, og_img=m['img']) + body
 
+PROY_GAL = {'proyecto-padel-club-switzerland': [('proyecto-padel-club-switzerland-pasillo', 'Pasillo de acceso entre pistas, Padel Club Switzerland'), ('proyecto-padel-club-switzerland-red', 'Red con la marca Padel Club Switzerland sobre césped rojo')]}   # solo fotos de calidad
 PROY_MODELO = {'proyecto-medina-sport-center': 'full', 'proyecto-arosa-lago-flotante': 'full'}   # modelo Berilio, solo donde lo sabemos seguro
 PROY_CSS = """
 .pjx{background:#06080c;color:#fff;overflow:hidden;padding:120px 0 0;position:relative}
@@ -1647,6 +1648,8 @@ PROY_CSS = """
 .pjd .x,.pjd .nv{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%%;border:0;background:rgba(10,10,11,.6);backdrop-filter:blur(6px);color:#fff;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
 .pjd .x{top:14px;right:14px}.pjd .nv{top:50%%;transform:translateY(-50%%)}.pjd .pv{left:14px}.pjd .nx{right:14px}.pjd .x:hover,.pjd .nv:hover{background:var(--cyan);color:var(--k)}
 .pjd .ct{font-size:.78rem;color:#8a919c}
+.pjd .gl{display:flex;gap:8px;flex-wrap:wrap}.pjd .gl:empty{display:none}.pjd .gl button{width:64px;height:64px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#000;cursor:pointer;opacity:.65;transition:opacity .2s,border-color .2s}.pjd .gl button:hover{opacity:1}.pjd .gl button[aria-pressed=true]{opacity:1;border-color:var(--cyan)}.pjd .gl picture,.pjd .gl img{display:block;width:100%%;height:100%%;object-fit:cover}
+.pj a .nf{position:absolute;top:14px;left:14px;z-index:1;font-size:.72rem;font-weight:700;color:#fff;background:rgba(10,10,11,.6);backdrop-filter:blur(6px);padding:.35rem .7rem;border-radius:999px}
 @media(max-width:900px){.pjd[open]{grid-template-columns:1fr;overflow:auto}.pjd .ph img{max-height:56vh}.pjd .in{padding:22px 20px 24px}.pjd .x{top:10px;right:10px}}
 @media(max-width:768px){.pjh{min-height:70svh;padding:110px 0 36px}.pjh .tag{display:none}.pjh:after{background:linear-gradient(180deg,rgba(10,10,11,.6),rgba(10,10,11,.5) 40%%,rgba(10,10,11,.92))}.pjn{gap:10px 26px}}
 """
@@ -1656,10 +1659,12 @@ PROY_JS = r"""<script>
 document.querySelectorAll('.pjf button').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.c;
 function go(){document.querySelectorAll('.pjf button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});g.classList.toggle('fil',c!=='');A.forEach(function(a){a.hidden=c!==''&&a.dataset.c!==c})}
 if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()})});
-if(!D||!D.showModal)return;var Ph=D.querySelector('.ph'),H=D.querySelector('h2'),L=D.querySelector('.lc'),S=D.querySelector('.ds'),P=D.querySelector('.pa'),M=D.querySelector('.md'),B=D.querySelector('.btn'),C=D.querySelector('.ct');
+if(!D||!D.showModal)return;var Ph=D.querySelector('.ph'),H=D.querySelector('h2'),L=D.querySelector('.lc'),S=D.querySelector('.ds'),P=D.querySelector('.pa'),M=D.querySelector('.md'),B=D.querySelector('.btn'),C=D.querySelector('.ct'),G=D.querySelector('.gl');
 function vis(){return A.filter(function(a){return!a.hidden})}
 function show(a){var v=vis();cur=v.indexOf(a);var pic=a.querySelector('picture').cloneNode(true);pic.querySelectorAll('source').forEach(function(x){x.sizes='(max-width:900px) 94vw, 840px'});var im=pic.querySelector('img');im.loading='eager';im.removeAttribute('style');
-Ph.querySelectorAll('picture').forEach(function(x){x.remove()});Ph.appendChild(pic);H.textContent=a.dataset.t;L.textContent=a.dataset.l;S.textContent=a.dataset.d;
+Ph.querySelectorAll('picture').forEach(function(x){x.remove()});Ph.appendChild(pic);G.innerHTML='';var tp=a.querySelector('template');
+if(tp){var ps=[pic.cloneNode(true)].concat([].slice.call(tp.content.querySelectorAll('picture')));ps.forEach(function(q,k){var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-label','Foto '+(k+1)+' de '+ps.length);bt.setAttribute('aria-pressed',k===0);var th=q.cloneNode(true);th.querySelectorAll('source').forEach(function(x){x.sizes='64px'});var ti=th.querySelector('img');ti.loading='eager';ti.alt='';ti.sizes='64px';bt.appendChild(th);
+bt.onclick=function(){var big=q.cloneNode(true);big.querySelectorAll('source').forEach(function(x){x.sizes='(max-width:900px) 94vw, 840px'});var bi=big.querySelector('img');bi.loading='eager';bi.removeAttribute('style');Ph.querySelectorAll('picture').forEach(function(x){x.remove()});Ph.appendChild(big);G.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===bt)})};G.appendChild(bt)})}H.textContent=a.dataset.t;L.textContent=a.dataset.l;S.textContent=a.dataset.d;
 P.innerHTML='<svg aria-hidden="true"><use href="#f-'+a.dataset.f+'"/></svg>'+a.dataset.c;M.innerHTML=a.dataset.m?'Modelo: <b>'+a.dataset.m+'</b>':'';B.href=a.dataset.h;B.lastChild.textContent=a.dataset.b;C.textContent=(cur+1)+' / '+v.length}
 function mv(k){var v=vis();show(v[(cur+k+v.length)%v.length])}
 A.forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(a);D.showModal();window.gtag&&gtag('event','ver_proyecto',{proyecto:a.dataset.t})})});
@@ -1679,8 +1684,10 @@ def page_proyectos():
         if 'flotante' in s: h, btxt = pg.u('plataforma-flotante-pista-padel/'), 'Ver la plataforma flotante →'
         else: h, btxt = pg.u(('?modelo=' + mod if mod else '') + '#configurador'), 'Quiero una como esta →'
         vr = f'<span class="vr">{esc(MOD_N[mod])}</span>' if mod else ''
+        g = PROY_GAL.get(s, [])
+        gal = (f'<span class="nf">{len(g) + 1} fotos</span><template>' + ''.join(picture(pg, gs, ga, '(max-width:900px) 94vw, 840px') for gs, ga in g) + '</template>') if g else ''
         return (f'<a href="{h}" class="rv" aria-label="{esc(t)}, {esc(l)}: ver proyecto" data-t="{esc(t)}" data-l="{esc(l)}" data-d="{esc(d)}" data-c="{esc(pais)}" data-f="{BANDERA.get(pais, "")}" data-m="{esc(MOD_N.get(mod, ""))}" data-h="{h}" data-b="{btxt}">{vr}'
-                f'{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("640px" if i in (0, 3, 6, 9, 10, 11, 12) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div></a>')
+                f'{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:560px) 100vw, (max-width:900px) 50vw, " + ("640px" if i in (0, 3, 6, 9, 10, 11, 12) else "320px"))}<div class="tx"><h3>{esc(t)}</h3><p>{esc(l)} · {esc(d)}</p></div>{gal}</a>')
     proj = ''.join(card(i, *p) for i, p in enumerate(PROYECTOS))
     cnt = {}
     for _, _, l, _ in PROYECTOS: cnt[l.split(', ')[-1]] = cnt.get(l.split(', ')[-1], 0) + 1
@@ -1719,7 +1726,7 @@ def page_proyectos():
 <div class="pjf" role="group" aria-label="Filtrar proyectos por país">{fil}</div>
 <div class="pj">{proj}</div></div></section>
 <dialog class="pjd" aria-label="Proyecto"><div class="ph"><button type="button" class="nv pv" aria-label="Proyecto anterior">‹</button><button type="button" class="nv nx" aria-label="Proyecto siguiente">›</button></div>
-<div class="in"><button type="button" class="x" aria-label="Cerrar">×</button><p class="pa"></p><h2></h2><p class="lc"></p><p class="ds"></p><p class="md"></p>
+<div class="in"><button type="button" class="x" aria-label="Cerrar">×</button><p class="pa"></p><h2></h2><p class="lc"></p><p class="ds"></p><div class="gl" role="group" aria-label="Fotos del proyecto"></div><p class="md"></p>
 <a class="btn b2" href="{pg.u('#configurador')}">Quiero una como esta →</a><p class="pwa">o cuéntanoslo por <a href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener" target="_blank">WhatsApp</a></p><p class="ct"></p></div></dialog>
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">{BANDERAS_SVG}</svg>
 <section class="soft"><div class="w">

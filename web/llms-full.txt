@@ -552,13 +552,14 @@ Cuéntanos tu proyecto →
 URL: https://www.gimpadel.com/plataforma-portatil-pista-padel/
 
 ### Plataforma portátil para pistas de pádel: tu club, casi en cualquier lugar
-Una base robusta y rápida de instalar que sustituye a la solera: sin obra civil compleja, en interior o exterior, y lista para anclar tu pista en uno o dos días.
+Una base de aluminio robusta y rápida de instalar que sustituye a la solera: sin obra civil compleja, en interior o exterior, y lista para anclar tu pista en uno o dos días.
 de instalación por pista
 de desnivel salvado
 sin obra civil compleja
 desmontable y reutilizable
-#### Lista para jugar en muy poco tiempo
-Una vez montadas la estructura y el marco perimetral, se colocan los paneles VIROC. La plataforma queda lista para instalar la pista y empezar a jugar.
+#### Cuatro capas y lista para jugar
+Gira el modelo y separa las capas: estructura de aluminio, fijación perimetral, paneles VIROC y, encima, la pista. Una vez montados la estructura y el marco, se colocan los paneles y la plataforma queda lista para anclar la pista.
+Arrastra para girar el modelo
 ##### Estructura de aluminio
 - Aleación de aluminio 6005 T6
 - Sistema modular, ampliable en cualquier momento
@@ -577,6 +578,18 @@ Una vez montadas la estructura y el marco perimetral, se colocan los paneles VIR
 - Resistente a cargas, impactos, fuego, heladas y hongos
 ##### Pista de pádel
 - Estructura preparada para instalar la pista directamente, con los taladros de anclaje necesarios
+#### Un módulo de 2,5 m que crece contigo
+La plataforma se construye con módulos de 2,5 × 2,5 m. Las vigas de 2,5 m unen los pies y las de 1,25 m cierran los vanos interiores: queda una retícula de 1,25 × 1,25 m sobre la que apoyan los paneles. Para ampliarla basta con añadir módulos.
+##### Alturas de pie disponibles
+Forma las vigas de 2,5 m y de 1,25 m con los perfiles macho y hembra.
+El pie: se desliza sobre el pilar interior para fijar la altura.
+Se regula dentro del exterior y apoya en el suelo.
+Unen vigas y pies por encaje, sin soldaduras en obra.
+#### Calculada como una estructura, no como un suelo
+carga de uso repartida sobre el tablero
+carga máxima que transmite cada pie al suelo
+aleación de aluminio de alta resistencia
+clase de la tornillería
 #### Ficha técnica de la plataforma
 Instalación
 1–2 días por pista
@@ -585,21 +598,46 @@ Interior y exterior
 Desnivel máximo
 Hasta 1,50 m con pies autonivelantes
 Estructura
-Aluminio 6005 T6, modular, montaje por encaje
+Aluminio extruido 6005 T6, modular, montaje por encaje
+Módulo
+2,5 × 2,5 m entre pies, retícula de 1,25 × 1,25 m
+Pies regulables
+0,2 · 0,4 · 0,7 · 1,0 · 1,5 m
+Vigas
+2,5 m y 1,25 m, perfil reforzado de 150 × 55 mm
 Marco perimetral
-Acero galvanizado en caliente, lacado en el color elegido
+Acero galvanizado en caliente, lacado en el color elegido, refuerzo interior de 10 mm en los anclajes
 Tablero
 Paneles VIROC de 22 mm, gris cemento, reacción al fuego B-s1,d0 (EN 13501-1)
+Carga de uso
+4 kN/m² repartida sobre el tablero
+Carga máxima por pie
+25 kN
+Tornillería
+Clase 8.8
+Cálculo según
+EN 1990, EN 1993-1-1, EN 1993-1-8, EN 1999-1-1 y EN 13782
 Sistema
 Modular, ampliable, 100 % desmontable y reutilizable
 Fabricación
 Portugal
 #### Detalles del sistema
-Diseñada para transportarse, manipularse e instalarse con facilidad, y para desmontarse y reutilizarse por completo. Es la base ideal para nuestras pistas móviles para eventos, para naves y ubicaciones temporales o para terrenos con desnivel. Si además quieres jugar a cubierto, consulta nuestras cubiertas para pistas de pádel.
+Diseñada para transportarse, manipularse e instalarse con facilidad, y para desmontarse y reutilizarse por completo. Es la base ideal para nuestras pistas móviles para eventos, para terrazas y cubiertas de edificios, solares temporales o naves sin solera.
+#### Ficha técnica de la plataforma portátil en PDF
+- Las 4 capas del sistema y sus materiales
+- Módulo, perfiles de aluminio y alturas de pie
+- Cargas admisibles y normas de cálculo
+- Fotos de los detalles y datos de instalación
+- Disponible en español, inglés, francés, alemán, italiano y portugués
+PDF · 3 páginas · menos de 2 MB
+##### Recíbela al momento
+¡Listo! Tu descarga ha comenzado.Puedes volver a descargarla en cualquier idioma:
 #### Preguntas frecuentes sobre la plataforma
 Sí. La plataforma portátil sustituye a la solera de hormigón: se apoya sobre pies regulables, se nivela y sobre ella se ancla directamente la pista. No necesita obra civil compleja.
 Entre uno y dos días por pista. Primero se monta la estructura de aluminio y el marco perimetral, después se colocan los paneles VIROC y la plataforma queda lista para instalar la pista.
-Sí. Los pies autonivelantes, disponibles en varios tamaños, salvan diferencias de nivel de hasta 1,50 m.
+Sí. Los pies autonivelantes, disponibles en alturas de 0,2 a 1,5 m, salvan diferencias de nivel de hasta 1,50 m.
+Está calculada para una carga de uso de 4 kN/m² repartida sobre el tablero. Cada pie transmite al suelo como máximo 25 kN, por lo que antes de montar estudiamos el terreno y, si hace falta, prevemos apoyos para repartir mejor la carga.
+Con los Eurocódigos EN 1990, EN 1993-1-1 y EN 1993-1-8 (acero), EN 1999-1-1 (aluminio) y la norma EN 13782 de estructuras temporales.
 Sí, es apta para interior y exterior. Los paneles VIROC, de madera y cemento, resisten cargas, impactos, fuego, heladas y hongos.
 Sí. Es 100 % desmontable y reutilizable, y su diseño facilita el transporte y la manipulación. Es una buena solución para instalaciones temporales, eventos o espacios en los que no se quiere hacer obra.
 La estructura viene preparada para la instalación directa de la pista, con los taladros de anclaje necesarios. Te la entregamos coordinada con tu pista GIMPADEL Berilio Pro, Panoramic o Full Panoramic.

@@ -1497,15 +1497,15 @@ if(err&&err.demo){m.className='msg ok';m.textContent='Modo demo: en el servidor 
 m.className='msg err';m.textContent=(err&&err.error)||'No hemos podido preparar la descarga. Escríbenos a sales@gimpadel.com o por WhatsApp.'})})})();
 </script>"""
 
-def ficha_block(pg, key, m, dark=False):
+def ficha_block(pg, key, m, dark=False, li=None, meta='PDF · 5 páginas · menos de 2 MB', cfg=None):
     po = '<option value="" disabled selected>Selecciona tu país</option>' + ''.join(f'<option value="{c}">{n}</option>' for c, n in CON_PAISES if c) + '<option value="XX">Otro país</option>'
     lo = ''.join(f'<option value="{c}">{n}</option>' for c, n in FICHA_LENGUAS)
     lk = ''.join(f'<a data-l="{c}" href="#ficha" download>{c.upper()} · {n}</a>' for c, n in FICHA_LENGUAS)
     return f"""<section id="ficha" class="{'dark' if dark else 'soft'}" aria-labelledby="fic-t"><div class="w fic">
 <div><span class="eb">Descarga gratuita</span><h2 id="fic-t">Ficha técnica de la {m['nombre']} <em>en PDF</em></h2>
 <div class="fpv">{picture(pg, 'ficha-' + m['slug'], f'Portada de la ficha técnica en PDF de la pista de pádel {m["nombre"]}', '(max-width:900px) 100vw, 560px')}<span>PDF</span></div>
-<ul><li>Especificaciones y lista de materiales de la estructura</li><li>Valoración técnica: solidez, estética, rebotes y ritmo de juego</li><li>Proyectos realizados con este modelo</li><li>Disponible en español, inglés, francés, alemán, italiano y portugués</li></ul>
-<p class="fmeta">PDF · 5 páginas · menos de 2 MB</p></div>
+<ul>{''.join(f'<li>{x}</li>' for x in (li or ['Especificaciones y lista de materiales de la estructura', 'Valoración técnica: solidez, estética, rebotes y ritmo de juego', 'Proyectos realizados con este modelo', 'Disponible en español, inglés, francés, alemán, italiano y portugués']))}</ul>
+<p class="fmeta">{meta}</p></div>
 <div class="cfm"><h3 style="font-size:1.35rem;margin-bottom:6px">Recíbela al momento</h3><p class="sm2" style="margin-bottom:18px;white-space:normal">Déjanos tus datos y la descarga empieza en el acto. Los campos con * son obligatorios.</p>
 <form id="ff" data-modelo="{m['slug']}" novalidate>
 <div><label class="l" for="f2-n">Nombre *</label><input id="f2-n" name="nombre" required autocomplete="name"></div>
@@ -1520,7 +1520,7 @@ def ficha_block(pg, key, m, dark=False):
 <div class="msg full" id="fmsg" role="status" aria-live="polite"></div>
 </form>
 <div class="fdl" id="fdl"><p><b>¡Listo! Tu descarga ha comenzado.</b><br>Puedes volver a descargarla en cualquier idioma:</p><div class="flg">{lk}</div>
-<p class="sm2" style="margin-top:16px;white-space:normal">¿Quieres el precio con tu configuración? <a href="{pg.u('?modelo=' + key + '#configurador')}">Diséñala en 3D</a> y te enviamos presupuesto.</p></div>
+<p class="sm2" style="margin-top:16px;white-space:normal">{cfg or f'¿Quieres el precio con tu configuración? <a href="{pg.u("?modelo=" + key + "#configurador")}">Diséñala en 3D</a> y te enviamos presupuesto.'}</p></div>
 </div>
 </div></section>"""
 
@@ -1911,6 +1911,23 @@ QS_CSS += """
 """
 QS_CSS += """
 .plb img{object-position:25%% 60%%}
+"""
+QS_CSS += """
+.p3d-h{max-width:780px;margin-bottom:28px}.p3d-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.p3d{position:sticky;top:100px;border-radius:var(--r);background:radial-gradient(120%% 90%% at 50%% 30%%,#fff 0%%,var(--bg) 70%%);border:1px solid var(--line);overflow:hidden}
+html.dk .p3d{background:radial-gradient(120%% 90%% at 50%% 30%%,#1c2c4b 0%%,#0f1a2e 75%%)}
+.p3d-c{position:relative;aspect-ratio:4/3;cursor:grab}.p3d-c:active{cursor:grabbing}.p3d-c canvas{position:absolute;inset:0;width:100%%!important;height:100%%!important;display:block;touch-action:pan-y}.p3d-c>svg{width:100%%;height:100%%;padding:4%%}
+.p3d-ui{padding:14px 18px 18px;border-top:1px solid var(--line);display:grid;gap:12px}
+.p3d-sl{display:flex;align-items:center;gap:12px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.p3d-sl input{flex:1;accent-color:var(--steel)}
+.p3d-ch{display:flex;flex-wrap:wrap;gap:8px}.p3d-b{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:600 .85rem/1 var(--f);cursor:pointer}
+.p3d-b i{width:22px;height:22px;border-radius:50%%;background:var(--steel);color:#fff;font-style:normal;font-size:.75rem;display:grid;place-items:center}.p3d-b[aria-pressed=true]{background:var(--steel);border-color:var(--steel);color:#fff}.p3d-b[aria-pressed=true] i{background:#fff;color:var(--steel)}
+.p3d-n{font-size:.8rem;color:var(--mut);margin:0}.p3d-l .capa:first-child{padding-top:0}
+@media(max-width:960px){.p3d-g{grid-template-columns:1fr}.p3d{position:relative;top:0}}@media(max-width:600px){.p3d-c{aspect-ratio:1/1}}
+.ppm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:24px;align-items:start}.ppt{font-size:1.05rem;margin:26px 0 12px}
+.pph{display:flex;flex-wrap:wrap;gap:8px}.pph span{padding:8px 16px;border-radius:999px;background:var(--steel);color:#fff;font-weight:700;font-size:.92rem}
+.ppfs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ppf{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--sf,#fff)}.ppf b{display:block;font-size:1rem}.ppf span{display:block;font-size:1.35rem;font-weight:800;color:var(--steel);margin:6px 0}.ppf p{font-size:.88rem;color:var(--mut);margin:0}
+html.dk .ppf span{color:#7fc8f0}
+@media(max-width:860px){.ppm{grid-template-columns:1fr}}@media(max-width:480px){.ppfs{grid-template-columns:1fr}}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

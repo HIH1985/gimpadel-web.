@@ -193,6 +193,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v186-premios-quienes-somos | 2026-12-28 | La sección de premios sale de la portada y pasa a Quiénes somos, después de la línea de tiempo. |
 | v187-plataforma-terraza-botones | 2026-12-28 | Nueva foto de pista sobre plataforma en terraza urbana: tarjeta «Bases portátiles» del inicio (encuadre desde la izquierda, ahora lleva a la página de plataformas), banda a todo el ancho y tarjeta portátil en /plataformas-pista-padel/. Botones flotantes: «Pregúntanos» solo con icono, encima del de WhatsApp; WhatsApp en negro con icono azul. |
 | v188-renders-tarjetas-restaurados | 2026-12-28 | Se deshace el cambio de la v185: las tarjetas de los modelos vuelven a los renders unificados de la v150. |
+| v189-plataforma-portatil-completa | 2026-12-28 | Página de la plataforma portátil ampliada con los datos técnicos del fabricante: despiece 3D interactivo (three.js, 4 capas), sistema modular (módulo 2,5 m, perfiles, alturas de pie), datos estructurales (4 kN/m², 25 kN por pie, normas EN) y ficha técnica en PDF (3 páginas, 6 idiomas) descargable con formulario → Odoo. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

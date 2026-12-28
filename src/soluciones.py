@@ -375,53 +375,97 @@ def page_plataformas():
 def page_plataforma():
     pg = Page('plataforma-portatil-pista-padel/')
     title = 'Plataforma portátil para pistas de pádel, sin obra | GIMPADEL'
-    desc = 'Plataforma portátil para montar una pista de pádel sin obra civil: aluminio, paneles VIROC, salva desniveles de 1,50 m y se instala en 1-2 días por pista.'
+    desc = 'Plataforma portátil para montar una pista de pádel sin obra civil: aluminio 6005 T6, paneles VIROC, salva desniveles de 1,50 m y se instala en 1-2 días.'
     vent = ''.join(f'<div><b>{esc(t)}</b><p>{esc(d)}</p></div>' for t, d in PLAT_VENTAJAS)
     capas = ''.join(f'<div class="capa"><i>{n}</i><div><h3>{esc(t)}</h3><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in li) + '</ul></div></div>' for n, t, li in PLAT_CAPAS)
     spec = [('Instalación', '1–2 días por pista'), ('Uso', 'Interior y exterior'), ('Desnivel máximo', 'Hasta 1,50 m con pies autonivelantes'),
-            ('Estructura', 'Aluminio 6005 T6, modular, montaje por encaje'), ('Marco perimetral', 'Acero galvanizado en caliente, lacado en el color elegido'),
-            ('Tablero', 'Paneles VIROC de 22 mm, gris cemento, reacción al fuego B-s1,d0 (EN 13501-1)'), ('Sistema', 'Modular, ampliable, 100 % desmontable y reutilizable'), ('Fabricación', 'Portugal')]
+            ('Estructura', 'Aluminio extruido 6005 T6, modular, montaje por encaje'), ('Módulo', '2,5 × 2,5 m entre pies, retícula de 1,25 × 1,25 m'),
+            ('Pies regulables', '0,2 · 0,4 · 0,7 · 1,0 · 1,5 m'), ('Vigas', '2,5 m y 1,25 m, perfil reforzado de 150 × 55 mm'),
+            ('Marco perimetral', 'Acero galvanizado en caliente, lacado en el color elegido, refuerzo interior de 10 mm en los anclajes'),
+            ('Tablero', 'Paneles VIROC de 22 mm, gris cemento, reacción al fuego B-s1,d0 (EN 13501-1)'),
+            ('Carga de uso', '4 kN/m² repartida sobre el tablero'), ('Carga máxima por pie', '25 kN'),
+            ('Tornillería', 'Clase 8.8'), ('Cálculo según', 'EN 1990, EN 1993-1-1, EN 1993-1-8, EN 1999-1-1 y EN 13782'),
+            ('Sistema', 'Modular, ampliable, 100 % desmontable y reutilizable'), ('Fabricación', 'Portugal')]
     sp = ''.join(f'<tr><th scope="row">{esc(n)}</th><td>{esc(d)}</td></tr>' for n, d in spec)
+    perf = [('Viga reforzada', '150 × 55 mm', 'Forma las vigas de 2,5 m y de 1,25 m con los perfiles macho y hembra.'),
+            ('Pilar exterior', '93 × 93 mm', 'El pie: se desliza sobre el pilar interior para fijar la altura.'),
+            ('Pilar interior', '54 × 54 mm', 'Se regula dentro del exterior y apoya en el suelo.'),
+            ('Conectores', '100 × 18 y 88 × 48 mm', 'Unen vigas y pies por encaje, sin soldaduras en obra.')]
+    pf = ''.join(f'<div class="ppf"><b>{esc(a)}</b><span>{esc(b)}</span><p>{esc(c)}</p></div>' for a, b, c in perf)
+    pies = ''.join(f'<span>{h}</span>' for h in ('0,2 m', '0,4 m', '0,7 m', '1,0 m', '1,5 m'))
+    datos = [('4 kN/m²', 'carga de uso repartida sobre el tablero'), ('25 kN', 'carga máxima que transmite cada pie al suelo'),
+             ('6005 T6', 'aleación de aluminio de alta resistencia'), ('8.8', 'clase de la tornillería')]
+    dt = ''.join(f'<div><b>{esc(a)}</b><p>{esc(b)}</p></div>' for a, b in datos)
+    chips = ''.join(f'<button type="button" class="p3d-b" data-l="{i}" aria-pressed="false"><i>{i + 1}</i>{esc(t)}</button>'
+                    for i, t in enumerate(['Estructura', 'Fijación perimetral', 'Paneles VIROC', 'Pista']))
     faq = [('¿Se puede instalar una pista de pádel sin obra civil?', 'Sí. La plataforma portátil sustituye a la solera de hormigón: se apoya sobre pies regulables, se nivela y sobre ella se ancla directamente la pista. No necesita obra civil compleja.'),
            ('¿Cuánto se tarda en montar la plataforma?', 'Entre uno y dos días por pista. Primero se monta la estructura de aluminio y el marco perimetral, después se colocan los paneles VIROC y la plataforma queda lista para instalar la pista.'),
-           ('¿Sirve para terrenos con desnivel?', 'Sí. Los pies autonivelantes, disponibles en varios tamaños, salvan diferencias de nivel de hasta 1,50 m.'),
+           ('¿Sirve para terrenos con desnivel?', 'Sí. Los pies autonivelantes, disponibles en alturas de 0,2 a 1,5 m, salvan diferencias de nivel de hasta 1,50 m.'),
+           ('¿Qué carga soporta la plataforma?', 'Está calculada para una carga de uso de 4 kN/m² repartida sobre el tablero. Cada pie transmite al suelo como máximo 25 kN, por lo que antes de montar estudiamos el terreno y, si hace falta, prevemos apoyos para repartir mejor la carga.'),
+           ('¿Con qué normas está calculada?', 'Con los Eurocódigos EN 1990, EN 1993-1-1 y EN 1993-1-8 (acero), EN 1999-1-1 (aluminio) y la norma EN 13782 de estructuras temporales.'),
            ('¿Se puede usar en exterior?', 'Sí, es apta para interior y exterior. Los paneles VIROC, de madera y cemento, resisten cargas, impactos, fuego, heladas y hongos.'),
            ('¿Se puede trasladar a otra ubicación?', 'Sí. Es 100 % desmontable y reutilizable, y su diseño facilita el transporte y la manipulación. Es una buena solución para instalaciones temporales, eventos o espacios en los que no se quiere hacer obra.'),
            ('¿Qué pista puedo instalar sobre la plataforma?', 'La estructura viene preparada para la instalación directa de la pista, con los taladros de anclaje necesarios. Te la entregamos coordinada con tu pista GIMPADEL Berilio Pro, Panoramic o Full Panoramic.')]
+    bundle = pg.a('js/plataforma3d.bundle.js') + '?v=' + __import__('hashlib').md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'assets', 'js', 'plataforma3d.bundle.js'), 'rb').read()).hexdigest()[:8]
+    ficha = ficha_block(pg, 'plataforma', {'nombre': 'plataforma portátil', 'slug': 'plataforma-portatil'},
+                        li=['Las 4 capas del sistema y sus materiales', 'Módulo, perfiles de aluminio y alturas de pie', 'Cargas admisibles y normas de cálculo', 'Fotos de los detalles y datos de instalación', 'Disponible en español, inglés, francés, alemán, italiano y portugués'],
+                        meta='PDF · 3 páginas · menos de 2 MB',
+                        cfg=f'¿Quieres presupuesto de pista y plataforma? <a href="{pg.u("?extra=plataforma#configurador")}">Configura tu pista</a> y te lo enviamos.')
     body = f'''{header(pg, 'plataforma', solid=True)}
 <main id="main">
-<section class="ph-hero"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Plataforma portátil para pistas de pádel</nav>
+<section class="ph-hero"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span><a href="{pg.u('plataformas-pista-padel/')}">Plataformas</a><span>/</span>Plataforma portátil</nav>
 <span class="eb">Plataforma portátil</span><h1>Plataforma portátil para pistas de pádel: <em>tu club, casi en cualquier lugar</em></h1>
-<p class="lead">Una base robusta y rápida de instalar que sustituye a la solera: sin obra civil compleja, en interior o exterior, y lista para anclar tu pista en uno o dos días.</p>
-<div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('?extra=plataforma#configurador')}">Pedir presupuesto</a><a class="btn b3" href="#capas">Cómo funciona</a></div></div>
-<div class="shi">{picture(pg, 'plataforma-nave', 'Plataforma portátil para pista de pádel montada sobre el suelo de una nave', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
+<p class="lead">Una base de aluminio robusta y rápida de instalar que sustituye a la solera: sin obra civil compleja, en interior o exterior, y lista para anclar tu pista en uno o dos días.</p>
+<div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('?extra=plataforma#configurador')}">Pedir presupuesto</a><a class="btn b3" href="#ficha">Descargar ficha técnica</a></div></div>
+<div class="shi">{picture(pg, 'plataforma-terraza-card', 'Pista de pádel GIMPADEL de vidrio sobre plataforma portátil en una terraza urbana', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
 <section class="dark" style="padding:64px 0"><div class="w"><div class="vt4" style="margin-top:0">{vent}</div></div></section>
-<section id="capas"><div class="w g2" style="align-items:start">
-<div><span class="eb">Montaje en 4 capas</span><h2>Lista para jugar <em>en muy poco tiempo</em></h2>
-<p class="lead">Una vez montadas la estructura y el marco perimetral, se colocan los paneles VIROC. La plataforma queda lista para instalar la pista y empezar a jugar.</p>
-<div style="margin-top:20px">{capas}</div></div>
-<div class="rv" style="position:sticky;top:110px">{svg_plataforma()}</div>
+<section id="despiece" aria-labelledby="p3d-t"><div class="w">
+<div class="p3d-h"><span class="eb">Despiece en 3D</span><h2 id="p3d-t">Cuatro capas y <em>lista para jugar</em></h2>
+<p class="lead">Gira el modelo y separa las capas: estructura de aluminio, fijación perimetral, paneles VIROC y, encima, la pista. Una vez montados la estructura y el marco, se colocan los paneles y la plataforma queda lista para anclar la pista.</p></div>
+<div class="p3d-g"><div class="p3d" data-src="{bundle}">
+<div class="p3d-c">{svg_plataforma()}</div>
+<div class="p3d-ui"><label class="p3d-sl"><span>Montada</span><input type="range" min="0" max="100" value="0" step="1" aria-label="Grado de despiece de la plataforma, de montada a despiece completo"><span>Despiece</span></label>
+<div class="p3d-ch" role="group" aria-label="Destacar una capa">{chips}</div><p class="p3d-n">Arrastra para girar el modelo</p></div></div>
+<div class="p3d-l">{capas}</div></div>
 </div></section>
-<section class="soft"><div class="w prose">
+<section class="soft" aria-labelledby="mod-t"><div class="w">
+<span class="eb">Sistema modular</span><h2 id="mod-t">Un módulo de 2,5 m <em>que crece contigo</em></h2>
+<div class="ppm"><div><p class="lead">La plataforma se construye con módulos de 2,5 × 2,5 m. Las vigas de 2,5 m unen los pies y las de 1,25 m cierran los vanos interiores: queda una retícula de 1,25 × 1,25 m sobre la que apoyan los paneles. Para ampliarla basta con añadir módulos.</p>
+<h3 class="ppt">Alturas de pie disponibles</h3><div class="pph">{pies}</div>
+<p class="sm2" style="white-space:normal;margin-top:12px">Los pies autonivelantes salvan desniveles de hasta 1,50 m: la plataforma queda plana aunque el terreno no lo esté.</p></div>
+<div class="ppfs">{pf}</div></div>
+</div></section>
+<section class="dark" aria-labelledby="dat-t" style="padding:72px 0"><div class="w">
+<span class="eb">Datos estructurales</span><h2 id="dat-t">Calculada como una estructura, <em>no como un suelo</em></h2>
+<div class="vt4">{dt}</div>
+<p class="sm2" style="white-space:normal;margin-top:24px;max-width:820px">Cálculo según los Eurocódigos EN 1990, EN 1993-1-1 y EN 1993-1-8 (acero), EN 1999-1-1 (aluminio) y la norma EN 13782 de estructuras temporales. Como cada pie puede transmitir hasta 25 kN, antes de montar estudiamos el terreno y, si hace falta, prevemos apoyos para repartir la carga.</p>
+</div></section>
+<section><div class="w prose">
 <h2>Ficha técnica de la plataforma</h2>
 <table class="spec"><caption class="hp">Especificaciones de la plataforma portátil para pistas de pádel</caption><tbody>{sp}</tbody></table>
 <h2>Detalles del sistema</h2>
 <div class="gal3"><figure>{picture(pg, 'plataforma-detalle-marco', 'Marco perimetral de la plataforma portátil con los pies autonivelantes', '(max-width:860px) 100vw, 260px')}<figcaption>Marco perimetral sobre pies autonivelantes, disponibles en varios tamaños.</figcaption></figure>
 <figure>{picture(pg, 'plataforma-detalle-paneles', 'Paneles VIROC de 22 mm en gris cemento montados sobre la plataforma', '(max-width:860px) 100vw, 260px')}<figcaption>Paneles VIROC de 22 mm en gris cemento.</figcaption></figure>
 <figure>{picture(pg, 'plataforma-detalle-anclaje', 'Anclaje del pilar de la pista de pádel al marco perimetral de la plataforma', '(max-width:860px) 100vw, 260px')}<figcaption>Anclaje de la pista al marco perimetral, con conexión por encaje.</figcaption></figure></div>
-<p>Diseñada para transportarse, manipularse e instalarse con facilidad, y para desmontarse y reutilizarse por completo. Es la base ideal para nuestras <a href="{pg.u('#proyectos')}" style="text-decoration:underline">pistas móviles para eventos</a>, para naves y ubicaciones temporales o para terrenos con desnivel. Si además quieres jugar a cubierto, consulta nuestras <a href="{pg.u('cubiertas-pistas-padel/')}" style="text-decoration:underline">cubiertas para pistas de pádel</a>.</p>
+<p>Diseñada para transportarse, manipularse e instalarse con facilidad, y para desmontarse y reutilizarse por completo. Es la base ideal para nuestras <a href="{pg.u('#proyectos')}" style="text-decoration:underline">pistas móviles para eventos</a>, para terrazas y cubiertas de edificios, solares temporales o naves sin solera.</p>
+</div></section>
+{ficha}
+<section class="soft"><div class="w prose">
 <h2>Preguntas frecuentes sobre la plataforma</h2>{faq_html(faq)}
 <p style="margin-top:32px"><a class="btn b1" href="{pg.u('?extra=plataforma#configurador')}">Configura tu pista con plataforma →</a></p>
 </div></section>
 </main>
 {footer(pg)}
 {BASE_JS}
+{FICHA_JS}
+<script>(function(){{var b=document.querySelector('.p3d');if(!b||!('IntersectionObserver' in window))return;try{{var c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))return}}catch(e){{return}}
+new IntersectionObserver(function(es,o){{if(!es[0].isIntersecting)return;o.disconnect();var s=document.createElement('script');s.src=b.dataset.src;s.onload=function(){{var v=b.querySelector('.p3d-c>svg');v&&v.remove()}};document.body.appendChild(s)}},{{rootMargin:'400px'}}).observe(b)}})();</script>
 </body></html>'''
     prod = {'@context': 'https://schema.org', '@type': 'Product', 'name': 'Plataforma portátil para pistas de pádel', 'description': desc, 'brand': {'@id': SITE + '/#org'},
-            'countryOfOrigin': 'PT', 'category': 'Plataformas para pistas de pádel', 'url': pg.canonical, 'image': SITE + '/assets/img/plataforma-nave-og.jpg',
+            'countryOfOrigin': 'PT', 'category': 'Plataformas para pistas de pádel', 'url': pg.canonical, 'image': SITE + '/assets/img/plataforma-terraza-og.jpg',
             'additionalProperty': [{'@type': 'PropertyValue', 'name': n, 'value': d} for n, d in spec[:-1]]}
-    schema = [prod, faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Plataforma portátil para pistas de pádel', pg.path)])]
-    return pg, head(pg, title, desc, schema, og_img='plataforma-nave') + body
+    schema = [prod, faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Plataformas', 'plataformas-pista-padel/'), ('Plataforma portátil', pg.path)])]
+    return pg, head(pg, title, desc, schema, og_img='plataforma-terraza') + body
 
 
 def page_flotante():

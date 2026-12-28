@@ -200,6 +200,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v193-boton-proyectos-logos | 2026-12-28 | Portada: el 5.º azulejo de proyectos es el botón «Descubre todos nuestros proyectos» (sale Padel City); arreglo de la rejilla en móvil; logos de Union Sport, Club VG y Padelino en el carrusel de clientes |
 | v194-carrusel-solo-logos | 2026-12-28 | Carrusel de clientes de la portada: solo logos, sin la fila de nombres escritos |
 | v195-logos-estaticos | 2026-12-28 | Portada: los logos de clientes dejan de ser carrusel; bloque estático con 7 logos fijos (Bamvolea, Padelta, Padel City, GO fit, AC Padel, Momento, Tennispark de Oude Eik) |
+| v196-logo-padel-prix | 2026-12-28 | Portada: logo de Padel Prix en el bloque de clientes; 8 logos en dos filas de 4 (2 columnas en móvil) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

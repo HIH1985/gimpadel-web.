@@ -160,7 +160,7 @@ def partner(pg, name, h=30):
             return f'<span class="b lg"><img src="{pg.a(f"partners/{slug}.{ext}")}" alt="{esc(name)}" width="{round(w * k)}" height="{round(h * k)}"{f' style="height:{round(h * k)}px"' if k != 1 else ''} loading="lazy"></span>'
     return f'<span class="b">{esc(name)}</span>'
 # Logos de clientes (de la web anterior), en monocromo transparente: (slug, nombre, ancho, alto)
-LOGOS_HOME = ['bamvolea', 'padelta', 'padel-city', 'gofit', 'ac-padel', 'momento', 'tennispark-de-oude-eik']   # logos fijos de la portada; si faltan, el cliente indicará más
+LOGOS_HOME = ['bamvolea', 'padelta', 'padel-city', 'gofit', 'ac-padel', 'momento', 'tennispark-de-oude-eik', 'padel-prix']   # logos fijos de la portada; si faltan, el cliente indicará más
 CLIENTES_LOGO = [('bamvolea', 'Bamvolea León', 133, 72), ('padelta', 'Padelta', 458, 72), ('padel-city', 'Padel City', 190, 72), ('padel-club-switzerland', 'Padel Club Switzerland', 72, 72), ('gofit', 'GO fit', 239, 72), ('momento', 'Momento', 368, 72), ('padel-arena-perugia', 'Padel Arena Perugia', 58, 72), ('el-soho', 'El Soho', 247, 72), ('getfit', 'GetFit Lifestyle', 191, 72),
                  ('tennispark-de-oude-eik', 'Tennispark de Oude Eik', 251, 72), ('magister-colors-village', 'Magister Colors Village', 194, 72),
                  ('5-stelle-montesilvano', 'Centro Sportivo 5 Stelle Montesilvano', 156, 72), ('hawaii-pescara', 'Club Hawaii Pescara', 128, 72),
@@ -1321,8 +1321,8 @@ def page_home():
     fila2 = [_wm(i, c) for i, c in enumerate(CLUBES) if c not in _conlogo]
     for i, (sl, t, l, d) in enumerate(PROYECTOS):
         fila2.append(_wm(i + len(fila2), t))
-    _cl = {x[0]: x for x in CLIENTES_LOGO + [('ac-padel', 'AC Padel', 636, 55)]}
-    _hl = {'bamvolea': 44, 'padelta': 24, 'ac-padel': 22, 'gofit': 32, 'tennispark-de-oude-eik': 36}   # alto óptico de cada logo
+    _cl = {x[0]: x for x in CLIENTES_LOGO + [('ac-padel', 'AC Padel', 636, 55), ('padel-prix', 'Padel Prix', 345, 80)]}
+    _hl = {'bamvolea': 44, 'padelta': 24, 'ac-padel': 22, 'gofit': 32, 'tennispark-de-oude-eik': 36, 'padel-prix': 30}   # alto óptico de cada logo
     _lg_home = ''.join(f'<img src="{pg.a(f"img/clientes/{sl}.webp")}" alt="{esc(_cl[sl][1])}" title="{esc(_cl[sl][1])}" width="{round(_cl[sl][2] * _hl.get(sl, 34) / _cl[sl][3])}" height="{_hl.get(sl, 34)}" style="height:{_hl.get(sl, 34)}px" loading="lazy">' for sl in LOGOS_HOME)
     mq = (f'<div class="cls"><p class="mql"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Clubes y proyectos que confían en GIMPADEL</p>'
           f'<div class="cls-g">{_lg_home}</div></div>')   # bloque estático con 7 logos fijos (petición del cliente)
@@ -1927,7 +1927,7 @@ html.dk .ppf span{color:#7fc8f0}
 @media(max-width:860px){.ppm{grid-template-columns:1fr}}@media(max-width:480px){.ppfs{grid-template-columns:1fr}}
 """
 QS_CSS += """.pj a.pjv{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px;background:linear-gradient(140deg,#0b3b8f 0%%,#1769c4 55%%,#2baae2 100%%);isolation:isolate}.pjv picture{position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:luminosity}.pjv:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120%% 90%% at 100%% 0%%,rgba(255,255,255,.28),transparent 60%%)}.pjv-k{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#cfeaff}.pjv strong{font-size:1.35rem;line-height:1.15;font-weight:800}.pjv-b{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:4px;padding:10px 16px;border-radius:999px;background:#fff;color:#0b3b8f;font-weight:700;font-size:.9rem;transition:transform .3s}.pjv-b i{font-style:normal;transition:transform .3s}.pj a.pjv:hover .pjv-b{transform:translateY(-2px)}.pj a.pjv:hover .pjv-b i{transform:translateX(4px)}.pj a.pjv:hover img{transform:scale(1.08)}@media(max-width:560px){.pj.pj5 a:first-child{grid-column:span 1;grid-row:span 1}}"""
-QS_CSS += """.cls{margin-top:34px;padding:26px 0 8px;border-top:1px solid var(--line,#e5e7eb);text-align:center}.cls .mql{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 22px;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.cls .mql svg{width:14px;height:14px;fill:var(--cyan,#2baae2)}.cls-g{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 38px}.cls-g img{width:auto;opacity:.72;transition:opacity .3s,transform .3s}.cls-g img:hover{opacity:1;transform:translateY(-2px)}@media(max-width:600px){.cls .mql svg{display:none}.cls-g{gap:22px 32px}.cls-g img{max-width:42vw;height:auto!important;max-height:34px}}"""
+QS_CSS += """.cls{margin-top:34px;padding:26px 0 8px;border-top:1px solid var(--line,#e5e7eb);text-align:center}.cls .mql{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 22px;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.cls .mql svg{width:14px;height:14px;fill:var(--cyan,#2baae2)}.cls-g{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;align-items:center;gap:34px 40px;max-width:980px;margin:0 auto}.cls-g img{width:auto;opacity:.72;transition:opacity .3s,transform .3s}.cls-g img:hover{opacity:1;transform:translateY(-2px)}@media(max-width:600px){.cls .mql svg{display:none}.cls-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;padding:0 4px}.cls-g img{max-width:100%%;min-width:0;height:auto!important;max-height:34px}}"""
 CSS += QS_CSS
 QS_JS = r"""<script>
 (function(){var t=document.querySelector('.tl');if(!t)return;

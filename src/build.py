@@ -916,22 +916,20 @@ def footer(pg):
 
 <div class="tb">
 <div class="tc" id="sostenibilidad"><p class="fh">Calidad y sostenibilidad</p>
-<div class="isos"><div class="gl"><img class="gp" src="{pg.a('brand/gimpadel-logo-horizontal.svg')}" alt="GIMPADEL" width="92" height="26" loading="lazy">
-<img class="mk" src="{pg.a('brand/adok-iso-9001.webp')}" alt="Certificado ISO 9001 ADOK Calidad" width="76" height="64" loading="lazy">
-<img class="mk" src="{pg.a('brand/adok-iso-14001.webp')}" alt="Certificado ISO 14001 ADOK Medio Ambiente" width="76" height="64" loading="lazy"></div></div><div class="mis"><img src="{pg.a('img/made-in-spain.webp')}" alt="Made in Spain: fabricación propia" width="64" height="47" loading="lazy"><span>Fabricación propia<br>en España</span></div>
+<div class="flg"><img src="{pg.a('img/pie/adok-iso-9001.webp')}" alt="Certificado ISO 9001 ADOK Calidad" width="63" height="56" loading="lazy" style="height:56px"><img src="{pg.a('img/pie/adok-iso-14001.webp')}" alt="Certificado ISO 14001 ADOK Medio Ambiente" width="63" height="56" loading="lazy" style="height:56px"><img src="{pg.a('img/pie/made-in-spain.webp')}" alt="Made in Spain: fabricación propia en España" width="60" height="44" loading="lazy" style="height:44px"></div>
 <p>{EMPRESA['nombre_certificado']} dispone de un sistema de gestión de la calidad certificado de acuerdo a la norma ISO 9001 y de un sistema de gestión ambiental certificado de acuerdo a la norma ISO 14001 por ADOK CERTIFICACIÓN. Trabajamos con proveedores españoles para reducir al máximo nuestra huella de carbono.</p>
 <p class="fh" style="margin-top:20px">Miembro de</p>
-<a class="cl" href="https://www.clusterpadel.com/" rel="noopener" aria-label="Clúster Internacional de Pádel"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Clúster Internacional de Pádel" width="{round(CW*60/CH)}" height="60" loading="lazy"></a></div>
+<a class="flk" href="https://www.clusterpadel.com/" rel="noopener" aria-label="Clúster Internacional de Pádel"><img src="{pg.a('img/pie/cluster.webp')}" alt="Clúster Internacional de Pádel" width="179" height="48" loading="lazy" style="height:48px"></a></div>
 <div class="tc"><p class="fh">Premios</p>
-<div class="awl"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards" width="180" height="47" loading="lazy"></div>
+<div class="flg"><img src="{pg.a('img/pie/italian-padel-awards.webp')}" alt="Italian Padel Awards" width="169" height="44" loading="lazy" style="height:44px"></div>
 <p style="margin-bottom:10px"><b style="color:#fff">Best Padel Club in Italy</b> · Padel Arena Perugia, club equipado con pistas GIMPADEL Berilio Full Panoramic.</p>
 <p style="margin-bottom:10px"><b style="color:#fff">Mención Especial 2025</b> · Federación de Pádel de Castilla y León (Gala Padelcyl 2026).</p>
 <p><b style="color:#fff">Mención Especial Sector Servicios</b> · FELE Empresas de León, XXXIV Día de la Empresa.</p></div>
 <div class="tc"><p class="fh">Partners oficiales</p>
-<p class="pl">Distribuidores oficiales de césped</p><div class="plg">{''.join(partner(pg, x, 22) for x in CESPED)}</div>
-<p class="pl">Partner tecnológico oficial</p><div class="plg">{''.join(partner(pg, x, 22) for x in TECNO)}</div>
+<p class="pl">Distribuidores oficiales de césped</p><div class="flg flp"><img src="{pg.a('img/pie/mondo.webp')}" alt="Mondo" width="144" height="22" loading="lazy" style="height:22px">{partner(pg, "Realturf", 22)}<img src="{pg.a('img/pie/act-sport.webp')}" alt="ACT Sport" width="109" height="22" loading="lazy" style="height:22px"></div>
+<p class="pl">Partner tecnológico oficial</p><div class="flg flp"><img src="{pg.a('img/pie/smartpadel.webp')}" alt="Smartpadel" width="121" height="22" loading="lazy" style="height:22px"><img src="{pg.a('img/pie/playtomic.webp')}" alt="Playtomic" width="131" height="22" loading="lazy" style="height:22px"></div>
 <p class="fh" style="margin-top:20px">Apoyo institucional</p>
-<div class="sinst"><img src="{pg.a('img/sello-icecyl-junta-cyl.webp')}" alt="Nos impulsa · ICE Castilla y León · Junta de Castilla y León" width="238" height="40" loading="lazy"><img src="{pg.a('img/sello-pyme-digital-fondos-europeos.webp')}" alt="Pyme Digital · Fondos Europeos · Cámara de Comercio de León" width="95" height="40" loading="lazy"></div>
+<div class="flg"><img src="{pg.a('img/pie/icecyl-junta.webp')}" alt="Nos impulsa · ICE Castilla y León · Junta de Castilla y León" width="230" height="40" loading="lazy" style="height:40px"><img src="{pg.a('img/pie/pyme-digital.webp')}" alt="Pyme Digital · Fondos Europeos · Cámara de Comercio de León" width="118" height="40" loading="lazy" style="height:40px"></div>
 <p class="sleg">Participación en la feria Padel Trend Expo 2024 (Milán) financiada por la Junta de Castilla y León a través del ICE. ARHAM Soluciones y Proyectos S.L. ha sido beneficiaria de Fondos Europeos del Programa Pyme Digital de la Cámara de Comercio de León para mejorar su digitalización y competitividad (2024-2025). #EuropaSeSiente</p></div>
 <div class="tc"><p class="fh">Normativa de referencia</p><ul class="une">{une}</ul>
 <p style="margin-top:12px"><a href="{pg.u('normativa-pistas-padel/')}" style="color:#fff;text-decoration:underline">Guía completa de normativa →</a></p></div>
@@ -1828,6 +1826,9 @@ QS_CSS += """
 QS_CSS += """
 .mega .mpl{padding:10px 12px;border-radius:10px}.mega .mpl>b{display:block;font-size:.95rem;color:#fff}.mega .mpl>span{display:block;font-size:.8rem;font-weight:500;color:#9aa1ab;margin-top:2px}.mega .mpl p{display:flex;gap:6px;margin-top:8px}.mega .mpl p a{display:inline-flex;padding:5px 12px;border-radius:999px;border:1px solid #2c2f35;font-size:.8rem;font-weight:600;color:#d5d9df}.mega .mpl p a:hover,.mega .mpl p a[aria-current]{background:var(--grad);border-color:transparent;color:#fff}
 @media(max-width:1060px){.mega .mpl{padding:9px 12px}.mega .mpl>span{display:none}.mega .mpl>b{font-weight:600;font-size:.98rem}}
+"""
+QS_CSS += """
+.tc .flg{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:4px 0 16px}.tc .flg img{width:auto;max-width:100%%;object-fit:contain}.tc .flp{gap:12px 20px}.tc .flp .b,.tc .flp .lg{background:none;border:0;padding:0}.tc .flp img{height:22px}.tc .flk{display:inline-block;margin-bottom:12px}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

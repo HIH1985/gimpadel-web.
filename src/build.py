@@ -897,7 +897,7 @@ def header(pg, active='', solid=False):
 '''
 
 def footer(pg):
-    une = ''.join(f'<li><b>{esc(n)}</b> · {esc(d)}</li>' for n, d in NORMAS)
+    une = ''.join(f'<li title="{esc(d)}"><b>{esc(n)}</b></li>' for n, d in NORMAS)
     pistas = ''.join(f'<li><a href="{pg.u("pistas/" + m["slug"] + "/")}">{m["nombre"]}</a></li>' for m in MODELOS.values())
     return f'''<footer class="ft">
 <div class="w">
@@ -917,7 +917,7 @@ def footer(pg):
 <div class="tb">
 <div class="tc" id="sostenibilidad"><p class="fh">Calidad y sostenibilidad</p>
 <div class="flg"><img src="{pg.a('img/pie/adok-iso-9001.webp')}" alt="Certificado ISO 9001 ADOK Calidad" width="63" height="56" loading="lazy" style="height:56px"><img src="{pg.a('img/pie/adok-iso-14001.webp')}" alt="Certificado ISO 14001 ADOK Medio Ambiente" width="63" height="56" loading="lazy" style="height:56px"><img src="{pg.a('img/pie/made-in-spain.webp')}" alt="Made in Spain: fabricación propia en España" width="60" height="44" loading="lazy" style="height:44px"></div>
-<p>{EMPRESA['nombre_certificado']} dispone de un sistema de gestión de la calidad certificado de acuerdo a la norma ISO 9001 y de un sistema de gestión ambiental certificado de acuerdo a la norma ISO 14001 por ADOK CERTIFICACIÓN. Trabajamos con proveedores españoles para reducir al máximo nuestra huella de carbono.</p>
+<p>{EMPRESA['nombre_certificado']} tiene la gestión de calidad (ISO 9001) y ambiental (ISO 14001) certificada por ADOK. Trabajamos con proveedores españoles para reducir nuestra huella de carbono.</p>
 <p class="fh" style="margin-top:20px">Miembro de</p>
 <a class="flk" href="https://www.clusterpadel.com/" rel="noopener" aria-label="Clúster Internacional de Pádel"><img src="{pg.a('img/pie/cluster.webp')}" alt="Clúster Internacional de Pádel" width="179" height="48" loading="lazy" style="height:48px"></a></div>
 <div class="tc"><p class="fh">Premios</p>
@@ -930,7 +930,7 @@ def footer(pg):
 <p class="pl">Partner tecnológico oficial</p><div class="flg flp"><img src="{pg.a('img/pie/smartpadel.webp')}" alt="Smartpadel" width="121" height="22" loading="lazy" style="height:22px"><img src="{pg.a('img/pie/playtomic.webp')}" alt="Playtomic" width="131" height="22" loading="lazy" style="height:22px"></div>
 <p class="fh" style="margin-top:20px">Apoyo institucional</p>
 <div class="flg"><img src="{pg.a('img/pie/icecyl-junta.webp')}" alt="Nos impulsa · ICE Castilla y León · Junta de Castilla y León" width="230" height="40" loading="lazy" style="height:40px"><img src="{pg.a('img/pie/pyme-digital.webp')}" alt="Pyme Digital · Fondos Europeos · Cámara de Comercio de León" width="118" height="40" loading="lazy" style="height:40px"></div>
-<p class="sleg">Participación en la feria Padel Trend Expo 2024 (Milán) financiada por la Junta de Castilla y León a través del ICE. ARHAM Soluciones y Proyectos S.L. ha sido beneficiaria de Fondos Europeos del Programa Pyme Digital de la Cámara de Comercio de León para mejorar su digitalización y competitividad (2024-2025). #EuropaSeSiente</p></div>
+<details class="sleg"><summary>Información sobre financiación</summary><p>Participación en la feria Padel Trend Expo 2024 (Milán) financiada por la Junta de Castilla y León a través del ICE. ARHAM Soluciones y Proyectos S.L. ha sido beneficiaria de Fondos Europeos del Programa Pyme Digital de la Cámara de Comercio de León para mejorar su digitalización y competitividad (2024-2025). #EuropaSeSiente</p></details></div>
 <div class="tc"><p class="fh">Normativa de referencia</p><ul class="une">{une}</ul>
 <p style="margin-top:12px"><a href="{pg.u('normativa-pistas-padel/')}" style="color:#fff;text-decoration:underline">Guía completa de normativa →</a></p></div>
 </div>
@@ -1860,6 +1860,12 @@ QS_CSS += """
 """
 QS_CSS += """
 .tc .flg img,.tc .flk img{filter:brightness(0) invert(1)!important;opacity:1!important}
+"""
+QS_CSS += """
+.tb{align-items:start}
+.ft .fh{color:#4fb8ea}.ft p,.ft li,.ft li a,.tc p{color:#9aa3ae}.ft li a:hover{color:#fff}.tc b{color:#fff}
+.une{grid-template-columns:1fr;gap:6px}.une li{margin:0;padding:7px 12px;border:1px solid #2a2e35;border-radius:8px;font-size:.78rem;line-height:1.2;white-space:nowrap}
+details.sleg{margin-top:2px;border:0!important;padding:0!important}details.sleg summary{display:inline;padding:0!important;border:0!important;border-radius:0;cursor:pointer;list-style:none;font-size:.74rem;color:#7d8590;text-decoration:underline;text-underline-offset:3px}details.sleg summary::-webkit-details-marker{display:none}details.sleg p{margin-top:8px;font-size:.72rem;color:#8a9099}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

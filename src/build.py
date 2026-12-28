@@ -1418,14 +1418,6 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 {mq}
 </div></section>
 
-<section id="premios" class="pre" aria-labelledby="pre-t"><div class="w prg">
-<div><span class="eb">Reconocimientos</span><h2 id="pre-t">Premiados <em>en casa y fuera</em></h2>
-<p class="prm"><a href="{pg.u('blog-pistas-de-padel/premios-gimpadel-padelcyl-fele/')}">Leer la noticia →</a></p></div>
-<ul class="prl">
-<li><span class="prx">{picture(pg, 'premio-padelcyl-mencion-especial', 'Trofeo de la Gala Padelcyl 2026: Mención Especial 2025 a GIMPADEL', '40px')}</span><div><b>Mención Especial 2025</b><span>Federación de Pádel de Castilla y León</span></div></li>
-<li><span class="prx"><img src="{pg.a('img/premio-fele-empresas-de-leon.webp')}" alt="FELE Empresas de León" width="81" height="52" loading="lazy"></span><div><b>Mención Especial Sector Servicios</b><span>FELE · Empresas de León</span></div></li>
-<li><span class="prx"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards" width="84" height="22" loading="lazy"></span><div><b>Best Padel Club in Italy</b><span>Italian Padel Awards · Padel Arena Perugia, 9 pistas Berilio Full Panoramic</span></div></li>
-</ul></div></section>
 
 {MAPA_JS}
 
@@ -1546,6 +1538,17 @@ document.querySelectorAll('.pai button').forEach(function(b){b.addEventListener(
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:'300px'});o.observe(m)}else load();
 sel('España')})();
 </script>"""
+
+def premios_section(pg):
+    return f'''<section id="premios" class="pre" aria-labelledby="pre-t"><div class="w prg">
+<div><span class="eb">Reconocimientos</span><h2 id="pre-t">Premiados <em>en casa y fuera</em></h2>
+<p class="prm"><a href="{pg.u('blog-pistas-de-padel/premios-gimpadel-padelcyl-fele/')}">Leer la noticia →</a></p></div>
+<ul class="prl">
+<li><span class="prx">{picture(pg, 'premio-padelcyl-mencion-especial', 'Trofeo de la Gala Padelcyl 2026: Mención Especial 2025 a GIMPADEL', '40px')}</span><div><b>Mención Especial 2025</b><span>Federación de Pádel de Castilla y León</span></div></li>
+<li><span class="prx"><img src="{pg.a('img/premio-fele-empresas-de-leon.webp')}" alt="FELE Empresas de León" width="81" height="52" loading="lazy"></span><div><b>Mención Especial Sector Servicios</b><span>FELE · Empresas de León</span></div></li>
+<li><span class="prx"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards" width="84" height="22" loading="lazy"></span><div><b>Best Padel Club in Italy</b><span>Italian Padel Awards · Padel Arena Perugia, 9 pistas Berilio Full Panoramic</span></div></li>
+</ul></div></section>
+'''
 
 FX_PROY = {   # carrusel de fotos reales en cada página de modelo (clasificado por la estructura visible en la foto; confirmar con GIMPADEL)
     'pro': ['proyecto-sport-house-baroni', 'proyecto-padelta-puls5', 'proyecto-padelta-milandia', 'proyecto-colors-play-district', 'proyecto-padelcity-alemania', 'proyecto-roza-rossa-estepona'],
@@ -1969,6 +1972,7 @@ def page_quienes_somos():
 {''.join(tl(*x) for x in QS_TL)}
 </ol>
 <div class="w"><div class="tl-r" role="group" aria-label="Línea de tiempo"><i></i></div></div></section>
+{premios_section(pg)}
 <div class="cta cta-s"><div class="ctab">{picture(pg, 'vista-aerea-pistas', '', '100vw')}</div><div class="w"><div><h2>¿Tienes un proyecto de pádel? <em>Hablemos.</em></h2></div><div class="ctas" style="margin:0"><a class="btn b2" href="{pg.u('contacto/')}">Contacta con nosotros</a><a class="btn b3" href="{pg.u('proyectos-pistas-padel/')}">Ver proyectos</a></div></div></div>
 <section class="qs soft" id="filosofia"><div class="w">
 <h2>3 promesas <em>de cercanía</em></h2>

@@ -1378,10 +1378,7 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 <div class="ph rv vfab" style="aspect-ratio:3/4"><button class="vplay" type="button" data-yt="DXo9iw3jCbQ" aria-label="Ver el vídeo: así fabricamos nuestras pistas de pádel">{picture(pg, 'fabrica-detalle', 'Detalle de fabricación de una pista de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}<span class="vpi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vpt"><b>Así fabricamos tus pistas</b>Vídeo · Fábrica GIMPADEL</span></button></div>
 </div></section>
 
-<div class="pt ptg" aria-label="Partners oficiales"><div class="w ptw">
-<div class="pg"><p class="pl"><span class="pd" aria-hidden="true"></span>Distribuidores oficiales de césped</p><div class="pr">{"".join(partner(pg, x) for x in CESPED)}</div></div>
-<div class="pg pg2"><p class="pl"><span class="pd" aria-hidden="true"></span>Partners tecnológicos oficiales</p><div class="pr">{"".join(partner(pg, x) for x in TECNO)}</div></div>
-</div></div>
+<div class="pt pmq" aria-label="Partners oficiales"><div class="mqv"><div class="tr">{''.join(f'<div class="it"{"" if k == 0 else " aria-hidden=\"true\""}><span class="l"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20c0-4 1-7 2-9M9 20c0-5 .5-9 1.5-12M13 20c0-4 1-8 3-11M17 20c0-3 .7-6 2-8"/></svg>Distribuidores oficiales de césped</span>{"".join(partner(pg, x) for x in CESPED)}<span class="l"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>Partner tecnológico oficial</span>{"".join(partner(pg, x) for x in TECNO)}</div>' for k in range(4))}</div></div></div>
 
 <section id="modelos" class="soft" aria-labelledby="mod-t">
 <div class="w">
@@ -1808,11 +1805,9 @@ QS_CSS += """
 html.dk .qs-g>div,html.dk .qs-cl>div{background:var(--sf);border-color:var(--line)}html.dk .qs-g .nn{color:#4a515c}html.dk .qs-cl>div{color:var(--ink)}html.dk .mq img.cl{filter:brightness(0) invert(1);opacity:.6}html.dk .mq .wm:hover{color:#fff}
 """
 QS_CSS += """
-.ptg{padding:30px 0}.ptw{display:grid;grid-template-columns:3fr 2fr;gap:0}.ptg .pg{padding:6px 32px}.ptg .pg:first-child{padding-left:0}.ptg .pg2{border-left:1px solid var(--line)}
-.ptg .pl{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}.ptg .pd{width:8px;height:8px;border-radius:50%%;background:#2fae5b}.ptg .pg2 .pd{background:var(--cyan)}
-.ptg .pr{display:flex;align-items:center;flex-wrap:wrap;gap:18px 40px}.ptg .b{border:0;background:none;padding:0}.ptg .lg{padding:0}.ptg .lg img{filter:grayscale(1);opacity:.65;transition:filter .3s,opacity .3s}.ptg .lg:hover img{filter:none;opacity:1}
-html.dk .ptg .lg img{filter:grayscale(1) brightness(0) invert(1);opacity:.7}
-@media(max-width:760px){.ptw{grid-template-columns:1fr}.ptg .pg{padding:0}.ptg .pg2{border-left:0;border-top:1px solid var(--line);margin-top:22px;padding-top:22px}.ptg .pr{gap:16px 28px}}
+"""
+QS_CSS += """
+.pmq .l{display:inline-flex;align-items:center;gap:8px}.pmq .pic{width:22px;height:22px;flex:none;padding:4px;border-radius:7px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(135deg,#3fbf6a,#1f8a45);box-sizing:content-box}.pmq .pic+*,.pmq .l .pic{margin:0}.pmq .l:has(rect) .pic,.pmq .pic:has(rect){background:var(--grad)}html.dk .pmq .lg img{filter:grayscale(1) brightness(0) invert(1);opacity:.7}html.dk .pmq .lg:hover img{filter:none;opacity:1}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

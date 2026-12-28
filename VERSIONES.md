@@ -163,6 +163,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v156-modo-oscuro-prueba | 2026-12-28 | Prueba del modo claro/oscuro en Quiénes somos: interruptor sol/luna en el menú; se recuerda la elección. Por defecto la web se ve como siempre. |
 | v157-modo-oscuro-web | 2026-12-28 | Modo claro/oscuro en toda la web (interruptor sol/luna en el menú, se recuerda): paleta oscura propia «azul noche» con acentos cian; despiece de las fichas como estudio claro. Quiénes somos mejorada: intro y cifras en portada, carrusel de clubes, tarjetas con iconos en filosofía y bloque de calidad certificada. |
 | v158-logos-partners | 2026-12-28 | Portada: quitada la franja de garantías (ISO, Clúster, premio, Made in Spain); todos esos logos quedan solo en el pie (añadido Made in Spain en Calidad). Partners en dos grupos separados y fijos: distribuidores de césped y partners tecnológicos. |
+| v159-iconos-partners | 2026-12-28 | Partners: vuelta al carrusel anterior; icono de césped (verde) en «Distribuidores oficiales de césped» e icono de chip (azul) en «Partner tecnológico oficial». Logos legibles en modo oscuro. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

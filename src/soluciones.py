@@ -580,7 +580,7 @@ def home_soluciones(pg):
     return f'''<section id="cubiertas" class="sxw" aria-labelledby="sol-t"><div class="w">
 <div class="ssh"><span class="eb">Más allá de la pista</span><h2 id="sol-t">Completa tu <em>proyecto</em></h2></div>
 <div class="ssg">
-{card('cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'cubierta-gimpadel-club', 'Cubierta GIMPADEL de membrana blanca y cerramiento transparente sobre las pistas de un club')}
+{card('cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'cubierta-gimpadel-club-card', 'Cubierta GIMPADEL de membrana blanca y cerramiento transparente sobre las pistas de un club')}
 {card('plataforma-portatil-pista-padel/', 'Bases portátiles', 'Tu pista, sin obra', 'plataforma-terraza-gimpadel', 'Pista de pádel GIMPADEL sobre plataforma portátil en una terraza urbana')}
 {card('accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel')}
 </div>

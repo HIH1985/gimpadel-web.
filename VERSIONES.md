@@ -181,6 +181,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v174-foto-cubiertas-encuadre | 2026-12-28 | Foto de Cubiertas: encuadre más bajo (menos cielo; se ven la cubierta y la pista) y tono revisado: membrana recuperada, sombras más abiertas, contraste y color más limpios. |
 | v175-enlaces-pestana-nueva | 2026-12-28 | Todos los enlaces a otras webs (WhatsApp, YouTube, redes, Clúster, clubes) se abren en pestaña nueva con rel="noopener"; se aplica automáticamente al generar cada página. |
 | v176-pagina-plataformas | 2026-12-28 | Nueva página /plataformas-pista-padel/ que reúne la plataforma portátil y la flotante (dos tarjetas, comparativa y FAQ). En el menú Productos, «Plataformas» pasa a ser un solo botón que lleva a esa página; enlace añadido también en el pie. |
+| v177-fotos-cubiertas-bases | 2026-12-28 | Portada: nueva foto de Cubiertas (cubierta blanca exterior, encuadrada por la derecha, logo del club sustituido por el de GIMPADEL, tono y nitidez mejorados) y nueva foto de Bases portátiles (pista sobre base en terraza urbana). |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

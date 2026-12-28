@@ -53,7 +53,7 @@ MODELOS = {
         corto='Diseñada para economizar tu inversión con una calidad y un diseño excelentes. Versátil, personalizable y perfecta para la exportación.',
         largo='El modelo GIMPADEL Berilio Pro es un innovador tipo de pista diseñado para economizar tu inversión sin renunciar a una calidad y un diseño excelentes. Con diseño personalizable y una gran versatilidad, está dirigido a todo tipo de instalaciones y es perfecto para la exportación.',
         notas={'Solidez': 7, 'Estética': 9, 'Rebotes': 9, 'Ritmo de juego': 7},
-        rasgos=['Estructura de acero galvanizado con montantes cada 2 m', 'Focos LED dobles sobre báculo recto', 'Cualquier color de la carta RAL', 'Interior y exterior'],
+        rasgos=['Acero galvanizado, montantes cada 2 m', 'Focos LED dobles sobre báculo recto', 'Cualquier color de la carta RAL', 'Interior y exterior'],
         ideal='Clubes que amplían pistas, polideportivos municipales, urbanizaciones, hoteles y proyectos de exportación.',
         estructura='Montantes cada 2 m en todo el perímetro', vis='Buena, con montantes entre cristales', uso='Clubes, polideportivos, hoteles y exportación',
         meta='Pista de pádel Berilio Pro de GIMPADEL: estructura de acero galvanizado con montantes cada 2 m, vidrio templado de 10 o 12 mm y cualquier color RAL. Ficha y presupuesto.', ilum='LED tipo proyector de 200 W sobre báculo recto, o LED lineal de 240 W'),
@@ -61,7 +61,7 @@ MODELOS = {
         corto='Una pista de pádel única, diseñada con precisión milimétrica. Perfecta para jugadores y organizaciones que buscan una pista premium.',
         largo='El modelo GIMPADEL Berilio Panoramic es un tipo de pista de pádel único, diseñado con precisión milimétrica. Sus cristales sin montantes, enmarcados por una viga perimetral, ofrecen una visión panorámica limpia para jugadores y público. Perfecta para jugadores y organizaciones que buscan una pista premium.',
         notas={'Solidez': 9, 'Estética': 10, 'Rebotes': 9, 'Ritmo de juego': 8},
-        rasgos=['Cristal panorámico sin montantes', 'Viga perimetral y pilares en las 4 esquinas', 'Báculos curvos con proyector LED', 'Interior y exterior'],
+        rasgos=['Cristal panorámico sin montantes', 'Viga perimetral y 4 pilares de esquina', 'Báculos curvos con proyector LED', 'Interior y exterior'],
         ideal='Clubes premium, pistas de exhibición y organizaciones que buscan la mejor experiencia de juego y de público.',
         estructura='Cristal sin montantes, viga perimetral y pilares en las 4 esquinas', vis='Panorámica, sin montantes en los cristales', uso='Clubes premium y pistas de exhibición',
         meta='Pista de pádel panorámica Berilio Panoramic de GIMPADEL: cristal sin montantes, viga perimetral y LED. Interior o exterior, cualquier color RAL. Ficha técnica.', ilum='LED tipo proyector de 200 W sobre báculo curvo, o LED lineal de 240 W'),
@@ -69,7 +69,7 @@ MODELOS = {
         corto='Diseño minimalista que elimina por completo los pilares de las esquinas: visión panorámica de 360° sin obstáculos. Perfecta para torneos y exhibiciones.',
         largo='El modelo GIMPADEL Berilio Full Panoramic (antes Super Panoramic) es nuestra pista de referencia. Su diseño minimalista elimina por completo los pilares de las esquinas, proporcionando una visión panorámica de 360 grados sin obstáculos visuales. Es la pista elegida para torneos, exhibiciones y pistas centrales, como las de Padel Arena Perugia o Padelprix León.',
         notas={'Solidez': 10, 'Estética': 10, 'Rebotes': 10, 'Ritmo de juego': 10},
-        rasgos=['Sin pilares en las esquinas: visión 360°', 'Aletas de esquina aerodinámicas con tu logo', '2 luminarias LED lineales de 240 W por báculo', 'Interior y exterior'],
+        rasgos=['Sin pilares en esquinas: visión 360°', 'Aletas de esquina con tu logo', '2 LED lineales de 240 W por báculo', 'Interior y exterior'],
         ideal='Pistas centrales, torneos, exhibiciones, clubes de referencia y eventos con público.',
         estructura='Sin pilares en las esquinas, aletas aerodinámicas superiores', vis='Total 360°, sin pilares en las esquinas', uso='Pistas centrales, torneos y exhibiciones',
         meta='Pista de pádel Berilio Full Panoramic (antes Super Panoramic): sin pilares en las esquinas, visión 360° y LED lineal. La pista para torneos de GIMPADEL.', ilum='LED lineal: 2 luminarias de 240 W asimétricas por báculo en Z, 8 por pista (o proyector de 200 W)'),
@@ -1808,6 +1808,9 @@ QS_CSS += """
 """
 QS_CSS += """
 .pmq .l{display:inline-flex;align-items:center;gap:8px}.pmq .pic{width:22px;height:22px;flex:none;padding:4px;border-radius:7px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(135deg,#3fbf6a,#1f8a45);box-sizing:content-box}.pmq .pic+*,.pmq .l .pic{margin:0}.pmq .l:has(rect) .pic,.pmq .pic:has(rect){background:var(--grad)}html.dk .pmq .lg img{filter:grayscale(1) brightness(0) invert(1);opacity:.7}html.dk .pmq .lg:hover img{filter:none;opacity:1}
+"""
+QS_CSS += """
+@media(max-width:1000px){.mh-ch{grid-template-columns:1fr}}@media(min-width:1001px) and (max-width:1279px){#descripcion>.w.mh-g{grid-template-columns:minmax(0,1.45fr) minmax(370px,1fr)}}@media(max-width:560px){.mh-ch li{font-size:.8rem;padding:10px 12px;gap:10px}.mh-ch .ic{width:36px;height:36px}}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

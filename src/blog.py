@@ -457,6 +457,10 @@ RewriteRule ^ https://www.gimpadel.com%{{REQUEST_URI}} [L,R=301]
 # Restos del WordPress anterior: el acceso de administración queda cerrado; las fotos antiguas siguen sirviéndose
 RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-admin(/.*)?|wp-config\.php|wp-includes/.*\.php)$ - [F,L]
 RewriteRule ^(feed|comments/feed)/?$ /blog-pistas-de-padel/ [L,R=301]
+# Sitemaps del WordPress anterior (Yoast) y categorías sin página propia
+RewriteRule ^(sitemap_index|page-sitemap|post-sitemap|portfolio-sitemap|category-sitemap|wp-sitemap)\.xml$ /sitemap.xml [L,R=301]
+RewriteRule ^blog/?$ /blog-pistas-de-padel/ [L,R=301]
+RewriteRule ^(pistas-de-padel|padel-en-el-mundo)/?$ /blog-pistas-de-padel/ [L,R=301]
 # Cortafuegos: escáneres y herramientas de ataque automatizadas (los buscadores y asistentes de IA legítimos sí entran)
 RewriteCond %{{HTTP_USER_AGENT}} (sqlmap|nikto|masscan|zgrab|nmap|nuclei|acunetix|netsparker|wpscan|dirbuster|gobuster|feroxbuster|ffuf|wfuzz|hydra|httrack|libwww-perl|python-requests|python-urllib|aiohttp|go-http-client|scrapy|zmeu|morfeus|jorgee) [NC,OR]
 RewriteCond %{{HTTP_USER_AGENT}} ^$

@@ -210,6 +210,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v203-seo-imagenes | 2026-12-28 | SEO antes del lanzamiento: 104 imágenes con nombre descriptivo (pista-padel…, pistas-padel-<club>…), huella ?v= contra la caché del navegador, textos alternativos descriptivos por defecto, imágenes en el sitemap, títulos y descripciones ajustados, imagen social del artículo de Padelta, tabla del blog sin desbordar en móvil |
 | v204-portada-seguridad | 28/12/2026 | Nuevas capas de portada con nombres SEO (cubierta, césped, estructura, iluminación); responsive 320 px del configurador; accesibilidad; cortafuegos .htaccess (escáneres, inyecciones, archivos sensibles, métodos) y CSP; flujo de publicación a producción |
 | v205-proyectos-carrusel | 28/12/2026 | Carrusel de la cabecera de Proyectos solo con fotos nítidas de pistas (fuera aéreas, paisajes, terrazas y baja resolución) y lado derecho fundido a negro (comentarios de Nicolas) |
+| v206-lanzamiento | 28/12/2026 | Web publicada en www.gimpadel.com. Redirecciones de los sitemaps de Yoast, /blog/ y categorías antiguas; anulado el archivo temporal de ruta en pruebas |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

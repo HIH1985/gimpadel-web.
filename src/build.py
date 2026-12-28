@@ -1751,6 +1751,15 @@ QS_CSS = """
 @media(prefers-reduced-motion:reduce){.tl li{transition:none}.tl-r i,.tl-r button:before{transition:none}}
 """
 QS_CSS += ".tl li picture{display:block;width:calc(100%% + 36px);margin:0 -18px 18px;flex:none}.tl li picture img{width:100%%;margin:0}"
+QS_CSS += """
+.gmt{position:relative;flex:none;width:44px;height:24px;border-radius:99px;border:0;padding:0;cursor:pointer;background:#ffe9a8;transition:background .3s}.gmt i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%%;display:grid;place-items:center;background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1),background .3s}.gmt svg{width:13px;height:13px;fill:none;stroke:#f08a00;stroke-width:2.2;stroke-linecap:round}.gmt .mo{display:none}
+html.dk .gmt{background:#3a3f48}html.dk .gmt i{transform:translateX(20px);background:#1c1f24}html.dk .gmt .su{display:none}html.dk .gmt .mo{display:block;stroke:#cfd6e2;fill:#cfd6e2}
+html.dk{--ink:#e8ebf0;--mut:#9aa3ae;--line:#272b32;--bg:#14161a;color-scheme:dark}html.dk body{background:#0c0d10;color:var(--ink)}html.dk .soft{background:#14161a}
+html.dk .qs-o li:before{background:#2c3139}html.dk .qs-o li:not(:last-child):after{background:#2c3139}
+html.dk .tl li{background:#1a1d22;color:var(--ink)}html.dk .tl li.on{background:#2d4f86}html.dk .tl p{color:#aab2bd}html.dk .tl li.on p{color:#dfe6f1}
+html.dk .tl-r:before{background:#2c3139}html.dk .tl-r button{color:#8f97a3}html.dk .tl-r button[aria-current]{color:#fff}html.dk .tl-r button:before{background:#0c0d10;border-color:#4a515c}html.dk .tl-r button[aria-current]:before{background:#fff;border-color:#fff}
+html.dk h2 em{color:#8fb0e6}html.dk .gck{background:#16181c;color:var(--ink);border-color:#272b32}html.dk .gck p a,html.dk .gck .bc{color:#fff}html.dk .tl-r button.past:before{background:var(--steel);border-color:var(--steel)}
+"""
 CSS += QS_CSS
 QS_JS = r"""<script>
 (function(){var t=document.querySelector('.tl');if(!t)return;
@@ -1782,6 +1791,8 @@ QS_TL = [('detalle-red-gimpadel', 'Red de una pista de pádel con el logotipo de
          ('flotante-arosa-juego', 'Pista de pádel flotante en el lago de Arosa, en Suiza', False, '2025', 'Una pista sobre el agua', 'Junto con <a href="https://padelta.ch/" target="_blank" rel="noopener">Padelta</a> construimos una pista de pádel sobre una base flotante, en el lago de Arosa, en Suiza.'),
          ('cubierta-obra-exterior', 'Cubierta de GIMPADEL sobre una pista de pádel', False, '2027', 'Proyectos de pádel 360°', 'Añadimos bases portátiles y cubiertas a nuestra gama, para dar un enfoque 360° a cada proyecto.')]
 
+GM_JS = r"""<script>(function(){var b=document.querySelector('.gmt'),h=document.documentElement;function sy(){var d=h.classList.contains('dk');b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Modo claro':'Modo oscuro')}sy();b.addEventListener('click',function(){h.classList.toggle('dk');try{localStorage.gm=h.classList.contains('dk')?'d':'c'}catch(e){}sy()})})();</script>"""
+
 def page_quienes_somos():
     pg = Page('quienes-somos/')
     title = 'Quiénes somos: nuestra historia y filosofía | GIMPADEL'
@@ -1790,7 +1801,10 @@ def page_quienes_somos():
         pend = y == 'Año'
         return (f'<li{" class=\"tl-p\"" if pend else ""}>{picture(pg, sl, alt, "210px", eager=True)}' + ('<span class="tl-t">Foto provisional</span>' if prov else '') +
                 f'<span class="tl-y">{y}</span><h3>{h}</h3><p>{p}</p>' + ('<span class="tl-f">Por completar</span>' if pend else '') + '</li>')
-    body = f'''{header(pg, 'empresa', solid=True)}
+    tog = ('<button class="gmt" type="button" aria-label="Modo oscuro" aria-pressed="false" title="Modo claro / oscuro"><i>'
+           '<svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+           '<svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i></button>')
+    body = f'''{header(pg, 'empresa', solid=True).replace('<div class="hr">', '<div class="hr">' + tog, 1)}
 <main id="main">
 <section class="ph-hero hbg">{picture(pg, 'proyecto-olama-leon', 'Pistas de pádel GIMPADEL en el club OLAMA de León', '(max-width:700px) 600px, 100vw', eager=True)}<div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Quiénes somos</nav>
 <span class="eb">Quiénes somos</span><h1>Nacidos en León, <em>cerca de cada club</em></h1></div></section>
@@ -1831,10 +1845,11 @@ def page_quienes_somos():
 {footer(pg)}
 {BASE_JS}
 {QS_JS}
+{GM_JS}
 </body></html>'''
     about = {'@context': 'https://schema.org', '@type': 'AboutPage', 'name': 'Quiénes somos · GIMPADEL', 'inLanguage': LANG, 'url': pg.canonical, 'about': {'@id': SITE + '/#org'}}
     schema = [about, crumbs_ld(pg, [('Inicio', ''), ('Quiénes somos', pg.path)])]
-    return pg, head(pg, title, desc, schema, og_img='proyecto-olama-leon') + body
+    return pg, head(pg, title, desc, schema, og_img='proyecto-olama-leon', extra='<script>try{if(localStorage.gm==="d")document.documentElement.classList.add("dk")}catch(e){}</script>') + body
 
 def page_proyectos():
     pg = Page('proyectos-pistas-padel/')

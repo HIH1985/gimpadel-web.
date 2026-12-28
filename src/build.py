@@ -199,7 +199,7 @@ TODOS = ['es', 'en', 'it', 'fr', 'de', 'pt']   # idiomas de la web (nl y ru desc
 # Mientras se termina la web se trabaja solo en español; con --idiomas se generan los 7 idiomas
 # (las traducciones ya hechas se conservan en src/i18n/ y solo faltará traducir lo nuevo).
 # Idiomas publicados en la web (se añaden cuando su traducción está completa y revisada)
-PUBLICADOS = ['es', 'en']
+PUBLICADOS = ['es', 'en', 'it', 'fr', 'de', 'pt']
 LANGS = TODOS if '--idiomas' in sys.argv else PUBLICADOS
 LANG = 'es'
 LNAME = {'es': 'Español', 'en': 'English', 'de': 'Deutsch', 'fr': 'Français', 'it': 'Italiano', 'pt': 'Português', 'nl': 'Nederlands', 'ru': 'Русский'}

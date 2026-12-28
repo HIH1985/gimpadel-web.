@@ -214,6 +214,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v207-search-console | 28/12/2026 | Archivo de verificación de Google Search Console en la raíz |
 | v208-redirecciones-categorias | 28/12/2026 | Redirecciones de categorías de portfolio y del blog antiguo (también con prefijo de idioma); foto del «antes» de Search Console |
 | v209-ingles | 28/12/2026 | Web en inglés (/en/): traducción completa revisada, blog con URL en inglés, hreflang, redirecciones de las URL inglesas antiguas, asistente y cookies traducidos, idioma real en formularios; preparado portugués (pt) y descartados nl/ru |
+| v210-idiomas | 28/12/2026 | Web en italiano, francés, alemán y portugués: traducción completa revisada por idioma, URL localizadas (también los artículos del blog), redirecciones de las URL antiguas /it/ y /fr/ a su página nueva, sitemap con hreflang (168 URL) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

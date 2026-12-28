@@ -1321,7 +1321,7 @@ def page_home():
     for i, (sl, t, l, d) in enumerate(PROYECTOS):
         fila2.append(_wm(i + len(fila2), t))
     mq = (f'<div class="mq" id="mq"><button class="mqp" type="button" aria-label="Pausar el carrusel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button>'
-          f'<div class="mqv">{_mq_row(fila1)}{_mq_row(fila2, True)}</div></div>')
+          f'<div class="mqv">{_mq_row(fila1)}</div></div>')   # solo logos: la fila de nombres escritos se quitó a petición del cliente
     pilares = [('Producción propia', 'Al disponer de nuestras propias instalaciones de fabricación garantizamos los mejores plazos de entrega para cualquier proyecto, por complejo que sea.'),
                ('Envíos internacionales', 'Enviamos pistas a todo el mundo. Nuestro equipo de logística te acompaña durante todo el proceso.'),
                ('Personalización total', 'Elige la estructura, cualquier color RAL, la iluminación, el césped o el tipo de vidrio y nosotros lo hacemos posible.'),

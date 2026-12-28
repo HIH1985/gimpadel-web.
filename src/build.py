@@ -1620,11 +1620,9 @@ def page_model(key):
 </div></section>
 
 <section id="especificaciones" class="soft"><div class="w">
-<details class="mh-fx"><summary><span><span class="eb">Especificaciones</span><h2>Ficha técnica <em>completa</em></h2><span class="mh-fxs">Medidas, vidrio, estructura, iluminación y materiales de la {m['nombre']}</span></span><span class="mh-fxb">Ver ficha completa</span></summary>
+<div class="mh-fx2"><div><span class="eb">Especificaciones</span><h2>Ficha técnica <em>en resumen</em></h2><span class="mh-fxs">Lo esencial de la {m['nombre']}. La ficha completa, con medidas, vidrio, estructura y materiales, te la enviamos al momento.</span></div>
+<a class="btn b1" href="#ficha">Descargar ficha técnica completa →</a></div>
 <div class="mh-sp">{sp_html}</div>
-<div class="mh-fd"><div class="in">
-<table class="fx-tab"><caption class="hp">Ficha técnica {m['nombre']}</caption><tbody>{spec_html}</tbody></table>
-<div><p style="font-weight:700;margin-bottom:8px">Estructura y materiales</p><ul class="fx-mat">{mat_li}</ul></div></div></div></details>
 <div class="mh-cert"><img src="{pg.a('brand/adok-iso-9001.webp')}" alt="ISO 9001 · ADOK Certificación" width="62" height="52" loading="lazy"><img src="{pg.a('brand/adok-iso-14001.webp')}" alt="ISO 14001 · ADOK Certificación" width="62" height="52" loading="lazy"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Miembro del Clúster Internacional de Pádel" width="{round(CW*44/CH)}" height="44" loading="lazy" style="height:44px"><span>Fabricada en España con sistema de gestión certificado ISO 9001 e ISO 14001.</span></div>
 </div></section>
 {ilum_section(pg)}
@@ -1875,6 +1873,9 @@ QS_CSS += """
 .plt ul{margin:4px 0 10px;padding-left:18px;color:var(--mut)}.plt li{margin:4px 0}.plt .btn{align-self:flex-start;margin-top:auto}
 .tbl-w{overflow-x:auto}.plcmp{min-width:560px}.plcmp th[scope=row]{width:22%%}.plcmp thead th{text-align:left}
 @media(max-width:860px){.plg2{grid-template-columns:1fr}}
+"""
+QS_CSS += """
+.mh-fx2{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}.mh-fx2 h2{margin:6px 0 8px}.mh-fx2 .mh-fxs{display:block;color:var(--mut);max-width:640px}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

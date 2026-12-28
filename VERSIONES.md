@@ -161,6 +161,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v154-quienes-somos | 2026-12-28 | Nueva página «Quiénes somos» (/quienes-somos/) con el contenido de la copia de pruebas: historia, línea de tiempo, 3 promesas y proceso. El botón Empresa del menú y el pie llevan a ella; la home enlaza con «Conoce nuestra historia». |
 | v155-menu | 2026-12-28 | Menú: «Empresa» pasa a «Quiénes somos», se quita «Configurador 3D» (sigue en «Pedir presupuesto» y en Productos) y se añade «Noticias» (blog) a la derecha. |
 | v156-modo-oscuro-prueba | 2026-12-28 | Prueba del modo claro/oscuro en Quiénes somos: interruptor sol/luna en el menú; se recuerda la elección. Por defecto la web se ve como siempre. |
+| v157-modo-oscuro-web | 2026-12-28 | Modo claro/oscuro en toda la web (interruptor sol/luna en el menú, se recuerda): paleta oscura propia «azul noche» con acentos cian; despiece de las fichas como estudio claro. Quiénes somos mejorada: intro y cifras en portada, carrusel de clubes, tarjetas con iconos en filosofía y bloque de calidad certificada. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

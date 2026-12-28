@@ -674,7 +674,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 @media(max-width:1000px){.mh-g{grid-template-columns:1fr;gap:20px}.mh-sp{grid-template-columns:1fr 1fr}.mh-sp div:nth-child(3){border-left:0}.mh-sp div:nth-child(n+3){border-top:1px solid var(--line)}.mh-fd .in{grid-template-columns:1fr}.mh-pj{grid-template-columns:1fr 1fr}.mh-pj figure:first-child{grid-column:1/-1;aspect-ratio:16/10}}
 @media(max-width:640px){.mh-kv{grid-template-columns:1fr 1fr}.mh-mod{padding:56px 0}.mh-sp{grid-template-columns:1fr}.mh-sp div{border-left:0}.mh-sp div+div{border-top:1px solid var(--line)}.mh-pj figure:last-child{display:none}.mh-cta{padding:30px 24px}.mh-hero h1{font-size:2.5rem}}
 /* en el mundo */
-.mun{display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1fr;grid-auto-rows:250px;gap:14px;margin-top:40px}.mun figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#1a1d22}.mun picture{height:100%%}.mun img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.mun figure:hover img{transform:scale(1.04)}.mun figcaption{position:absolute;inset:auto 0 0 0;padding:26px 16px 12px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font-size:.78rem;line-height:1.35}.mun figcaption b{display:block;font-size:.98rem}.mun figcaption i{font-style:normal;color:#9fd4ff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.68rem}.mun .m1,.mun .m3{grid-row:span 2}.mun .m2,.mun .m4{grid-column:span 2}.mun .m5,.mun .m6{grid-column:span 2}.pai{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none;padding:0}.pai li{list-style:none}.pai button{border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font:inherit;font-size:.84rem;font-weight:600;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}.pai button:hover,.pai button.on{background:var(--k);border-color:var(--k);color:#fff}.mpw{display:grid;grid-template-columns:1.7fr 1fr;gap:32px;margin-top:36px;align-items:center}.mpa{position:relative;background:var(--k);border-radius:24px;overflow:hidden;aspect-ratio:1000/640}.mpe{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 78%% 85%% at 42%% 48%%,#000 58%%,transparent 100%%);mask-image:radial-gradient(ellipse 78%% 85%% at 42%% 48%%,#000 58%%,transparent 100%%)}.mpa svg{display:block;width:100%%;height:auto}.mb{fill:#23262c;stroke:var(--k);stroke-width:.7}.mh path{fill:#2d5c9a;stroke:var(--k);stroke-width:.7;cursor:pointer;transition:fill .25s}.mh path:hover,.mh path.on{fill:var(--cyan)}.mk{cursor:pointer}.mk2{fill:#fff;transition:fill .25s}.mk.on .mk2{fill:#fff;stroke:var(--cyan);stroke-width:3}.mk1{fill:var(--cyan);transform-box:fill-box;transform-origin:center;animation:mkp 2.6s ease-out infinite}@keyframes mkp{0%%{transform:scale(.35);opacity:.7}100%%{transform:scale(1.7);opacity:0}}@media(prefers-reduced-motion:reduce){.mk1{animation:none;opacity:.3}}.mpi{position:absolute;right:14px;top:14px;display:flex;gap:10px}.mpx{position:relative;width:120px;background:var(--k2);border:1px solid #2a2d33;border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .25s}.mpx.on{border-color:var(--cyan)}.mpx span{position:absolute;left:10px;top:8px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cfd6df}.mpn{display:flex;align-items:center;gap:14px;margin:0 0 10px}.mpn b{font-size:clamp(3rem,6vw,4.4rem);line-height:1;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.mpn span{font-weight:600;color:var(--mut);line-height:1.35}.mpw .pai{margin-top:8px}.pai.fl{gap:8px}.pai.fl button{width:36px;height:36px;padding:0;border-radius:50%%;border:2px solid transparent;background:none;filter:saturate(.75);opacity:.85;transition:transform .2s,filter .2s,opacity .2s,border-color .2s}.pai.fl svg{display:block;width:100%%;height:100%%;border-radius:50%%;box-shadow:0 0 0 1px rgba(0,0,0,.08)}.pai.fl button:hover,.pai.fl button.on{background:none;border-color:var(--k);filter:none;opacity:1;transform:scale(1.1)}.mpd{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--bg);min-height:80px}.mpd b{display:block;font-size:1.05rem;margin-bottom:2px}.mpd span{color:var(--mut);font-size:.9rem}@media(max-width:900px){.mpw{grid-template-columns:1fr;gap:20px}.mpa{aspect-ratio:auto}.mpe{position:relative}.mpi{position:static;justify-content:flex-end;padding:0 12px 12px}.mpx{flex:1;width:auto;max-width:130px}}@media(max-width:900px){.mun{grid-template-columns:1fr 1fr;grid-auto-rows:210px}.mun .m1,.mun .m3{grid-row:span 2}.mun .m2,.mun .m4,.mun .m5,.mun .m6{grid-column:span 2}}@media(max-width:560px){.mun{grid-template-columns:1fr;grid-auto-rows:200px}.mun .m2,.mun .m4,.mun .m5,.mun .m6{grid-column:auto}}
+.mun{display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1fr;grid-auto-rows:250px;gap:14px;margin-top:40px}.mun figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:var(--sf)}.mun picture{height:100%%}.mun img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.mun figure:hover img{transform:scale(1.04)}.mun figcaption{position:absolute;inset:auto 0 0 0;padding:26px 16px 12px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font-size:.78rem;line-height:1.35}.mun figcaption b{display:block;font-size:.98rem}.mun figcaption i{font-style:normal;color:#9fd4ff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.68rem}.mun .m1,.mun .m3{grid-row:span 2}.mun .m2,.mun .m4{grid-column:span 2}.mun .m5,.mun .m6{grid-column:span 2}.pai{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none;padding:0}.pai li{list-style:none}.pai button{border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font:inherit;font-size:.84rem;font-weight:600;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}.pai button:hover,.pai button.on{background:var(--k);border-color:var(--k);color:#fff}.mpw{display:grid;grid-template-columns:1.7fr 1fr;gap:32px;margin-top:36px;align-items:center}.mpa{position:relative;background:var(--k);border-radius:24px;overflow:hidden;aspect-ratio:1000/640}.mpe{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 78%% 85%% at 42%% 48%%,#000 58%%,transparent 100%%);mask-image:radial-gradient(ellipse 78%% 85%% at 42%% 48%%,#000 58%%,transparent 100%%)}.mpa svg{display:block;width:100%%;height:auto}.mb{fill:#23262c;stroke:var(--k);stroke-width:.7}.mh path{fill:#2d5c9a;stroke:var(--k);stroke-width:.7;cursor:pointer;transition:fill .25s}.mh path:hover,.mh path.on{fill:var(--cyan)}.mk{cursor:pointer}.mk2{fill:#fff;transition:fill .25s}.mk.on .mk2{fill:#fff;stroke:var(--cyan);stroke-width:3}.mk1{fill:var(--cyan);transform-box:fill-box;transform-origin:center;animation:mkp 2.6s ease-out infinite}@keyframes mkp{0%%{transform:scale(.35);opacity:.7}100%%{transform:scale(1.7);opacity:0}}@media(prefers-reduced-motion:reduce){.mk1{animation:none;opacity:.3}}.mpi{position:absolute;right:14px;top:14px;display:flex;gap:10px}.mpx{position:relative;width:120px;background:var(--k2);border:1px solid #2a2d33;border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .25s}.mpx.on{border-color:var(--cyan)}.mpx span{position:absolute;left:10px;top:8px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cfd6df}.mpn{display:flex;align-items:center;gap:14px;margin:0 0 10px}.mpn b{font-size:clamp(3rem,6vw,4.4rem);line-height:1;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.mpn span{font-weight:600;color:var(--mut);line-height:1.35}.mpw .pai{margin-top:8px}.pai.fl{gap:8px}.pai.fl button{width:36px;height:36px;padding:0;border-radius:50%%;border:2px solid transparent;background:none;filter:saturate(.75);opacity:.85;transition:transform .2s,filter .2s,opacity .2s,border-color .2s}.pai.fl svg{display:block;width:100%%;height:100%%;border-radius:50%%;box-shadow:0 0 0 1px rgba(0,0,0,.08)}.pai.fl button:hover,.pai.fl button.on{background:none;border-color:var(--k);filter:none;opacity:1;transform:scale(1.1)}.mpd{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--bg);min-height:80px}.mpd b{display:block;font-size:1.05rem;margin-bottom:2px}.mpd span{color:var(--mut);font-size:.9rem}@media(max-width:900px){.mpw{grid-template-columns:1fr;gap:20px}.mpa{aspect-ratio:auto}.mpe{position:relative}.mpi{position:static;justify-content:flex-end;padding:0 12px 12px}.mpx{flex:1;width:auto;max-width:130px}}@media(max-width:900px){.mun{grid-template-columns:1fr 1fr;grid-auto-rows:210px}.mun .m1,.mun .m3{grid-row:span 2}.mun .m2,.mun .m4,.mun .m5,.mun .m6{grid-column:span 2}}@media(max-width:560px){.mun{grid-template-columns:1fr;grid-auto-rows:200px}.mun .m2,.mun .m4,.mun .m5,.mun .m6{grid-column:auto}}
 @media(max-width:900px){.pj{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.pj a:first-child,.pj a:nth-child(7),.pj a:nth-child(12),.pj a:nth-child(13){grid-column:span 2;grid-row:span 1}.pj a:nth-child(10),.pj a:nth-child(11){grid-column:span 1}}
 @media(max-width:560px){.pj{grid-template-columns:1fr}.pj a:first-child,.pj a:nth-child(4),.pj a:nth-child(7),.pj a:nth-child(12),.pj a:nth-child(13){grid-column:span 1}}
 .mq{position:relative;margin-top:30px;padding-bottom:34px;margin-inline:calc(50%% - 50vw)}.mq .mqp{right:24px}main:has(.mq){overflow-x:clip}.mqv{display:grid;gap:30px;padding:8px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%%,#000 93%%,transparent);mask:linear-gradient(90deg,transparent,#000 7%%,#000 93%%,transparent)}.mq .tr{display:flex;width:max-content;animation:mq 60s linear infinite}.mq .tr.r{animation-direction:reverse;animation-duration:70s}.mq .it{display:flex;align-items:center;gap:64px;padding-right:64px}.mq:hover .tr,.mq.p .tr{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%%)}}.mq .wm{white-space:nowrap;color:#8b919a;font-size:1.45rem;line-height:1;transition:color .3s}.mq .wm:hover{color:var(--k)}.mq .w0{font-weight:800;letter-spacing:-.03em}.mq .w1{font-weight:300;font-style:italic}.mq .w2{font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:1.05rem}.mq .w3{font-weight:600;letter-spacing:-.01em}.mq .ml .b{background:none;border:0;padding:0}.mq img.cl{height:34px;width:auto;opacity:.62;transition:opacity .3s}.mq img.cl:hover{opacity:1}.mq .ml img{height:30px;width:auto;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}.mq .ml img:hover{filter:none;opacity:1}.mqp{position:absolute;right:6px;bottom:0;z-index:2;width:30px;height:30px;border-radius:50%%;border:0;background:var(--k);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.7;transition:opacity .2s}.mqp:hover{opacity:1}.mqp svg{width:14px;height:14px;fill:currentColor}@media(max-width:560px){.mq .wm{font-size:1.15rem}.mq .w2{font-size:.9rem}.mq .it{gap:40px;padding-right:40px}}.tbn{position:relative;overflow:hidden;background:#04060a;color:#fff;text-align:center;padding:64px 0}.tbn:before,.tbn:after{content:'';position:absolute;inset:-10%% -5%%;pointer-events:none}.tbn:before{background:radial-gradient(75%% 52%% at 50%% 0,#8ee8ff 0%%,#19b8f0 14%%,#009BDB 30%%,#3f6fbf 52%%,transparent 80%%),radial-gradient(75%% 52%% at 50%% 100%%,#8ee8ff 0%%,#19b8f0 14%%,#009BDB 30%%,#3f6fbf 52%%,transparent 80%%);-webkit-mask:radial-gradient(circle,#000 .9px,transparent 1.3px) 0 0/4px 4px;mask:radial-gradient(circle,#000 .9px,transparent 1.3px) 0 0/4px 4px;animation:tbn 7s ease-in-out infinite alternate}.tbn:after{background:radial-gradient(30%% 20%% at 50%% 0,rgba(150,165,255,.9),transparent 70%%),radial-gradient(30%% 20%% at 50%% 100%%,rgba(150,165,255,.9),transparent 70%%),radial-gradient(70%% 40%% at 50%% 0,rgba(0,155,219,.35),transparent 75%%),radial-gradient(70%% 40%% at 50%% 100%%,rgba(0,155,219,.35),transparent 75%%);filter:blur(28px);opacity:.55;animation:tbn 7s ease-in-out infinite alternate-reverse}@keyframes tbn{from{transform:scaleX(1) scaleY(.94);opacity:.85}to{transform:scaleX(1.08) scaleY(1.03);opacity:1}}.tbn .w{position:relative;z-index:1;max-width:860px}.tbn .tbs{font-size:.85rem;color:#b9c3d1;letter-spacing:.02em}.tbn h2{color:#fff;font-weight:400;font-size:clamp(1.5rem,2.8vw,2.2rem);margin:8px 0}.tbn h2 em{color:#9fe3ff}.tbn .tbl{color:#c9d1dc;max-width:560px;margin:0 auto 20px}@media(max-width:560px){.tbn{padding:52px 0}}@media(prefers-reduced-motion:reduce){.tbn:before,.tbn:after{animation:none}.mq .tr{animation:mq 90s linear infinite!important}.pmq .tr{animation:mq 70s linear infinite!important}}
@@ -776,6 +776,46 @@ ICONS = {
  'menu': '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 }
 
+_DK_CACHE = {}
+DK_BASE = ("html.dk{--ink:#e7edf6;--mut:#9fb0c8;--g:#b9c5d6;--line:#223250;--bg:#0f1a2e;--sf:#132037;--sf2:#18294a;color-scheme:dark}"
+           "html.dk body{background:#0a1222;color:var(--ink)}html.dk .soft,html.dk [class~=soft]{background:var(--bg)}"
+           "html.dk h1,html.dk h2,html.dk h3,html.dk h4{color:inherit}html.dk h2 em,html.dk h1 em{color:#7fc8f0}"
+           "html.dk img:not([src$='.svg']){filter:brightness(.94)}"
+           "html.dk input,html.dk select,html.dk textarea{background:var(--sf2);color:var(--ink);border-color:var(--line)}"
+           "html.dk .mh-mod{--ink:#17181b;--mut:#5f6570;--g:#444242;--line:#e5e8ec;--sf:#fff;--sf2:#fff;color:var(--ink);background:linear-gradient(180deg,#dfe4ec,#f4f6f9 70%)}html.dk .mh-mod img{filter:none}"
+           "html.dk .mh-fx>summary{background:var(--sf);color:var(--ink)}html.dk .mh-fx[open] .mh-fxb{background:var(--sf2);color:#fff}html.dk .dsp-b[aria-pressed=true],html.dk .pjf button[aria-pressed=true],html.dk .pai button.on,html.dk .flg a.cur{background:var(--grad);border-color:transparent;color:#fff}"
+           ".hd{transition:background .4s}body,main section,.soft{transition:background-color .45s ease,color .45s ease}")
+_DK_SKIP = ('.hd', '.ft', '.b2', '.gmt', '.mqp', '.skip', '.cta', '.hbg', '.ph-hero', '.hero', '.tbn', '.ia', '.wa', 'footer', '.lng', '.mega', '.nav', '#hd', '.cif', '.pjd', 'dialog', '.vm', '.lb')
+def dark_css(css):
+    if css in _DK_CACHE: return _DK_CACHE[css]
+    out = []
+    def rules(block, wrap):
+        for m in re.finditer(r'([^{}@]+)\{([^{}]*)\}', block):
+            sel, body = m.group(1).strip(), m.group(2)
+            if not sel or sel.startswith(('from', 'to', '0%', '100%')) or 'html.dk' in sel: continue
+            sels = [x.strip() for x in sel.split(',') if x.strip() and not any(k in x for k in _DK_SKIP) and not x.strip()[0].isdigit()]
+            if not sels: continue
+            decl = []
+            if re.search(r'background(?:-color)?:(var\(--soft[^)]*\)|#fff\b|#ffffff|#fafafa|#f[4-9a-f][4-9a-f][4-9a-f][4-9a-f][4-9a-f]\b|white)', body): decl.append('background-color:var(--sf)')
+            elif re.search(r'background(?:-color)?:var\(--bg\)', body): decl.append('background-color:var(--bg)')
+            if re.search(r'(?<![-\w])color:(var\(--k\)|#0a0a0b|#17181b|#111|#000|#1d1f23|#374151|#4b5563|#444242)', body) and not re.search(r'background(?:-color)?:(var\(--(k|grad|steel|cyan)\)|#0)', body): decl.append('color:var(--ink)')
+            if re.search(r'border[^:;]*:[^;]*(#e[0-9a-f]{5}|#d[0-9a-f]{5}|#eee|#ddd)', body): decl.append('border-color:var(--line)')
+            if decl:
+                r = ','.join('html.dk ' + x for x in sels) + '{' + ';'.join(decl) + '}'
+                out.append(wrap % r if wrap else r)
+    i = 0; top = []
+    while i < len(css):
+        j = css.find('@media', i)
+        if j < 0: top.append(css[i:]); break
+        top.append(css[i:j]); k = css.index('{', j); depth = 1; q = k + 1
+        while depth: 
+            depth += {'{': 1, '}': -1}.get(css[q], 0); q += 1
+        rules(css[k+1:q-1], css[j:k] + '{%s}'); i = q
+    rules(''.join(top), None)
+    res = DK_BASE + ''.join(out)
+    _DK_CACHE[css] = res
+    return res
+
 # ------------------------------------------------------------------ PLANTILLA
 def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,follow', extra=''):
     css = CSS % {'f1': pg.a('fonts/montserrat-latin-var.woff2'), 'f2': pg.a('fonts/montserrat-latin-ext-var.woff2'), 'f3': pg.a('fonts/montserrat-latin-italic-var.woff2'), 'f4': pg.a('fonts/montserrat-cyrillic-var.woff2')}
@@ -783,6 +823,7 @@ def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,fo
     ogalt = ''.join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in LANGS if l != LANG)
     pre = f'<link rel="preload" href="{pg.a("fonts/montserrat-cyrillic-var.woff2")}" as="font" type="font/woff2" crossorigin>' if LANG == 'ru' else ''
     css = re.sub(r'\s*\n\s*', '', css)
+    css += dark_css(css)
     return f'''<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
@@ -796,7 +837,7 @@ def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,fo
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{pg.canonical}"><meta property="og:image" content="{SITE}/assets/img/{og_img}-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#0a0a0b"><script>try{{if(localStorage.gm==="d")document.documentElement.classList.add("dk")}}catch(e){{}}</script>
 <link rel="icon" href="{'../' * pg.depth}favicon.ico" sizes="32x32"><link rel="icon" href="{pg.a('brand/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{'../' * pg.depth}apple-touch-icon.png"><link rel="manifest" href="{'../' * pg.depth}site.webmanifest">
 {'' if PREVIEW else f'<link rel="preload" href="{pg.a("fonts/montserrat-latin-var.woff2")}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{pg.a("fonts/montserrat-latin-italic-var.woff2")}" as="font" type="font/woff2" crossorigin>' + pre}
@@ -832,13 +873,17 @@ def lang_menu(pg):
     li = ''.join(f'<li><a href="{pg.alt(l)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == LANG else ""}><b>{l.upper()}</b> {LNAME[l]}</a></li>' for l in LANGS)
     return f'<details class="lgm"><summary aria-label="Idioma / Language">{ICONS["globe"]}<span>{LANG.upper()}</span></summary><ul>{li}</ul></details>'
 
+GM_TOG = ('<button class="gmt" type="button" aria-label="Modo oscuro" aria-pressed="false" title="Modo claro / oscuro"><i>'
+           '<svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+           '<svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i></button>')
+
 def header(pg, active='', solid=False):
     items = mega(pg, active) + ''.join(f'<li><a href="{pg.u(href)}"{" aria-current=\"page\"" if k == active else ""}>{t}</a></li>' for k, t, href in NAV)
     return f'''<header class="hd{' always' if solid else ''}" id="hd">
 <div class="w">
 <a class="logo" href="{pg.u('')}" aria-label="GIMPADEL, inicio"><img src="{pg.a('brand/gimpadel-logo-horizontal-blanco.svg')}" alt="GIMPADEL" width="142" height="40"></a>
 <nav aria-label="Principal"><ul class="nav" id="nav">{items}</ul></nav>
-<div class="hr">{lang_menu(pg)}
+<div class="hr">{lang_menu(pg)}{GM_TOG}
 <a class="btn b2 sm" href="{pg.u('#configurador')}">Pedir presupuesto</a>
 <button class="mb" id="mb" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">{ICONS['menu']}</button></div>
 </div></header>
@@ -961,6 +1006,8 @@ T.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.prev
 T.addEventListener('input',function(){T.style.height='';T.style.height=Math.min(T.scrollHeight,120)+'px'});
 L.addEventListener('click',function(e){var t=e.target.closest('.ias button');if(t)ask(t.textContent)});var X=document.querySelector('.dsp');if(X&&'IntersectionObserver' in window)new IntersectionObserver(function(e){document.body.classList.toggle('nofab',e[0].isIntersecting)},{rootMargin:'-30% 0px -30% 0px'}).observe(X)})();
 </script>"""
+GM_JS = r"""<script>(function(){var b=document.querySelector('.gmt'),h=document.documentElement;function sy(){var d=h.classList.contains('dk');b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Modo claro':'Modo oscuro')}sy();b.addEventListener('click',function(){h.classList.toggle('dk');try{localStorage.gm=h.classList.contains('dk')?'d':'c'}catch(e){}sy()})})();</script>"""
+BASE_JS += GM_JS
 BASE_JS += IA_JS
 
 
@@ -1754,11 +1801,20 @@ QS_CSS += ".tl li picture{display:block;width:calc(100%% + 36px);margin:0 -18px 
 QS_CSS += """
 .gmt{position:relative;flex:none;width:44px;height:24px;border-radius:99px;border:0;padding:0;cursor:pointer;background:#ffe9a8;transition:background .3s}.gmt i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%%;display:grid;place-items:center;background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1),background .3s}.gmt svg{width:13px;height:13px;fill:none;stroke:#f08a00;stroke-width:2.2;stroke-linecap:round}.gmt .mo{display:none}
 html.dk .gmt{background:#3a3f48}html.dk .gmt i{transform:translateX(20px);background:#1c1f24}html.dk .gmt .su{display:none}html.dk .gmt .mo{display:block;stroke:#cfd6e2;fill:#cfd6e2}
-html.dk{--ink:#e8ebf0;--mut:#9aa3ae;--line:#272b32;--bg:#14161a;color-scheme:dark}html.dk body{background:#0c0d10;color:var(--ink)}html.dk .soft{background:#14161a}
-html.dk .qs-o li:before{background:#2c3139}html.dk .qs-o li:not(:last-child):after{background:#2c3139}
-html.dk .tl li{background:#1a1d22;color:var(--ink)}html.dk .tl li.on{background:#2d4f86}html.dk .tl p{color:#aab2bd}html.dk .tl li.on p{color:#dfe6f1}
-html.dk .tl-r:before{background:#2c3139}html.dk .tl-r button{color:#8f97a3}html.dk .tl-r button[aria-current]{color:#fff}html.dk .tl-r button:before{background:#0c0d10;border-color:#4a515c}html.dk .tl-r button[aria-current]:before{background:#fff;border-color:#fff}
-html.dk h2 em{color:#8fb0e6}html.dk .gck{background:#16181c;color:var(--ink);border-color:#272b32}html.dk .gck p a,html.dk .gck .bc{color:#fff}html.dk .tl-r button.past:before{background:var(--steel);border-color:var(--steel)}
+html.dk .qs-o li:before{background:var(--line)}html.dk .qs-o li:not(:last-child):after{background:var(--line)}
+html.dk .tl li{background:var(--sf);color:var(--ink)}html.dk .tl li.on{background:var(--grad)}html.dk .tl p{color:#aab2bd}html.dk .tl li.on p{color:#dfe6f1}
+html.dk .tl-r:before{background:var(--line)}html.dk .tl-r button{color:#8f97a3}html.dk .tl-r button[aria-current]{color:#fff}html.dk .tl-r button:before{background:#0a1222;border-color:#3a4f73}html.dk .tl-r button[aria-current]:before{background:#fff;border-color:#fff}
+html.dk h2 em{color:#8fb0e6}html.dk .gck{background:var(--sf);color:var(--ink);border-color:var(--line)}html.dk .gck p a,html.dk .gck .bc{color:#fff}html.dk .tl-r button.past:before{background:var(--steel);border-color:var(--steel)}
+"""
+QS_CSS += """
+.hbg .lead{color:#d6dae0;max-width:600px;margin-top:16px}.hbg .pjn{margin-top:28px}.hbg h1{max-width:16ch}
+.qs-g>div{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 26px 26px;transition:transform .35s,box-shadow .35s}.qs-g>div:hover{transform:translateY(-4px);box-shadow:0 22px 50px -26px rgba(10,10,11,.35)}
+.qs-g .ic{width:46px;height:46px;border-radius:13px;background:var(--grad);display:grid;place-items:center;color:#fff;margin-bottom:18px}.qs-g .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.qs-g .nn{position:absolute;top:24px;right:24px;font-weight:800;color:#c9ced6;font-size:.85rem;letter-spacing:.12em}
+.qs-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:center}.qs-cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qs-cl>div{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:.9rem;line-height:1.35}.qs-cl img{flex:none;width:auto}.qs-cl b{display:block;font-size:.98rem}.qs-cl span{color:var(--mut);font-size:.82rem}
+.qs-m{padding-top:clamp(40px,5vw,64px)}.qs-m .mq{margin-top:18px}
+@media(max-width:960px){.qs-c{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.qs-cl{grid-template-columns:minmax(0,1fr)}}
+html.dk .qs-g>div,html.dk .qs-cl>div{background:var(--sf);border-color:var(--line)}html.dk .qs-g .nn{color:#4a515c}html.dk .qs-cl>div{color:var(--ink)}html.dk .mq img.cl{filter:brightness(0) invert(1);opacity:.6}html.dk .mq .wm:hover{color:#fff}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>
@@ -1791,23 +1847,28 @@ QS_TL = [('detalle-red-gimpadel', 'Red de una pista de pádel con el logotipo de
          ('flotante-arosa-juego', 'Pista de pádel flotante en el lago de Arosa, en Suiza', False, '2025', 'Una pista sobre el agua', 'Junto con <a href="https://padelta.ch/" target="_blank" rel="noopener">Padelta</a> construimos una pista de pádel sobre una base flotante, en el lago de Arosa, en Suiza.'),
          ('cubierta-obra-exterior', 'Cubierta de GIMPADEL sobre una pista de pádel', False, '2027', 'Proyectos de pádel 360°', 'Añadimos bases portátiles y cubiertas a nuestra gama, para dar un enfoque 360° a cada proyecto.')]
 
-GM_JS = r"""<script>(function(){var b=document.querySelector('.gmt'),h=document.documentElement;function sy(){var d=h.classList.contains('dk');b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Modo claro':'Modo oscuro')}sy();b.addEventListener('click',function(){h.classList.toggle('dk');try{localStorage.gm=h.classList.contains('dk')?'d':'c'}catch(e){}sy()})})();</script>"""
 
 def page_quienes_somos():
     pg = Page('quienes-somos/')
     title = 'Quiénes somos: nuestra historia y filosofía | GIMPADEL'
     desc = 'GIMPADEL es una marca nacida en León que ayuda a clubes de Europa y de todo el mundo, con una filosofía cercana. Conoce nuestra historia.'
+    def _num(n):
+        m = re.match(r'(\+?)([\d.]+)(.*)', n)
+        return f'<b data-n="{m.group(2).replace(".", "")}" data-p="{m.group(1)}" data-s="{esc(m.group(3))}">{n}</b>'
+    nums = ''.join(f'<p>{_num(n)}<span>{esc(t)}</span></p>' for n, t in [CIFRAS[0], CIFRAS[1], CIFRAS[2], CIFRAS[4]])
+    _lg = ''.join(f'<img class="cl" src="{pg.a(f"img/clientes/{sl}.webp")}" alt="{esc(n)}" title="{esc(n)}" width="{round(w * 34 / h)}" height="34"{' style="height:44px"' if sl == 'bamvolea' else ''} loading="lazy">' for sl, n, w, h in CLIENTES_LOGO)
+    mq = (f'<div class="mq" id="mq"><button class="mqp" type="button" aria-label="Pausar el carrusel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button>'
+          f'<div class="mqv"><div class="tr"><div class="it">{_lg}</div><div class="it" aria-hidden="true">{_lg}</div></div></div></div>')
     def tl(sl, alt, prov, y, h, p):
         pend = y == 'Año'
         return (f'<li{" class=\"tl-p\"" if pend else ""}>{picture(pg, sl, alt, "210px", eager=True)}' + ('<span class="tl-t">Foto provisional</span>' if prov else '') +
                 f'<span class="tl-y">{y}</span><h3>{h}</h3><p>{p}</p>' + ('<span class="tl-f">Por completar</span>' if pend else '') + '</li>')
-    tog = ('<button class="gmt" type="button" aria-label="Modo oscuro" aria-pressed="false" title="Modo claro / oscuro"><i>'
-           '<svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
-           '<svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i></button>')
-    body = f'''{header(pg, 'empresa', solid=True).replace('<div class="hr">', '<div class="hr">' + tog, 1)}
+    body = f'''{header(pg, 'empresa', solid=True)}
 <main id="main">
 <section class="ph-hero hbg">{picture(pg, 'proyecto-olama-leon', 'Pistas de pádel GIMPADEL en el club OLAMA de León', '(max-width:700px) 600px, 100vw', eager=True)}<div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Quiénes somos</nav>
-<span class="eb">Quiénes somos</span><h1>Nacidos en León, <em>cerca de cada club</em></h1></div></section>
+<span class="eb">Quiénes somos</span><h1>Nacidos en León, <em>cerca de cada club</em></h1>
+<p class="lead">Diseñamos, fabricamos e instalamos pistas de pádel para clubes de todo el mundo, con el trato cercano de un equipo que conoce cada proyecto por su nombre.</p>
+<div class="pjn">{nums}</div></div></section>
 <section class="qs" id="historia"><div class="w qs-h">
 <h2>De un encargo nació <em>una marca, y sobre todo un equipo</em></h2>
 <figure class="qs-f">{picture(pg, 'equipo-gimpadel', 'El equipo de GIMPADEL en su stand del Padel World Summit de Barcelona', '(max-width:960px) 100vw, 590px').replace('<img ', '<img class="qs-e" ')}<figcaption>Nuestro equipo en el Padel World Summit de Barcelona ’26</figcaption></figure>
@@ -1815,6 +1876,7 @@ def page_quienes_somos():
 <p>Aquel encargo lo cambió todo. Héctor creía en el pádel y estaba convencido de que era un deporte con mucho futuro. De esa primera pista y de esa convicción nació, en León, la marca GIMPADEL.</p>
 <p>Hoy GIMPADEL sigue teniendo sus raíces en León y la ambición de ayudar a clubes de Europa y de fuera de ella a tener las pistas que imaginan. Pero no queremos trabajar como una marca grande: detrás de cada proyecto sigue habiendo personas que lo piensan, lo dibujan y lo cuidan como si fuera para un amigo. Una filosofía cercana, que no cambia con la distancia.</p></div>
 </div></section>
+<section class="qs qs-m soft" id="clientes" aria-labelledby="cli-t"><div class="w"><span class="eb">Clientes</span><h2 id="cli-t">Clubes que <em>confían en nosotros</em></h2></div>{mq}</section>
 <section class="qs" id="momentos"><div class="w">
 <h2>Construyendo una marca líder, <em>año tras año</em></h2></div>
 <ol class="tl" tabindex="0" aria-label="Momentos clave de GIMPADEL">
@@ -1825,11 +1887,19 @@ def page_quienes_somos():
 <section class="qs soft" id="filosofia"><div class="w">
 <h2>3 promesas <em>de cercanía</em></h2>
 <div class="qs-g">
-<div><h3>Primero, conocerte</h3><p>Antes de hablar de pistas, escuchamos. Dónde está tu club, qué necesitas y qué es importante para ti. Con eso claro, empezamos a diseñar y a fabricar.</p></div>
-<div><h3>Tu pista no es una más</h3><p>Hemos montado pistas sobre un lago de los Alpes y en el centro histórico de León. Si tu proyecto se sale de lo normal, nos interesa todavía más.</p></div>
-<div><h3>Precio/calidad</h3><p>Lo que pagas se nota en los materiales: estructura robusta de acero, vidrio templado de seguridad y césped de Mondo, Realturf o ACT Sport.</p></div>
+<div class="rv"><span class="nn">01</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Primero, conocerte</h3><p>Antes de hablar de pistas, escuchamos. Dónde está tu club, qué necesitas y qué es importante para ti. Con eso claro, empezamos a diseñar y a fabricar.</p></div>
+<div class="rv"><span class="nn">02</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg></span><h3>Tu pista no es una más</h3><p>Hemos montado pistas sobre un lago de los Alpes y en el centro histórico de León. Si tu proyecto se sale de lo normal, nos interesa todavía más.</p></div>
+<div class="rv"><span class="nn">03</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Precio/calidad</h3><p>Lo que pagas se nota en los materiales: estructura robusta de acero, vidrio templado de seguridad y césped de Mondo, Realturf o ACT Sport.</p></div>
 </div>
 </div></section>
+<section class="qs soft" id="calidad" aria-labelledby="cal-t"><div class="w qs-c">
+<div><span class="eb">Calidad</span><h2 id="cal-t">Fabricación propia, <em>calidad certificada</em></h2><p class="lead">Fabricamos en nuestras propias instalaciones en España, con un sistema de gestión certificado. Así controlamos cada pieza y cada plazo.</p></div>
+<div class="qs-cl">
+<div class="rv"><img src="{pg.a('brand/adok-iso-9001.webp')}" alt="" width="54" height="46" style="height:46px" loading="lazy"><p><b>ISO 9001</b><span>Gestión de la calidad · ADOK Certificación</span></p></div>
+<div class="rv"><img src="{pg.a('brand/adok-iso-14001.webp')}" alt="" width="54" height="46" style="height:46px" loading="lazy"><p><b>ISO 14001</b><span>Gestión ambiental · ADOK Certificación</span></p></div>
+<div class="rv"><img src="{pg.a('img/made-in-spain.webp')}" alt="" width="64" height="47" style="height:40px;width:auto" loading="lazy"><p><b>6.000 m²</b><span>de producción propia en España</span></p></div>
+<div class="rv"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="" width="{round(CW*40/CH)}" height="40" style="height:40px" loading="lazy"><p><b>Clúster Internacional</b><span>Miembro del Clúster Internacional de Pádel</span></p></div>
+</div></div></section>
 <section class="qs" id="proceso"><div class="w qs-p">
 <div class="ph rv vfab" style="aspect-ratio:3/4"><button class="vplay" type="button" data-yt="DXo9iw3jCbQ" aria-label="Ver el vídeo: así fabricamos nuestras pistas de pádel">{picture(pg, 'fabrica-detalle', 'Detalle de fabricación de una pista de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}<span class="vpi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vpt"><b>Así fabricamos tus pistas</b>Vídeo · Fábrica GIMPADEL</span></button></div>
 <div><h2>Del dibujo <em>a la pista</em></h2>
@@ -1845,11 +1915,10 @@ def page_quienes_somos():
 {footer(pg)}
 {BASE_JS}
 {QS_JS}
-{GM_JS}
 </body></html>'''
     about = {'@context': 'https://schema.org', '@type': 'AboutPage', 'name': 'Quiénes somos · GIMPADEL', 'inLanguage': LANG, 'url': pg.canonical, 'about': {'@id': SITE + '/#org'}}
     schema = [about, crumbs_ld(pg, [('Inicio', ''), ('Quiénes somos', pg.path)])]
-    return pg, head(pg, title, desc, schema, og_img='proyecto-olama-leon', extra='<script>try{if(localStorage.gm==="d")document.documentElement.classList.add("dk")}catch(e){}</script>') + body
+    return pg, head(pg, title, desc, schema, og_img='proyecto-olama-leon') + body
 
 def page_proyectos():
     pg = Page('proyectos-pistas-padel/')

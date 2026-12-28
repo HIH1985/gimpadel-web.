@@ -713,7 +713,7 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 .isos{display:flex;gap:12px;align-items:center;margin:4px 0 14px;flex-wrap:wrap}
 .isos .gl{background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;max-width:100%%;box-sizing:border-box}
 .isos .gl img.gp{height:22px;width:auto;min-width:0;flex:0 1 auto;max-width:34%%}.isos .gl img.mk{height:54px;width:auto;min-width:0}
-.tc .awl{background:#000;border-radius:12px;padding:14px;margin-bottom:12px}
+.tc .awl{background:#000;border-radius:12px;padding:14px;margin-bottom:12px}.tc .mis{margin-top:12px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:12px;color:#0a0a0b;font-size:.78rem;font-weight:600;line-height:1.3}.tc .mis img{height:40px;width:auto}
 .tc .cl{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block;margin-bottom:12px}.tc .cl img{height:60px;width:auto}
 .pt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.pt .w{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center;justify-content:center;padding-top:30px;padding-bottom:30px}
 .pmq .mqv{padding:26px 0}.pmq .tr{display:flex;width:max-content;animation:mq 45s linear infinite}.pmq:hover .tr{animation-play-state:paused}.pmq .it{display:flex;align-items:center;gap:20px 44px;padding-right:44px}.pmq .l{white-space:nowrap}.pt.pmq .b{border:0;background:none;padding:0}.pmq .lg{padding:0}.pmq .lg img{filter:grayscale(1);opacity:.6;transition:filter .3s,opacity .3s}.pmq .lg img:hover{filter:none;opacity:1}
@@ -911,7 +911,7 @@ def footer(pg):
 <div class="tc" id="sostenibilidad"><p class="fh">Calidad y sostenibilidad</p>
 <div class="isos"><div class="gl"><img class="gp" src="{pg.a('brand/gimpadel-logo-horizontal.svg')}" alt="GIMPADEL" width="92" height="26" loading="lazy">
 <img class="mk" src="{pg.a('brand/adok-iso-9001.webp')}" alt="Certificado ISO 9001 ADOK Calidad" width="76" height="64" loading="lazy">
-<img class="mk" src="{pg.a('brand/adok-iso-14001.webp')}" alt="Certificado ISO 14001 ADOK Medio Ambiente" width="76" height="64" loading="lazy"></div></div>
+<img class="mk" src="{pg.a('brand/adok-iso-14001.webp')}" alt="Certificado ISO 14001 ADOK Medio Ambiente" width="76" height="64" loading="lazy"></div></div><div class="mis"><img src="{pg.a('img/made-in-spain.webp')}" alt="Made in Spain: fabricación propia" width="64" height="47" loading="lazy"><span>Fabricación propia<br>en España</span></div>
 <p>{EMPRESA['nombre_certificado']} dispone de un sistema de gestión de la calidad certificado de acuerdo a la norma ISO 9001 y de un sistema de gestión ambiental certificado de acuerdo a la norma ISO 14001 por ADOK CERTIFICACIÓN. Trabajamos con proveedores españoles para reducir al máximo nuestra huella de carbono.</p>
 <p class="fh" style="margin-top:20px">Miembro de</p>
 <a class="cl" href="https://www.clusterpadel.com/" rel="noopener" aria-label="Clúster Internacional de Pádel"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Clúster Internacional de Pádel" width="{round(CW*60/CH)}" height="60" loading="lazy"></a></div>
@@ -1367,18 +1367,6 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 
 <section class="dark" style="padding:0" aria-label="GIMPADEL en cifras"><div class="w"><div class="cif">{cif}</div></div></section>
 
-<div class="trust" aria-label="Garantías"><div class="w"><div class="tt">
-<span class="ti"><img src="{pg.a('brand/adok-iso-9001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 9001<br>Calidad</span>
-<span class="ti"><img src="{pg.a('brand/adok-iso-14001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 14001<br>Medio ambiente</span>
-<span class="ti"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Miembro del Clúster Internacional de Pádel" width="{round(CW*52/CH)}" height="52" style="height:52px"></span>
-<span class="ti"><img src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="Italian Padel Awards: Best Padel Club in Italy" width="140" height="36" style="height:36px;box-sizing:content-box;padding:5px 12px;background:#0a0a0b;border-radius:8px"></span>
-<span class="ti"><img src="{pg.a('img/made-in-spain.webp')}" alt="Made in Spain" width="64" height="47" style="height:47px">Fabricación<br>propia</span>
-<span class="tdu" aria-hidden="true"><span class="ti"><img loading="lazy" src="{pg.a('brand/adok-iso-9001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 9001<br>Calidad</span>
-<span class="ti"><img loading="lazy" src="{pg.a('brand/adok-iso-14001.webp')}" alt="" width="54" height="46" style="height:46px">ISO 14001<br>Medio ambiente</span>
-<span class="ti"><img loading="lazy" src="{pg.a('img/cluster-internacional-padel.webp')}" alt="" width="{round(CW*52/CH)}" height="52" style="height:52px"></span>
-<span class="ti"><img loading="lazy" src="{pg.a('img/premio-italian-padel-awards.webp')}" alt="" width="140" height="36" style="height:36px;box-sizing:content-box;padding:5px 12px;background:#0a0a0b;border-radius:8px"></span>
-<span class="ti"><img loading="lazy" src="{pg.a('img/made-in-spain.webp')}" alt="" width="64" height="47" style="height:47px">Fabricación<br>propia</span>
-</span></div></div></div>
 
 <section id="empresa" aria-labelledby="emp-t">
 <div class="w g2">
@@ -1390,7 +1378,10 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 <div class="ph rv vfab" style="aspect-ratio:3/4"><button class="vplay" type="button" data-yt="DXo9iw3jCbQ" aria-label="Ver el vídeo: así fabricamos nuestras pistas de pádel">{picture(pg, 'fabrica-detalle', 'Detalle de fabricación de una pista de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}<span class="vpi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vpt"><b>Así fabricamos tus pistas</b>Vídeo · Fábrica GIMPADEL</span></button></div>
 </div></section>
 
-<div class="pt pmq" aria-label="Partners oficiales"><div class="mqv"><div class="tr">{''.join(f'<div class="it"{"" if k == 0 else " aria-hidden=\"true\""}><span class="l">Distribuidores oficiales de césped</span>{"".join(partner(pg, x) for x in CESPED)}<span class="l">Partner tecnológico oficial</span>{"".join(partner(pg, x) for x in TECNO)}</div>' for k in range(4))}</div></div></div>
+<div class="pt ptg" aria-label="Partners oficiales"><div class="w ptw">
+<div class="pg"><p class="pl"><span class="pd" aria-hidden="true"></span>Distribuidores oficiales de césped</p><div class="pr">{"".join(partner(pg, x) for x in CESPED)}</div></div>
+<div class="pg pg2"><p class="pl"><span class="pd" aria-hidden="true"></span>Partners tecnológicos oficiales</p><div class="pr">{"".join(partner(pg, x) for x in TECNO)}</div></div>
+</div></div>
 
 <section id="modelos" class="soft" aria-labelledby="mod-t">
 <div class="w">
@@ -1815,6 +1806,13 @@ QS_CSS += """
 .qs-m{padding-top:clamp(40px,5vw,64px)}.qs-m .mq{margin-top:18px}
 @media(max-width:960px){.qs-c{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.qs-cl{grid-template-columns:minmax(0,1fr)}}
 html.dk .qs-g>div,html.dk .qs-cl>div{background:var(--sf);border-color:var(--line)}html.dk .qs-g .nn{color:#4a515c}html.dk .qs-cl>div{color:var(--ink)}html.dk .mq img.cl{filter:brightness(0) invert(1);opacity:.6}html.dk .mq .wm:hover{color:#fff}
+"""
+QS_CSS += """
+.ptg{padding:30px 0}.ptw{display:grid;grid-template-columns:3fr 2fr;gap:0}.ptg .pg{padding:6px 32px}.ptg .pg:first-child{padding-left:0}.ptg .pg2{border-left:1px solid var(--line)}
+.ptg .pl{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}.ptg .pd{width:8px;height:8px;border-radius:50%%;background:#2fae5b}.ptg .pg2 .pd{background:var(--cyan)}
+.ptg .pr{display:flex;align-items:center;flex-wrap:wrap;gap:18px 40px}.ptg .b{border:0;background:none;padding:0}.ptg .lg{padding:0}.ptg .lg img{filter:grayscale(1);opacity:.65;transition:filter .3s,opacity .3s}.ptg .lg:hover img{filter:none;opacity:1}
+html.dk .ptg .lg img{filter:grayscale(1) brightness(0) invert(1);opacity:.7}
+@media(max-width:760px){.ptw{grid-template-columns:1fr}.ptg .pg{padding:0}.ptg .pg2{border-left:0;border-top:1px solid var(--line);margin-top:22px;padding-top:22px}.ptg .pr{gap:16px 28px}}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

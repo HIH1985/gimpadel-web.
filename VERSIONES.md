@@ -197,6 +197,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v190-cabecera-plataformas | 2026-12-28 | /plataformas-pista-padel/: la foto de la terraza pasa a ser el fondo de la cabecera (mismo estilo que Quiénes somos) y se quita la banda de foto de debajo. |
 | v191-proyectos-home | 2026-12-28 | Portada: proyectos reducidos a Padelta Arosa (grande, foto regenerada en alta calidad hasta 2000 px) + Club VG, 254 Racquet Club (Kenia), Padelta Chur y Padel City, y el botón «Ver todos los proyectos». La imagen de carga del configurador usa el mismo render que las tarjetas de modelo. |
 | v192-portada-requiao | 2026-12-28 | Portada nueva: interior de la cubierta Arena Competition de Requião con la Berilio Full Panoramic montándose por capas; tarjetas de modelo unificadas al estilo de la Berilio Pro; interruptor día/noche desactivado (siempre modo día); proyecto Portugal Requião con 6 fotos |
+| v193-boton-proyectos-logos | 2026-12-28 | Portada: el 5.º azulejo de proyectos es el botón «Descubre todos nuestros proyectos» (sale Padel City); arreglo de la rejilla en móvil; logos de Union Sport, Club VG y Padelino en el carrusel de clientes |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

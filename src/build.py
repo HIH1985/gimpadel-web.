@@ -122,7 +122,7 @@ PROYECTOS = [
     ('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Arosa, Suiza', 'Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).'),
     ('proyecto-requiao-portugal', 'Portugal Requião', 'Requião, Vila Nova de Famalicão, Portugal', 'Berilio Full Panoramic bajo una cubierta Arena Competition, entre viñedos.'),
 ]
-PROY_HOME = ['proyecto-arosa-lago-flotante', 'proyecto-club-vg-bruselas', 'mundo-254-racquet-kenia', 'proyecto-padelta-chur', 'proyecto-padelcity-alemania']   # destacados en la portada
+PROY_HOME = ['proyecto-arosa-lago-flotante', 'proyecto-club-vg-bruselas', 'mundo-254-racquet-kenia', 'proyecto-padelta-chur']   # el 5.º azulejo es el botón «Ver todos los proyectos»   # destacados en la portada
 MUNDO = [   # fotos de la sección «GIMPADEL en el mundo» (de la carpeta de proyectos por países)
     ('mundo-baden-suiza', 'Padelta Baden City', 'Baden, Suiza', 'Centro indoor en una antigua nave industrial'),
     ('mundo-requiao-portugal', 'Portugal Requião', 'Vila Nova de Famalicão, Portugal', 'Berilio Full Panoramic con cubierta Arena Competition'),
@@ -163,7 +163,7 @@ def partner(pg, name, h=30):
 CLIENTES_LOGO = [('bamvolea', 'Bamvolea León', 133, 72), ('padelta', 'Padelta', 458, 72), ('padel-city', 'Padel City', 190, 72), ('padel-club-switzerland', 'Padel Club Switzerland', 72, 72), ('gofit', 'GO fit', 239, 72), ('momento', 'Momento', 368, 72), ('padel-arena-perugia', 'Padel Arena Perugia', 58, 72), ('el-soho', 'El Soho', 247, 72), ('getfit', 'GetFit Lifestyle', 191, 72),
                  ('tennispark-de-oude-eik', 'Tennispark de Oude Eik', 251, 72), ('magister-colors-village', 'Magister Colors Village', 194, 72),
                  ('5-stelle-montesilvano', 'Centro Sportivo 5 Stelle Montesilvano', 156, 72), ('hawaii-pescara', 'Club Hawaii Pescara', 128, 72),
-                 ('enjoy-oviedo', 'Enjoy Oviedo', 319, 72), ('pala-padel-terni', 'Pala Padel Terni', 72, 72)]
+                 ('enjoy-oviedo', 'Enjoy Oviedo', 319, 72), ('pala-padel-terni', 'Pala Padel Terni', 72, 72), ('union-sport', 'Union Sport', 379, 144), ('club-vg', 'Club VG', 285, 48), ('padelino', 'Padelino', 264, 43)]
 CLUBES = ['Padel Arena Perugia', 'Padel Club Village Napoli', 'ABD Padel', 'Anxa Sport Sintra', 'Roca Llisa',
           'Treseizero Indoor Padel Club', 'Fabs Padel Center', 'Quadrifoglio Padel Center', 'Passione Paddle', 'Bamvolea León']
 
@@ -1396,8 +1396,7 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 <span class="eb">Proyectos en todo el mundo</span>
 <h2 id="pro-t">Clubes que juegan en primera, <em>en más de 20 países</em></h2>
 <p class="lead">Fabricamos en España y enviamos e instalamos en cualquier país: de un circuito de MotoGP a una pista flotante en un lago de los Alpes, de Suiza a Kenia o Australia. Nuestro equipo de logística y montaje se encarga de todo.</p>
-<div class="pj pj5">{proj}</div>
-<p class="pjm"><a class="btn b1" href="{pg.u('proyectos-pistas-padel/')}">Ver todos los proyectos →</a></p>
+<div class="pj pj5">{proj}<a class="pjv rv" href="{pg.u('proyectos-pistas-padel/')}">{picture(pg, 'proyecto-requiao-portugal', '', '320px')}<span class="pjv-k">{len({x[1] for x in PROYECTOS + MUNDO})} proyectos · +20 países</span><strong>Descubre todos nuestros proyectos</strong><span class="pjv-b">Ver proyectos <i aria-hidden="true">→</i></span></a></div>
 <div id="internacional" class="int">
 <div class="mpw">
 <div class="mpa" id="mapa" role="group" aria-label="Mapa interactivo de países con pistas GIMPADEL" data-base="{pg.a('mapa/')}" data-info='{esc(json.dumps(MAPA_INFO, ensure_ascii=False))}'>
@@ -1923,6 +1922,7 @@ html.dk .p3d{background:radial-gradient(120%% 90%% at 50%% 30%%,#1c2c4b 0%%,#0f1
 html.dk .ppf span{color:#7fc8f0}
 @media(max-width:860px){.ppm{grid-template-columns:1fr}}@media(max-width:480px){.ppfs{grid-template-columns:1fr}}
 """
+QS_CSS += """.pj a.pjv{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px;background:linear-gradient(140deg,#0b3b8f 0%%,#1769c4 55%%,#2baae2 100%%);isolation:isolate}.pjv picture{position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:luminosity}.pjv:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120%% 90%% at 100%% 0%%,rgba(255,255,255,.28),transparent 60%%)}.pjv-k{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#cfeaff}.pjv strong{font-size:1.35rem;line-height:1.15;font-weight:800}.pjv-b{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:4px;padding:10px 16px;border-radius:999px;background:#fff;color:#0b3b8f;font-weight:700;font-size:.9rem;transition:transform .3s}.pjv-b i{font-style:normal;transition:transform .3s}.pj a.pjv:hover .pjv-b{transform:translateY(-2px)}.pj a.pjv:hover .pjv-b i{transform:translateX(4px)}.pj a.pjv:hover img{transform:scale(1.08)}@media(max-width:560px){.pj.pj5 a:first-child{grid-column:span 1;grid-row:span 1}}"""
 CSS += QS_CSS
 QS_JS = r"""<script>
 (function(){var t=document.querySelector('.tl');if(!t)return;

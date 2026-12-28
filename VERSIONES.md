@@ -176,6 +176,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v169-iluminacion-bloque | 2026-12-28 | Portada: «Tipos de iluminación» pasa a ser una sección propia (#iluminacion) con su título y entradilla, separada del bloque de cubiertas/accesorios/bases. |
 | v170-logos-pie-blanco | 2026-12-28 | Pie: todos los logos en blanco (incluido Realturf, que seguía en gris). Portada: Accesorios pasa a la derecha (Cubiertas, Bases portátiles, Accesorios) y el título «Clubes y proyectos que confían en GIMPADEL» va dentro del carrusel de clientes. |
 | v171-pie-compacto | 2026-12-28 | Pie más compacto: las tarjetas ya no se estiran a la altura de la más alta; el texto de financiación ICE/Pyme Digital queda plegado en «Información sobre financiación»; normativa como lista corta de códigos (descripción al pasar el ratón); texto ISO acortado. Titulares del pie en azul y textos en gris. |
+| v172-iluminacion-en-berilio | 2026-12-28 | «Tipos de iluminación» sale de la portada y pasa a las páginas de los 3 modelos Berilio (Pro, Panoramic, Full Panoramic), tras la ficha técnica. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

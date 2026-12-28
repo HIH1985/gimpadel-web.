@@ -1628,7 +1628,7 @@ def page_model(key):
 <div><p style="font-weight:700;margin-bottom:8px">Estructura y materiales</p><ul class="fx-mat">{mat_li}</ul></div></div></div></details>
 <div class="mh-cert"><img src="{pg.a('brand/adok-iso-9001.webp')}" alt="ISO 9001 · ADOK Certificación" width="62" height="52" loading="lazy"><img src="{pg.a('brand/adok-iso-14001.webp')}" alt="ISO 14001 · ADOK Certificación" width="62" height="52" loading="lazy"><img src="{pg.a('img/cluster-internacional-padel.webp')}" alt="Miembro del Clúster Internacional de Pádel" width="{round(CW*44/CH)}" height="44" loading="lazy" style="height:44px"><span>Fabricada en España con sistema de gestión certificado ISO 9001 e ISO 14001.</span></div>
 </div></section>
-
+{ilum_section(pg)}
 {ficha_block(pg, key, m, dark=True)}
 
 <section aria-labelledby="otros-t" style="padding-top:0"><div class="w"><h2 id="otros-t" class="hp">Otros modelos Berilio</h2><div class="mcg">{others}</div>
@@ -1842,7 +1842,7 @@ QS_CSS += """
 .shs:hover img{transform:scale(1.06)}.sst{position:absolute;inset:auto 0 0 0;padding:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sst h3{color:#fff;margin:0;font-size:clamp(1.4rem,2vw,1.75rem);width:100%%}.sst p{margin:0;color:#d5d9df;font-size:.95rem}
 .shs:hover .sxg{background:#fff;color:#0a0a0b}.shs:hover .sxg i{transform:translateX(4px)}
-.ils{background:var(--bg);padding:0 0 clamp(48px,5vw,68px)}.ilw{border-radius:22px;padding:clamp(28px,3.5vw,44px);background:radial-gradient(120%% 140%% at 85%% 50%%,#0d2b52 0%%,#0a0a0b 65%%);color:#fff;display:grid;grid-template-columns:.8fr 2fr;gap:24px;align-items:center}
+.ils{background:var(--bg);padding:clamp(40px,4vw,56px) 0}.ilw{border-radius:22px;padding:clamp(28px,3.5vw,44px);background:radial-gradient(120%% 140%% at 85%% 50%%,#0d2b52 0%%,#0a0a0b 65%%);color:#fff;display:grid;grid-template-columns:.8fr 2fr;gap:24px;align-items:center}
 .ilh .eb{color:#7fd3f7}.ilh h2{color:#fff;margin:6px 0 8px;hyphens:manual}@media(max-width:560px){.ilh h2{font-size:1.75rem}}.ilh h2 em{color:#7fd3f7}.ilh p{color:#aeb4bd;margin:0;font-size:.95rem}.ilk{padding:22px 10px!important}.ilk svg{width:48px!important;height:48px!important}
 .ilg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .ilk{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 10px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.03);color:#fff;transition:border-color .25s,background .25s,transform .25s}

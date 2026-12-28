@@ -61,8 +61,6 @@ Juega los 12 meses
 Tu pista, sin obra
 ##### Accesorios
 Tu marca en cada detalle
-#### Tipos de iluminación
-8 focos LED por pista o línea LED perimetral. Niveles de iluminación y clase según UNE-EN 12193.
 #### Clubes que juegan en primera, en más de 20 países
 Fabricamos en España y enviamos e instalamos en cualquier país: de un circuito de MotoGP a una pista flotante en un lago de los Alpes, de Suiza a Kenia o Australia. Nuestro equipo de logística y montaje se encarga de todo.
 ##### Padelta Arosa
@@ -184,6 +182,8 @@ Estructura y materiales
 - 14 Paneles de malla de fondo1994 × 995 mm
 - 10 Paneles de malla intermedios1994 × 2995 mm
 - 2 Paneles de malla de puerta1155 × 2000 mm
+#### Tipos de iluminación
+8 focos LED por pista o línea LED perimetral. Niveles de iluminación y clase según UNE-EN 12193.
 #### Ficha técnica de la Berilio Pro en PDF
 - Especificaciones y lista de materiales de la estructura
 - Valoración técnica: solidez, estética, rebotes y ritmo de juego
@@ -315,6 +315,8 @@ Estructura y materiales
 - 8 Paneles de malla intermedios1994 × 2995 mm
 - 4 Paneles de malla de puerta1155 × 2000 mm
 - 2 Paneles de malla sobre puerta1994 × 995 mm
+#### Tipos de iluminación
+8 focos LED por pista o línea LED perimetral. Niveles de iluminación y clase según UNE-EN 12193.
 #### Ficha técnica de la Berilio Panoramic en PDF
 - Especificaciones y lista de materiales de la estructura
 - Valoración técnica: solidez, estética, rebotes y ritmo de juego
@@ -447,6 +449,8 @@ Estructura y materiales
 - 8 Paneles de malla intermedios1994 × 2995 mm
 - 4 Paneles de malla de puerta1155 × 2000 mm
 - 2 Paneles de malla sobre puerta1994 × 995 mm
+#### Tipos de iluminación
+8 focos LED por pista o línea LED perimetral. Niveles de iluminación y clase según UNE-EN 12193.
 #### Ficha técnica de la Berilio Full Panoramic en PDF
 - Especificaciones y lista de materiales de la estructura
 - Valoración técnica: solidez, estética, rebotes y ritmo de juego

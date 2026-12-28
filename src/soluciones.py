@@ -519,10 +519,7 @@ def page_accesorios():
     return pg, head(pg, title, desc, schema, og_img='detalle-red-gimpadel') + body
 
 
-def home_soluciones(pg):
-    def card(href, h, p, img, alt):
-        return (f'<a class="shs" href="{pg.u(href)}">{picture(pg, img, alt, "(max-width:960px) 100vw, 420px")}'
-                f'<div class="sst"><h3>{h}</h3><p>{p}</p><span class="sxg">Ver <i aria-hidden="true">→</i></span></div></a>')
+def ilum_section(pg):
     ic = {
         '200': '<path d="M14 37V9h8"/><rect class="ac" x="21" y="6" width="8" height="6" rx="1"/><path class="ry" d="M25 15v6M21.5 14l-2.5 5M28.5 14l2.5 5"/>',
         '240': '<path d="M20 37V9"/><path d="M9 9h22"/><rect class="ac" x="9" y="7" width="22" height="3" rx="1.5"/><path class="ry" d="M12 14v5M20 14v6M28 14v5"/>',
@@ -532,6 +529,14 @@ def home_soluciones(pg):
     luces = [('200', 'LED 200 W', '579 lx · Clase II', blog, ''), ('240', 'LED 240 W', '697 lx · Clase II', blog, ''),
              ('320', 'LED 320 W', '788 lx · Clase I', blog, ''), ('perimetral', 'LED perimetral', '1.000 lx · Clase I', 'accesorios-pistas-padel/#iluminacion-perimetral', 'Nuevo')]
     lt = ''.join(f'<a class="ilk{" ilp" if k == "perimetral" else ""}" href="{pg.u(u)}">{f"<em>{n}</em>" if n else ""}<svg viewBox="0 0 40 40" aria-hidden="true">{ic[k]}</svg><b>{t}</b><small>{d}</small></a>' for k, t, d, u, n in luces)
+    return f'''<section id="iluminacion" class="ils" aria-labelledby="il-t"><div class="w"><div class="ilw"><div class="ilh"><span class="eb">Iluminación LED</span><h2 id="il-t">Tipos de <em>iluminación</em></h2><p>8 focos LED por pista o línea LED perimetral. Niveles de iluminación y clase según UNE-EN 12193.</p></div><div class="ilg">{lt}</div></div></div></section>
+'''
+
+
+def home_soluciones(pg):
+    def card(href, h, p, img, alt):
+        return (f'<a class="shs" href="{pg.u(href)}">{picture(pg, img, alt, "(max-width:960px) 100vw, 420px")}'
+                f'<div class="sst"><h3>{h}</h3><p>{p}</p><span class="sxg">Ver <i aria-hidden="true">→</i></span></div></a>')
     return f'''<section id="cubiertas" class="sxw" aria-labelledby="sol-t"><div class="w">
 <div class="ssh"><span class="eb">Más allá de la pista</span><h2 id="sol-t">Completa tu <em>proyecto</em></h2></div>
 <div class="ssg">
@@ -540,7 +545,6 @@ def home_soluciones(pg):
 {card('accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel')}
 </div>
 </div></section>
-<section id="iluminacion" class="ils" aria-labelledby="il-t"><div class="w"><div class="ilw"><div class="ilh"><span class="eb">Iluminación LED</span><h2 id="il-t">Tipos de <em>iluminación</em></h2><p>8 focos LED por pista o línea LED perimetral. Niveles de iluminación y clase según UNE-EN 12193.</p></div><div class="ilg">{lt}</div></div></div></section>
 '''
 
 # ------------------------------------------------------------------ CONTACTO

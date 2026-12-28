@@ -623,7 +623,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .pj{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px;margin-top:48px}
 .pj a{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:#222}
 .pj a:first-child{grid-column:span 2;grid-row:span 2}.pj a:nth-child(4){grid-column:span 2}.pj a:nth-child(7){grid-column:span 2;grid-row:span 2}.pj a:nth-child(10),.pj a:nth-child(11){grid-column:span 2}.pj a:nth-child(12),.pj a:nth-child(13){grid-column:span 2;grid-row:span 2}
-.pj.pj5 a{grid-column:auto;grid-row:auto}.pj.pj5 a:first-child{grid-column:span 2;grid-row:span 2}.pjm{margin-top:22px}.int{margin-top:56px}
+.pj.pj5 a{grid-column:auto;grid-row:auto}.pj.pj5 a:first-child{grid-column:span 2;grid-row:span 2}.pjm{margin-top:22px}.int{margin-top:56px;background:#f3f4f6;border-radius:24px;padding:44px 40px}@media(max-width:700px){.int{padding:28px 18px;border-radius:18px}}.int .mpd{background:#fff}
 .pj picture,.ph picture{height:100%%}.pj img{width:100%%;height:100%%;object-fit:cover;transition:transform .6s}.pj a:hover img{transform:scale(1.05)}
 .pj .tx{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent)}
 .pj h3{font-size:1.08rem}.pj p{font-size:.8rem;color:#d0d5dc}
@@ -1995,7 +1995,6 @@ def page_quienes_somos():
 {''.join(tl(*x) for x in QS_TL)}
 </ol>
 <div class="w"><div class="tl-r" role="group" aria-label="Línea de tiempo"><i></i></div></div></section>
-{premios_section(pg)}
 <div class="cta cta-s"><div class="ctab">{picture(pg, 'vista-aerea-pistas', '', '100vw')}</div><div class="w"><div><h2>¿Tienes un proyecto de pádel? <em>Hablemos.</em></h2></div><div class="ctas" style="margin:0"><a class="btn b2" href="{pg.u('contacto/')}">Contacta con nosotros</a><a class="btn b3" href="{pg.u('proyectos-pistas-padel/')}">Ver proyectos</a></div></div></div>
 <section class="qs soft" id="filosofia"><div class="w">
 <h2>3 promesas <em>de cercanía</em></h2>
@@ -2005,6 +2004,7 @@ def page_quienes_somos():
 <div class="rv"><span class="nn">03</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Precio/calidad</h3><p>Lo que pagas se nota en los materiales: estructura robusta de acero, vidrio templado de seguridad y césped de Mondo, Realturf o ACT Sport.</p></div>
 </div>
 </div></section>
+{premios_section(pg)}
 <section class="qs soft" id="calidad" aria-labelledby="cal-t"><div class="w qs-c">
 <div><span class="eb">Calidad</span><h2 id="cal-t">Fabricación propia, <em>calidad certificada</em></h2><p class="lead">Fabricamos en nuestras propias instalaciones en España, con un sistema de gestión certificado. Así controlamos cada pieza y cada plazo.</p></div>
 <div class="qs-cl">

@@ -203,6 +203,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v196-logo-padel-prix | 2026-12-28 | Portada: logo de Padel Prix en el bloque de clientes; 8 logos en dos filas de 4 (2 columnas en móvil) |
 | v197-logo-nexus-padel | 2026-12-28 | Portada: logo de Nexus Pádel; 9 logos de clientes en 5 + 4 (3 × 3 en móvil) |
 | v198-flotante-ficha | 2026-12-28 | Plataforma flotante: tres sistemas (modular, hormigón, móvil), datos clave, especificaciones, por qué sobre el agua, proceso y 9 FAQ; ficha técnica PDF en 6 idiomas con formulario (ficha.php acepta plataforma-flotante); llms.txt actualizado. Portada: capas de malla del hero corregidas |
+| v199-premios-y-fondo-mapa | 2026-12-28 | Quiénes somos: premios después de «3 promesas de cercanía». Portada: bloque internacional (mapa y países) sobre fondo gris claro |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

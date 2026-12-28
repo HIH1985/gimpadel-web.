@@ -195,33 +195,51 @@ FAQ_HOME = [
 
 # ------------------------------------------------------------------ UTILIDADES
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-TODOS = ['es', 'en', 'de', 'fr', 'it', 'nl', 'ru']
+TODOS = ['es', 'en', 'it', 'fr', 'de', 'pt']   # idiomas de la web (nl y ru descartados: traducciones antiguas conservadas en src/i18n/)
 # Mientras se termina la web se trabaja solo en español; con --idiomas se generan los 7 idiomas
 # (las traducciones ya hechas se conservan en src/i18n/ y solo faltará traducir lo nuevo).
-LANGS = TODOS if '--idiomas' in sys.argv else ['es']
+# Idiomas publicados en la web (se añaden cuando su traducción está completa y revisada)
+PUBLICADOS = ['es', 'en']
+LANGS = TODOS if '--idiomas' in sys.argv else PUBLICADOS
 LANG = 'es'
-LNAME = {'es': 'Español', 'en': 'English', 'de': 'Deutsch', 'fr': 'Français', 'it': 'Italiano', 'nl': 'Nederlands', 'ru': 'Русский'}
-LOCALE = {'es': 'es_ES', 'en': 'en_GB', 'de': 'de_DE', 'fr': 'fr_FR', 'it': 'it_IT', 'nl': 'nl_NL', 'ru': 'ru_RU'}
+LNAME = {'es': 'Español', 'en': 'English', 'de': 'Deutsch', 'fr': 'Français', 'it': 'Italiano', 'pt': 'Português', 'nl': 'Nederlands', 'ru': 'Русский'}
+LOCALE = {'es': 'es_ES', 'en': 'en_GB', 'de': 'de_DE', 'fr': 'fr_FR', 'it': 'it_IT', 'pt': 'pt_PT', 'nl': 'nl_NL', 'ru': 'ru_RU'}
 SLUGS = {  # ruta neutra (español) -> ruta localizada
-    'pistas/': {'en': 'padel-courts/', 'de': 'padelplaetze/', 'fr': 'terrains-padel/', 'it': 'campi-padel/', 'nl': 'padelbanen/', 'ru': 'korty-padel/'},
-    'cubiertas-pistas-padel/': {'en': 'padel-court-covers/', 'de': 'padel-ueberdachungen/', 'fr': 'couvertures-terrains-padel/', 'it': 'coperture-campi-padel/', 'nl': 'padelbaan-overkappingen/', 'ru': 'navesy-dlya-kortov-padel/'},
-    'blog-pistas-de-padel/': {'en': 'padel-court-blog/', 'de': 'padelplatz-blog/', 'fr': 'blog-terrains-padel/', 'it': 'blog-campi-padel/', 'nl': 'padelbaan-blog/', 'ru': 'blog-korty-padel/'},
-    'aviso-legal/': {'en': 'legal-notice/', 'de': 'impressum/', 'fr': 'mentions-legales/', 'it': 'note-legali/', 'nl': 'juridische-kennisgeving/', 'ru': 'pravovaya-informaciya/'},
-    'politica-de-privacidad/': {'en': 'privacy-policy/', 'de': 'datenschutz/', 'fr': 'politique-de-confidentialite/', 'it': 'privacy-policy/', 'nl': 'privacybeleid/', 'ru': 'politika-konfidencialnosti/'},
-    'politica-de-cookies/': {'en': 'cookie-policy/', 'de': 'cookie-richtlinie/', 'fr': 'politique-de-cookies/', 'it': 'cookie-policy/', 'nl': 'cookiebeleid/', 'ru': 'politika-cookie/'},
-    'quienes-somos/': {'en': 'about-us/', 'de': 'ueber-uns/', 'fr': 'qui-sommes-nous/', 'it': 'chi-siamo/', 'nl': 'over-ons/', 'ru': 'o-nas/'},
-    'contacto/': {'en': 'contact/', 'de': 'kontakt/', 'fr': 'contact/', 'it': 'contatti/', 'nl': 'contact/', 'ru': 'kontakty/'},
-    'accesorios-pistas-padel/': {'en': 'padel-court-accessories/', 'de': 'padelplatz-zubehoer/', 'fr': 'accessoires-terrains-padel/', 'it': 'accessori-campi-padel/', 'nl': 'padelbaan-accessoires/', 'ru': 'aksessuary-dlya-kortov-padel/'},
-    'plataforma-portatil-pista-padel/': {'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
-    'plataformas-pista-padel/': {'en': 'padel-court-platforms/', 'de': 'padel-plattformen/', 'fr': 'plateformes-terrain-padel/', 'it': 'piattaforme-campo-padel/', 'nl': 'padelbaan-platforms/', 'ru': 'platformy-korty-padel/'},
-    'plataforma-flotante-pista-padel/': {'en': 'floating-padel-court-platform/', 'de': 'schwimmende-padel-plattform/', 'fr': 'plateforme-flottante-terrain-padel/', 'it': 'piattaforma-galleggiante-campo-padel/', 'nl': 'drijvend-padelplatform/', 'ru': 'plavuchaya-platforma-dlya-korta-padel/'},
-    'proyectos-pistas-padel/': {'en': 'padel-court-projects/', 'de': 'padelplatz-projekte/', 'fr': 'projets-terrains-padel/', 'it': 'progetti-campi-padel/', 'nl': 'padelbaan-projecten/', 'ru': 'proekty-kortov-padel/'},
-    'configurador-pista-padel-3d/': {'en': 'padel-court-3d-configurator/', 'de': 'padelplatz-3d-konfigurator/', 'fr': 'configurateur-3d-terrain-padel/', 'it': 'configuratore-3d-campo-padel/', 'nl': 'padelbaan-3d-configurator/', 'ru': 'konfigurator-3d-korta-padel/'},
-    'normativa-pistas-padel/': {'en': 'padel-court-regulations/', 'de': 'padelplatz-normen/', 'fr': 'normes-terrains-padel/', 'it': 'normativa-campi-padel/', 'nl': 'padelbaan-normen/', 'ru': 'normy-kortov-padel/'},
+    'pistas/': {'pt': 'campos-padel/', 'en': 'padel-courts/', 'de': 'padelplaetze/', 'fr': 'terrains-padel/', 'it': 'campi-padel/', 'nl': 'padelbanen/', 'ru': 'korty-padel/'},
+    'cubiertas-pistas-padel/': {'pt': 'coberturas-campos-padel/', 'en': 'padel-court-covers/', 'de': 'padel-ueberdachungen/', 'fr': 'couvertures-terrains-padel/', 'it': 'coperture-campi-padel/', 'nl': 'padelbaan-overkappingen/', 'ru': 'navesy-dlya-kortov-padel/'},
+    'blog-pistas-de-padel/': {'pt': 'blog-campos-padel/', 'en': 'padel-court-blog/', 'de': 'padelplatz-blog/', 'fr': 'blog-terrains-padel/', 'it': 'blog-campi-padel/', 'nl': 'padelbaan-blog/', 'ru': 'blog-korty-padel/'},
+    'aviso-legal/': {'pt': 'aviso-legal/', 'en': 'legal-notice/', 'de': 'impressum/', 'fr': 'mentions-legales/', 'it': 'note-legali/', 'nl': 'juridische-kennisgeving/', 'ru': 'pravovaya-informaciya/'},
+    'politica-de-privacidad/': {'pt': 'politica-de-privacidade/', 'en': 'privacy-policy/', 'de': 'datenschutz/', 'fr': 'politique-de-confidentialite/', 'it': 'privacy-policy/', 'nl': 'privacybeleid/', 'ru': 'politika-konfidencialnosti/'},
+    'politica-de-cookies/': {'pt': 'politica-de-cookies/', 'en': 'cookie-policy/', 'de': 'cookie-richtlinie/', 'fr': 'politique-de-cookies/', 'it': 'cookie-policy/', 'nl': 'cookiebeleid/', 'ru': 'politika-cookie/'},
+    'quienes-somos/': {'pt': 'quem-somos/', 'en': 'about-us/', 'de': 'ueber-uns/', 'fr': 'qui-sommes-nous/', 'it': 'chi-siamo/', 'nl': 'over-ons/', 'ru': 'o-nas/'},
+    'contacto/': {'pt': 'contactos/', 'en': 'contact/', 'de': 'kontakt/', 'fr': 'contact/', 'it': 'contatti/', 'nl': 'contact/', 'ru': 'kontakty/'},
+    'accesorios-pistas-padel/': {'pt': 'acessorios-campos-padel/', 'en': 'padel-court-accessories/', 'de': 'padelplatz-zubehoer/', 'fr': 'accessoires-terrains-padel/', 'it': 'accessori-campi-padel/', 'nl': 'padelbaan-accessoires/', 'ru': 'aksessuary-dlya-kortov-padel/'},
+    'plataforma-portatil-pista-padel/': {'pt': 'plataforma-portatil-campo-padel/', 'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
+    'plataformas-pista-padel/': {'pt': 'plataformas-campo-padel/', 'en': 'padel-court-platforms/', 'de': 'padel-plattformen/', 'fr': 'plateformes-terrain-padel/', 'it': 'piattaforme-campo-padel/', 'nl': 'padelbaan-platforms/', 'ru': 'platformy-korty-padel/'},
+    'plataforma-flotante-pista-padel/': {'pt': 'plataforma-flutuante-campo-padel/', 'en': 'floating-padel-court-platform/', 'de': 'schwimmende-padel-plattform/', 'fr': 'plateforme-flottante-terrain-padel/', 'it': 'piattaforma-galleggiante-campo-padel/', 'nl': 'drijvend-padelplatform/', 'ru': 'plavuchaya-platforma-dlya-korta-padel/'},
+    'proyectos-pistas-padel/': {'pt': 'projetos-campos-padel/', 'en': 'padel-court-projects/', 'de': 'padelplatz-projekte/', 'fr': 'projets-terrains-padel/', 'it': 'progetti-campi-padel/', 'nl': 'padelbaan-projecten/', 'ru': 'proekty-kortov-padel/'},
+    'configurador-pista-padel-3d/': {'pt': 'configurador-3d-campo-padel/', 'en': 'padel-court-3d-configurator/', 'de': 'padelplatz-3d-konfigurator/', 'fr': 'configurateur-3d-terrain-padel/', 'it': 'configuratore-3d-campo-padel/', 'nl': 'padelbaan-3d-configurator/', 'ru': 'konfigurator-3d-korta-padel/'},
+    'normativa-pistas-padel/': {'pt': 'normas-campos-padel/', 'en': 'padel-court-regulations/', 'de': 'padelplatz-normen/', 'fr': 'normes-terrains-padel/', 'it': 'normativa-campi-padel/', 'nl': 'padelbaan-normen/', 'ru': 'normy-kortov-padel/'},
+}
+# artículos del blog: ruta localizada por idioma (si falta, se usa la española)
+BLOG_SLUGS = {
+    'como-montar-un-club-de-padel': {'it': 'come-aprire-un-club-di-padel', 'fr': 'comment-ouvrir-un-club-de-padel', 'de': 'padel-club-gruenden', 'pt': 'como-abrir-um-clube-de-padel', 'en': 'how-to-start-a-padel-club'},
+    'como-se-fabrica-una-pista-de-padel': {'it': 'come-si-costruisce-un-campo-da-padel', 'fr': 'fabrication-terrain-de-padel', 'de': 'wie-ein-padelplatz-entsteht', 'pt': 'como-se-fabrica-um-campo-de-padel', 'en': 'how-a-padel-court-is-made'},
+    'cubiertas-para-pistas-de-padel': {'it': 'coperture-per-campi-da-padel', 'fr': 'couvertures-terrains-de-padel-guide', 'de': 'padel-ueberdachung-ratgeber', 'pt': 'coberturas-para-campos-de-padel', 'en': 'padel-court-covers-guide'},
+    'errores-al-elegir-pista-de-padel': {'it': 'errori-nella-scelta-del-campo-da-padel', 'fr': 'erreurs-choisir-terrain-de-padel', 'de': 'fehler-bei-der-wahl-des-padelplatzes', 'pt': 'erros-ao-escolher-campo-de-padel', 'en': 'mistakes-when-choosing-a-padel-court'},
+    'exportacion-pistas-de-padel': {'it': 'esportazione-campi-da-padel', 'fr': 'exportation-terrains-de-padel', 'de': 'export-von-padelplaetzen', 'pt': 'exportacao-campos-de-padel', 'en': 'padel-court-export'},
+    'iluminacion-pistas-de-padel': {'it': 'illuminazione-campi-da-padel', 'fr': 'eclairage-terrains-de-padel', 'de': 'padelplatz-beleuchtung', 'pt': 'iluminacao-campos-de-padel', 'en': 'padel-court-lighting'},
+    'internacionalizacion-del-padel': {'it': 'internazionalizzazione-del-padel', 'fr': 'internationalisation-du-padel', 'de': 'internationalisierung-des-padel', 'pt': 'internacionalizacao-do-padel', 'en': 'padel-internationalisation-premier-padel'},
+    'padelta-campeon-one-point-challenge-tour': {'it': 'padelta-campione-one-point-challenge-tour', 'fr': 'padelta-champion-one-point-challenge-tour', 'de': 'padelta-gewinnt-one-point-challenge-tour', 'pt': 'padelta-campea-one-point-challenge-tour', 'en': 'padelta-wins-one-point-challenge-tour'},
+    'pista-panoramica-o-normal': {'it': 'campo-panoramico-o-standard', 'fr': 'terrain-panoramique-ou-classique', 'de': 'panorama-oder-standard-padelplatz', 'pt': 'campo-panoramico-ou-normal', 'en': 'panoramic-vs-standard-padel-court'},
+    'premios-gimpadel-padelcyl-fele': {'it': 'premi-gimpadel-padelcyl-fele', 'fr': 'prix-gimpadel-padelcyl-fele', 'de': 'auszeichnungen-gimpadel-padelcyl-fele', 'pt': 'premios-gimpadel-padelcyl-fele', 'en': 'gimpadel-awards-padelcyl-fele'},
 }
 def loc(key, lang=None):
     lang = lang or LANG
     if lang == 'es' or key.endswith('.html'): return key
+    if key.startswith('blog-pistas-de-padel/'):
+        parts = key.split('/')
+        if len(parts) > 2 and parts[1] in BLOG_SLUGS: parts[1] = BLOG_SLUGS[parts[1]].get(lang, parts[1]); key = '/'.join(parts)
     for k, v in SLUGS.items():
         if key.startswith(k): key = v[lang] + key[len(k):]; break
     return lang + '/' + key
@@ -230,10 +248,11 @@ MESES_L = {'es': MESES, 'en': ['January', 'February', 'March', 'April', 'May', '
     'fr': ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
     'it': ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
     'nl': ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'],
+    'pt': ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
     'ru': ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']}
 def fecha_es(iso):
     y, m, d = iso.split('-'); mm = MESES_L[LANG][int(m) - 1]; d = int(d)
-    return {'es': f'{d} de {mm} de {y}', 'en': f'{d} {mm} {y}', 'de': f'{d}. {mm} {y}', 'ru': f'{d} {mm} {y} г.'}.get(LANG, f'{d} {mm} {y}')
+    return {'es': f'{d} de {mm} de {y}', 'en': f'{d} {mm} {y}', 'de': f'{d}. {mm} {y}', 'it': f'{d} {mm} {y}', 'fr': f'{d} {mm} {y}', 'pt': f'{d} de {mm} de {y}', 'ru': f'{d} {mm} {y} г.'}.get(LANG, f'{d} {mm} {y}')
 def esc(s): return html.escape(str(s), quote=True)
 
 CFG_KEY = 'configurador-pista-padel-3d/'
@@ -953,7 +972,7 @@ def footer(pg):
 <a class="wa" href="https://wa.me/{EMPRESA['tel_link']}" aria-label="Escríbenos por WhatsApp" rel="noopener">{ICONS['wa']}</a>
 <button class="iab" type="button" aria-haspopup="dialog" aria-controls="iap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l1.9 5.3 5.3 1.9-5.3 1.9L12 17.2l-1.9-5.3L4.8 10l5.3-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>Pregúntanos</span></button>
 <div class="iap" id="iap" role="dialog" aria-modal="false" aria-labelledby="iat" hidden><div class="iah"><span class="iao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l1.9 5.3 5.3 1.9-5.3 1.9L12 17.2l-1.9-5.3L4.8 10l5.3-1.9z"/></svg></span><div><b id="iat">Asistente GIMPADEL</b><span>Respuestas al momento del equipo técnico de fábrica</span></div><button class="iax" type="button" aria-label="Cerrar asistente">×</button></div>
-<div class="ial" aria-live="polite" data-src="{pg.a('asistente.json')}" data-root="{'../' * pg.depth}" data-pv="{1 if PREVIEW else ''}"><div class="iam a">Hola, soy el asistente de GIMPADEL. Pregúntame por modelos, vidrios, iluminación, cubiertas, plazos o cómo montar tu club.</div><div class="ias"><button type="button">¿Qué diferencia hay entre los 3 modelos Berilio?</button><button type="button">¿Qué vidrio es mejor para una pista de pádel, 10 o 12 mm?</button><button type="button">¿Instaláis fuera de España? ¿Hacéis envíos internacionales?</button></div></div>
+<div class="ial" aria-live="polite" data-src="{pg.a('asistente.json' if LANG == 'es' else f'asistente-{LANG}.json')}" data-root="{'../' * pg.depth}" data-pv="{1 if PREVIEW else ''}"><div class="iam a">Hola, soy el asistente de GIMPADEL. Pregúntame por modelos, vidrios, iluminación, cubiertas, plazos o cómo montar tu club.</div><div class="ias"><button type="button">¿Qué diferencia hay entre los 3 modelos Berilio?</button><button type="button">¿Qué vidrio es mejor para una pista de pádel, 10 o 12 mm?</button><button type="button">¿Instaláis fuera de España? ¿Hacéis envíos internacionales?</button></div></div>
 <form class="iaf"><label class="hp" for="iai">Tu pregunta</label><textarea id="iai" rows="1" maxlength="1500" placeholder="Escribe tu pregunta…" required></textarea><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
 <p class="iad">Respuestas de nuestras preguntas frecuentes. Para un presupuesto, usa el <a href="{pg.u('#configurador')}">configurador 3D</a> o <a href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener">WhatsApp</a>.</p></div>
 '''
@@ -996,7 +1015,7 @@ var mq=document.getElementById('mq');if(mq){var mb2=mq.querySelector('.mqp');mb2
 IA_JS = r"""<script>
 (function(){var b=document.querySelector('.iab'),P=document.getElementById('iap');if(!b||!P)return;
 var L=P.querySelector('.ial'),F=P.querySelector('.iaf'),T=F.querySelector('textarea'),S=F.querySelector('button'),K='gp_ia2',H=[],D=null,R=L.dataset.root||'',PV=!!L.dataset.pv;
-var WA='https://wa.me/34747749460',STOP=' de la el los las un una unos unas y o a en con por para que qué se su sus del al es son mi me te lo le como cómo cual cuál cuanto cuánto cuantos cuántos hay tiene tienen teneis tenéis puedo puede podeis podéis quiero sobre más mas muy ya no si sí vuestro vuestra vuestros vuestras os nos ';
+var WA='https://wa.me/34747749460',STOP=' the and or of to in on for with is are do does can you your what which how much many there have has it be an de la el los las un una unos unas y o a en con por para que qué se su sus del al es son mi me te lo le como cómo cual cuál cuanto cuánto cuantos cuántos hay tiene tienen teneis tenéis puedo puede podeis podéis quiero sobre más mas muy ya no si sí vuestro vuestra vuestros vuestras os nos ';
 try{H=JSON.parse(sessionStorage.getItem(K)||'[]')}catch(e){}
 function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function url(p){return R+p+(PV&&(p===''||/\/$/.test(p))?'index.html':'')}
@@ -1105,6 +1124,12 @@ def radios(name, opts, checked=0, cls='op'):
 TR_KEYS = ['Modelo', 'Estructura', 'Césped', 'Iluminación', 'Báculo', 'Vidrio', 'Ubicación', 'Extras', 'Nº de pistas', 'Recomendada para el modelo', 'Recomendado para el modelo',
            'También le interesa', 'Equipamiento', 'Entradas', 'Con puertas', 'Entrada de competición (sin puertas)', 'Estado de la obra', 'Tamaño', 'Pádel 20 × 10 m', 'Individual 20 × 6 m', 'Recto', 'Curvo', 'En Z', 'Exterior', 'Interior', 'Exterior con cubierta', 'Vidrio templado 10 mm', 'Vidrio templado 12 mm', 'Vidrio laminado 6+6 mm', 'Vidrio Acoustic System',
            ' (personalizado)', 'Sin iluminación', 'Iluminación lineal', 'Encender luces', 'Apagar luces', 'Recomendada', 'según el modelo', 'Perimetral', 'Sin luz', 'solo estructura', 'Elige un sistema y míralo encendido en el 3D', 'Vidrio', 'Indiferente', 'Fabricante', 'Color'] + [n for n, _ in COL_EST + COL_CES] + [t for t, _ in EXTRAS] + [t for _, t in ILUM]
+# textos que viven dentro del JavaScript común (cookies, vídeo, carrusel, asistente): se traducen solo dentro de <script>
+JS_TXT = ['Pistas GIMPADEL instaladas y en juego.', 'Vídeo: así fabricamos nuestras pistas de pádel', '¿No se reproduce? Ver en YouTube ↗', 'Vídeo de YouTube en modo de privacidad mejorada. Al reproducirlo, YouTube puede guardar datos en tu navegador.', 'Cerrar vídeo',
+          'Preferencias de cookies', 'Usamos cookies técnicas y, si lo aceptas, de análisis (Google Analytics) para medir visitas.', 'Más info', 'Técnicas', 'Necesarias para el funcionamiento de la web. Siempre activas.',
+          'Cookies técnicas', 'Análisis', 'Google Analytics: estadísticas anónimas de uso.', 'Cookies de análisis', 'Rechazar', 'Aceptar', 'Configurar', 'Guardar selección',
+          'Reanudar el carrusel', 'Pausar el carrusel', 'Modo claro', 'Modo oscuro', 'Más información →', 'No tengo esa respuesta a mano, pero el equipo técnico te contesta enseguida por',
+          'Si buscas precio, diseña tu pista en el', 'y te mandamos presupuesto en 24 h.', 'También te puede interesar:']
 JS_STR = ['RAL especial', 'Logo cargado', 'Adjunto', 'Sube tu logo y míralo en la red', 'El archivo es demasiado grande (máx. 8 MB).', 'malla', 'Individual', 'Configuración', 'Añadir otra configuración', 'Eliminar configuración', 'Total', 'pista', 'pistas', 'Tu navegador no admite 3D. Puedes enviar la configuración igualmente.', 'Enviando…', '¡Recibido! Un técnico de GIMPADEL te escribirá en menos de 24 h.',
           'Solicitud enviada', 'Recibir presupuesto en 24 h', 'Modo demo: en el servidor esta solicitud se crea como lead en Odoo CRM con la imagen 3D adjunta.',
           'No hemos podido enviar la solicitud. Escríbenos a ' + EMPRESA['email'] + ' o por WhatsApp.']
@@ -1300,7 +1325,7 @@ $('#f-tipo').addEventListener('change',mode);
 document.querySelectorAll('[data-md]').forEach(function(a){a.addEventListener('click',function(e){var ct=a.dataset.md==='ct',t=$('#f-tipo');if(ct!==sc())t.value=ct?'Consulta general':'Presupuesto de pistas';mode();if(a.tagName==='A'){e.preventDefault();$('.sum').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){$('#f-n').focus({preventScroll:true})},500)}})});
 $('#lead').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#msg'),b=$('#send');if(!f.checkValidity()){f.reportValidity();return}
  m.className='msg';b.disabled=true;b.firstChild.textContent='Enviando…';
- var p=Object.fromEntries(new FormData(f));p.configuracion=conf();p.imagen=c3&&!sc()?c3.snapshot(1200):null;p.logo=sc()?null:logoData;p.origen=location.href;p.idioma='%(lang)s';p.utm=Object.fromEntries(new URLSearchParams(location.search));
+ var p=Object.fromEntries(new FormData(f));p.configuracion=conf();p.imagen=c3&&!sc()?c3.snapshot(1200):null;p.logo=sc()?null:logoData;p.origen=location.href;p.idioma=document.documentElement.lang||'es';p.utm=Object.fromEntries(new URLSearchParams(location.search));
  var demo=location.protocol==='file:';
  (demo?Promise.reject({demo:1}):fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j})}))
  .then(function(){m.className='msg ok';m.textContent='¡Recibido! Un técnico de GIMPADEL te escribirá en menos de 24 h.';b.firstChild.textContent='Solicitud enviada';window.gtag&&gtag('event','generate_lead',{model:p.configuracion['Modelo'],courts:total()})})
@@ -1421,7 +1446,7 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 <div class="pj pj5">{proj}<a class="pjv rv" href="{pg.u('proyectos-pistas-padel/')}">{picture(pg, 'proyecto-requiao-portugal', '', '320px')}<span class="pjv-k">{len({x[1] for x in PROYECTOS + MUNDO})} proyectos · +20 países</span><strong>Descubre todos nuestros proyectos</strong><span class="pjv-b">Ver proyectos <i aria-hidden="true">→</i></span></a></div>
 <div id="internacional" class="int">
 <div class="mpw">
-<div class="mpa" id="mapa" role="group" aria-label="Mapa interactivo de países con pistas GIMPADEL" data-base="{pg.a('mapa/')}" data-info='{esc(json.dumps(MAPA_INFO, ensure_ascii=False))}'>
+<div class="mpa" id="mapa" role="group" aria-label="Mapa interactivo de países con pistas GIMPADEL" data-base="{pg.a('mapa/')}" data-info='{esc(json.dumps(MAPA_INFO, ensure_ascii=False))}' data-names='{esc(json.dumps({k: k for k in MAPA_PTS}, ensure_ascii=False))}'>
 <div class="mpe" data-f="europa.svg" data-pts='{esc(json.dumps(MAPA_PTS, ensure_ascii=False))}'></div>
 <div class="mpi"><div class="mpx" data-f="estados-unidos.svg" data-c="Estados Unidos"><span>EE. UU.</span></div><div class="mpx" data-f="kenia.svg" data-c="Kenia"><span>Kenia</span></div><div class="mpx" data-f="australia.svg" data-c="Australia"><span>Australia</span></div></div>
 </div>
@@ -1498,6 +1523,7 @@ CSS += FICHA_CSS
 FICHA_JS = r"""<script>
 (function(){var f=document.getElementById('ff');if(!f)return;var m=document.getElementById('fmsg'),b=document.getElementById('fsend'),lb=b.textContent,dl=document.getElementById('fdl'),M=f.dataset.modelo,K='gp_ficha';
 var demo=location.protocol==='file:';
+var sl=document.getElementById('f2-l'),hl=document.documentElement.lang;if(sl&&sl.querySelector('option[value="'+hl+'"]'))sl.value=hl;
 function pase(){try{var p=JSON.parse(localStorage.getItem(K)||'null');return p&&p.exp*1000>Date.now()?p.pase:null}catch(e){return null}}
 function url(l,p){return '/api/ficha.php?f='+M+'-'+l+'&p='+p}
 function show(p,l){f.hidden=true;dl.classList.add('on');dl.querySelectorAll('a[data-l]').forEach(function(a){a.href=demo?'#ficha':url(a.dataset.l,p);a.classList.toggle('cur',a.dataset.l===l)})}
@@ -1540,13 +1566,13 @@ def ficha_block(pg, key, m, dark=False, li=None, meta='PDF · 5 páginas · meno
 </div></section>"""
 
 MAPA_JS = r"""<script>
-(function(){var m=document.getElementById('mapa');if(!m)return;var B=m.dataset.base,D=document.getElementById('mpd'),E=m.querySelector('.mpe'),P=JSON.parse(E.dataset.pts),I=JSON.parse(m.dataset.info),ns='http://www.w3.org/2000/svg',cur='';
+(function(){var m=document.getElementById('mapa');if(!m)return;var B=m.dataset.base,D=document.getElementById('mpd'),E=m.querySelector('.mpe'),P=JSON.parse(E.dataset.pts),I=JSON.parse(m.dataset.info),N=JSON.parse(m.dataset.names||'{}'),ns='http://www.w3.org/2000/svg',cur='';
 function marks(svg){Object.keys(P).forEach(function(c){var g=document.createElementNS(ns,'g');g.setAttribute('class','mk'+(c===cur?' on':''));g.setAttribute('data-c',c);g.setAttribute('transform','translate('+P[c][0]+' '+P[c][1]+')');
 var a=document.createElementNS(ns,'circle');a.setAttribute('class','mk1');a.setAttribute('r','16');var b=document.createElementNS(ns,'circle');b.setAttribute('class','mk2');b.setAttribute('r','6');g.appendChild(a);g.appendChild(b);svg.appendChild(g)})}
 function load(){m.querySelectorAll('[data-f]').forEach(function(el){fetch(B+el.dataset.f).then(function(r){return r.text()}).then(function(t){el.insertAdjacentHTML('afterbegin',t);var s=el.querySelector('svg');if(el===E)marks(s);sel(cur)})})}
 function sel(c){cur=c;m.querySelectorAll('[data-c]').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-c')===c)});
 document.querySelectorAll('.pai button').forEach(function(b){var on=b.dataset.c===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-D.textContent='';var t=document.createElement('b');t.textContent=c;var d=document.createElement('span');d.textContent=I[c]||'Pistas GIMPADEL instaladas y en juego.';D.appendChild(t);D.appendChild(d)}
+D.textContent='';var t=document.createElement('b');t.textContent=N[c]||c;var d=document.createElement('span');d.textContent=I[c]||'Pistas GIMPADEL instaladas y en juego.';D.appendChild(t);D.appendChild(d)}
 function pick(e){var t=e.target.closest('[data-c]');if(t)sel(t.getAttribute('data-c'))}
 m.addEventListener('mouseover',pick);m.addEventListener('click',pick);
 document.querySelectorAll('.pai button').forEach(function(b){b.addEventListener('mouseenter',function(){sel(b.dataset.c)});b.addEventListener('click',function(){sel(b.dataset.c)})});
@@ -2118,7 +2144,7 @@ def page_proyectos():
 <span class="eb">Mapa</span><h2>Dónde juegan <em>nuestras pistas</em></h2>
 <p class="lead">Pulsa un país para ver algunos de los clubes que hemos equipado allí.</p>
 <div class="int" style="margin-top:32px"><div class="mpw">
-<div class="mpa" id="mapa" role="group" aria-label="Mapa interactivo de países con pistas GIMPADEL" data-base="{pg.a('mapa/')}" data-info='{esc(json.dumps(MAPA_INFO, ensure_ascii=False))}'>
+<div class="mpa" id="mapa" role="group" aria-label="Mapa interactivo de países con pistas GIMPADEL" data-base="{pg.a('mapa/')}" data-info='{esc(json.dumps(MAPA_INFO, ensure_ascii=False))}' data-names='{esc(json.dumps({k: k for k in MAPA_PTS}, ensure_ascii=False))}'>
 <div class="mpe" data-f="europa.svg" data-pts='{esc(json.dumps(MAPA_PTS, ensure_ascii=False))}'></div>
 <div class="mpi"><div class="mpx" data-f="estados-unidos.svg" data-c="Estados Unidos"><span>EE. UU.</span></div><div class="mpx" data-f="kenia.svg" data-c="Kenia"><span>Kenia</span></div><div class="mpx" data-f="australia.svg" data-c="Australia"><span>Australia</span></div></div>
 </div>
@@ -2245,7 +2271,7 @@ Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de segurid
 {faq}
 
 ## Idiomas
-{'La web está disponible en español.' if len(LANGS) == 1 else ''}{'' if len(LANGS) == 1 else f'''La web está disponible en español ({SITE}/), inglés ({SITE}/en/), alemán ({SITE}/de/), francés ({SITE}/fr/), italiano ({SITE}/it/), neerlandés ({SITE}/nl/) y ruso ({SITE}/ru/).'''}
+{'La web está disponible en español.' if len(LANGS) == 1 else 'La web está disponible en ' + ', '.join(f"{ {'es':'español','en':'inglés','de':'alemán','fr':'francés','it':'italiano','pt':'portugués','nl':'neerlandés','ru':'ruso'}[l]} ({SITE}/{'' if l == 'es' else l + '/'})" for l in LANGS) + '.'}
 
 ## Contacto
 - Presupuesto en 24 h con el configurador 3D: {SITE}/configurador-pista-padel-3d/
@@ -2315,31 +2341,37 @@ def main():
         for l in TODOS[1:]:
             if os.path.isdir(os.path.join(OUT, l)): shutil.rmtree(os.path.join(OUT, l))
     import i18n
-    keys, missing, es_pages = [], {}, []
+    keys, missing, es_pages, lang_pages, trs = [], {}, [], {}, {}
     for LANG in LANGS:
         pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataformas(), page_plataforma(), page_flotante(), page_accesorios(), page_normativa(), page_proyectos(), page_quienes_somos(), page_configurador(), page_contacto()] + blog_pages() + legal_pages()
         if LANG == 'es': pages.append(page_404())
         tr = None if LANG == 'es' else i18n.Translator(LANG)
         for pg, html_ in pages:
-            if tr: html_ = tr.page(html_, TR_KEYS, JS_STR)
+            if tr: html_ = tr.page(html_, TR_KEYS, JS_STR, JS_TXT)
             name = pg.path + 'index.html' if (pg.path == '' or pg.path.endswith('/')) else pg.path
             html_ = ext_blank(html_)
             size = write(name, html_)
             if LANG in ('es', 'en'): print(f'{name:60s} {size / 1024:6.1f} KB')
             if pg.key != '404.html' and LANG == 'es': keys.append(pg); es_pages.append((pg, html_))
+            if pg.key != '404.html': lang_pages.setdefault(LANG, []).append((pg, html_))
         if tr: missing[LANG] = tr.missing
-    with open(os.path.join(ROOT, 'src', 'i18n', '_extra.json'), 'w', encoding='utf-8') as f: json.dump(TR_KEYS + JS_STR, f, ensure_ascii=False)
+        trs[LANG] = tr
+    with open(os.path.join(ROOT, 'src', 'i18n', '_extra.json'), 'w', encoding='utf-8') as f: json.dump(TR_KEYS + JS_STR + JS_TXT + [x for q_, a_, u_ in ASIS_EXTRA for x in (q_, a_)], f, ensure_ascii=False)
     for l, m in missing.items():
         if m: print(f'  [{l}] {len(m)} textos sin traducir (quedan en español)')
+    for LANG in LANGS:   # base de respuestas del asistente, una por idioma
+        tr = trs.get(LANG)
+        faqs, vistos = [], set()
+        for q_, a_, u_ in ASIS_EXTRA:
+            if tr: q_, a_ = tr.tx(q_), tr.tx(a_)
+            vistos.add(q_.lower()); faqs.append({'q': q_, 'a': a_, 'u': loc(u_)})
+        for pg_, h_ in lang_pages.get(LANG, []):
+            for q_, a_ in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', h_, flags=re.S):
+                q_, a_ = html.unescape(re.sub('<[^>]+>', '', q_)).strip(), html.unescape(re.sub('<[^>]+>', '', a_)).strip()
+                if q_.lower() in vistos: continue
+                vistos.add(q_.lower()); faqs.append({'q': q_, 'a': a_, 'u': pg_.path})
+        write('assets/asistente.json' if LANG == 'es' else f'assets/asistente-{LANG}.json', json.dumps(faqs, ensure_ascii=False, separators=(',', ':')))
     LANG = 'es'
-    faqs, vistos = [], set()
-    for q_, a_, u_ in ASIS_EXTRA: vistos.add(q_.lower()); faqs.append({'q': q_, 'a': a_, 'u': u_})
-    for pg_, h_ in es_pages:
-        for q_, a_ in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', h_, flags=re.S):
-            q_, a_ = html.unescape(re.sub('<[^>]+>', '', q_)).strip(), html.unescape(re.sub('<[^>]+>', '', a_)).strip()
-            if q_.lower() in vistos: continue
-            vistos.add(q_.lower()); faqs.append({'q': q_, 'a': a_, 'u': pg_.path})
-    write('assets/asistente.json', json.dumps(faqs, ensure_ascii=False, separators=(',', ':')))
     if not PREVIEW:
         def alts(pg): return '' if len(LANGS) == 1 else ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{pg.abs(l)}"/>' for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{pg.abs("es")}"/>'
         def imgs(pg):

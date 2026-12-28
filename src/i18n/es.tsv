@@ -115,6 +115,7 @@ d3ca7ea4be	¿Qué vidrio es mejor para una pista de pádel, 10 o 12 mm?
 41771c77e1	Respuestas de nuestras preguntas frecuentes. Para un presupuesto, usa el <a1>configurador 3D</a> o <a2>WhatsApp</a>.
 0a974b3a39	GIMPADEL, inicio
 f3b86b13db	Principal
+d896e16f8f	Idioma / Language
 256a5c2ab3	Abrir menú
 2379976ebf	Migas de pan
 cc54b7ef38	Protección de la red de una pista de pádel personalizada con logo
@@ -228,6 +229,33 @@ a97650b27d	Tu navegador no admite 3D. Puedes enviar la configuración igualmente
 ba9e5a8707	Recibir presupuesto en 24 h
 6c6d5e7000	Modo demo: en el servidor esta solicitud se crea como lead en Odoo CRM con la imagen 3D adjunta.
 7ce9f69457	No hemos podido enviar la solicitud. Escríbenos a sales@gimpadel.com o por WhatsApp.
+4f4aead426	Pistas GIMPADEL instaladas y en juego.
+e7cd84628b	¿No se reproduce? Ver en YouTube ↗
+6f5071b6c4	Vídeo de YouTube en modo de privacidad mejorada. Al reproducirlo, YouTube puede guardar datos en tu navegador.
+01b5b5d81a	Preferencias de cookies
+80942eb906	Usamos cookies técnicas y, si lo aceptas, de análisis (Google Analytics) para medir visitas.
+eba8cfcdb2	Más info
+c2f7200970	Técnicas
+950320502d	Necesarias para el funcionamiento de la web. Siempre activas.
+880c1c8ad4	Análisis
+a792a2e671	Google Analytics: estadísticas anónimas de uso.
+2b004c126c	Rechazar
+8f9f7399af	Aceptar
+9b22298b49	Configurar
+6ec4f5cb38	Guardar selección
+e15c1cde47	Reanudar el carrusel
+8f15497dc6	Pausar el carrusel
+8212b7bc45	Modo claro
+b8a1c6bb0e	Modo oscuro
+aca694a7be	Más información →
+b251b9ef40	No tengo esa respuesta a mano, pero el equipo técnico te contesta enseguida por
+d4c3b84f26	Si buscas precio, diseña tu pista en el
+eff5cd72db	y te mandamos presupuesto en 24 h.
+ae895a2f43	También te puede interesar:
+041ce688a2	Los tres comparten la ingeniería Berilio y miden 20 × 10 m. La Berilio Pro lleva montantes cada 2 m y es la mejor relación calidad-precio. La Berilio Panoramic elimina los montantes de los cristales para ganar visibilidad. La Berilio Full Panoramic además no tiene pilares en las esquinas: es la más espectacular.
+1d4b98b678	Sí. Tenemos pistas en más de 20 países, como Estados Unidos, Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Luxemburgo, Irlanda, Reino Unido, Isla de Man, Hungría, Rumanía, Grecia, Kenia o Australia. Nuestro equipo de logística te acompaña y nuestros instaladores se desplazan a cualquier parte del mundo.
+ffd96d3f5b	¿Cómo contacto con GIMPADEL?
+6b3b1ea3a4	Por WhatsApp o teléfono en el +34 747 74 94 60, por email en sales@gimpadel.com o con el formulario de contacto. Respondemos en menos de 24 h laborables.
 bf4a95bb6c	Aviso legal | GIMPADEL
 20e22c4f32	Aviso legal
 e272ace5ec	Última actualización:
@@ -975,7 +1003,6 @@ acade5459b	${esc(ALT[d.lang])}
 716a81396e	Fabricante de pistas de pádel en España | GIMPADEL
 5b48814e0a	Fabricante de pistas de pádel <em>para clubes de primera</em>
 b8cbc70e38	Diseñamos, fabricamos e instalamos pistas de pádel extraordinarias en cualquier parte del mundo. Producción propia en España, cualquier color RAL y un único partner desde el proyecto hasta el mantenimiento.
-b5c2917ed4	Requião, Portugal · Cubierta Arena Competition
 b4c460516b	años de experiencia
 0fa2660550	Tres décadas de oficio industrial detrás de cada pista. <i>→</i>
 a4d2946a41	países
@@ -1099,7 +1126,7 @@ d51c91a72d	¿Se puede poner el logo del club en la pista?
 304523e0ff	Bamvolea, León · Pistas GIMPADEL
 4f1de0fb80	¿Tienes un proyecto de pádel? <em>Hablemos.</em>
 2cd1c260e5	Contactar
-bb86731f00	Pista de pádel Berilio Full Panoramic de GIMPADEL bajo una cubierta Arena Competition en Requião, Portugal
+e23f258ddb	Pista de pádel panorámica de GIMPADEL con césped azul bajo una cubierta para pistas de pádel
 f6fd7d4718	GIMPADEL en cifras
 987983a376	Pista de pádel GIMPADEL Berilio Pro
 2f7e3699de	Pista de pádel GIMPADEL Berilio Panoramic
@@ -1131,6 +1158,13 @@ e4dfc115f2	Tennispark de Oude Eik
 29d1d54141	AZ Padel
 4fc8144bb0	Pistas de pádel GIMPADEL en Bamvolea León, León, España
 06d902966d	Fabricante español de pistas de pádel panorámicas: Berilio Pro, Panoramic y Full Panoramic. +1.800 proyectos en +20 países, ISO 9001 y 14001. Diséñala en 3D.
+5d64243f4b	Bamvolea y La Milla del Río (León), Padelite (Burgos, 11 pistas) y Medina Sport Center (Medina del Campo), entre otros proyectos
+a0bf390e2c	Requião (Vila Nova de Famalicão) y AZ Padel (Santo Tirso)
+549e651f52	Padel Arena Perugia, Misano World Circuit, Colors Play District, Milano Urban Padel, Passione Padel…
+6a54c3f51c	Padelta Baden City, Padelta Thun y Padelta Arosa (pista flotante en el lago)
+996b255432	Lawn Tennis Club Tonido, Baarlo
+1475d1ef48	Excelsior T.C., Hasselt
+e172693a14	Bill Dixon Racquet Club, Workington
 5f5ef907eb	Fabricante de pistas de pádel: diseño, fabricación, instalación y mantenimiento en todo el mundo.
 178c1c77e3	GIMPADEL Pistas de Pádel
 f12658e8e7	Mención Especial 2025 de la Federación de Pádel de Castilla y León (Gala Padelcyl 2026)
@@ -1861,27 +1895,21 @@ b74e0f23cd	Mapa
 6d59b4068c	Tu proyecto
 d97f7f96e1	¿Tu club es <em>el siguiente?</em>
 45841bae1e	Diseña tu pista en 3D y te enviamos el presupuesto en menos de 24 h. Fabricamos en León e instalamos en cualquier país.
-49c15219bc	Pistas de pádel GIMPADEL en Padelino, Suiza
-2891c1ebb0	Pistas de pádel GIMPADEL en Padelta Thun, Dierikon, Lucerna, Suiza
+78b0418012	Pistas de pádel GIMPADEL en Padel Club Switzerland, Bülach, Zúrich, Suiza
 ac56c6379e	Pistas de pádel GIMPADEL en Padel Arena Perugia, Perugia, Italia
 e5045257a5	Pistas de pádel GIMPADEL en Padelta Puls 5, Zúrich, Suiza
-cc8b045068	Pistas de pádel GIMPADEL en Lawn Tennis Club Tonido, Baarlo, Países Bajos
-f3e3d0792d	Pistas de pádel GIMPADEL en Bill Dixon Racquet Club, Workington, Reino Unido
-78b0418012	Pistas de pádel GIMPADEL en Padel Club Switzerland, Bülach, Zúrich, Suiza
-9a4efd3148	Pistas de pádel GIMPADEL en Excelsior T.C., Hasselt, Bélgica
+174539a5b6	Pistas de pádel GIMPADEL en Padel City, Alemania
+824b8906f3	Pistas de pádel GIMPADEL en Club Sport House Baroni, Penne, Pescara, Italia
 388a9376c9	Pistas de pádel GIMPADEL en Milano Urban Padel, Milán, Italia
 b677b56b84	Pistas de pádel GIMPADEL en Padelite, Burgos, España
-174539a5b6	Pistas de pádel GIMPADEL en Padel City, Alemania
 b5ac2bf0aa	Pistas de pádel GIMPADEL en Padelta Baden City, Baden, Suiza
-2015281202	Pistas de pádel GIMPADEL en Passione Padel, Italia
-530190173b	Pistas de pádel GIMPADEL en Roza Rossa, Estepona, Málaga, España
-824b8906f3	Pistas de pádel GIMPADEL en Club Sport House Baroni, Penne, Pescara, Italia
-74d03f42fa	Pistas de pádel GIMPADEL en La Milla del Río, León, España
+f3e3d0792d	Pistas de pádel GIMPADEL en Bill Dixon Racquet Club, Workington, Reino Unido
+49c15219bc	Pistas de pádel GIMPADEL en Padelino, Suiza
+2891c1ebb0	Pistas de pádel GIMPADEL en Padelta Thun, Dierikon, Lucerna, Suiza
 d7dca03707	Pistas de pádel GIMPADEL en Padelta Milandia, Zúrich, Suiza
 4bcad13eee	Pistas de pádel GIMPADEL en Medina Sport Center, Medina del Campo, Valladolid, España
-8a5620be17	Pistas de pádel GIMPADEL en Padel City Karlsruhe, Karlsruhe, Alemania
 7a7d8d1109	Pistas de pádel GIMPADEL en AZ Padel, Santo Tirso, Portugal
-9c28c00acc	Pistas de pádel GIMPADEL en Portugal Requião, Vila Nova de Famalicão, Portugal
+cc8b045068	Pistas de pádel GIMPADEL en Lawn Tennis Club Tonido, Baarlo, Países Bajos
 b5792eb36b	Padelta Arosa: Una pista de pádel sobre el lago
 486fb84dab	Misano World Circuit: Pádel en un circuito de MotoGP
 23f09b03fe	Padel Arena Perugia: Mejor club de pádel de Italia
@@ -1889,6 +1917,7 @@ b5792eb36b	Padelta Arosa: Una pista de pádel sobre el lago
 be80703fc1	Misano World Circuit, Misano, Italia: ver proyecto
 c60ab55cec	Bamvolea León, León, España: ver proyecto
 6f4756e4e8	Roza Rossa, Estepona, Málaga, España: ver proyecto
+530190173b	Pistas de pádel GIMPADEL en Roza Rossa, Estepona, Málaga, España
 eac1294b52	Padelino, Suiza: ver proyecto
 a8fb70cac2	Padel Club Switzerland, Bülach, Zúrich, Suiza: ver proyecto
 e2c3820793	Pasillo de acceso entre pistas, Padel Club Switzerland
@@ -1897,7 +1926,9 @@ ff6d42008c	Colors Play District, Montesilvano, Italia: ver proyecto
 fd12321845	Club Sport House Baroni, Penne, Pescara, Italia: ver proyecto
 e21f012101	Padelta Thun, Dierikon, Lucerna, Suiza: ver proyecto
 b33784aa01	Excelsior T.C., Hasselt, Bélgica: ver proyecto
+9a4efd3148	Pistas de pádel GIMPADEL en Excelsior T.C., Hasselt, Bélgica
 ea679d99bf	La Milla del Río, León, España: ver proyecto
+74d03f42fa	Pistas de pádel GIMPADEL en La Milla del Río, León, España
 81fd91e350	Padel Arena Perugia, Perugia, Italia: ver proyecto
 baf75a768c	Milano Urban Padel, Milán, Italia: ver proyecto
 4283842a23	Padelta Milandia, Zúrich, Suiza: ver proyecto
@@ -1907,6 +1938,7 @@ fb105f19e8	Medina Sport Center, Medina del Campo, Valladolid, España: ver proye
 7551504382	Padelta Chur City, Chur, Suiza: ver proyecto
 a52d1ac8a4	Padel City, Alemania: ver proyecto
 a269921652	Padel City Karlsruhe, Karlsruhe, Alemania: ver proyecto
+8a5620be17	Pistas de pádel GIMPADEL en Padel City Karlsruhe, Karlsruhe, Alemania
 7c1fd1b053	Club VG, Bruselas, Bélgica: ver proyecto
 5291cbd1fa	Padelta Arosa, Arosa, Suiza: ver proyecto
 45c70b4975	AZ Padel, Santo Tirso, Portugal: ver proyecto
@@ -1923,6 +1955,8 @@ cca57b0118	Proyecto
 37a5f54cb8	Proyecto siguiente
 4b0816bbd5	Cerrar
 5537840c66	Fotos del proyecto
+9c28c00acc	Pistas de pádel GIMPADEL en Portugal Requião, Vila Nova de Famalicão, Portugal
+2015281202	Pistas de pádel GIMPADEL en Passione Padel, Italia
 f1924f4f84	Clubes con pistas de pádel GIMPADEL en España, Italia, Suiza, Bélgica, Reino Unido, Kenia y más de 20 países: fotos de proyectos reales, interior y exterior.
 4d4801ae33	Proyectos de pistas de pádel GIMPADEL
 8ca4e8c921	Misano World Circuit (Misano, Italia)
@@ -2049,7 +2083,6 @@ ed6e1e51f3	En nuestras instalaciones, para controlar la calidad y los plazos de 
 ff44ed7704	Seguimos contigo después del montaje: mantenimiento, reposición del césped y cambio de vidrios rotos.
 e014319ed7	Pistas de pádel GIMPADEL en el club OLAMA de León
 bafd35d66d	El equipo de GIMPADEL en su stand del Padel World Summit de Barcelona
-8f15497dc6	Pausar el carrusel
 6630e20aef	El Soho
 727bcc6729	GetFit Lifestyle
 7d3410f5e7	Magister Colors Village

@@ -25,7 +25,7 @@ KEEP = re.compile(r'^(GIMPADEL|Berilio( (Pro|Panoramic|Full Panoramic))?|Mondo|R
                   r'Passione Paddle|Padelprix León|Bamvolea León|Bamvolea|Misano World Circuit|OLAMA|Colors Play District|Club Sport House Baroni|Padelta Thun|Excelsior T\.C\.|Italian Padel Awards|'
                   r'Worldwide|sales|Portugal|Cookies|Eurocódigos?|ADOK Certificación|Award to THE BEST PADEL CLUB IN ITALY|(© \d{4} )?(GIMPADEL · )?Top padel courts for top padel clubs|'
                   r'\d{1,2} de [a-z]+ de \d{4}|\d{1,2}\.? [^\W\d]+ \d{4}( г\.)?|UNE[- ][\w\-/ ]+|'
-                  r'LED \d+ W [A-Za-z ]+|Instagram|LinkedIn|YouTube|Facebook|[A-Z]{2}|[A-Z]{2} (English|Español|Deutsch|Français|Italiano|Nederlands|Русский))$')
+                  r'LED \d+ W [A-Za-z ]+|Instagram|LinkedIn|YouTube|Facebook|[A-Z]{2}|[A-Z]{2} (English|Español|Deutsch|Français|Italiano|Português|Nederlands|Русский))$')
 
 
 def norm(s): return re.sub(r'\s+', ' ', s).strip()
@@ -135,6 +135,7 @@ def ld_map(obj, f, key=None):
 META = re.compile(r'(<meta (?:name="description"|property="og:(?:title|description)") content=")([^"]*)(")')
 ATTR = re.compile(r'(\s(?:' + '|'.join(ATTRS) + r')=")([^"]*)(")')
 LDS = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
+DATA_JSON = re.compile(r"(\sdata-(?:info|names)=')([^']*)(')")
 DATA_ALT = re.compile(r'(\sdata-alt=")([^"]*)(")')
 
 
@@ -150,6 +151,9 @@ def segments(doc, extra=()):
             v = html.unescape(m.group(2))
             if translatable(v): segs.append(norm(v))
     for m in DATA_ALT.finditer(doc): segs += segments(html.unescape(m.group(2)))
+    for m in DATA_JSON.finditer(doc):
+        for v in json.loads(html.unescape(m.group(2))).values():
+            if translatable(v): segs.append(norm(v))
     t = re.search(r'<title>(.*?)</title>', doc, re.S)
     if t and translatable(html.unescape(t.group(1))): segs.append(norm(html.unescape(t.group(1))))
     for m in LDS.finditer(doc):
@@ -190,18 +194,30 @@ class Translator:
         return s
 
     def attr(self, v):  # valor de atributo escapado
+        if "'+" in v or "+'" in v: return v   # atributo construido en JavaScript: no se toca
         return html.escape(self.tx(html.unescape(v)), quote=True)
 
-    def page(self, doc, tr_keys=(), js_str=()):
+    def page(self, doc, tr_keys=(), js_str=(), js_txt=()):
         # JSON-LD
         doc = LDS.sub(lambda m: m.group(1) + json.dumps(ld_map(json.loads(m.group(2)), self.tx), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + m.group(3), doc)
         doc = re.sub(r'<title>(.*?)</title>', lambda m: '<title>' + self.attr(m.group(1)) + '</title>', doc, count=1, flags=re.S)
         doc = META.sub(lambda m: m.group(1) + self.attr(m.group(2)) + m.group(3), doc)
+        doc = DATA_JSON.sub(lambda m: m.group(1) + html.escape(json.dumps({k: self.tx(v) for k, v in json.loads(html.unescape(m.group(2))).items()}, ensure_ascii=False), quote=True) + m.group(3), doc)
         doc = DATA_ALT.sub(lambda m: m.group(1) + html.escape(self.body(html.unescape(m.group(2))), quote=True) + m.group(3), doc)
         doc = self.body(doc)
         # textos del configurador (JS)
         for s in js_str:
             doc = doc.replace("'" + s + "'", "'" + self.tx(s).replace("'", "\\'") + "'")
+        if js_txt:
+            fr = sorted(js_txt, key=len, reverse=True)
+            def scr(m):
+                t = m.group(0)
+                for x in fr:
+                    if x in t:
+                        y = self.tx(x)
+                        if y != x: t = t.replace(x, y.replace("'", "\\'"))
+                return t
+            doc = re.sub(r'<script>.*?</script>', scr, doc, flags=re.S)
         if '/*TR*/{}' in doc:
             doc = doc.replace('/*TR*/{}', json.dumps({k: self.tx(k) for k in tr_keys if translatable(k)}, ensure_ascii=False))
         return doc
@@ -229,7 +245,7 @@ if __name__ == '__main__' and sys.argv[1:2] == ['extract']:
     seen = {}
     extra = json.load(open(os.path.join(DIR, '_extra.json'), encoding='utf-8')) if os.path.exists(os.path.join(DIR, '_extra.json')) else []
     files = [f for f in glob.glob(os.path.join(root, 'web', '**', 'index.html'), recursive=True)
-             if not re.search(r'/web/(en|de|fr|it|nl|ru)/', f)]
+             if not re.search(r'/web/(en|de|fr|it|pt|nl|ru)/', f)]
     for f in sorted(files):
         for s in segments(open(f, encoding='utf-8').read(), extra):
             seen.setdefault(sid(s), s)
@@ -237,5 +253,5 @@ if __name__ == '__main__' and sys.argv[1:2] == ['extract']:
         fh.write('# id\ttexto en español (generado; no editar)\n')
         for k, v in seen.items(): fh.write(f'{k}\t{v}\n')
     print(len(seen), 'segmentos', sum(len(v.split()) for v in seen.values()), 'palabras')
-    for l in ('en', 'de', 'fr', 'it', 'nl', 'ru'):
+    for l in ('en', 'it', 'fr', 'de', 'pt'):
         d = load(l); print(l, 'faltan', sum(1 for k in seen if k not in d))

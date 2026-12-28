@@ -705,7 +705,7 @@ CON_JS = r"""<script>
 var q=new URLSearchParams(location.search).get('tipo');if(q){var r=f.querySelector('input[name=tipo][value="'+q+'"]');if(r)r.checked=true}
 f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
 m.className='msg';b.disabled=true;b.textContent='Enviando…';
-var d=Object.fromEntries(new FormData(f));d.canal='contacto';d.configuracion={'Tipo de consulta':d.tipo,'Modelo':'Consulta web'};d.origen=location.href;d.idioma='es';d.utm=Object.fromEntries(new URLSearchParams(location.search));
+var d=Object.fromEntries(new FormData(f));d.canal='contacto';d.configuracion={'Tipo de consulta':d.tipo,'Modelo':'Consulta web'};d.origen=location.href;d.idioma=document.documentElement.lang||'es';d.utm=Object.fromEntries(new URLSearchParams(location.search));
 var demo=location.protocol==='file:';
 (demo?Promise.reject({demo:1}):fetch('/api/odoo-lead.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j})}))
 .then(function(){m.className='msg ok';m.textContent='¡Gracias! Te respondemos en menos de 24 h laborables.';b.textContent='Mensaje enviado';window.gtag&&gtag('event','generate_lead',{form:'contacto'})})

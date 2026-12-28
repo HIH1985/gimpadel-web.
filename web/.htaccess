@@ -41,7 +41,6 @@ Redirect 301 /padel-en-el-mundo/exportacion-pistas-de-padel-a-paises-internacion
 Redirect 301 /padel-en-el-mundo/world-padel-tour-y-la-internacionalizacion-del-padel/ /blog-pistas-de-padel/internacionalizacion-del-padel/
 
 # Resto de la web anterior (páginas, fichas, idiomas y proyectos) → equivalentes nuevas
-RedirectMatch 301 ^/en/?$ /
 RedirectMatch 301 ^/fr/?$ /
 RedirectMatch 301 ^/it/?$ /
 RedirectMatch 301 ^/contexto\-ambiental/?$ /quienes-somos/
@@ -58,23 +57,22 @@ RedirectMatch 301 ^/politica\-de\-cookies\-ue/?$ /politica-de-cookies/
 RedirectMatch 301 ^/politica\-privacidad/?$ /politica-de-privacidad/
 RedirectMatch 301 ^/presupuesto\-pistas\-padel/?$ /configurador-pista-padel-3d/
 RedirectMatch 301 ^/tipos\-pistas\-de\-padel/?$ /blog-pistas-de-padel/pista-panoramica-o-normal/
-RedirectMatch 301 ^/en/blog\-padel\-courts/?$ /blog-pistas-de-padel/
-RedirectMatch 301 ^/en/company\-installation\-padel\-courts/?$ /quienes-somos/
-RedirectMatch 301 ^/en/contact\-gimpadel/?$ /contacto/
-RedirectMatch 301 ^/en/datasheet\-berilio/?$ /pistas/berilio-pro/
-RedirectMatch 301 ^/en/datasheet\-berilio\-panoramic/?$ /pistas/berilio-panoramic/
-RedirectMatch 301 ^/en/datasheet\-berilio\-super\-panoramic/?$ /pistas/berilio-full-panoramic/
-RedirectMatch 301 ^/en/environmental\-context/?$ /quienes-somos/
-RedirectMatch 301 ^/en/installation\-padel\-courts/?$ /quienes-somos/
-RedirectMatch 301 ^/en/legal\-warning/?$ /aviso-legal/
-RedirectMatch 301 ^/en/padel\-court/most\-common\-mistakes\-when\-choosing\-your\-padel\-court/?$ /blog-pistas-de-padel/errores-al-elegir-pista-de-padel/
-RedirectMatch 301 ^/en/padel\-court/padel\-court\-manufacture/?$ /blog-pistas-de-padel/como-se-fabrica-una-pista-de-padel/
-RedirectMatch 301 ^/en/padel\-courts\-budget/?$ /configurador-pista-padel-3d/
-RedirectMatch 301 ^/en/padel\-in\-the\-world/export\-padel\-courts/?$ /blog-pistas-de-padel/exportacion-pistas-de-padel/
-RedirectMatch 301 ^/en/padel\-in\-the\-world/world\-padel\-tour\-and\-the\-internationalization\-of\-padel\-tennis/?$ /blog-pistas-de-padel/internacionalizacion-del-padel/
-RedirectMatch 301 ^/en/privacy\-policy/?$ /politica-de-privacidad/
-RedirectMatch 301 ^/en/quality\-and\-environment\-policy/?$ /quienes-somos/
-RedirectMatch 301 ^/en/types\-of\-padel\-courts/?$ /blog-pistas-de-padel/pista-panoramica-o-normal/
+RedirectMatch 301 ^/en/blog\-padel\-courts/?$ /en/padel-court-blog/
+RedirectMatch 301 ^/en/company\-installation\-padel\-courts/?$ /en/about-us/
+RedirectMatch 301 ^/en/contact\-gimpadel/?$ /en/contact/
+RedirectMatch 301 ^/en/datasheet\-berilio/?$ /en/padel-courts/berilio-pro/
+RedirectMatch 301 ^/en/datasheet\-berilio\-panoramic/?$ /en/padel-courts/berilio-panoramic/
+RedirectMatch 301 ^/en/datasheet\-berilio\-super\-panoramic/?$ /en/padel-courts/berilio-full-panoramic/
+RedirectMatch 301 ^/en/environmental\-context/?$ /en/about-us/
+RedirectMatch 301 ^/en/installation\-padel\-courts/?$ /en/about-us/
+RedirectMatch 301 ^/en/legal\-warning/?$ /en/legal-notice/
+RedirectMatch 301 ^/en/padel\-court/most\-common\-mistakes\-when\-choosing\-your\-padel\-court/?$ /en/padel-court-blog/mistakes-when-choosing-a-padel-court/
+RedirectMatch 301 ^/en/padel\-court/padel\-court\-manufacture/?$ /en/padel-court-blog/how-a-padel-court-is-made/
+RedirectMatch 301 ^/en/padel\-courts\-budget/?$ /en/padel-court-3d-configurator/
+RedirectMatch 301 ^/en/padel\-in\-the\-world/export\-padel\-courts/?$ /en/padel-court-blog/padel-court-export/
+RedirectMatch 301 ^/en/padel\-in\-the\-world/world\-padel\-tour\-and\-the\-internationalization\-of\-padel\-tennis/?$ /en/padel-court-blog/padel-internationalisation-premier-padel/
+RedirectMatch 301 ^/en/quality\-and\-environment\-policy/?$ /en/about-us/
+RedirectMatch 301 ^/en/types\-of\-padel\-courts/?$ /en/padel-court-blog/panoramic-vs-standard-padel-court/
 RedirectMatch 301 ^/fr/avis\-juridique/?$ /aviso-legal/
 RedirectMatch 301 ^/fr/berilio\-panoramic\-2/?$ /pistas/berilio-panoramic/
 RedirectMatch 301 ^/fr/blog\-fr/?$ /blog-pistas-de-padel/
@@ -112,10 +110,10 @@ RedirectMatch 301 ^/it/tipi\-campi\-di\-padel/?$ /blog-pistas-de-padel/pista-pan
 RedirectMatch 301 ^/it/scheda\-tecnica\-berillio\-panoramic/?$ /pistas/berilio-panoramic/
 RedirectMatch 301 ^/it/scheda\-tecnica\-berillio\-super\-panoramic/?$ /pistas/berilio-full-panoramic/
 RedirectMatch 301 ^/proyecto/arosa\-padel\-i\-floating\-padel\-court/?$ /plataforma-flotante-pista-padel/
-RedirectMatch 301 ^/en/proyecto/floating\-padel\-arosa/?$ /plataforma-flotante-pista-padel/
+RedirectMatch 301 ^/en/proyecto/floating\-padel\-arosa/?$ /en/floating-padel-court-platform/
 RedirectMatch 301 ^/fr/proyecto/arosa\-padel\-i\-terrain\-de\-padel\-flottant/?$ /plataforma-flotante-pista-padel/
 RedirectMatch 301 ^/proyecto(/.*)?$ /proyectos-pistas-padel/
-RedirectMatch 301 ^/en/proyecto(/.*)?$ /proyectos-pistas-padel/
+RedirectMatch 301 ^/en/proyecto(/.*)?$ /en/padel-court-projects/
 RedirectMatch 301 ^/fr/proyecto(/.*)?$ /proyectos-pistas-padel/
 RedirectMatch 301 ^/it/proyecto(/.*)?$ /proyectos-pistas-padel/
 

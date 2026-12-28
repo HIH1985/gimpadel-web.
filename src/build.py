@@ -1910,7 +1910,7 @@ QS_CSS += """
 .wa{background:#0a0a0b;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 1px rgba(43,170,226,.25)}.wa svg{fill:#2baae2}.wa:hover{box-shadow:0 14px 36px rgba(0,0,0,.32),inset 0 0 0 1px rgba(43,170,226,.6)}
 """
 QS_CSS += """
-.plb img{object-position:25%% 60%%}
+.plh img{object-position:30%% 55%%}.plh h1{max-width:18ch}@media(max-width:700px){.plh img{object-position:22%% 50%%}}
 """
 QS_CSS += """
 .p3d-h{max-width:780px;margin-bottom:28px}.p3d-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}

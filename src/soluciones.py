@@ -352,10 +352,9 @@ def page_plataformas():
            ('¿Cómo pido presupuesto?', 'Cuéntanos dónde quieres instalar la pista desde la página de contacto o por WhatsApp. Te respondemos en menos de 24 h.')]
     body = f'''{header(pg, 'plataforma', solid=True)}
 <main id="main">
-<section class="ph-hero"><div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Plataformas para pistas de pádel</nav>
+<section class="ph-hero hbg plh">{picture(pg, 'plataforma-terraza', 'Pista de pádel GIMPADEL de vidrio sobre plataforma portátil en la terraza de un edificio de oficinas, con bancos GIMPADEL', '100vw', eager=True)}<div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Plataformas para pistas de pádel</nav>
 <span class="eb">Plataformas GIMPADEL</span><h1>Plataformas para pistas de pádel: <em>en tierra o sobre el agua</em></h1>
-<p class="lead" style="max-width:760px">Monta tu pista donde otros no pueden. Sin obra civil sobre cualquier superficie, o flotando sobre un lago. Diseñamos, fabricamos e instalamos plataforma y pista.</p></div></section>
-<section class="cbn plb" aria-label="Pista GIMPADEL sobre plataforma portátil">{picture(pg, 'plataforma-terraza', 'Pista de pádel GIMPADEL de vidrio sobre plataforma portátil en la terraza de un edificio de oficinas, con bancos GIMPADEL', '100vw', eager=True)}</section>
+<p class="lead">Monta tu pista donde otros no pueden. Sin obra civil sobre cualquier superficie, o flotando sobre un lago. Diseñamos, fabricamos e instalamos plataforma y pista.</p></div></section>
 <section><div class="w plg2">
 {card('plataforma-portatil-pista-padel/', 'plataforma-terraza-card', 'Pista de pádel GIMPADEL sobre plataforma portátil en una terraza urbana', 'Plataforma portátil', 'Tu pista, <em>sin obra</em>', ['Se instala en 1–2 días por pista', 'Salva desniveles de hasta 1,50 m', 'Aluminio y paneles VIROC, 100 % reutilizable'], 'Ver plataforma portátil')}
 {card('plataforma-flotante-pista-padel/', 'proyecto-arosa-lago-flotante', 'Pista de pádel GIMPADEL sobre una plataforma flotante en el lago de Arosa, Suiza', 'Plataforma flotante', 'Juega <em>sobre el agua</em>', ['Lagos, embalses, puertos y dársenas', 'Anclada al fondo, con pasarela desde la orilla', 'Caso real: lago de Arosa (Suiza), 2025'], 'Ver plataforma flotante')}

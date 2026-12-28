@@ -21,6 +21,8 @@ jobs:
           rm -rf dist && cp -r web dist
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
           printf '\n<IfModule mod_headers.c>\nHeader set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> dist/.htaccess
+          # Temporal: muestra la ruta de la carpeta en el servidor (para proteger pruebas con contraseña)
+          printf '<?php echo __DIR__;' > dist/ruta-servidor-x7k2.php
       - name: Subir por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

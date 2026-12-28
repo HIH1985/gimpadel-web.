@@ -1,5 +1,31 @@
 # GIMPADEL · generado por src/build.py — no editar a mano
 ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+# Una sola dirección para Google: siempre https y siempre con www (pruebas.gimpadel.com no se toca)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^gimpadel\.com$ [NC]
+RewriteRule ^ https://www.gimpadel.com%{REQUEST_URI} [L,R=301]
+# Restos del WordPress anterior: el acceso de administración queda cerrado; las fotos antiguas siguen sirviéndose
+RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-admin(/.*)?|wp-config\.php|wp-includes/.*\.php)$ - [F,L]
+RewriteRule ^(feed|comments/feed)/?$ /blog-pistas-de-padel/ [L,R=301]
+# Cortafuegos: escáneres y herramientas de ataque automatizadas (los buscadores y asistentes de IA legítimos sí entran)
+RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|masscan|zgrab|nmap|nuclei|acunetix|netsparker|wpscan|dirbuster|gobuster|feroxbuster|ffuf|wfuzz|hydra|httrack|libwww-perl|python-requests|python-urllib|aiohttp|go-http-client|scrapy|zmeu|morfeus|jorgee) [NC,OR]
+RewriteCond %{HTTP_USER_AGENT} ^$
+RewriteRule ^ - [F,L]
+# Inyecciones y rutas que buscan los atacantes
+RewriteCond %{QUERY_STRING} (union[^a-z]*select|<script|%3Cscript|base64_(en|de)code|\.\./|etc/passwd|proc/self|concat\(|information_schema|sleep\() [NC]
+RewriteRule ^ - [F,L]
+RewriteRule (^|/)\.(env|git|svn|hg|htpasswd|DS_Store|idea|vscode)(/|$) - [F,L]
+RewriteRule (^|/)(phpmyadmin|adminer|pma|myadmin|cgi-bin)(/|$) - [F,NC,L]
+RewriteRule \.(sql|bak|old|orig|swp|log|ini|sh|zip|tar|gz|7z|rar)$ - [F,NC,L]
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|POST|OPTIONS)$
+RewriteRule ^ - [F,L]
+</IfModule>
 
 # Blog: URL de la web anterior → nuevas
 Redirect 301 /pistas-de-padel/fabricacion-de-pista-de-padel/ /blog-pistas-de-padel/como-se-fabrica-una-pista-de-padel/
@@ -103,6 +129,8 @@ Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 Header always set Cross-Origin-Opener-Policy "same-origin"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' data: blob: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+Header always set X-Permitted-Cross-Domain-Policies "none"
 Header always unset X-Powered-By
 Header unset X-Powered-By
 </IfModule>

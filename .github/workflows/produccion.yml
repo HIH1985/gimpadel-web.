@@ -1,0 +1,44 @@
+# Publica la web DEFINITIVA en www.gimpadel.com por FTP. Solo se ejecuta a mano:
+#   GitHub > Actions > «Publicar en producción» > Run workflow > escribir PUBLICAR
+# Los datos del FTP de producción NO están aquí: GitHub > Settings > Secrets and variables > Actions
+#   PROD_FTP_SERVER    (ej. ftp.gimpadel.com)
+#   PROD_FTP_USERNAME  (usuario FTP con acceso a la carpeta pública de www.gimpadel.com)
+#   PROD_FTP_PASSWORD
+#   PROD_FTP_DIR       (carpeta remota, ej. /public_html/)
+# No borra nada del servidor que no haya subido este mismo botón (el WordPress anterior queda intacto).
+name: Publicar en producción
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: 'Escribe PUBLICAR para subir la web a www.gimpadel.com'
+        required: true
+concurrency: produccion
+jobs:
+  deploy:
+    if: ${{ inputs.confirmar == 'PUBLICAR' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar que la web es indexable y no lleva restos de pruebas
+        run: |
+          rm -rf dist && cp -r web dist
+          if grep -q "Disallow: /$" dist/robots.txt; then echo "robots.txt bloquea la web"; exit 1; fi
+          if grep -q "X-Robots-Tag" dist/.htaccess; then echo ".htaccess lleva noindex"; exit 1; fi
+          if grep -rl 'name="robots" content="noindex' dist --include=index.html | grep -v firmas-navidad; then echo "páginas con noindex"; exit 1; fi
+          rm -f dist/ruta-servidor-*.php
+          test -f dist/index.html && test -f dist/sitemap.xml
+      - name: Subir por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.PROD_FTP_SERVER }}
+          username: ${{ secrets.PROD_FTP_USERNAME }}
+          password: ${{ secrets.PROD_FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ secrets.PROD_FTP_DIR }}
+          protocol: ftps
+          exclude: |
+            **/.git*
+            **/.git*/**
+            api/odoo-config.php
+            firmas-navidad/**

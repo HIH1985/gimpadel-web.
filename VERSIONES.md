@@ -208,6 +208,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v201-az-padel | 2026-12-28 | Proyecto AZ Padel (Santo Tirso, Portugal) en Proyectos y en el mapa; logo AZ Padel en el bloque de clientes (10 logos: 5 + 5, 2 por fila en móvil). Caras del público difuminadas |
 | v202-az-padel-galeria | 2026-12-28 | AZ Padel: dos fotos más en la galería del proyecto (pista y pasillo), con la cara del operario difuminada |
 | v203-seo-imagenes | 2026-12-28 | SEO antes del lanzamiento: 104 imágenes con nombre descriptivo (pista-padel…, pistas-padel-<club>…), huella ?v= contra la caché del navegador, textos alternativos descriptivos por defecto, imágenes en el sitemap, títulos y descripciones ajustados, imagen social del artículo de Padelta, tabla del blog sin desbordar en móvil |
+| v204-portada-seguridad | 28/12/2026 | Nuevas capas de portada con nombres SEO (cubierta, césped, estructura, iluminación); responsive 320 px del configurador; accesibilidad; cortafuegos .htaccess (escáneres, inyecciones, archivos sensibles, métodos) y CSP; flujo de publicación a producción |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

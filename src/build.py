@@ -2361,6 +2361,7 @@ def main():
                 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User',
                 'meta-externalagent', 'Meta-ExternalFetcher', 'MistralAI-User', 'Amazonbot', 'CCBot', 'cohere-ai', 'YouBot', 'LinkedInBot', 'Twitterbot', 'facebookexternalhit']
         rob = '# Buscadores y asistentes de IA: bienvenidos\n' + ''.join(f'User-agent: {b}\n' for b in bots) + 'Allow: /\nDisallow: /api/\n\n'
+        open(os.path.join(OUT, 'googlee18f36f4ff0e3c80.html'), 'w').write('google-site-verification: googlee18f36f4ff0e3c80.html')   # Search Console (no borrar)
         write('robots.txt', rob + f'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n')
         if not PREVIEW: write('.htaccess', htaccess())
         write('llms.txt', llms_txt())

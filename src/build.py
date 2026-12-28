@@ -1251,7 +1251,7 @@ function total(){return groups.reduce(function(a,g){return a+g.q},0)}
 function flat(g){return{'Modelo':lab('modelo',g.m),'Tamaño':g.z==='individual'?'Individual 20 × 6 m':'Pádel 20 × 10 m','Estructura':est(g)+(g.bi?' + '+T('malla')+' '+ralOf(g.c2)+' ('+g.c2+')':''),'Césped':g.t+(g.f&&g.f!=='Sin preferencia'?' · '+g.f:''),'Iluminación':ilu(g),'Báculo':{auto:'Recomendado para el modelo',recto:'Recto',curvo:'Curvo',z:'En Z'}[g.b],'Vidrio':g.v,'Ubicación':g.u,'Entradas':g.e,'Extras':g.x.join(', ')||'—','Nº de pistas':g.q}}
 function sc(){return $('#f-tipo').value!=='Presupuesto de pistas'}
 function bl(){return sc()?'Enviar consulta':'Recibir presupuesto en 24 h'}
-function mode(){var ct=sc();$('.sum').classList.toggle('sc',ct);$('#f-x').placeholder=ct?'Cuéntanos qué necesitas':'Cuéntanos tu proyecto (opcional)';var b=$('#send');if(!b.disabled)b.firstChild.textContent=bl()}
+function mode(){var ct=sc();$('.sum').classList.toggle('sc',ct);var cf=$('.cfg');if(cf)cf.classList.toggle('csc',ct);$('#f-x').placeholder=ct?'Cuéntanos qué necesitas':'Cuéntanos tu proyecto (opcional)';var b=$('#send');if(!b.disabled)b.firstChild.textContent=bl()}
 function conf(){var c={'Tipo de solicitud':$('#f-tipo').value};if(sc())return c;if(XIN.length)c['También le interesa']=XIN.join(', ');if(logoData)c['Logo del cliente']=T('Adjunto');if($('#f-obra').value)c['Estado de la obra']=$('#f-obra').value;
  if(groups.length===1)return Object.assign(c,flat(groups[0]));
  var ms=[];groups.forEach(function(g){var m=lab('modelo',g.m);if(ms.indexOf(m)<0)ms.push(m)});c['Modelo']=ms.join(' + ');c['Nº de pistas']=total();
@@ -1829,6 +1829,9 @@ QS_CSS += """
 """
 QS_CSS += """
 .tc .flg{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:4px 0 16px}.tc .flg img{width:auto;max-width:100%%;object-fit:contain}.tc .flp{gap:12px 20px}.tc .flp .b,.tc .flp .lg{background:none;border:0;padding:0}.tc .flp img{height:22px}.tc .flk{display:inline-block;margin-bottom:12px}
+"""
+QS_CSS += """
+.cfg.csc #grp,.cfg.csc #gh,.cfg.csc #steps{display:none}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

@@ -1553,10 +1553,10 @@ FX_PROY = {   # carrusel de fotos reales en cada página de modelo (clasificado 
     'full': ['proyecto-padel-arena-perugia', 'proyecto-olama-leon', 'proyecto-medina-sport-center', 'proyecto-arosa-lago-flotante', 'proyecto-misano-world-circuit', 'proyecto-padelite-burgos']}
 def fotos_modelo(pg, key, nombre):
     info = {sl: (n, l) for sl, n, l, _ in PROYECTOS + MUNDO}
-    it = ''.join(f'<figure class="fmc-i">{picture(pg, sl, f"Pista {nombre} de GIMPADEL en {info[sl][0]} ({info[sl][1]})", "(max-width:700px) 86vw, 560px")}<figcaption><b>{esc(info[sl][0])}</b>{esc(info[sl][1])}</figcaption></figure>' for sl in FX_PROY[key])
-    return f'''<section id="fotos" class="fmc" aria-label="Fotos reales de la {nombre}"><div class="w"><div class="fmc-h"><div><span class="eb">Instalaciones reales</span><h2>La {nombre}, <em>en clubes de verdad</em></h2></div>
+    it = ''.join(f'<figure class="fmc-i">{picture(pg, sl, f"Pista {nombre} de GIMPADEL en {info[sl][0]} ({info[sl][1]})", "(max-width:700px) 86vw, 560px")}</figure>' for sl in FX_PROY[key])
+    return f'''<section id="fotos" class="fmc" aria-label="Fotos reales de la {nombre}"><div class="w"><div class="fmc-h"><div><h2>La {nombre}, <em>en clubes de verdad</em></h2></div>
 <div class="fmc-n"><button type="button" class="fmc-b" data-d="-1" aria-label="Foto anterior">←</button><button type="button" class="fmc-b" data-d="1" aria-label="Foto siguiente">→</button></div></div>
-<div class="fmc-t" tabindex="0">{it}</div><a class="fmc-k" href="{pg.u('proyectos-pistas-padel/')}">Ver todos los proyectos →</a></div></section>
+<div class="fmc-t" tabindex="0">{it}</div></div></section>
 <script>document.querySelectorAll('.fmc').forEach(function(c){{var t=c.querySelector('.fmc-t');c.querySelectorAll('.fmc-b').forEach(function(b){{b.onclick=function(){{var f=t.querySelector('.fmc-i');t.scrollBy({{left:(+b.dataset.d)*(f.offsetWidth+16),behavior:'smooth'}})}}}})}})</script>'''
 
 _IK = [('Medidas', '20 × 10 m', '<path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>'),

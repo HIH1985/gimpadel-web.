@@ -185,6 +185,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v178-ficha-resumida | 2026-12-28 | Berilio Pro, Panoramic y Full Panoramic: la sección de especificaciones queda solo con el resumen (estructura, vidrio, iluminación y césped). La ficha técnica completa ya no se despliega en la página: el botón lleva al formulario para descargarla. |
 | v179-carrusel-fotos-modelo | 2026-12-28 | Berilio Pro, Panoramic y Full Panoramic: carrusel de fotos reales de clubes con ese modelo, justo encima de la ficha técnica en resumen (6 fotos por modelo, con flechas y deslizamiento en móvil). |
 | v180-portada-premios | 2026-12-28 | Blog: nueva portada de la noticia de las menciones de Padelcyl y FELE (trofeo enmarcado sobre fondo azul de marca, en lugar de la foto con laterales desenfocados). |
+| v181-carrusel-limpio | 2026-12-28 | Carrusel de fotos de los modelos Berilio: solo título, flechas y fotos (fuera la etiqueta, los pies de foto y el enlace a proyectos). |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

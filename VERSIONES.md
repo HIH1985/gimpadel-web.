@@ -199,6 +199,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v192-portada-requiao | 2026-12-28 | Portada nueva: interior de la cubierta Arena Competition de Requião con la Berilio Full Panoramic montándose por capas; tarjetas de modelo unificadas al estilo de la Berilio Pro; interruptor día/noche desactivado (siempre modo día); proyecto Portugal Requião con 6 fotos |
 | v193-boton-proyectos-logos | 2026-12-28 | Portada: el 5.º azulejo de proyectos es el botón «Descubre todos nuestros proyectos» (sale Padel City); arreglo de la rejilla en móvil; logos de Union Sport, Club VG y Padelino en el carrusel de clientes |
 | v194-carrusel-solo-logos | 2026-12-28 | Carrusel de clientes de la portada: solo logos, sin la fila de nombres escritos |
+| v195-logos-estaticos | 2026-12-28 | Portada: los logos de clientes dejan de ser carrusel; bloque estático con 7 logos fijos (Bamvolea, Padelta, Padel City, GO fit, AC Padel, Momento, Tennispark de Oude Eik) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

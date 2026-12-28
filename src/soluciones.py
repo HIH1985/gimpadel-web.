@@ -520,20 +520,27 @@ def page_accesorios():
 
 
 def home_soluciones(pg):
-    def card(cls, href, eb, h, p, stats, img, alt, sizes, go):
-        st = ''.join(f'<li><b>{v}</b><span>{t}</span></li>' for v, t in stats)
-        return (f'<a class="shw {cls}" href="{pg.u(href)}">{picture(pg, img, alt, sizes)}<div class="sxt"><span class="eb">{eb}</span>'
-                f'<h3>{h}</h3><p>{p}</p><ul class="sxs">{st}</ul><span class="sxg">{go} <i aria-hidden="true">→</i></span></div></a>')
+    def card(href, h, p, img, alt):
+        return (f'<a class="shs" href="{pg.u(href)}">{picture(pg, img, alt, "(max-width:960px) 100vw, 420px")}'
+                f'<div class="sst"><h3>{h}</h3><p>{p}</p><span class="sxg">Ver <i aria-hidden="true">→</i></span></div></a>')
+    ic = {
+        '200': '<path d="M14 37V9h8"/><rect class="ac" x="21" y="6" width="8" height="6" rx="1"/><path class="ry" d="M25 15v6M21.5 14l-2.5 5M28.5 14l2.5 5"/>',
+        '240': '<path d="M20 37V9"/><path d="M9 9h22"/><rect class="ac" x="9" y="7" width="22" height="3" rx="1.5"/><path class="ry" d="M12 14v5M20 14v6M28 14v5"/>',
+        '320': '<path d="M20 37V9"/><path d="M8 9h24"/><rect class="ac" x="8" y="7" width="24" height="3" rx="1.5"/><path class="ry" d="M10 14v6M15 14v7M20 14v8M25 14v7M30 14v6"/>',
+        'perimetral': '<rect class="ac" x="6" y="9" width="28" height="14" rx="1.5"/><path class="ry" d="M10 27v4M16 27v5M24 27v5M30 27v4"/><path d="M6 36h28"/>'}
+    blog = 'blog-pistas-de-padel/iluminacion-pistas-de-padel/'
+    luces = [('200', 'LED 200 W', '579 lx · Clase II', blog, ''), ('240', 'LED 240 W', '697 lx · Clase II', blog, ''),
+             ('320', 'LED 320 W', '788 lx · Clase I', blog, ''), ('perimetral', 'LED perimetral', '1.000 lx · Clase I', 'accesorios-pistas-padel/#iluminacion-perimetral', 'Nuevo')]
+    lt = ''.join(f'<a class="ilk{" ilp" if k == "perimetral" else ""}" href="{pg.u(u)}">{f"<em>{n}</em>" if n else ""}<svg viewBox="0 0 40 40" aria-hidden="true">{ic[k]}</svg><b>{t}</b><small>{d}</small></a>' for k, t, d, u, n in luces)
     return f'''<section id="cubiertas" class="sxw" aria-labelledby="sol-t"><div class="w">
-<div class="sxh"><div><span class="eb">Más allá de la pista</span>
-<h2 id="sol-t">Cubiertas, plataformas y accesorios <em>para tu proyecto completo</em></h2></div>
-<p class="lead">Pista, cubierta, base y equipamiento en un único proyecto y con un solo interlocutor. Juega los 12 meses y monta tu club casi en cualquier lugar.</p></div>
-<div class="sxg3">
-{card('shw1', 'cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'Aluminio 6082 T6 y membrana de PVC para una pista o un club entero, calculadas según Eurocódigos.', [('23 m', 'de luz libre'), ('4 pistas', 'bajo una estructura'), ('10 m', 'de altura central')], 'cubierta-obra-exterior', 'Cubierta GIMPADEL de aluminio y membrana blanca sobre una pista de pádel en La Milla del Río', '(max-width:960px) 100vw, 1000px', 'Ver cubiertas')}
-{card('shw2', 'plataforma-portatil-pista-padel/', 'Plataforma portátil', 'Tu pista, sin obra', 'Base modular de aluminio y VIROC que se monta en días y se reutiliza.', [('1–2 días', 'por pista'), ('1,50 m', 'de desnivel')], 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave', '(max-width:960px) 100vw, 640px', 'Cómo funciona')}
-{card('shw3', 'accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'Protecciones con tu logo, bancos, papeleras y marcadores a juego con la pista.', [('Tu logo', 'en la red'), ('RAL', 'a elegir')], 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel', '(max-width:960px) 100vw, 640px', 'Ver accesorios')}
-<a class="shled" href="{pg.u('accesorios-pistas-padel/#iluminacion-perimetral')}"><div class="sxt2"><span class="eb">Nuevo · Iluminación LED perimetral</span><h3>Cada pista, <em>dibujada con luz</em></h3><p>Líneas LED suspendidas que marcan el contorno de cada pista. La imagen premium que hace que tu club se recuerde.</p><span class="sxg">Descúbrela <i aria-hidden="true">→</i></span></div>{svg_led('led ledh')}</a>
-</div></div></section>
+<div class="ssh"><span class="eb">Más allá de la pista</span><h2 id="sol-t">Completa tu <em>proyecto</em></h2></div>
+<div class="ssg">
+{card('cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'cubierta-obra-exterior', 'Cubierta GIMPADEL de aluminio y membrana blanca sobre una pista de pádel')}
+{card('accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel')}
+{card('plataforma-portatil-pista-padel/', 'Bases portátiles', 'Tu pista, sin obra', 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave')}
+</div>
+<div class="ilw" id="iluminacion"><div class="ilh"><h3>Tipos de iluminación</h3><p>8 focos LED por pista o línea LED perimetral.</p></div><div class="ilg">{lt}</div></div>
+</div></section>
 '''
 
 # ------------------------------------------------------------------ CONTACTO

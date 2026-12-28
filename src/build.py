@@ -1833,6 +1833,27 @@ QS_CSS += """
 QS_CSS += """
 .cfg.csc #grp,.cfg.csc #gh,.cfg.csc #steps{display:none}
 """
+QS_CSS += """
+.ssh{margin-bottom:26px}.ssh h2{margin:6px 0 0}
+.ssg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shs{position:relative;display:block;height:340px;border-radius:22px;overflow:hidden;color:#fff;isolation:isolate;background:#111}
+.shs picture{position:absolute;inset:0;z-index:-2}.shs img{width:100%%;height:100%%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.shs:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,11,0) 30%%,rgba(10,10,11,.6) 60%%,rgba(10,10,11,.92) 100%%)}
+.shs:hover img{transform:scale(1.06)}.sst{position:absolute;inset:auto 0 0 0;padding:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sst h3{color:#fff;margin:0;font-size:clamp(1.4rem,2vw,1.75rem);width:100%%}.sst p{margin:0;color:#d5d9df;font-size:.95rem}
+.shs:hover .sxg{background:#fff;color:#0a0a0b}.shs:hover .sxg i{transform:translateX(4px)}
+.ilw{margin-top:18px;border-radius:22px;padding:26px 28px;background:radial-gradient(120%% 140%% at 85%% 50%%,#0d2b52 0%%,#0a0a0b 65%%);color:#fff;display:grid;grid-template-columns:.8fr 2fr;gap:24px;align-items:center}
+.ilh h3{color:#fff;margin:0 0 4px;font-size:clamp(1.3rem,1.8vw,1.6rem)}.ilh p{color:#aeb4bd;margin:0;font-size:.92rem}
+.ilg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ilk{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 10px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.03);color:#fff;transition:border-color .25s,background .25s,transform .25s}
+.ilk:hover{border-color:#7fd3f7;background:rgba(127,211,247,.08);transform:translateY(-2px)}
+.ilk svg{width:40px;height:40px;fill:none;stroke:#c3c9d2;stroke-width:1.6;stroke-linecap:round}.ilk svg .ac{stroke:#7fd3f7}.ilk svg .ry{stroke:#7fd3f7;opacity:.7}
+.ilk b{font-size:.98rem}.ilk small{color:#9aa3ae;font-size:.78rem}
+.ilk em{position:absolute;top:8px;right:8px;font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--grad);color:#fff;border-radius:999px;padding:2px 7px}
+.ilp{border-color:rgba(127,211,247,.45);box-shadow:0 0 24px rgba(41,171,226,.18) inset}
+@media(max-width:960px){.ssg{grid-template-columns:1fr}.shs{height:260px}.ilw{grid-template-columns:1fr}}
+@media(max-width:560px){.ilg{grid-template-columns:repeat(2,1fr)}.ilw{padding:22px 18px}}
+"""
 CSS += QS_CSS
 QS_JS = r"""<script>
 (function(){var t=document.querySelector('.tl');if(!t)return;

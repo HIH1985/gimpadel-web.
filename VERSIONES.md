@@ -168,6 +168,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v161-orden-portada | 2026-12-28 | Portada: «Un único partner en todo el proceso» y el carrusel de partners bajan detrás de los modelos y el configurador. Orden: portada, modelos, configurador, empresa, partners, cubiertas, proyectos, premios, distribuidores. |
 | v162-halo-partners | 2026-12-28 | Carrusel de partners: halo verde muy tenue en los logos de césped y halo azul en los tecnológicos (también en modo oscuro). |
 | v163-scroll-formulario | 2026-12-28 | Configurador: en modo «Solo quiero contactar» el panel resumen deja de ir fijo, así el formulario se desplaza con la página y se llega al botón de enviar. En modo configuración sigue fijo. |
+| v164-menu-plataformas | 2026-12-28 | Menú Productos: una sola entrada «Plataformas» que engloba Portátil y Flotante (dos botones dentro). |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

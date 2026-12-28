@@ -862,7 +862,14 @@ def mega(pg, active):
     cur = lambda c: ' aria-current="page"' if c else ''
     here = pg.path
     pistas = ''.join(f'<a href="{pg.u("pistas/" + m["slug"] + "/")}"{cur(here == "pistas/" + m["slug"] + "/")}><b>{m["nombre"]}</b><span>{esc(m["tag"])}</span></a>' for m in MODELOS.values())
-    sol = ''.join(f'<a href="{pg.u(h)}"{cur(k == active)}><b>{t}</b><span>{d}</span></a>' for k, t, d, h in SOLUCIONES_NAV)
+    def _sol(k, t, d, h):
+        if k == 'flotante': return ''
+        if k == 'plataforma':
+            return (f'<div class="mpl"><b>Plataformas</b><span>Tu pista sin obra civil o sobre el agua</span><p>'
+                    f'<a href="{pg.u("plataforma-portatil-pista-padel/")}"{cur(active == "plataforma")}>Portátil</a>'
+                    f'<a href="{pg.u("plataforma-flotante-pista-padel/")}"{cur(active == "flotante")}>Flotante</a></p></div>')
+        return f'<a href="{pg.u(h)}"{cur(k == active)}><b>{t}</b><span>{d}</span></a>'
+    sol = ''.join(_sol(*x) for x in SOLUCIONES_NAV)
     return (f'<li class="dd{" on" if active in PRODUCTOS else ""}"><button class="ddb" type="button" aria-expanded="false" aria-controls="mega">Productos'
             f'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
             f'<div class="mega" id="mega"><div class="mg"><div><p class="mh">Pistas de pádel</p>{pistas}</div><div><p class="mh">Soluciones</p>{sol}</div>'
@@ -1817,6 +1824,10 @@ QS_CSS += """
 """
 QS_CSS += """
 .sum.sc{position:relative;top:auto}
+"""
+QS_CSS += """
+.mega .mpl{padding:10px 12px;border-radius:10px}.mega .mpl>b{display:block;font-size:.95rem;color:#fff}.mega .mpl>span{display:block;font-size:.8rem;font-weight:500;color:#9aa1ab;margin-top:2px}.mega .mpl p{display:flex;gap:6px;margin-top:8px}.mega .mpl p a{display:inline-flex;padding:5px 12px;border-radius:999px;border:1px solid #2c2f35;font-size:.8rem;font-weight:600;color:#d5d9df}.mega .mpl p a:hover,.mega .mpl p a[aria-current]{background:var(--grad);border-color:transparent;color:#fff}
+@media(max-width:1060px){.mega .mpl{padding:9px 12px}.mega .mpl>span{display:none}.mega .mpl>b{font-weight:600;font-size:.98rem}}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

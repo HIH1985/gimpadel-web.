@@ -116,6 +116,10 @@ try {
     elseif ($mid = $opt(fn() => $odoo->findId('utm.medium', [['name', 'in', ['Website', 'Sitio web', 'Web']]]))) { $vals['medium_id'] = $mid; }
     if (!empty($utm['utm_campaign'])) { $vals['campaign_id'] = $odoo->findOrCreate('utm.campaign', 'name', clean($utm['utm_campaign'], 60)); }
 
+    // «Fecha de primer contacto» (campo propio de Odoo): se rellena con la fecha del lead
+    if ($fp = $opt(fn() => $odoo->fieldByLabel('crm.lead', ['Fecha de primer contacto', 'Fecha primer contacto']))) {
+        $vals[$fp[0]] = $fp[1] === 'date' ? gmdate('Y-m-d') : gmdate('Y-m-d H:i:s');   // Odoo guarda en UTC
+    }
     $leadId = $odoo->create('crm.lead', $vals);
 
     // Imagen 3D de la configuración como adjunto del lead (si falla, el lead ya está creado)

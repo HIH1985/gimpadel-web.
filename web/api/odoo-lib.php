@@ -37,6 +37,16 @@ final class OdooClient
         return $r ? (int)$r[0] : null;
     }
 
+    // Busca un campo por su etiqueta visible (p. ej. un campo creado con Studio) y devuelve [nombre técnico, tipo]
+    public function fieldByLabel(string $model, array $labels): ?array
+    {
+        $dom = [['model', '=', $model], ['field_description', 'in', $labels], ['ttype', 'in', ['date', 'datetime']]];
+        $r = $this->mode === 'json2'
+            ? $this->json2('ir.model.fields', 'search_read', ['domain' => $dom, 'fields' => ['name', 'ttype'], 'limit' => 1])
+            : $this->executeKw('ir.model.fields', 'search_read', [$dom], ['fields' => ['name', 'ttype'], 'limit' => 1]);
+        return $r ? [$r[0]['name'], $r[0]['ttype']] : null;
+    }
+
     public function findOrCreate(string $model, string $field, string $value): int
     {
         return $this->findId($model, [[$field, '=', $value]]) ?? $this->create($model, [$field => $value]);

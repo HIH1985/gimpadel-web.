@@ -96,6 +96,10 @@ try {
     foreach (array_merge(['Descarga ficha técnica', $nm], $contactar ? ['Quiere contacto'] : ['Solo descarga']) as $t) { if ($id = $opt(fn() => $odoo->findOrCreate('crm.tag', 'name', $t))) { $tags[] = $id; } }
     $vals['tag_ids'] = [[6, 0, $tags]];
     if ($sid = $opt(fn() => $odoo->findOrCreate('utm.source', 'name', $utm['utm_source'] ?? ($cfg['utm_source'] ?? 'Web')))) { $vals['source_id'] = $sid; }
+    // «Fecha de primer contacto» (campo propio de Odoo): se rellena con la fecha del lead
+    if ($fp = $opt(fn() => $odoo->fieldByLabel('crm.lead', ['Fecha de primer contacto', 'Fecha primer contacto']))) {
+        $vals[$fp[0]] = $fp[1] === 'date' ? gmdate('Y-m-d') : gmdate('Y-m-d H:i:s');   // Odoo guarda en UTC
+    }
     $odoo->create('crm.lead', $vals);
 } catch (Throwable $e) {
     // Sin Odoo: el lead llega por email y el usuario descarga igualmente

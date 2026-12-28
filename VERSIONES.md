@@ -187,6 +187,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v180-portada-premios | 2026-12-28 | Blog: nueva portada de la noticia de las menciones de Padelcyl y FELE (trofeo enmarcado sobre fondo azul de marca, en lugar de la foto con laterales desenfocados). |
 | v181-carrusel-limpio | 2026-12-28 | Carrusel de fotos de los modelos Berilio: solo título, flechas y fotos (fuera la etiqueta, los pies de foto y el enlace a proyectos). |
 | v182-foto-cubierta-club | 2026-12-28 | Nueva foto de cubierta GIMPADEL en un club (membrana blanca, cerramiento transparente y jardín): tarjeta de Cubiertas en la portada y gran banda a todo el ancho bajo el título de la página de cubiertas (también imagen para redes). |
+| v183-carrusel-pequeno | 2026-12-28 | Carrusel de fotos de los modelos Berilio más pequeño: 4 fotos a la vista en ordenador, 3 en tableta y 2 en móvil. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

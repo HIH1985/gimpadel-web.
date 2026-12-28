@@ -1553,7 +1553,7 @@ FX_PROY = {   # carrusel de fotos reales en cada página de modelo (clasificado 
     'full': ['proyecto-padel-arena-perugia', 'proyecto-olama-leon', 'proyecto-medina-sport-center', 'proyecto-arosa-lago-flotante', 'proyecto-misano-world-circuit', 'proyecto-padelite-burgos']}
 def fotos_modelo(pg, key, nombre):
     info = {sl: (n, l) for sl, n, l, _ in PROYECTOS + MUNDO}
-    it = ''.join(f'<figure class="fmc-i">{picture(pg, sl, f"Pista {nombre} de GIMPADEL en {info[sl][0]} ({info[sl][1]})", "(max-width:700px) 86vw, 560px")}</figure>' for sl in FX_PROY[key])
+    it = ''.join(f'<figure class="fmc-i">{picture(pg, sl, f"Pista {nombre} de GIMPADEL en {info[sl][0]} ({info[sl][1]})", "(max-width:700px) 44vw, (max-width:1000px) 31vw, 300px")}</figure>' for sl in FX_PROY[key])
     return f'''<section id="fotos" class="fmc" aria-label="Fotos reales de la {nombre}"><div class="w"><div class="fmc-h"><div><h2>La {nombre}, <em>en clubes de verdad</em></h2></div>
 <div class="fmc-n"><button type="button" class="fmc-b" data-d="-1" aria-label="Foto anterior">←</button><button type="button" class="fmc-b" data-d="1" aria-label="Foto siguiente">→</button></div></div>
 <div class="fmc-t" tabindex="0">{it}</div></div></section>
@@ -1887,10 +1887,10 @@ QS_CSS += """
 .mh-fx2{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}.mh-fx2 h2{margin:6px 0 8px}.mh-fx2 .mh-fxs{display:block;color:var(--mut);max-width:640px}
 """
 QS_CSS += """
-.fmc{padding:clamp(48px,6vw,80px) 0 clamp(24px,3vw,40px)}.fmc-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}.fmc-h h2{margin:6px 0 0;hyphens:manual;-webkit-hyphens:manual}
+.fmc{padding:clamp(40px,5vw,64px) 0 clamp(16px,2vw,24px)}.fmc-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}.fmc-h h2{margin:6px 0 0;hyphens:manual;-webkit-hyphens:manual}
 .fmc-n{display:flex;gap:8px}.fmc-b{width:46px;height:46px;border-radius:50%%;border:1px solid var(--line);background:var(--bg);color:inherit;font-size:1.1rem;cursor:pointer}.fmc-b:hover{border-color:currentColor}
 .fmc-t{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.fmc-t::-webkit-scrollbar{display:none}
-.fmc-i{flex:0 0 min(560px,86vw);margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#111}
+.fmc-i{flex:0 0 calc((100%% - 48px)/4);margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#111}@media(max-width:1000px){.fmc-i{flex-basis:calc((100%% - 32px)/3)}}@media(max-width:700px){.fmc-i{flex-basis:44vw}}
 .fmc-i picture,.fmc-i img{display:block;width:100%%;height:100%%;object-fit:cover}
 .fmc-i figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:.88rem}.fmc-i figcaption b{display:block;font-size:1rem}
 .fmc-k{display:inline-block;margin-top:18px;font-weight:700}

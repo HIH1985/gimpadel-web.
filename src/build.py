@@ -206,6 +206,7 @@ SLUGS = {  # ruta neutra (español) -> ruta localizada
     'aviso-legal/': {'en': 'legal-notice/', 'de': 'impressum/', 'fr': 'mentions-legales/', 'it': 'note-legali/', 'nl': 'juridische-kennisgeving/', 'ru': 'pravovaya-informaciya/'},
     'politica-de-privacidad/': {'en': 'privacy-policy/', 'de': 'datenschutz/', 'fr': 'politique-de-confidentialite/', 'it': 'privacy-policy/', 'nl': 'privacybeleid/', 'ru': 'politika-konfidencialnosti/'},
     'politica-de-cookies/': {'en': 'cookie-policy/', 'de': 'cookie-richtlinie/', 'fr': 'politique-de-cookies/', 'it': 'cookie-policy/', 'nl': 'cookiebeleid/', 'ru': 'politika-cookie/'},
+    'quienes-somos/': {'en': 'about-us/', 'de': 'ueber-uns/', 'fr': 'qui-sommes-nous/', 'it': 'chi-siamo/', 'nl': 'over-ons/', 'ru': 'o-nas/'},
     'contacto/': {'en': 'contact/', 'de': 'kontakt/', 'fr': 'contact/', 'it': 'contatti/', 'nl': 'contact/', 'ru': 'kontakty/'},
     'accesorios-pistas-padel/': {'en': 'padel-court-accessories/', 'de': 'padelplatz-zubehoer/', 'fr': 'accessoires-terrains-padel/', 'it': 'accessori-campi-padel/', 'nl': 'padelbaan-accessoires/', 'ru': 'aksessuary-dlya-kortov-padel/'},
     'plataforma-portatil-pista-padel/': {'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
@@ -809,7 +810,7 @@ def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,fo
 '''
 
 # Menú principal: «Productos» abre un panel con toda la gama; el resto, enlaces directos
-NAV = [('configurador', 'Configurador 3D', '#configurador'), ('proyectos', 'Proyectos', 'proyectos-pistas-padel/'), ('empresa', 'Empresa', '#empresa')]
+NAV = [('configurador', 'Configurador 3D', '#configurador'), ('proyectos', 'Proyectos', 'proyectos-pistas-padel/'), ('empresa', 'Empresa', 'quienes-somos/')]
 SOLUCIONES_NAV = [('cubiertas', 'Cubiertas', 'Juega todo el año, con lluvia o sol', 'cubiertas-pistas-padel/'),
                   ('plataforma', 'Plataforma portátil', 'Tu pista sin obra civil', 'plataforma-portatil-pista-padel/'),
                   ('flotante', 'Plataforma flotante', 'Tu pista sobre el agua', 'plataforma-flotante-pista-padel/'),
@@ -857,7 +858,7 @@ def footer(pg):
 <div class="soc"><a href="{EMPRESA['instagram']}" aria-label="Instagram" rel="noopener">{ICONS['ig']}</a><a href="{EMPRESA['linkedin']}" aria-label="LinkedIn" rel="noopener">{ICONS['in']}</a><a href="{EMPRESA['youtube']}" aria-label="YouTube" rel="noopener">{ICONS['yt']}</a><a href="{EMPRESA['facebook']}" aria-label="Facebook" rel="noopener">{ICONS['fb']}</a></div>
 </div>
 <div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('plataforma-flotante-pista-padel/')}">Plataforma flotante</a></li><li><a href="{pg.u('accesorios-pistas-padel/')}">Accesorios personalizados</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
-<div><p class="fh">Empresa</p><ul><li><a href="{pg.u('#empresa')}">Quiénes somos</a></li><li><a href="{pg.u('proyectos-pistas-padel/')}">Proyectos</a></li><li><a href="{pg.u('#internacional')}">Internacional</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li><li><a href="{pg.u('blog-pistas-de-padel/')}">Blog</a></li></ul></div>
+<div><p class="fh">Empresa</p><ul><li><a href="{pg.u('quienes-somos/')}">Quiénes somos</a></li><li><a href="{pg.u('proyectos-pistas-padel/')}">Proyectos</a></li><li><a href="{pg.u('#internacional')}">Internacional</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li><li><a href="{pg.u('blog-pistas-de-padel/')}">Blog</a></li></ul></div>
 <div><p class="fh">Contacto</p><ul><li><a href="{pg.u('contacto/')}">Contacto</a></li><li><a href="{pg.u('#configurador')}">Pedir presupuesto</a></li><li><a href="https://wa.me/{EMPRESA['tel_link']}">WhatsApp</a></li><li><a href="mailto:{EMPRESA['email']}">Email</a></li></ul></div>
 </div>
 
@@ -1337,7 +1338,8 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 <div><span class="eb">Quiénes somos</span>
 <h2 id="emp-t">Un único partner <em>en todo el proceso</em></h2>
 <p class="lead">Desde la conceptualización, el diseño y la creación de prototipos hasta la fabricación, la instalación y el mantenimiento. Sin intermediarios: tratas con quien diseña, suelda, pinta y monta tu pista.</p>
-<div class="pill rv">{pil}</div></div>
+<div class="pill rv">{pil}</div>
+<p style="margin-top:24px"><a class="btn b1" href="{pg.u('quienes-somos/')}">Conoce nuestra historia →</a></p></div>
 <div class="ph rv vfab" style="aspect-ratio:3/4"><button class="vplay" type="button" data-yt="DXo9iw3jCbQ" aria-label="Ver el vídeo: así fabricamos nuestras pistas de pádel">{picture(pg, 'fabrica-detalle', 'Detalle de fabricación de una pista de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}<span class="vpi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vpt"><b>Así fabricamos tus pistas</b>Vídeo · Fábrica GIMPADEL</span></button></div>
 </div></section>
 
@@ -1673,6 +1675,167 @@ D.addEventListener('click',function(e){if(e.target===D)D.close()});D.addEventLis
 var x0=null;Ph.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});Ph.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)mv(dx<0?1:-1);x0=null})})();
 </script>"""
 
+QS_CSS = """
+.qs-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,5vw,72px);align-items:start}
+.qs-h h2{max-width:13em;text-wrap:balance}
+.qs-t p{max-width:62ch}
+.qs-t p+p{margin-top:1rem}
+.qs-t p:not(.lead){color:var(--mut)}
+.qs-t .lead{color:var(--ink)}
+.qs h3{font-size:1.12rem;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+.qs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:24px}
+.qs-g p,.qs-o p{color:var(--mut);margin-top:6px}
+.qs-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:stretch}
+.qs .qs-p .vfab{aspect-ratio:auto!important;min-height:460px}
+.qs-o{list-style:none;counter-reset:q;margin:20px 0 0;padding:0}
+.qs-o li{counter-increment:q;position:relative;padding:0 0 20px 52px}
+.qs-o li:before{content:counter(q);position:absolute;left:0;top:-3px;width:32px;height:32px;border-radius:50%%;background:var(--k);color:#fff;font-weight:700;font-size:.9rem;display:grid;place-items:center}
+.qs-o li:not(:last-child):after{content:"";position:absolute;left:15.5px;top:35px;bottom:9px;width:1px;background:#cfd5dd}
+.qs-o li:last-child{padding-bottom:0}
+@media(max-width:960px){.qs-h,.qs-p{grid-template-columns:minmax(0,1fr)}.qs .qs-p .vfab{min-height:0;aspect-ratio:4/3!important}}
+@media(max-width:760px){.qs-g{grid-template-columns:minmax(0,1fr)}}
+.qs-e{display:block;width:100%%;height:auto;border-radius:20px}
+.qs-f{position:relative;margin:0}
+.qs-f figcaption{position:absolute;left:14px;bottom:14px;max-width:calc(100%% - 28px);box-sizing:border-box;padding:6px 14px;border-radius:16px;background:#fff;color:#16181d;font-size:.82rem;font-weight:600;line-height:1.35}
+@media(max-width:600px){.qs-f figcaption{position:static;max-width:none;padding:8px 0 0;background:none;color:var(--mut);font-size:.8rem}}
+@media(min-width:961px){#historia .qs-h{grid-template-rows:auto 1fr;row-gap:28px}#historia .qs-t{grid-column:2;grid-row:1/3}}
+.cta-s{padding:clamp(54px,6.8vw,86px) 0}
+.cta-s .w{align-items:center}
+.cta-s h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.cta-s h2 em{color:#a9c8f5}
+@media(min-width:600px){.cta-s .w{flex-wrap:nowrap}.cta-s .ctas{flex:none;flex-wrap:nowrap}.cta-s h2{text-wrap:balance}}
+@media(min-width:600px) and (max-width:900px){.cta-s .ctas{flex-direction:column;align-items:stretch;gap:10px}.cta-s .btn{justify-content:center;text-align:center}}
+.cta-s .b3{border-color:rgba(255,255,255,.75)}
+.cta-s .ctab::after{background:rgba(10,10,11,.74)}
+.hbg{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:min(78vh,680px);padding-bottom:64px}
+.hbg>.w{width:100%%}
+.hbg img{position:absolute;inset:0;z-index:-2;width:100%%;height:100%%;object-fit:cover;object-position:50%% 45%%}
+.hbg::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,10,14,.88) 0%%,rgba(8,10,14,.62) 45%%,rgba(8,10,14,.3) 75%%,rgba(8,10,14,.55) 100%%),linear-gradient(90deg,rgba(8,10,14,.5),rgba(8,10,14,0) 75%%)}
+.hbg h1{max-width:15ch;margin-bottom:0}
+.hbg h1 em{color:#a9c8f5}
+.hbg .eb{color:#7cc4f2}
+.hbg .crumb,.hbg .crumb a{color:#e3e7ee}
+.qs h2{margin-top:0;text-wrap:balance}
+.qs-h .qs-t p:first-child{font-size:1.12rem;color:var(--ink)}
+.tl{--cw:210px;position:relative;list-style:none;margin:36px 0 0;padding:10px calc(50%% - var(--cw)/2) 14px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.tl::-webkit-scrollbar{display:none}
+.tl:focus{outline:none}
+.tl:focus-visible li.on{outline:3px solid var(--steel);outline-offset:4px}
+.tl.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.tl li{position:relative;box-sizing:border-box;flex:0 0 var(--cw);overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:0 18px 20px;min-height:378px;border-radius:14px;background:#eef0f4;color:var(--ink);transform:translateX(calc(var(--cw)*var(--s,0))) scale(.6667);transition:transform .35s ease,background-color .35s ease,color .35s ease}
+.tl li.on{background:var(--k);color:#fff;transform:none}
+.tl .tl-y{display:block;font-size:2rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:10px}
+.tl li img{display:block;width:calc(100%% + 36px);max-width:none;height:125px;aspect-ratio:auto;object-fit:cover;margin:0 -18px 18px;flex:1 0 auto;pointer-events:none}
+.tl-t{position:absolute;top:8px;right:8px;padding:2px 9px;border-radius:999px;background:#fff;color:#16181d;font-size:.7rem;font-weight:600}
+.tl h3{font-size:1.05rem;line-height:1.25;color:inherit}
+.tl p{color:#565c67;margin-top:8px;font-size:.875rem;line-height:1.45}
+.tl li:not(.on) p{display:none}
+.tl li:not(.on) h3{font-size:1.3rem}
+.tl li:not(.on) .tl-y{font-size:2.5rem}
+.tl li:not(.on) :is(.tl-t,.tl-f){font-size:.95rem}
+.tl li.on p{color:#c9ced8}
+.tl p a{color:inherit;text-decoration:underline}
+.tl .tl-p .tl-y{font-weight:300;font-style:italic}
+.tl-f{display:inline-block;margin-top:14px;padding:3px 12px;border:1px dashed currentColor;border-radius:999px;font-size:.78rem;font-weight:600}
+.tl-r{position:relative;display:flex;margin-top:22px}
+.tl-r:before,.tl-r i{content:"";position:absolute;top:21px;left:6.25%%;height:2px;background:#cfd5dd}
+.tl-r:before{right:6.25%%}
+.tl-r i{background:var(--steel);width:calc(var(--p,0)*87.5%%);transition:width .35s ease}
+.tl-r button{position:relative;flex:1 1 0;min-width:0;border:0;background:none;padding:38px 0 8px;font:inherit;font-size:.95rem;font-weight:600;color:#565c67;cursor:pointer}
+.tl-r button:before{content:"";position:absolute;left:50%%;top:15px;width:14px;height:14px;box-sizing:border-box;margin-left:-7px;border-radius:50%%;background:#fff;border:2px solid #aab1bd;transition:transform .35s ease,background-color .35s ease,border-color .35s ease}
+.tl-r button.past:before{background:var(--steel);border-color:var(--steel)}
+.tl-r button[aria-current]{color:var(--ink);font-weight:800}
+.tl-r button[aria-current]:before{background:var(--k);border-color:var(--k);transform:scale(1.4)}
+.tl-r button:focus-visible{outline:2px solid var(--steel);outline-offset:2px;border-radius:8px}
+@media(max-width:600px){.tl-r{margin:14px -12px 0}.tl-r button{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.tl li{transition:none}.tl-r i,.tl-r button:before{transition:none}}
+"""
+QS_CSS += ".tl li picture{display:block;width:calc(100%% + 36px);margin:0 -18px 18px;flex:none}.tl li picture img{width:100%%;margin:0}"
+CSS += QS_CSS
+QS_JS = r"""<script>
+(function(){var t=document.querySelector('.tl');if(!t)return;
+var li=[].slice.call(t.children),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=-1,on=false,tch=false,af=0,tm;
+var r=document.querySelector('.tl-r'),bt=li.map(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x.querySelector('.tl-y').textContent;b.setAttribute('aria-label',b.textContent+': '+x.querySelector('h3').textContent);b.addEventListener('click',function(){go(i)});r.appendChild(b);return b});
+function pos(i){return li[i].offsetLeft-(t.clientWidth-li[i].offsetWidth)/2}
+function near(){var b=0,m=1e9;li.forEach(function(x,i){var d=Math.abs(pos(i)-t.scrollLeft);if(d<m){m=d;b=i}});return b}
+function upd(){var n=near();if(n===cur)return;cur=n;r.style.setProperty('--p',n/(li.length-1));bt.forEach(function(b,i){b.classList.toggle('past',i<n);if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});li.forEach(function(x,i){var d=i-n;x.style.setProperty("--s",d?(d>0?-1:1)*(Math.abs(d)/3-1/6):0);x.classList.toggle("on",i===n);if(i===n)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})}
+function stop(){cancelAnimationFrame(af);af=0}
+function rest(){clearTimeout(tm);tm=setTimeout(function(){if(on||tch||af)return;t.classList.remove("drag");if(Math.abs(pos(near())-t.scrollLeft)>2)go(near())},180)}
+function go(i){i=Math.max(0,Math.min(li.length-1,i));stop();clearTimeout(tm);t.classList.remove("drag");var a=t.scrollLeft,z=performance.now(),d=calm?0:Math.min(700,320+Math.abs(pos(i)-a)*.25);(function f(){var k=d?Math.min(1,(performance.now()-z)/d):1;t.scrollLeft=a+(pos(i)-a)*(1-Math.pow(1-k,3));af=k<1?requestAnimationFrame(f):0;upd()})()}
+t.addEventListener("scroll",function(){upd();rest()},{passive:true});addEventListener('resize',upd);
+t.addEventListener('keydown',function(e){if(e.target!==t)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+t.addEventListener('wheel',stop,{passive:true});t.addEventListener('touchstart',function(){tch=true;stop()},{passive:true});['touchend','touchcancel'].forEach(function(n){t.addEventListener(n,function(e){tch=e.touches.length>0;rest()},{passive:true})});
+var moved=false,x0=0,s0=0,i0=0,dx=0;
+t.addEventListener('mousedown',function(e){if(e.button)return;clearTimeout(tm);stop();on=true;moved=false;dx=0;x0=e.clientX;s0=t.scrollLeft;i0=near()});
+addEventListener('mousemove',function(e){if(!on)return;dx=e.clientX-x0;if(Math.abs(dx)>4){moved=true;t.classList.add('drag')}if(moved)t.scrollLeft=s0-dx});
+addEventListener('mouseup',function(){if(!on)return;on=false;if(!moved)return;var n=near();if(n===i0&&Math.abs(dx)>50)n=i0+(dx<0?1:-1);go(n)});
+t.addEventListener('dragstart',function(e){e.preventDefault()});
+t.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false;return}var x=e.target.closest('li'),i=li.indexOf(x);if(i>-1&&i!==cur){e.preventDefault();go(i)}},true);
+t.scrollLeft=pos(Math.floor((li.length-1)/2));upd()})();
+</script>"""
+QS_TL = [('detalle-red-gimpadel', 'Red de una pista de pádel con el logotipo de GIMPADEL', True, '2004', 'Nace GIMPADEL', 'Diseñamos y encargamos la primera pista, montada en León.'),
+         ('vista-aerea-pistas', 'Vista aérea de cuatro pistas de pádel GIMPADEL', True, '2009', '+100 pistas montadas', 'Solo cinco años después de la primera.'),
+         ('club-indoor', 'Club de pádel cubierto con pistas GIMPADEL', True, '2012', 'Primera pista fuera de España', 'La montamos en la sede holandesa de la Agencia Espacial Europea.'),
+         ('fabrica-detalle', 'Detalle de la estructura de una pista GIMPADEL', True, '2021', 'Certificación KIWA', 'Nuestras pistas quedan certificadas para el mercado holandés.'),
+         ('hero-full-panoramic', 'Pista de pádel GIMPADEL Berilio Full Panoramic bajo cubierta', True, 'Año', 'Padel Arena Perugia', 'Nuestras pistas, en el Best Padel Club in Italy de los Italian Padel Awards.'),
+         ('proyecto-pistas-moviles-leon', 'Pista de pádel móvil GIMPADEL en León', True, '2024', 'Showroom León', 'Estrenamos nuestras últimas pistas en un club de casa.'),
+         ('flotante-arosa-juego', 'Pista de pádel flotante en el lago de Arosa, en Suiza', False, '2025', 'Una pista sobre el agua', 'Junto con <a href="https://padelta.ch/" target="_blank" rel="noopener">Padelta</a> construimos una pista de pádel sobre una base flotante, en el lago de Arosa, en Suiza.'),
+         ('cubierta-obra-exterior', 'Cubierta de GIMPADEL sobre una pista de pádel', False, '2027', 'Proyectos de pádel 360°', 'Añadimos bases portátiles y cubiertas a nuestra gama, para dar un enfoque 360° a cada proyecto.')]
+
+def page_quienes_somos():
+    pg = Page('quienes-somos/')
+    title = 'Quiénes somos: nuestra historia y filosofía | GIMPADEL'
+    desc = 'GIMPADEL es una marca nacida en León que ayuda a clubes de Europa y de todo el mundo, con una filosofía cercana. Conoce nuestra historia.'
+    def tl(sl, alt, prov, y, h, p):
+        pend = y == 'Año'
+        return (f'<li{" class=\"tl-p\"" if pend else ""}>{picture(pg, sl, alt, "210px", eager=True)}' + ('<span class="tl-t">Foto provisional</span>' if prov else '') +
+                f'<span class="tl-y">{y}</span><h3>{h}</h3><p>{p}</p>' + ('<span class="tl-f">Por completar</span>' if pend else '') + '</li>')
+    body = f'''{header(pg, 'empresa', solid=True)}
+<main id="main">
+<section class="ph-hero hbg">{picture(pg, 'proyecto-olama-leon', 'Pistas de pádel GIMPADEL en el club OLAMA de León', '(max-width:700px) 600px, 100vw', eager=True)}<div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Quiénes somos</nav>
+<span class="eb">Quiénes somos</span><h1>Nacidos en León, <em>cerca de cada club</em></h1></div></section>
+<section class="qs" id="historia"><div class="w qs-h">
+<h2>De un encargo nació <em>una marca, y sobre todo un equipo</em></h2>
+<figure class="qs-f">{picture(pg, 'equipo-gimpadel', 'El equipo de GIMPADEL en su stand del Padel World Summit de Barcelona', '(max-width:960px) 100vw, 590px').replace('<img ', '<img class="qs-e" ')}<figcaption>Nuestro equipo en el Padel World Summit de Barcelona ’26</figcaption></figure>
+<div class="qs-t"><p>Héctor Arroyo, fundador de GIMPADEL, venía del diseño gráfico. Un día un amigo le pidió que le diseñara una pista de pádel, de hierro y vidrio.</p>
+<p>Aquel encargo lo cambió todo. Héctor creía en el pádel y estaba convencido de que era un deporte con mucho futuro. De esa primera pista y de esa convicción nació, en León, la marca GIMPADEL.</p>
+<p>Hoy GIMPADEL sigue teniendo sus raíces en León y la ambición de ayudar a clubes de Europa y de fuera de ella a tener las pistas que imaginan. Pero no queremos trabajar como una marca grande: detrás de cada proyecto sigue habiendo personas que lo piensan, lo dibujan y lo cuidan como si fuera para un amigo. Una filosofía cercana, que no cambia con la distancia.</p></div>
+</div></section>
+<section class="qs" id="momentos"><div class="w">
+<h2>Construyendo una marca líder, <em>año tras año</em></h2></div>
+<ol class="tl" tabindex="0" aria-label="Momentos clave de GIMPADEL">
+{''.join(tl(*x) for x in QS_TL)}
+</ol>
+<div class="w"><div class="tl-r" role="group" aria-label="Línea de tiempo"><i></i></div></div></section>
+<div class="cta cta-s"><div class="ctab">{picture(pg, 'vista-aerea-pistas', '', '100vw')}</div><div class="w"><div><h2>¿Tienes un proyecto de pádel? <em>Hablemos.</em></h2></div><div class="ctas" style="margin:0"><a class="btn b2" href="{pg.u('contacto/')}">Contacta con nosotros</a><a class="btn b3" href="{pg.u('proyectos-pistas-padel/')}">Ver proyectos</a></div></div></div>
+<section class="qs soft" id="filosofia"><div class="w">
+<h2>3 promesas <em>de cercanía</em></h2>
+<div class="qs-g">
+<div><h3>Primero, conocerte</h3><p>Antes de hablar de pistas, escuchamos. Dónde está tu club, qué necesitas y qué es importante para ti. Con eso claro, empezamos a diseñar y a fabricar.</p></div>
+<div><h3>Tu pista no es una más</h3><p>Hemos montado pistas sobre un lago de los Alpes y en el centro histórico de León. Si tu proyecto se sale de lo normal, nos interesa todavía más.</p></div>
+<div><h3>Precio/calidad</h3><p>Lo que pagas se nota en los materiales: estructura robusta de acero, vidrio templado de seguridad y césped de Mondo, Realturf o ACT Sport.</p></div>
+</div>
+</div></section>
+<section class="qs" id="proceso"><div class="w qs-p">
+<div class="ph rv vfab" style="aspect-ratio:3/4"><button class="vplay" type="button" data-yt="DXo9iw3jCbQ" aria-label="Ver el vídeo: así fabricamos nuestras pistas de pádel">{picture(pg, 'fabrica-detalle', 'Detalle de fabricación de una pista de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}<span class="vpi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vpt"><b>Así fabricamos tus pistas</b>Vídeo · Fábrica GIMPADEL</span></button></div>
+<div><h2>Del dibujo <em>a la pista</em></h2>
+<ol class="qs-o">
+<li><h3>Diseño</h3><p>Estructura, color RAL, vidrio, césped, iluminación y logo, elegidos contigo. Ves tu pista en 3D antes de fabricarla.</p></li>
+<li><h3>Fabricación propia</h3><p>En nuestras instalaciones, para controlar la calidad y los plazos de entrega.</p></li>
+<li><h3>Envío</h3><p>Nuestro equipo de logística acompaña la pista hasta su destino, en cualquier país.</p></li>
+<li><h3>Montaje</h3><p>La instalan montadores con experiencia, que se desplazan donde haga falta.</p></li>
+<li><h3>Posventa</h3><p>Seguimos contigo después del montaje: mantenimiento, reposición del césped y cambio de vidrios rotos.</p></li>
+</ol></div>
+</div></section>
+</main>
+{footer(pg)}
+{BASE_JS}
+{QS_JS}
+</body></html>'''
+    about = {'@context': 'https://schema.org', '@type': 'AboutPage', 'name': 'Quiénes somos · GIMPADEL', 'inLanguage': LANG, 'url': pg.canonical, 'about': {'@id': SITE + '/#org'}}
+    schema = [about, crumbs_ld(pg, [('Inicio', ''), ('Quiénes somos', pg.path)])]
+    return pg, head(pg, title, desc, schema, og_img='proyecto-olama-leon') + body
+
 def page_proyectos():
     pg = Page('proyectos-pistas-padel/')
     title = 'Proyectos de pistas de pádel en más de 20 países | GIMPADEL'
@@ -1857,6 +2020,7 @@ Todas las pistas son reglamentarias (20 × 10 m), con vidrio templado de segurid
 - [Plataforma flotante para pistas de pádel]({SITE}/plataforma-flotante-pista-padel/): sistema GIMPADEL para instalar una pista sobre el agua (lagos, puertos, eventos); proyecto Berilio Full Panoramic en el lago de Arosa, Suiza, 2025.
 - [Accesorios para pistas de pádel]({SITE}/accesorios-pistas-padel/): protecciones de red personalizadas con logo, iluminación LED perimetral, rótulo de entrada, bancos, papeleras y marcadores de juego, a juego con el color de la pista.
 - [Proyectos de pistas de pádel]({SITE}/proyectos-pistas-padel/): clubes con pistas GIMPADEL en más de 20 países (España, Italia, Suiza, Bélgica, Países Bajos, Reino Unido, Kenia…), con fotos de cada proyecto.
+- [Quiénes somos]({SITE}/quienes-somos/): historia de GIMPADEL, nacida en León; momentos clave, filosofía y proceso de trabajo (diseño, fabricación propia, envío, montaje y posventa).
 - [Normativa de pistas de pádel]({SITE}/normativa-pistas-padel/): medidas reglamentarias, cerramientos, red y normas UNE de vidrio, pavimento, césped, iluminación y estructura.
 {blog_llms()}
 
@@ -1906,7 +2070,7 @@ def main():
     import i18n
     keys, missing, es_pages = [], {}, []
     for LANG in LANGS:
-        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_flotante(), page_accesorios(), page_normativa(), page_proyectos(), page_configurador(), page_contacto()] + blog_pages() + legal_pages()
+        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_flotante(), page_accesorios(), page_normativa(), page_proyectos(), page_quienes_somos(), page_configurador(), page_contacto()] + blog_pages() + legal_pages()
         if LANG == 'es': pages.append(page_404())
         tr = None if LANG == 'es' else i18n.Translator(LANG)
         for pg, html_ in pages:

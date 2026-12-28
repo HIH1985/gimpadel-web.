@@ -24,6 +24,7 @@ Nuestro equipo de instaladores experimentados se desplaza a cualquier parte del 
 Incorporamos los últimos avances tecnológicos en todos nuestros procesos de diseño y fabricación.
 ##### Mantenimiento
 Ofrecemos mantenimiento de todas nuestras pistas para que sigan como el primer día.
+Conoce nuestra historia →
 #### Pistas totalmente configurables
 Tres modelos sobre la misma ingeniería Berilio. Uno de nuestros mayores puntos fuertes es la flexibilidad para adaptar el catálogo a los requisitos de cada proyecto.
 ##### Berilio Pro
@@ -800,7 +801,7 @@ URL: https://www.gimpadel.com/normativa-pistas-padel/
 
 ### Normativa de pistas de pádel: medidas y normas UNE
 Todo lo que debe cumplir una pista de pádel en Europa: dimensiones oficiales, cerramientos, vidrio, pavimento, césped, iluminación y estructura.
-Por el equipo técnico de GIMPADEL · Actualizado el 23 de diciembre de 2026
+Por el equipo técnico de GIMPADEL · Actualizado el 28 de diciembre de 2026
 #### Medidas de una pista de pádel reglamentaria
 La pista es un rectángulo de 20 × 10 m (medidas interiores), dividido por una red. Las líneas de saque se sitúan a 6,95 m de la red y la línea central de saque divide en dos mitades iguales la zona entre la red y las líneas de saque.
 La red mide 10 m de largo y tiene una altura de 0,88 m en el centro y 0,92 m en los extremos.
@@ -920,6 +921,40 @@ Pulsa un país para ver algunos de los clubes que hemos equipado allí.
 +20países con pistasGIMPADEL instaladas
 #### ¿Tu club es el siguiente?
 Diseña tu pista en 3D y te enviamos el presupuesto en menos de 24 h. Fabricamos en León e instalamos en cualquier país.
+
+---
+
+## Quiénes somos: nuestra historia y filosofía | GIMPADEL
+URL: https://www.gimpadel.com/quienes-somos/
+
+### Nacidos en León, cerca de cada club
+#### De un encargo nació una marca, y sobre todo un equipo
+Héctor Arroyo, fundador de GIMPADEL, venía del diseño gráfico. Un día un amigo le pidió que le diseñara una pista de pádel, de hierro y vidrio.
+Aquel encargo lo cambió todo. Héctor creía en el pádel y estaba convencido de que era un deporte con mucho futuro. De esa primera pista y de esa convicción nació, en León, la marca GIMPADEL.
+Hoy GIMPADEL sigue teniendo sus raíces en León y la ambición de ayudar a clubes de Europa y de fuera de ella a tener las pistas que imaginan. Pero no queremos trabajar como una marca grande: detrás de cada proyecto sigue habiendo personas que lo piensan, lo dibujan y lo cuidan como si fuera para un amigo. Una filosofía cercana, que no cambia con la distancia.
+#### Construyendo una marca líder, año tras año
+- Foto provisional2004Nace GIMPADELDiseñamos y encargamos la primera pista, montada en León.
+- Foto provisional2009+100 pistas montadasSolo cinco años después de la primera.
+- Foto provisional2012Primera pista fuera de EspañaLa montamos en la sede holandesa de la Agencia Espacial Europea.
+- Foto provisional2021Certificación KIWANuestras pistas quedan certificadas para el mercado holandés.
+- Foto provisionalAñoPadel Arena PerugiaNuestras pistas, en el Best Padel Club in Italy de los Italian Padel Awards.Por completar
+- Foto provisional2024Showroom LeónEstrenamos nuestras últimas pistas en un club de casa.
+- 2025Una pista sobre el aguaJunto con Padelta construimos una pista de pádel sobre una base flotante, en el lago de Arosa, en Suiza.
+- 2027Proyectos de pádel 360°Añadimos bases portátiles y cubiertas a nuestra gama, para dar un enfoque 360° a cada proyecto.
+#### ¿Tienes un proyecto de pádel? Hablemos.
+#### 3 promesas de cercanía
+##### Primero, conocerte
+Antes de hablar de pistas, escuchamos. Dónde está tu club, qué necesitas y qué es importante para ti. Con eso claro, empezamos a diseñar y a fabricar.
+##### Tu pista no es una más
+Hemos montado pistas sobre un lago de los Alpes y en el centro histórico de León. Si tu proyecto se sale de lo normal, nos interesa todavía más.
+##### Precio/calidad
+Lo que pagas se nota en los materiales: estructura robusta de acero, vidrio templado de seguridad y césped de Mondo, Realturf o ACT Sport.
+#### Del dibujo a la pista
+- DiseñoEstructura, color RAL, vidrio, césped, iluminación y logo, elegidos contigo. Ves tu pista en 3D antes de fabricarla.
+- Fabricación propiaEn nuestras instalaciones, para controlar la calidad y los plazos de entrega.
+- EnvíoNuestro equipo de logística acompaña la pista hasta su destino, en cualquier país.
+- MontajeLa instalan montadores con experiencia, que se desplazan donde haga falta.
+- PosventaSeguimos contigo después del montaje: mantenimiento, reposición del césped y cambio de vidrios rotos.
 
 ---
 
@@ -1492,7 +1527,7 @@ La Federación de Pádel de Castilla y León y FELE (Empresas de León) reconoce
 URL: https://www.gimpadel.com/aviso-legal/
 
 ### Aviso legal
-Última actualización: 23 de diciembre de 2026
+Última actualización: 28 de diciembre de 2026
 #### 1. Datos identificativos
 En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que este sitio web, gimpadel.com, es titularidad de:
 Titular
@@ -1524,7 +1559,7 @@ Estas condiciones se rigen por la legislación española. Para cualquier controv
 URL: https://www.gimpadel.com/politica-de-privacidad/
 
 ### Política de privacidad
-Última actualización: 23 de diciembre de 2026
+Última actualización: 28 de diciembre de 2026
 #### 1. Responsable del tratamiento
 ARHAM SOLUCIONES Y PROYECTOS S.L. (GIMPADEL) · CIF B24674590 · C/ Hospicio, 4 Bajo – 24003 León (España) · Email: sales@gimpadel.com
 #### 2. Qué datos tratamos
@@ -1561,7 +1596,7 @@ Aplicamos medidas técnicas y organizativas adecuadas: conexión cifrada (HTTPS)
 URL: https://www.gimpadel.com/politica-de-cookies/
 
 ### Política de cookies
-Última actualización: 23 de diciembre de 2026
+Última actualización: 28 de diciembre de 2026
 #### 1. ¿Qué son las cookies?
 Son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita.
 #### 2. Cookies que usa este sitio

@@ -61,8 +61,8 @@ Juega los 12 meses
 Tu marca en cada detalle
 ##### Bases portátiles
 Tu pista, sin obra
-##### Tipos de iluminación
-8 focos LED por pista o línea LED perimetral.
+#### Tipos de iluminación
+8 focos LED por pista o línea LED perimetral. Niveles de iluminación y clase según UNE-EN 12193.
 #### Clubes que juegan en primera, en más de 20 países
 Fabricamos en España y enviamos e instalamos en cualquier país: de un circuito de MotoGP a una pista flotante en un lago de los Alpes, de Suiza a Kenia o Australia. Nuestro equipo de logística y montaje se encarga de todo.
 ##### Padelta Arosa

@@ -539,8 +539,8 @@ def home_soluciones(pg):
 {card('accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel')}
 {card('plataforma-portatil-pista-padel/', 'Bases portátiles', 'Tu pista, sin obra', 'plataforma-nave', 'Plataforma portátil para pista de pádel montada en una nave')}
 </div>
-<div class="ilw" id="iluminacion"><div class="ilh"><h3>Tipos de iluminación</h3><p>8 focos LED por pista o línea LED perimetral.</p></div><div class="ilg">{lt}</div></div>
 </div></section>
+<section id="iluminacion" class="ils" aria-labelledby="il-t"><div class="w"><div class="ilw"><div class="ilh"><span class="eb">Iluminación LED</span><h2 id="il-t">Tipos de <em>iluminación</em></h2><p>8 focos LED por pista o línea LED perimetral. Niveles de iluminación y clase según UNE-EN 12193.</p></div><div class="ilg">{lt}</div></div></div></section>
 '''
 
 # ------------------------------------------------------------------ CONTACTO

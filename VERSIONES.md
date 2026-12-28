@@ -178,6 +178,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v171-pie-compacto | 2026-12-28 | Pie más compacto: las tarjetas ya no se estiran a la altura de la más alta; el texto de financiación ICE/Pyme Digital queda plegado en «Información sobre financiación»; normativa como lista corta de códigos (descripción al pasar el ratón); texto ISO acortado. Titulares del pie en azul y textos en gris. |
 | v172-iluminacion-en-berilio | 2026-12-28 | «Tipos de iluminación» sale de la portada y pasa a las páginas de los 3 modelos Berilio (Pro, Panoramic, Full Panoramic), tras la ficha técnica. |
 | v173-foto-cubiertas | 2026-12-28 | Portada: nueva foto en la tarjeta Cubiertas (cubierta metálica con membrana translúcida sobre pistas azules). Mejorada: sombras levantadas, más contraste, color y nitidez, y caras del fondo difuminadas. |
+| v174-foto-cubiertas-encuadre | 2026-12-28 | Foto de Cubiertas: encuadre más bajo (menos cielo; se ven la cubierta y la pista) y tono revisado: membrana recuperada, sombras más abiertas, contraste y color más limpios. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

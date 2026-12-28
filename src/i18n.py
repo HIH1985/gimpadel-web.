@@ -111,14 +111,18 @@ def unmask(s, tags):
     return re.sub(r'<([a-z]+)(\d+)>', lambda m: tags[int(m.group(2)) - 1] if int(m.group(2)) <= len(tags) else '', s)
 
 
-SKIP_LD = {'@type', '@id', '@context', 'url', 'image', 'logo', 'email', 'telephone', 'addressCountry', 'postalCode', 'streetAddress', 'addressLocality',
+SKIP_LD = {'@type', 'unitCode', '@id', '@context', 'url', 'image', 'logo', 'email', 'telephone', 'addressCountry', 'postalCode', 'streetAddress', 'addressLocality',
            'sameAs', 'inLanguage', 'priceCurrency', 'item', 'mainEntityOfPage', 'dateModified', 'countryOfOrigin', 'contentUrl', 'thumbnailUrl', 'availableLanguage'}
+
+
+def _nested(v):  # objeto anidado (p. ej. el producto dentro de «item»): sí se traduce
+    return isinstance(v, dict) or (isinstance(v, list) and any(isinstance(x, dict) for x in v))
 
 
 def ld_strings(obj, key=None):
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if k not in SKIP_LD: yield from ld_strings(v, k)
+            if k not in SKIP_LD or _nested(v): yield from ld_strings(v, k)
     elif isinstance(obj, list):
         for v in obj: yield from ld_strings(v, key)
     elif isinstance(obj, str) and key and not obj.startswith('http'):
@@ -126,7 +130,7 @@ def ld_strings(obj, key=None):
 
 
 def ld_map(obj, f, key=None):
-    if isinstance(obj, dict): return {k: (v if k in SKIP_LD else ld_map(v, f, k)) for k, v in obj.items()}
+    if isinstance(obj, dict): return {k: (v if k in SKIP_LD and not _nested(v) else ld_map(v, f, k)) for k, v in obj.items()}
     if isinstance(obj, list): return [ld_map(v, f, key) for v in obj]
     if isinstance(obj, str) and key and not obj.startswith('http'): return f(obj)
     return obj

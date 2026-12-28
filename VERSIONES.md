@@ -216,6 +216,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v209-ingles | 28/12/2026 | Web en inglés (/en/): traducción completa revisada, blog con URL en inglés, hreflang, redirecciones de las URL inglesas antiguas, asistente y cookies traducidos, idioma real en formularios; preparado portugués (pt) y descartados nl/ru |
 | v210-idiomas | 28/12/2026 | Web en italiano, francés, alemán y portugués: traducción completa revisada por idioma, URL localizadas (también los artículos del blog), redirecciones de las URL antiguas /it/ y /fr/ a su página nueva, sitemap con hreflang (168 URL) |
 | v211-indexnow | 28/12/2026 | La publicación en producción avisa automáticamente a Bing/Yandex (IndexNow) de todas las URL del sitemap |
+| v212-lona-700 | 28/12/2026 | Arena Competition: lona de PVC de 700 g/m² en todas las tablas; datos estructurados (schema) de productos traducidos en todos los idiomas |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

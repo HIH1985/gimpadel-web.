@@ -1815,6 +1815,9 @@ QS_CSS += """
 QS_CSS += """
 .pmq .hc,.pmq .ht{display:flex;align-items:center;gap:20px 44px}.pmq .hc .lg img{filter:grayscale(1) drop-shadow(0 0 10px rgba(46,190,100,.55)) drop-shadow(0 0 22px rgba(46,190,100,.25))}.pmq .ht .lg img{filter:grayscale(1) drop-shadow(0 0 10px rgba(0,155,219,.55)) drop-shadow(0 0 22px rgba(0,155,219,.25))}.pmq .hc .lg:hover img{filter:drop-shadow(0 0 12px rgba(46,190,100,.6))}.pmq .ht .lg:hover img{filter:drop-shadow(0 0 12px rgba(0,155,219,.6))}html.dk .pmq .hc .lg img{filter:grayscale(1) brightness(0) invert(1) drop-shadow(0 0 10px rgba(80,220,130,.55))}html.dk .pmq .ht .lg img{filter:grayscale(1) brightness(0) invert(1) drop-shadow(0 0 10px rgba(60,190,255,.6))}
 """
+QS_CSS += """
+.sum.sc{position:relative;top:auto}
+"""
 CSS += QS_CSS
 QS_JS = r"""<script>
 (function(){var t=document.querySelector('.tl');if(!t)return;

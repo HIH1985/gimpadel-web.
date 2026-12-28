@@ -80,7 +80,7 @@ dict(slug='premios-gimpadel-padelcyl-fele', cat='Noticias', img='premios-gimpade
 <p>Para un fabricante nacido en León, que la federación de nuestra tierra valore el trabajo hecho en sus clubes es especialmente importante: muchas de nuestras pistas, como las de <a href="{{u:#proyectos}}">Bamvolea León o La Milla del Río</a>, se juegan cada día en Castilla y León.</p>
 <h2 id="fele">Mención Especial Sector Servicios de FELE</h2>
 <p>La Federación Leonesa de Empresarios (<b>FELE · Empresas de León</b>) celebró su <b>XXXIV Día de la Empresa</b>, en el que ARHAM Soluciones y Proyectos S.L., la empresa que está detrás de GIMPADEL, recibió la <b>Mención Especial Sector Servicios</b>.</p>
-<p>Este premio reconoce el crecimiento de una empresa que diseña, fabrica, instala y mantiene pistas de pádel desde León para <a href="{{u:#internacional}}">19 países</a>.</p>
+<p>Este premio reconoce el crecimiento de una empresa que diseña, fabrica, instala y mantiene pistas de pádel desde León para <a href="{{u:#internacional}}">26 países</a>.</p>
 <h2 id="que-significa">Qué significan estos premios para nuestros clientes</h2>
 <ul>
 <li><b>Fabricación propia y control de calidad:</b> sistema de gestión certificado ISO 9001 e ISO 14001 por ADOK Certificación.</li>
@@ -306,7 +306,7 @@ dict(slug='exportacion-pistas-de-padel', cat='Pádel en el mundo', img='proyecto
  titulo='Exportación de pistas de pádel a cualquier país',
  h1='Exportación de pistas de pádel: <em>tu pista en cualquier país</em>',
  desc='Cómo se exporta una pista de pádel: transporte en contenedor, Incoterms, montaje internacional, normativa del país de destino y proyectos de GIMPADEL en Europa.',
- resumen=['GIMPADEL ha llevado pistas a 19 países, con proyectos destacados en Italia, Suiza, Bélgica y Países Bajos.',
+ resumen=['GIMPADEL ha llevado pistas a 26 países, con proyectos destacados en Italia, Suiza, Bélgica y Países Bajos.',
           'Las pistas viajan en <b>contenedor</b> por barco o en camión, embaladas para que el vidrio llegue intacto.',
           'Hay que acordar el <b>Incoterm</b> (EXW, FOB, CIF, DAP, DDP…) para saber quién paga y asume cada tramo.',
           'El montaje lo hace nuestro equipo o un instalador local formado por nosotros.'],
@@ -333,7 +333,7 @@ dict(slug='exportacion-pistas-de-padel', cat='Pádel en el mundo', img='proyecto
 <li><b>Colors Play District (Montesilvano, Italia):</b> 8 pistas cubiertas.</li>
 <li><b>Padelta Thun (Suiza)</b> y <b>Excelsior T.C. (Hasselt, Bélgica)</b>.</li></ul>
 <p>¿Quieres vender nuestras pistas en tu país? Consulta nuestra <a href="{{u:#distribuidores}}">red de distribución</a>.</p>''',
- faq=[('¿Exportáis pistas de pádel a cualquier país?', 'Sí. Hemos llevado pistas a 19 países. Estudiamos el transporte, la normativa y el montaje de cada destino.'),
+ faq=[('¿Exportáis pistas de pádel a cualquier país?', 'Sí. Hemos llevado pistas a 26 países. Estudiamos el transporte, la normativa y el montaje de cada destino.'),
       ('¿Cómo se transporta una pista de pádel?', 'Desmontada, normalmente en contenedores de 40 pies por barco o en camión, con el vidrio protegido en caballetes específicos.'),
       ('¿Quién monta la pista en el extranjero?', 'Nuestro equipo de montaje o un instalador local formado y apoyado por GIMPADEL.')]),
 
@@ -357,7 +357,7 @@ dict(slug='internacionalizacion-del-padel', cat='Pádel en el mundo', img='proye
 <h2 id="clubes">Qué supone para los clubes</h2>
 <p>Un deporte más profesional y más visto cambia las expectativas de los jugadores. Las pistas <a href="{{u:blog-pistas-de-padel/pista-panoramica-o-normal/}}">panorámicas</a>, una <a href="{{u:blog-pistas-de-padel/iluminacion-pistas-de-padel/}}">iluminación</a> de calidad y una imagen de club cuidada ya no son un lujo: son lo que diferencia a un club en un mercado cada vez más competitivo.</p>
 <h2 id="gimpadel">GIMPADEL en el mundo</h2>
-<p>Con presencia en 19 países, en GIMPADEL fabricamos e instalamos pistas para clubes de toda Europa, desde León hasta Italia, Suiza o Bélgica. Te contamos cómo lo hacemos en <a href="{{u:blog-pistas-de-padel/exportacion-pistas-de-padel/}}">exportación de pistas de pádel</a>.</p>''',
+<p>Con presencia en 26 países, en GIMPADEL fabricamos e instalamos pistas para clubes de toda Europa, desde León hasta Italia, Suiza o Bélgica. Te contamos cómo lo hacemos en <a href="{{u:blog-pistas-de-padel/exportacion-pistas-de-padel/}}">exportación de pistas de pádel</a>.</p>''',
  faq=[('¿Dónde nació el pádel?', 'El pádel nació en México y se consolidó como deporte de masas en España y Argentina.'),
       ('¿Qué es Premier Padel?', 'Es el circuito profesional de pádel de referencia desde 2024, impulsado por la Federación Internacional de Pádel (FIP).')]),
 ]

@@ -69,8 +69,11 @@ if (empty($in['rgpd'])) { fail(422, 'Falta aceptar la política de privacidad');
 if (!isset(FICHA_MODELOS[$modelo]) || !isset(FICHA_IDIOMAS[$lengua])) { fail(422, 'Ficha no válida'); }
 
 $nm = FICHA_MODELOS[$modelo];
-$conf = ['Tipo de solicitud' => 'Descarga ficha técnica', 'Ficha técnica' => $nm, 'Idioma de la ficha' => FICHA_IDIOMAS[$lengua]];
-$rows = '';
+$contactar = !empty($in['contactar']);   // casilla opcional, aparte de la de privacidad
+$conf = ['Tipo de solicitud' => 'Descarga ficha técnica', 'Ficha técnica' => $nm, 'Idioma de la ficha' => FICHA_IDIOMAS[$lengua],
+         'Acepta que le contactemos' => $contactar ? 'Sí' : 'No (solo descarga)'];
+$fecha = (new DateTime('now', new DateTimeZone('Europe/Madrid')))->format('d/m/Y H:i');   // fecha y hora del contacto (hora de España)
+$rows = '<tr><td><b>Fecha de contacto</b></td><td>' . $fecha . '</td></tr>';
 foreach ($conf as $k => $v) { $rows .= '<tr><td><b>' . h($k) . '</b></td><td>' . h($v) . '</td></tr>'; }
 $description = '<p><b>Descarga de la ficha técnica desde la web</b></p><table border="1" cellpadding="4" style="border-collapse:collapse">' . $rows . '</table>'
     . '<p style="color:#888">Página: ' . h($origen) . ($utm ? ' · UTM: ' . h(http_build_query($utm)) : '') . '</p>';
@@ -90,7 +93,7 @@ try {
     if (!empty($cfg['team_id'])) { $vals['team_id'] = (int)$cfg['team_id']; }
     if (!empty($cfg['user_id'])) { $vals['user_id'] = (int)$cfg['user_id']; }
     $tags = [];
-    foreach (['Descarga ficha técnica', $nm] as $t) { if ($id = $opt(fn() => $odoo->findOrCreate('crm.tag', 'name', $t))) { $tags[] = $id; } }
+    foreach (array_merge(['Descarga ficha técnica', $nm], $contactar ? ['Quiere contacto'] : ['Solo descarga']) as $t) { if ($id = $opt(fn() => $odoo->findOrCreate('crm.tag', 'name', $t))) { $tags[] = $id; } }
     $vals['tag_ids'] = [[6, 0, $tags]];
     if ($sid = $opt(fn() => $odoo->findOrCreate('utm.source', 'name', $utm['utm_source'] ?? ($cfg['utm_source'] ?? 'Web')))) { $vals['source_id'] = $sid; }
     $odoo->create('crm.lead', $vals);

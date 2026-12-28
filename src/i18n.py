@@ -195,6 +195,8 @@ class Translator:
     def num(self, s):
         if self.lang == 'en' and not LETTER.search(re.sub(r'\b(mm|m|W|kg|h|cm|RAL|x)\b', '', s)):
             return re.sub(r'(\d)[.,](\d)', lambda m: m.group(1) + ('.' if m.group(0)[1] == ',' else ',') + m.group(2), s)
+        if self.lang in ('fr', 'pt') and not LETTER.search(s):   # millares con espacio fino: 1 800
+            return re.sub(r'(\d)\.(\d{3})\b', '\\1\u00a0\\2', s)
         return s
 
     def attr(self, v):  # valor de atributo escapado

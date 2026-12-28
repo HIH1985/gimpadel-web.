@@ -63,7 +63,8 @@ $modelo = clean((string)($conf['Modelo'] ?? 'Pista de pádel'), 80);
 $pistas = max(1, min(200, (int)($conf['Nº de pistas'] ?? 1)));
 
 // ---- Descripción del lead (HTML, se ve formateada en Odoo 16+) ----
-$rows = '';
+$fecha = (new DateTime('now', new DateTimeZone('Europe/Madrid')))->format('d/m/Y H:i');   // fecha y hora del contacto (hora de España)
+$rows = '<tr><td><b>Fecha de contacto</b></td><td>' . $fecha . '</td></tr>';
 foreach ($conf as $k => $v) {
     $rows .= '<tr><td><b>' . h((string)$k) . '</b></td><td>' . h(is_scalar($v) ? (string)$v : json_encode($v)) . '</td></tr>';
 }

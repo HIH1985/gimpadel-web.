@@ -106,13 +106,14 @@ e2f1e9e184	Guía completa de normativa →
 1feded19be	<a1>Aviso legal</a> · <a2>Privacidad</a> · <a3>Cookies</a> · <a4>Configurar cookies</a>
 71d8ad0ea6	Pregúntanos
 ba793f5992	Asistente GIMPADEL
-01e08d4448	Respuestas al momento del equipo técnico de fábrica
-1627171160	Hola, soy el asistente de GIMPADEL. Pregúntame por modelos, vidrios, iluminación, cubiertas, plazos o cómo montar tu club.
+7dfd09b5d2	Asistente automático · respuestas de nuestras preguntas frecuentes
+3a6ae4c617	Hola, soy el asistente automático de GIMPADEL: respondo con nuestras preguntas frecuentes sobre modelos, vidrios, iluminación, cubiertas, plazos o cómo montar tu club. Para hablar con una persona, usa WhatsApp.
 c2cb11f9b0	¿Qué diferencia hay entre los 3 modelos Berilio?
 d3ca7ea4be	¿Qué vidrio es mejor para una pista de pádel, 10 o 12 mm?
 05d790d85f	¿Instaláis fuera de España? ¿Hacéis envíos internacionales?
 1de4e9b4e1	Tu pregunta
-41771c77e1	Respuestas de nuestras preguntas frecuentes. Para un presupuesto, usa el <a1>configurador 3D</a> o <a2>WhatsApp</a>.
+abe340575a	Hablar con una persona por WhatsApp
+23af3cd269	Asistente automático: no es una persona. Para un presupuesto, usa el <a1>configurador 3D</a>.
 0a974b3a39	GIMPADEL, inicio
 f3b86b13db	Principal
 d896e16f8f	Idioma / Language
@@ -210,6 +211,13 @@ c0c12c0f36	SmartPadel (pista domotizable)
 7b72adfe90	LED 240 W · 697 lx · Clase II
 03206a4991	LED 320 W · 788 lx · Clase I
 b568b0d81a	LED perimetral · 1000 lx · Clase I
+6fba533c4b	Hola, vengo del configurador 3D de GIMPADEL:
+c040cfd9b7	4 ud
+7d738ae2fb	8 ud
+451271a931	Clase I
+1e86ab358a	Clase II
+0fad61e8af	Enlace copiado
+bd7c8b298e	Copiar enlace de esta configuración
 5a5d4fe5d2	RAL especial
 b5f2b9dc56	Logo cargado
 0284ebc3ea	Adjunto
@@ -230,6 +238,7 @@ a97650b27d	Tu navegador no admite 3D. Puedes enviar la configuración igualmente
 ba9e5a8707	Recibir presupuesto en 24 h
 6c6d5e7000	Modo demo: en el servidor esta solicitud se crea como lead en Odoo CRM con la imagen 3D adjunta.
 7ce9f69457	No hemos podido enviar la solicitud. Escríbenos a sales@gimpadel.com o por WhatsApp.
+f94ce4c1c7	Hola, os escribo desde esta página de GIMPADEL:
 4f4aead426	Pistas GIMPADEL instaladas y en juego.
 e7cd84628b	¿No se reproduce? Ver en YouTube ↗
 6f5071b6c4	Vídeo de YouTube en modo de privacidad mejorada. Al reproducirlo, YouTube puede guardar datos en tu navegador.
@@ -249,12 +258,12 @@ e15c1cde47	Reanudar el carrusel
 8212b7bc45	Modo claro
 b8a1c6bb0e	Modo oscuro
 aca694a7be	Más información →
-b251b9ef40	No tengo esa respuesta a mano, pero el equipo técnico te contesta enseguida por
+1cb70d359f	No encuentro esa respuesta en nuestras preguntas frecuentes. Una persona del equipo te contesta enseguida por
 d4c3b84f26	Si buscas precio, diseña tu pista en el
 eff5cd72db	y te mandamos presupuesto en 24 h.
 ae895a2f43	También te puede interesar:
 041ce688a2	Los tres comparten la ingeniería Berilio y miden 20 × 10 m. La Berilio Pro lleva montantes cada 2 m y es la mejor relación calidad-precio. La Berilio Panoramic elimina los montantes de los cristales para ganar visibilidad. La Berilio Full Panoramic además no tiene pilares en las esquinas: es la más espectacular.
-1d4b98b678	Sí. Tenemos pistas en más de 20 países, como Estados Unidos, Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Luxemburgo, Irlanda, Reino Unido, Isla de Man, Hungría, Rumanía, Grecia, Kenia o Australia. Nuestro equipo de logística te acompaña y nuestros instaladores se desplazan a cualquier parte del mundo.
+10114ba765	Sí. Tenemos pistas en 19 países, como Estados Unidos, Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Luxemburgo, Irlanda, Reino Unido, Isla de Man, Hungría, Rumanía, Grecia, Kenia o Australia. Nuestro equipo de logística te acompaña y nuestros instaladores se desplazan a cualquier parte del mundo.
 ffd96d3f5b	¿Cómo contacto con GIMPADEL?
 6b3b1ea3a4	Por WhatsApp o teléfono en el +34 747 74 94 60, por email en sales@gimpadel.com o con el formulario de contacto. Respondemos en menos de 24 h laborables.
 bf4a95bb6c	Aviso legal | GIMPADEL
@@ -457,7 +466,7 @@ ec42beb056	Pide siempre la garantía por escrito, detallando qué cubre (estruct
 72380f6d82	Exportación de pistas de pádel a cualquier país | GIMPADEL
 6fd3a53637	Pádel en el mundo
 5e7e48d6bf	Exportación de pistas de pádel: <em>tu pista en cualquier país</em>
-fafb70168f	GIMPADEL ha llevado pistas a más de 20 países, con proyectos destacados en Italia, Suiza, Bélgica y Países Bajos.
+166392884f	GIMPADEL ha llevado pistas a 19 países, con proyectos destacados en Italia, Suiza, Bélgica y Países Bajos.
 760f1a9e72	Las pistas viajan en <b>contenedor</b> por barco o en camión, embaladas para que el vidrio llegue intacto.
 a55e5f1de5	Hay que acordar el <b>Incoterm</b> (EXW, FOB, CIF, DAP, DDP…) para saber quién paga y asume cada tramo.
 cfd89283f3	El montaje lo hace nuestro equipo o un instalador local formado por nosotros.
@@ -487,7 +496,7 @@ f1c43ee305	<b>Colors Play District (Montesilvano, Italia):</b> 8 pistas cubierta
 c0dfa45d3e	<b>Padelta Thun (Suiza)</b> y <b>Excelsior T.C. (Hasselt, Bélgica)</b>.
 dc01e95ba2	¿Quieres vender nuestras pistas en tu país? Consulta nuestra <a1>red de distribución</a>.
 433e0ae347	¿Exportáis pistas de pádel a cualquier país?
-3bfac2ab45	Sí. Hemos llevado pistas a más de 20 países. Estudiamos el transporte, la normativa y el montaje de cada destino.
+f20a2ffeae	Sí. Hemos llevado pistas a 19 países. Estudiamos el transporte, la normativa y el montaje de cada destino.
 a383600aa8	¿Cómo se transporta una pista de pádel?
 c37f7af793	Desmontada, normalmente en contenedores de 40 pies por barco o en camión, con el vidrio protegido en caballetes específicos.
 18e67b8a3b	¿Quién monta la pista en el extranjero?
@@ -563,7 +572,7 @@ fc90cf53e1	<b>América:</b> además de Argentina y México, Estados Unidos es un
 26dc238358	Qué supone para los clubes
 58ced6948c	Un deporte más profesional y más visto cambia las expectativas de los jugadores. Las pistas <a1>panorámicas</a>, una <a2>iluminación</a> de calidad y una imagen de club cuidada ya no son un lujo: son lo que diferencia a un club en un mercado cada vez más competitivo.
 3b48c6294e	GIMPADEL en el mundo
-e0fb2e04d5	Con presencia en más de 20 países, en GIMPADEL fabricamos e instalamos pistas para clubes de toda Europa, desde León hasta Italia, Suiza o Bélgica. Te contamos cómo lo hacemos en <a1>exportación de pistas de pádel</a>.
+f96c6d30e0	Con presencia en 19 países, en GIMPADEL fabricamos e instalamos pistas para clubes de toda Europa, desde León hasta Italia, Suiza o Bélgica. Te contamos cómo lo hacemos en <a1>exportación de pistas de pádel</a>.
 38b8bced3f	¿Dónde nació el pádel?
 c133618fa4	El pádel nació en México y se consolidó como deporte de masas en España y Argentina.
 3c72b1739c	¿Qué es Premier Padel?
@@ -659,7 +668,7 @@ bd096de421	¿Qué pista es mejor para exterior?
 79ff929048	Para un fabricante nacido en León, que la federación de nuestra tierra valore el trabajo hecho en sus clubes es especialmente importante: muchas de nuestras pistas, como las de <a1>Bamvolea León o La Milla del Río</a>, se juegan cada día en Castilla y León.
 60dc790c78	Mención Especial Sector Servicios de FELE
 47ec3c4250	La Federación Leonesa de Empresarios (<b>FELE · Empresas de León</b>) celebró su <b>XXXIV Día de la Empresa</b>, en el que ARHAM Soluciones y Proyectos S.L., la empresa que está detrás de GIMPADEL, recibió la <b>Mención Especial Sector Servicios</b>.
-cf1beea2c7	Este premio reconoce el crecimiento de una empresa que diseña, fabrica, instala y mantiene pistas de pádel desde León para <a1>más de 20 países</a>.
+cfd029c057	Este premio reconoce el crecimiento de una empresa que diseña, fabrica, instala y mantiene pistas de pádel desde León para <a1>19 países</a>.
 bd7ac6f3b0	Qué significan estos premios para nuestros clientes
 29283ab540	<b>Fabricación propia y control de calidad:</b> sistema de gestión certificado ISO 9001 e ISO 14001 por ADOK Certificación.
 59a1eb1e05	<b>Experiencia internacional:</b> pistas en España, Italia, Suiza, Reino Unido, Estados Unidos, Kenia o Australia, entre otros países.
@@ -671,7 +680,7 @@ d655bc1cbb	¿Dónde fabrica GIMPADEL sus pistas de pádel?
 869470d8f4	En España, en León, con producción propia y sistema de gestión certificado ISO 9001 e ISO 14001.
 b29c8889e4	Configurador 3D de pistas de pádel: diseña tu pista | GIMPADEL
 14d9828d08	Configurador 3D <em>de pistas de pádel</em>
-db38baf03a	En 5 pasos: modelo, colores, iluminación y número de pistas. ¿Varias pistas distintas? Añade otra configuración y combínalas en la misma solicitud. Un técnico la revisa y te manda un presupuesto cerrado en 24 h.
+54447d64d7	Elige modelo, colores, iluminación, vidrio y número de pistas, paso a paso. ¿Varias pistas distintas? Añade otra configuración y combínalas en la misma solicitud. Un técnico la revisa y te manda un presupuesto cerrado en 24 h.
 5427c829af	¿Prefieres hablar sin configurar nada? <a1>Escríbenos directamente</a>
 0ec86455a1	Cargando pista 3D…
 20e1ab6d5f	Perspectiva
@@ -1009,7 +1018,7 @@ acade5459b	${esc(ALT[d.lang])}
 716a81396e	Fabricante de pistas de pádel en España | GIMPADEL
 5b48814e0a	Fabricante de pistas de pádel <em>para clubes de primera</em>
 b8cbc70e38	Diseñamos, fabricamos e instalamos pistas de pádel extraordinarias en cualquier parte del mundo. Producción propia en España, cualquier color RAL y un único partner desde el proyecto hasta el mantenimiento.
-b4c460516b	años de experiencia
+556c2c0194	años de experiencia en el sector
 0fa2660550	Tres décadas de oficio industrial detrás de cada pista. <i>→</i>
 a4d2946a41	países
 f25ce06fc2	Europa, Oriente Medio y América. Preparadas para exportar. <i>→</i>
@@ -1068,7 +1077,7 @@ a7b431ce77	Tu pista, sin obra
 6d9d48ae11	Accesorios
 07697da4c6	Tu marca en cada detalle
 2636830e7f	Proyectos en todo el mundo
-e0d6cfff9d	Clubes que juegan en primera, <em>en más de 20 países</em>
+195e2a72aa	Clubes que juegan en primera, <em>en 19 países</em>
 cc74a3eb47	Fabricamos en España y enviamos e instalamos en cualquier país: de un circuito de MotoGP a una pista flotante en un lago de los Alpes, de Suiza a Kenia o Australia. Nuestro equipo de logística y montaje se encarga de todo.
 c1c4f0d2be	Padelta Arosa
 5b2d6a01af	Arosa, Suiza · Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).
@@ -1078,7 +1087,7 @@ e3d937537c	Bruselas, Bélgica · Club indoor de pistas panorámicas con césped 
 9d2f7a0af2	Kenia · Pista panorámica con césped violeta
 b2223b64b3	Padelta Chur City
 70730f174d	Chur, Suiza · Centro indoor en una antigua nave industrial, con zona lounge.
-a2ec15eb42	28 proyectos · +20 países
+1b2e7c250c	28 proyectos · 19 países
 fbc18497db	Descubre todos nuestros proyectos
 a312de5c01	Ver proyectos <i1>→</i>
 9e8482596f	EE. UU.
@@ -1116,7 +1125,7 @@ cc2d75bcf2	Las medidas y cerramientos los fija el Reglamento de Juego de la FIP.
 e50ac241b9	¿Fabricáis vosotros las pistas?
 feb7530ea8	Sí. Diseñamos y fabricamos en nuestras propias instalaciones en España, lo que nos permite garantizar plazos de entrega y controlar la calidad de cada elemento. Nuestro sistema de gestión está certificado ISO 9001 e ISO 14001.
 3907c7855b	¿Instaláis pistas fuera de España?
-26c7767ca8	Sí. Tenemos pistas en más de 20 países, como Estados Unidos, Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Luxemburgo, Irlanda, Reino Unido, Isla de Man, Hungría, Rumanía, Grecia, Kenia o Australia. Nuestro equipo de logística e instaladores se desplaza a cualquier parte del mundo.
+55f1ba19a2	Sí. Tenemos pistas en 19 países, como Estados Unidos, Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Luxemburgo, Irlanda, Reino Unido, Isla de Man, Hungría, Rumanía, Grecia, Kenia o Australia. Nuestro equipo de logística e instaladores se desplaza a cualquier parte del mundo.
 7cb6b6b428	Ver 6 preguntas más
 71c2312c9e	¿Cuánto mide una pista de pádel?
 59445afcdd	Una pista de pádel reglamentaria mide 20 × 10 m de superficie de juego. Los fondos tienen 4 m de altura (3 m de vidrio y 1 m de malla) y los laterales combinan vidrio escalonado de 3 y 2 m con malla metálica de 3 m en la zona central.
@@ -1163,7 +1172,7 @@ e4dfc115f2	Tennispark de Oude Eik
 312cabd347	Nexus Pádel
 29d1d54141	AZ Padel
 4fc8144bb0	Pistas de pádel GIMPADEL en Bamvolea León, León, España
-06d902966d	Fabricante español de pistas de pádel panorámicas: Berilio Pro, Panoramic y Full Panoramic. +1.800 proyectos en +20 países, ISO 9001 y 14001. Diséñala en 3D.
+a73c0777ef	Fabricante español de pistas de pádel panorámicas: Berilio Pro, Panoramic y Full Panoramic. +1.800 proyectos e intervenciones en 19 países. ISO 9001 y 14001.
 5d64243f4b	Bamvolea y La Milla del Río (León), Padelite (Burgos, 11 pistas) y Medina Sport Center (Medina del Campo), entre otros proyectos
 a0bf390e2c	Requião (Vila Nova de Famalicão) y AZ Padel (Santo Tirso)
 549e651f52	Padel Arena Perugia, Misano World Circuit, Colors Play District, Milano Urban Padel, Passione Padel…
@@ -1289,7 +1298,8 @@ ec27587e20	Otro país
 a6a7709266	Deutsch
 21df73947a	Italiano
 053aa1d851	Português
-cfb71d413f	Acepto la <a1>política de privacidad</a> y que GIMPADEL me contacte sobre mi proyecto.
+ba3dafbfea	He leído y acepto la <a1>política de privacidad</a>.
+d0ff87f9c3	Quiero que GIMPADEL me contacte sobre mi proyecto (opcional).
 3f9b7baa4f	Descargar ficha técnica (PDF)
 c913b56b21	<b>¡Listo! Tu descarga ha comenzado.</b><br>Puedes volver a descargarla en cualquier idioma:
 69d3184b67	ES · Español
@@ -1825,8 +1835,8 @@ c10977c45a	Puedes ejercer tus derechos de acceso, rectificación, supresión, op
 d1c577a135	7. Seguridad
 ebfd1ec870	Aplicamos medidas técnicas y organizativas adecuadas: conexión cifrada (HTTPS), acceso restringido al CRM, credenciales protegidas en el servidor y control de envíos para evitar el abuso de los formularios.
 3570846ef6	Política de privacidad de GIMPADEL: qué datos tratamos, para qué, durante cuánto tiempo y cómo ejercer tus derechos (RGPD).
-1c0f36677b	Proyectos de pistas de pádel en más de 20 países | GIMPADEL
-3d1aba20a2	Proyectos de pistas de pádel <em>en más de 20 países</em>
+082a4d3c92	Proyectos de pistas de pádel en 19 países | GIMPADEL
+3e1e4dd06b	Proyectos de pistas de pádel <em>en 19 países</em>
 15fa3fe0a7	Clubes, circuitos, hoteles y centros indoor que juegan en pistas GIMPADEL, fabricadas en León (España) e instaladas por nuestro propio equipo.
 e204b56905	Ver los proyectos ↓
 1ff3b281ba	Diseña la tuya en 3D →
@@ -1963,7 +1973,7 @@ cca57b0118	Proyecto
 5537840c66	Fotos del proyecto
 9c28c00acc	Pistas de pádel GIMPADEL en Portugal Requião, Vila Nova de Famalicão, Portugal
 2015281202	Pistas de pádel GIMPADEL en Passione Padel, Italia
-f1924f4f84	Clubes con pistas de pádel GIMPADEL en España, Italia, Suiza, Bélgica, Reino Unido, Kenia y más de 20 países: fotos de proyectos reales, interior y exterior.
+bdb29a07df	Clubes con pistas de pádel GIMPADEL en España, Italia, Suiza, Bélgica, Reino Unido, Kenia y más, en 19 países: fotos de proyectos reales, interior y exterior.
 4d4801ae33	Proyectos de pistas de pádel GIMPADEL
 8ca4e8c921	Misano World Circuit (Misano, Italia)
 859fc289cc	Pista de exhibición en el circuito de MotoGP.
@@ -2034,7 +2044,7 @@ c9a26f8fd8	Héctor Arroyo, fundador de GIMPADEL, venía del diseño gráfico. Un
 e84b64f4b7	Clientes
 8a6d4a5015	Clubes que <em>confían en nosotros</em>
 8919148f30	Construyendo una marca líder, <em>año tras año</em>
-369258d5bb	Foto provisional
+dc8ba98092	Más de 30 años de experiencia en el sector. La marca GIMPADEL nace en León en 2004.
 a7a56d0b32	Nace GIMPADEL
 3377b4d97a	Diseñamos y encargamos la primera pista, montada en León.
 0e42b7f792	+100 pistas montadas
@@ -2043,15 +2053,10 @@ cd5806e002	Solo cinco años después de la primera.
 f8ac07ff1c	La montamos en la sede holandesa de la Agencia Espacial Europea.
 dcd0f866bc	Certificación KIWA
 9f4b4db4ed	Nuestras pistas quedan certificadas para el mercado holandés.
-8e1df635e1	Año
-dbf2ecd6dc	Nuestras pistas, en el Best Padel Club in Italy de los Italian Padel Awards.
-22e4282d84	Por completar
 aa3e56b8d6	Showroom León
 7e908a4191	Estrenamos nuestras últimas pistas en un club de casa.
 f7a694bfc6	Una pista sobre el agua
 18656c689c	Junto con <a1>Padelta</a> construimos una pista de pádel sobre una base flotante, en el lago de Arosa, en Suiza.
-8b0f2e27d3	Proyectos de pádel 360°
-b50a181ab0	Añadimos bases portátiles y cubiertas a nuestra gama, para dar un enfoque 360° a cada proyecto.
 6fc15309ee	Contacta con nosotros
 9c3fda0a86	Ver proyectos
 8889a08ee2	3 promesas <em>de cercanía</em>
@@ -2102,10 +2107,8 @@ b312f6aee4	Momentos clave de GIMPADEL
 6d9e4b9a6a	Vista aérea de cuatro pistas de pádel GIMPADEL
 286410844e	Club de pádel cubierto con pistas GIMPADEL
 76f7def36c	Detalle de la estructura de una pista GIMPADEL
-c155b1e087	Pista de pádel GIMPADEL Berilio Full Panoramic bajo cubierta
 d5464f7b3d	Pista de pádel móvil GIMPADEL en León
 f0d89e9ef8	Pista de pádel flotante en el lago de Arosa, en Suiza
-8c3638ed25	Cubierta de GIMPADEL sobre una pista de pádel
 99ec6aef67	Línea de tiempo
 e6eb9e0335	Trofeo de la Gala Padelcyl 2026: Mención Especial 2025 a GIMPADEL
 ba9cce3201	FELE Empresas de León

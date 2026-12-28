@@ -1389,7 +1389,7 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 <div class="ph rv vfab" style="aspect-ratio:3/4"><button class="vplay" type="button" data-yt="DXo9iw3jCbQ" aria-label="Ver el vídeo: así fabricamos nuestras pistas de pádel">{picture(pg, 'fabrica-detalle', 'Detalle de fabricación de una pista de pádel GIMPADEL', '(max-width:960px) 100vw, 600px')}<span class="vpi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vpt"><b>Así fabricamos tus pistas</b>Vídeo · Fábrica GIMPADEL</span></button></div>
 </div></section>
 
-<div class="pt pmq" aria-label="Partners oficiales"><div class="mqv"><div class="tr">{''.join(f'<div class="it"{"" if k == 0 else " aria-hidden=\"true\""}><span class="l"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20c0-4 1-7 2-9M9 20c0-5 .5-9 1.5-12M13 20c0-4 1-8 3-11M17 20c0-3 .7-6 2-8"/></svg>Distribuidores oficiales de césped</span>{"".join(partner(pg, x) for x in CESPED)}<span class="l"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>Partner tecnológico oficial</span>{"".join(partner(pg, x) for x in TECNO)}</div>' for k in range(4))}</div></div></div>
+<div class="pt pmq" aria-label="Partners oficiales"><div class="mqv"><div class="tr">{''.join(f'<div class="it"{"" if k == 0 else " aria-hidden=\"true\""}><span class="l"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20c0-4 1-7 2-9M9 20c0-5 .5-9 1.5-12M13 20c0-4 1-8 3-11M17 20c0-3 .7-6 2-8"/></svg>Distribuidores oficiales de césped</span><span class="hc">{"".join(partner(pg, x) for x in CESPED)}</span><span class="l"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>Partner tecnológico oficial</span><span class="ht">{"".join(partner(pg, x) for x in TECNO)}</span></div>' for k in range(4))}</div></div></div>
 
 {home_soluciones(pg)}
 <section id="proyectos" aria-labelledby="pro-t">
@@ -1811,6 +1811,9 @@ QS_CSS += """
 """
 QS_CSS += """
 @media(max-width:1000px){.mh-ch{grid-template-columns:1fr}}@media(min-width:1001px) and (max-width:1279px){#descripcion>.w.mh-g{grid-template-columns:minmax(0,1.45fr) minmax(370px,1fr)}}@media(max-width:560px){.mh-ch li{font-size:.8rem;padding:10px 12px;gap:10px}.mh-ch .ic{width:36px;height:36px}}
+"""
+QS_CSS += """
+.pmq .hc,.pmq .ht{display:flex;align-items:center;gap:20px 44px}.pmq .hc .lg img{filter:grayscale(1) drop-shadow(0 0 10px rgba(46,190,100,.55)) drop-shadow(0 0 22px rgba(46,190,100,.25))}.pmq .ht .lg img{filter:grayscale(1) drop-shadow(0 0 10px rgba(0,155,219,.55)) drop-shadow(0 0 22px rgba(0,155,219,.25))}.pmq .hc .lg:hover img{filter:drop-shadow(0 0 12px rgba(46,190,100,.6))}.pmq .ht .lg:hover img{filter:drop-shadow(0 0 12px rgba(0,155,219,.6))}html.dk .pmq .hc .lg img{filter:grayscale(1) brightness(0) invert(1) drop-shadow(0 0 10px rgba(80,220,130,.55))}html.dk .pmq .ht .lg img{filter:grayscale(1) brightness(0) invert(1) drop-shadow(0 0 10px rgba(60,190,255,.6))}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

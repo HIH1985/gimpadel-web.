@@ -204,6 +204,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v197-logo-nexus-padel | 2026-12-28 | Portada: logo de Nexus Pádel; 9 logos de clientes en 5 + 4 (3 × 3 en móvil) |
 | v198-flotante-ficha | 2026-12-28 | Plataforma flotante: tres sistemas (modular, hormigón, móvil), datos clave, especificaciones, por qué sobre el agua, proceso y 9 FAQ; ficha técnica PDF en 6 idiomas con formulario (ficha.php acepta plataforma-flotante); llms.txt actualizado. Portada: capas de malla del hero corregidas |
 | v199-premios-y-fondo-mapa | 2026-12-28 | Quiénes somos: premios después de «3 promesas de cercanía». Portada: bloque internacional (mapa y países) sobre fondo gris claro |
+| v200-redirecciones-afinadas | 2026-12-28 | Redirecciones 301: las URL antiguas que iban a la portada van ahora a su equivalente (proyectos, Quiénes somos, configurador, plataforma flotante para Arosa). 113/113 URL del sitemap antiguo con destino |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

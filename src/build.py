@@ -1677,7 +1677,7 @@ PROY_CSS = """
 .pjx:before{content:'';position:absolute;inset:0;background:radial-gradient(60%% 70%% at 80%% 30%%,rgba(0,155,219,.22),transparent 70%%);pointer-events:none}
 .pjx-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;min-height:min(86vh,820px);position:relative}
 .pjx-t{padding-bottom:70px}.pjx h1{font-size:clamp(2.3rem,4.6vw,4rem);margin-bottom:1rem}.pjx h1 em{color:var(--cyan)}.pjx .lead{color:#c3c8d0}.pjx .crumb{color:#9aa1ab}.pjx .crumb a{color:#d5dae2}.pjx .eb{color:var(--cyan)}
-.pjx-m{align-self:stretch;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:100%%;max-height:820px;transform:perspective(1400px) rotateY(-14deg) rotateX(6deg) rotateZ(4deg) scale(1.12);transform-origin:30%% 50%%;-webkit-mask:linear-gradient(180deg,transparent,#000 14%%,#000 86%%,transparent);mask:linear-gradient(180deg,transparent,#000 14%%,#000 86%%,transparent)}
+.pjx-m{align-self:stretch;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:100%%;max-height:820px;transform:perspective(1400px) rotateY(-14deg) rotateX(6deg) rotateZ(4deg) scale(1.12);transform-origin:30%% 50%%;-webkit-mask:linear-gradient(180deg,transparent,#000 14%%,#000 86%%,transparent),linear-gradient(90deg,#000 55%%,transparent 92%%);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,transparent,#000 14%%,#000 86%%,transparent),linear-gradient(90deg,#000 55%%,transparent 92%%);mask-composite:intersect}
 .pjx-c{overflow:hidden;height:100%%}.pjx-r{display:flex;flex-direction:column;gap:14px;animation:pjup 70s linear infinite}.pjx-c:nth-child(2) .pjx-r{animation-duration:90s;animation-direction:reverse}.pjx-c:nth-child(3) .pjx-r{animation-duration:80s}
 .pjx-r picture{display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#14171c}.pjx-r img{width:100%%;height:100%%;object-fit:cover}
 @keyframes pjup{to{transform:translateY(calc(-50%% - 7px))}}@media(prefers-reduced-motion:reduce){.pjx-r{animation:none}}
@@ -2077,7 +2077,9 @@ def page_proyectos():
     nums = ''.join(f'<p>{_num(n)}<span>{esc(t)}</span></p>' for n, t in CIFRAS[:3])
     pais = ''.join(f'<li><button type="button" data-c="{esc(x)}" aria-pressed="false" title="{esc(x)}"><svg aria-hidden="true"><use href="#f-{BANDERA[x]}"/></svg><span class="hp">{esc(x)}</span></button></li>' for x in PAISES)
     mun = ''.join(f'<figure class="m{i + 1} rv">{picture(pg, s, f"Pistas de pádel GIMPADEL en {t}, {l}", "(max-width:900px) " + ("50vw" if i in (0, 2) else "100vw") + ", " + ("320px" if i in (0, 2) else "640px"))}<figcaption><i>{esc(l.split(", ")[-1])}</i><b>{esc(t)}</b>{esc(d)}</figcaption></figure>' for i, (s, t, l, d) in enumerate(MUNDO))
-    _wl = [p[0] for p in PROYECTOS if p[0] != 'proyecto-colors-play-district'] + [m[0] for m in MUNDO]
+    _fuera = {'proyecto-colors-play-district', 'proyecto-excelsior-hasselt', 'proyecto-la-milla-del-rio', 'proyecto-padelcity-karlsruhe',
+              'proyecto-arosa-lago-flotante', 'mundo-requiao-portugal', 'mundo-passione-italia', 'proyecto-roza-rossa-estepona', 'proyecto-padelta-chur'}
+    _wl = [x for x in [p[0] for p in PROYECTOS] + [m[0] for m in MUNDO] if x not in _fuera]   # solo fotos nítidas de pistas
     cols = [_wl[0::3], _wl[1::3], _wl[2::3]]
     wall = ''.join('<div class="pjx-c"><div class="pjx-r">' + ''.join(picture(pg, x, '', '(max-width:900px) 40vw, 260px', eager=(ci == 1 and j < 2)) for j, x in enumerate(c + c)) + '</div></div>' for ci, c in enumerate(cols))
     DEST = [('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Una pista de pádel sobre el lago', 'Una Berilio Full Panoramic montada sobre la plataforma flotante GIMPADEL en el lago de Arosa, en los Alpes suizos. Se juega sobre el agua, con las montañas de fondo.', ['Suiza', 'Pista flotante', 'Berilio Full Panoramic', '2025'], pg.u('plataforma-flotante-pista-padel/'), 'Ver la plataforma flotante →'),

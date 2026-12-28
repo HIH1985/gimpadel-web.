@@ -1368,6 +1368,17 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 <section class="dark" style="padding:0" aria-label="GIMPADEL en cifras"><div class="w"><div class="cif">{cif}</div></div></section>
 
 
+<section id="modelos" class="soft" aria-labelledby="mod-t">
+<div class="w">
+<span class="eb">Modelos de pistas GIMPADEL</span>
+<h2 id="mod-t">Pistas <em>totalmente</em> configurables</h2>
+<p class="lead">Tres modelos sobre la misma ingeniería Berilio. Uno de nuestros mayores puntos fuertes es la flexibilidad para adaptar el catálogo a los requisitos de cada proyecto.</p>
+<div class="g3" style="margin-top:36px">{cards}</div>
+<p class="mcc">Los tres modelos: medidas reglamentarias 20 × 10 m · vidrio de 10 mm, 12 mm, laminado 6+6 mm o Acoustic · cualquier color RAL</p>
+</div></section>
+
+{configurador(pg)}
+
 <section id="empresa" aria-labelledby="emp-t">
 <div class="w g2">
 <div><span class="eb">Quiénes somos</span>
@@ -1379,17 +1390,6 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 </div></section>
 
 <div class="pt pmq" aria-label="Partners oficiales"><div class="mqv"><div class="tr">{''.join(f'<div class="it"{"" if k == 0 else " aria-hidden=\"true\""}><span class="l"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20c0-4 1-7 2-9M9 20c0-5 .5-9 1.5-12M13 20c0-4 1-8 3-11M17 20c0-3 .7-6 2-8"/></svg>Distribuidores oficiales de césped</span>{"".join(partner(pg, x) for x in CESPED)}<span class="l"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>Partner tecnológico oficial</span>{"".join(partner(pg, x) for x in TECNO)}</div>' for k in range(4))}</div></div></div>
-
-<section id="modelos" class="soft" aria-labelledby="mod-t">
-<div class="w">
-<span class="eb">Modelos de pistas GIMPADEL</span>
-<h2 id="mod-t">Pistas <em>totalmente</em> configurables</h2>
-<p class="lead">Tres modelos sobre la misma ingeniería Berilio. Uno de nuestros mayores puntos fuertes es la flexibilidad para adaptar el catálogo a los requisitos de cada proyecto.</p>
-<div class="g3" style="margin-top:36px">{cards}</div>
-<p class="mcc">Los tres modelos: medidas reglamentarias 20 × 10 m · vidrio de 10 mm, 12 mm, laminado 6+6 mm o Acoustic · cualquier color RAL</p>
-</div></section>
-
-{configurador(pg)}
 
 {home_soluciones(pg)}
 <section id="proyectos" aria-labelledby="pro-t">

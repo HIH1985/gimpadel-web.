@@ -183,6 +183,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v176-pagina-plataformas | 2026-12-28 | Nueva página /plataformas-pista-padel/ que reúne la plataforma portátil y la flotante (dos tarjetas, comparativa y FAQ). En el menú Productos, «Plataformas» pasa a ser un solo botón que lleva a esa página; enlace añadido también en el pie. |
 | v177-fotos-cubiertas-bases | 2026-12-28 | Portada: nueva foto de Cubiertas (cubierta blanca exterior, encuadrada por la derecha, logo del club sustituido por el de GIMPADEL, tono y nitidez mejorados) y nueva foto de Bases portátiles (pista sobre base en terraza urbana). |
 | v178-ficha-resumida | 2026-12-28 | Berilio Pro, Panoramic y Full Panoramic: la sección de especificaciones queda solo con el resumen (estructura, vidrio, iluminación y césped). La ficha técnica completa ya no se despliega en la página: el botón lleva al formulario para descargarla. |
+| v179-carrusel-fotos-modelo | 2026-12-28 | Berilio Pro, Panoramic y Full Panoramic: carrusel de fotos reales de clubes con ese modelo, justo encima de la ficha técnica en resumen (6 fotos por modelo, con flechas y deslizamiento en móvil). |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

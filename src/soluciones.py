@@ -145,7 +145,7 @@ SOL_CSS = """
 .sxw{background:var(--bg);color:var(--k);padding:clamp(48px,5vw,68px) 0;border-top:1px solid var(--line)}.sxw .lead{color:var(--mut)}.sxh{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:48px}.shw{box-shadow:0 24px 60px -30px rgba(10,10,11,.55)}
 .shled{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px;background:radial-gradient(120%% 140%% at 80%% 60%%,#0d2b52 0%%,#0a0a0b 62%%);color:#fff;border-radius:22px;padding:36px 44px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(10,10,11,.55)}
 .shled h3{font-size:clamp(1.6rem,2.6vw,2.3rem);margin:6px 0 8px;color:#fff}.shled em{color:#7fd3f7}.shled p{color:#c3c9d2;max-width:460px}.shled .eb{color:#7fd3f7}.led{width:100%%;height:auto;display:block}.ledh{max-height:240px}
-.lgl{animation:lgl 3.2s ease-in-out infinite}@keyframes lgl{50%%{opacity:.55}}@media(prefers-reduced-motion:reduce){.lgl{animation:none}}.shled:hover .sxg{background:#fff;color:#0a0a0b}
+.lgl-led{animation:lgl 3.2s ease-in-out infinite}@keyframes lgl{50%%{opacity:.55}}@media(prefers-reduced-motion:reduce){.lgl-led{animation:none}}.shled:hover .sxg{background:#fff;color:#0a0a0b}
 @media(max-width:960px){.shled{grid-template-columns:1fr;padding:28px}}
 .sxg3{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:370px 370px;gap:18px}
 .shw{position:relative;border-radius:22px;overflow:hidden;color:#fff;display:block;isolation:isolate;background:#111}.shw1{grid-row:span 2}
@@ -238,7 +238,7 @@ def svg_led(cls='led'):
             f'<g stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5" fill="none"><polygon points="{poly(tp)}"/>{vert}'
             '<line x1="180" y1="260" x2="620" y2="260"/><line x1="400" y1="190" x2="400" y2="330"/><line x1="208" y1="228" x2="592" y2="228" stroke-opacity=".35"/></g>'
             '<line x1="400" y1="260" x2="400" y2="240" stroke="#fff" stroke-width="2"/><line x1="160" y1="260" x2="640" y2="260" stroke="#fff" stroke-width="2.5" stroke-opacity=".9"/>'
-            f'<polygon points="{poly(lt)}" fill="none" stroke="#38d4ff" stroke-width="14" filter="url(#lg)" class="lgl"/>'
+            f'<polygon points="{poly(lt)}" fill="none" stroke="#38d4ff" stroke-width="14" filter="url(#lg)" class="lgl-led"/>'
             f'<polygon points="{poly(lt)}" fill="none" stroke="#e9fbff" stroke-width="3.5"/>'
             '</svg>')
 

@@ -1818,7 +1818,7 @@ QS_CSS += """
 @media(max-width:1000px){.mh-ch{grid-template-columns:1fr}}@media(min-width:1001px) and (max-width:1279px){#descripcion>.w.mh-g{grid-template-columns:minmax(0,1.45fr) minmax(370px,1fr)}}@media(max-width:560px){.mh-ch li{font-size:.8rem;padding:10px 12px;gap:10px}.mh-ch .ic{width:36px;height:36px}}
 """
 QS_CSS += """
-.pmq .hc,.pmq .ht{display:flex;align-items:center;gap:20px 44px}.pmq .hc .lg img{filter:grayscale(1) drop-shadow(0 0 10px rgba(46,190,100,.55)) drop-shadow(0 0 22px rgba(46,190,100,.25))}.pmq .ht .lg img{filter:grayscale(1) drop-shadow(0 0 10px rgba(0,155,219,.55)) drop-shadow(0 0 22px rgba(0,155,219,.25))}.pmq .hc .lg:hover img{filter:drop-shadow(0 0 12px rgba(46,190,100,.6))}.pmq .ht .lg:hover img{filter:drop-shadow(0 0 12px rgba(0,155,219,.6))}html.dk .pmq .hc .lg img{filter:grayscale(1) brightness(0) invert(1) drop-shadow(0 0 10px rgba(80,220,130,.55))}html.dk .pmq .ht .lg img{filter:grayscale(1) brightness(0) invert(1) drop-shadow(0 0 10px rgba(60,190,255,.6))}
+.pmq .hc,.pmq .ht{display:flex;align-items:center;gap:20px 44px}html.dk .pmq .hc .lg img,html.dk .pmq .ht .lg img{filter:grayscale(1) brightness(0) invert(1);opacity:.7}
 """
 QS_CSS += """
 .sum.sc{position:relative;top:auto}

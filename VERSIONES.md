@@ -171,6 +171,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v164-menu-plataformas | 2026-12-28 | Menú Productos: una sola entrada «Plataformas» que engloba Portátil y Flotante (dos botones dentro). |
 | v165-logos-pie | 2026-12-28 | Pie: logos unificados, todos sin caja ni fondo y en su color original (ADOK ISO 9001/14001, Made in Spain, Clúster, Italian Padel Awards, Mondo, Realturf, ACT, Smart Padel, Playtomic, ICE/Junta, Pyme Digital). Versiones transparentes en assets/img/pie; textos negros pasados a blanco para que se lean sobre el fondo oscuro. |
 | v166-contacto-sin-opciones | 2026-12-28 | Configurador: al pulsar «Solo quiero contactar» se ocultan los pasos de configuración y solo quedan el visor 3D y el formulario; al volver a «Mi configuración» reaparecen. |
+| v167-sin-halo | 2026-12-28 | Carrusel de partners: quitado el halo de color de los logos (se mantienen los iconos de césped y tecnología). |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

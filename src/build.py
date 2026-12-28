@@ -120,11 +120,12 @@ PROYECTOS = [
     ('proyecto-padelcity-karlsruhe', 'Padel City Karlsruhe', 'Karlsruhe, Alemania', 'Club indoor multipista.'),
     ('proyecto-club-vg-bruselas', 'Club VG', 'Bruselas, Bélgica', 'Club indoor de pistas panorámicas con césped terracota y pasarela elevada.'),
     ('proyecto-arosa-lago-flotante', 'Padelta Arosa', 'Arosa, Suiza', 'Berilio Full Panoramic sobre plataforma flotante GIMPADEL en el lago (2025).'),
+    ('proyecto-requiao-portugal', 'Portugal Requião', 'Requião, Vila Nova de Famalicão, Portugal', 'Berilio Full Panoramic bajo una cubierta Arena Competition, entre viñedos.'),
 ]
 PROY_HOME = ['proyecto-arosa-lago-flotante', 'proyecto-club-vg-bruselas', 'mundo-254-racquet-kenia', 'proyecto-padelta-chur', 'proyecto-padelcity-alemania']   # destacados en la portada
 MUNDO = [   # fotos de la sección «GIMPADEL en el mundo» (de la carpeta de proyectos por países)
     ('mundo-baden-suiza', 'Padelta Baden City', 'Baden, Suiza', 'Centro indoor en una antigua nave industrial'),
-    ('mundo-requiao-portugal', 'Requião', 'Vila Nova de Famalicão, Portugal', 'Pista Berilio Panoramic con cubierta'),
+    ('mundo-requiao-portugal', 'Portugal Requião', 'Vila Nova de Famalicão, Portugal', 'Berilio Full Panoramic con cubierta Arena Competition'),
     ('mundo-tonido-paises-bajos', 'Lawn Tennis Club Tonido', 'Baarlo, Países Bajos', 'Pistas panorámicas en club de tenis'),
     ('mundo-passione-italia', 'Passione Padel', 'Italia', 'Pistas con estructura en colores RAL a elegir'),
     ('mundo-254-racquet-kenia', '254 Racquet Club', 'Kenia', 'Pista panorámica con césped violeta'),
@@ -394,25 +395,16 @@ var r=t.getBoundingClientRect(),h=r.height-innerHeight,p=h>0?Math.min(1,Math.max
 function q(){if(!k)k=requestAnimationFrame(f)}addEventListener("scroll",q,{passive:true});addEventListener("resize",function(){ap();q()});ap();f()})()"""
 
 def hero3d(pg):
-    """Hero con capas: cielo/mar, acantilado, pista, focos apagados y niebla (ordenador); cielo, acantilado y pista verticales (móvil)."""
+    """Hero de la portada: interior de la cubierta Arena Competition de Requião (Portugal) y la Berilio Full Panoramic por capas
+    (césped, malla del fondo, vidrios y malla frontal con focos), que se montan una tras otra al cargar."""
     def ss(slug, ext): return ', '.join(f"{pg.a(f'img/{slug}-{x}.{ext}')} {x}w" for x in IMG[slug][3])
-    m = '(max-width:768px)'
-    gif = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
-    alt = 'Recreación de una pista de pádel panorámica GIMPADEL sobre un acantilado al atardecer'
-    def mob(slug):
-        if not slug: return f'<source media="{m}" srcset="{gif}">'
-        return (f'<source media="{m}" type="image/avif" srcset="{ss(slug,"avif")}" sizes="100vw">'
-                f'<source media="{m}" type="image/webp" srcset="{ss(slug,"webp")}" sizes="100vw">')
-    def capa(slug, cls, d, mslug=None, extra='', w=1920, h=1080):
-        return (f'<div class="h3l {cls}" data-d="{d}" aria-hidden="true"><picture>{mob(mslug)}'
+    def capa(slug, cls, d, alt='', extra=''):
+        return (f'<div class="h3l {cls}" data-d="{d}"{"" if alt else " aria-hidden=\"true\""}><picture>'
                 f'<source type="image/avif" srcset="{ss(slug,"avif")}" sizes="108vw"><source type="image/webp" srcset="{ss(slug,"webp")}" sizes="108vw">'
-                f'<img src="{pg.a(f"img/{slug}-{IMG[slug][3][0]}.webp")}" alt="" width="{w}" height="{h}" decoding="async"{extra}></picture></div>')
-    return (f'<div class="h3l h3b" data-d="0.25"><picture>{mob("hero3d-m0")}'
-            f'<source type="image/avif" srcset="{ss("hero3d-cielo-c","avif")}" sizes="108vw">'
-            f'<source type="image/webp" srcset="{ss("hero3d-cielo-c","webp")}" sizes="108vw">'
-            f'<img src="{pg.a("img/hero3d-cielo-c-1920.webp")}" alt="{alt}" width="1920" height="1080" fetchpriority="high" decoding="async"></picture></div>'
-            + capa('hero3d-tierra-c', 'h3t', '0.6', 'hero3d-m1', ' fetchpriority="high"') + capa('hero3d-pista-c', 'h3p', '0.82', 'hero3d-m2')
-            + capa('hero3d-logo', 'h3g', '0.82', extra=' loading="lazy"') + capa('hero3d-niebla-c', 'h3m', '-2.2'))
+                f'<img src="{pg.a(f"img/{slug}-{IMG[slug][3][1]}.webp")}" alt="{alt}" width="2000" height="896" decoding="async"{extra}></picture></div>')
+    alt = 'Pista de pádel Berilio Full Panoramic de GIMPADEL bajo una cubierta Arena Competition en Requião, Portugal'
+    return (capa('hero-req-fondo', 'h3b', '0.38', alt, ' fetchpriority="high"') + capa('hero-req-cesped', 'h3c', '0.4')
+            + capa('hero-req-malla-fondo', 'h3f', '0.4') + capa('hero-req-vidrio', 'h3v', '0.42') + capa('hero-req-malla', 'h3n', '0.44'))
 
 
 def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + '</script>'
@@ -484,8 +476,8 @@ section{padding:clamp(48px,5vw,68px) 0}.dark{background:var(--k);color:#fff}.sof
 .hero h1 em{color:#a9c3ea}
 .hero p.sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:#d5dae2;max-width:600px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap;margin:2.2rem 0 0}
-.hero .cap{position:absolute;right:24px;bottom:20px;z-index:2;font-size:.75rem;color:#aab2bd}
-.h3l{position:absolute;inset:-4%%;will-change:transform}.h3m{pointer-events:none}.h3l img{object-position:60%% 50%%}.h3l picture{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}.h3g{mix-blend-mode:screen;opacity:0;pointer-events:none}.hero.h3:after{background:linear-gradient(90deg,rgba(10,10,11,.8) 0%%,rgba(10,10,11,.45) 42%%,rgba(10,10,11,0) 72%%),linear-gradient(0deg,rgba(10,10,11,.75) 0%%,transparent 40%%)}@media(max-width:768px){.h3m,.h3g{display:none}.hero.h3 .h3l img{object-position:50%% 100%%}.hero.h3:after{background:linear-gradient(180deg,rgba(10,10,11,.82) 0%%,rgba(10,10,11,.55) 45%%,rgba(10,10,11,.1) 70%%,rgba(10,10,11,.6) 100%%)}}
+.hero .cap{position:absolute;right:96px;bottom:20px;z-index:2;font-size:.75rem;color:#aab2bd}
+.h3l{position:absolute;inset:-4%%;will-change:transform}.h3m{pointer-events:none}.h3l img{object-position:50%% 55%%}.h3b picture{animation:cin 1.8s cubic-bezier(.2,.7,.2,1) both}.h3c picture{animation:h3s 1s .35s cubic-bezier(.2,.7,.2,1) both}.h3f picture{animation:h3d 1s .8s cubic-bezier(.2,.7,.2,1) both}.h3v picture{animation:h3s 1s 1.15s cubic-bezier(.2,.7,.2,1) both}.h3n picture{animation:h3d 1.1s 1.5s cubic-bezier(.2,.7,.2,1) both}@keyframes h3s{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}@keyframes h3d{from{opacity:0;transform:translate3d(0,-7%%,0)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.h3l picture{animation:none!important}}.h3g{mix-blend-mode:screen;opacity:0;pointer-events:none}.hero.h3:after{background:linear-gradient(90deg,rgba(10,10,11,.8) 0%%,rgba(10,10,11,.45) 42%%,rgba(10,10,11,0) 72%%),linear-gradient(0deg,rgba(10,10,11,.75) 0%%,transparent 40%%)}@media(max-width:768px){.hero.h3 .h3l img{object-position:50%% 60%%}.hero.h3:after{background:linear-gradient(180deg,rgba(10,10,11,.82) 0%%,rgba(10,10,11,.55) 45%%,rgba(10,10,11,.1) 70%%,rgba(10,10,11,.6) 100%%)}}
 /* cifras */
 .cif{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #26282d}
 .cif a{position:relative;display:block;padding:34px 18px;border-right:1px solid #26282d;color:inherit;text-decoration:none;overflow:hidden;transition:background .35s}
@@ -838,7 +830,7 @@ def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,fo
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{pg.canonical}"><meta property="og:image" content="{SITE}/assets/img/{og_img}-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0a0b"><script>try{{if(localStorage.gm==="d")document.documentElement.classList.add("dk")}}catch(e){{}}</script>
+<meta name="theme-color" content="#0a0a0b">{GM_HEAD}
 <link rel="icon" href="{'../' * pg.depth}favicon.ico" sizes="32x32"><link rel="icon" href="{pg.a('brand/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{'../' * pg.depth}apple-touch-icon.png"><link rel="manifest" href="{'../' * pg.depth}site.webmanifest">
 {'' if PREVIEW else f'<link rel="preload" href="{pg.a("fonts/montserrat-latin-var.woff2")}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{pg.a("fonts/montserrat-latin-italic-var.woff2")}" as="font" type="font/woff2" crossorigin>' + pre}
@@ -879,6 +871,8 @@ def lang_menu(pg):
     li = ''.join(f'<li><a href="{pg.alt(l)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == LANG else ""}><b>{l.upper()}</b> {LNAME[l]}</a></li>' for l in LANGS)
     return f'<details class="lgm"><summary aria-label="Idioma / Language">{ICONS["globe"]}<span>{LANG.upper()}</span></summary><ul>{li}</ul></details>'
 
+MODO_NOCHE = False   # interruptor día/noche desactivado por ahora (decisión del cliente); True lo vuelve a activar
+GM_HEAD = '<script>try{if(localStorage.gm==="d")document.documentElement.classList.add("dk")}catch(e){}</script>' if MODO_NOCHE else ''
 GM_TOG = ('<button class="gmt" type="button" aria-label="Modo oscuro" aria-pressed="false" title="Modo claro / oscuro"><i>'
            '<svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
            '<svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i></button>')
@@ -1011,7 +1005,8 @@ T.addEventListener('input',function(){T.style.height='';T.style.height=Math.min(
 L.addEventListener('click',function(e){var t=e.target.closest('.ias button');if(t)ask(t.textContent)});var X=document.querySelector('.dsp');if(X&&'IntersectionObserver' in window)new IntersectionObserver(function(e){document.body.classList.toggle('nofab',e[0].isIntersecting)},{rootMargin:'-30% 0px -30% 0px'}).observe(X)})();
 </script>"""
 GM_JS = r"""<script>(function(){var b=document.querySelector('.gmt'),h=document.documentElement;function sy(){var d=h.classList.contains('dk');b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Modo claro':'Modo oscuro')}sy();b.addEventListener('click',function(){h.classList.toggle('dk');try{localStorage.gm=h.classList.contains('dk')?'d':'c'}catch(e){}sy()})})();</script>"""
-BASE_JS += GM_JS
+if MODO_NOCHE: BASE_JS += GM_JS
+else: GM_TOG = ''
 BASE_JS += IA_JS
 
 
@@ -1304,8 +1299,7 @@ def page_home():
     schema = [{'@context': 'https://schema.org', '@graph': [ORG,
                {'@type': 'WebSite', '@id': SITE + '/#web', 'url': SITE + '/', 'name': 'GIMPADEL', 'inLanguage': LANG, 'publisher': {'@id': SITE + '/#org'}},
                {'@type': 'ItemList', 'name': 'Pistas de pádel GIMPADEL', 'itemListElement': items}]}, faq_ld(FAQ_HOME)]
-    hero_pre = (f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width:768px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-m1-{x}.avif")} {x}w" for x in IMG["hero3d-m1"][3])}" imagesizes="100vw">'
-                f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width:769px)" imagesrcset="{", ".join(f"{pg.a(f"img/hero3d-tierra-c-{x}.avif")} {x}w" for x in IMG["hero3d-tierra-c"][3])}" imagesizes="108vw">')
+    hero_pre = f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{", ".join(f"{pg.a(f'img/hero-req-fondo-{x}.avif')} {x}w" for x in IMG["hero-req-fondo"][3])}" imagesizes="108vw">'
     def _num(n):
         m = re.match(r'(\+?)([\d.]+)(.*)', n)
         return f'<b data-n="{m.group(2).replace(".", "")}" data-p="{m.group(1)}" data-s="{esc(m.group(3))}">{n}</b>' if m else f'<b>{n}</b>'
@@ -1351,19 +1345,19 @@ def page_home():
 <h1 id="h1">Fabricante de pistas de pádel <em>para clubes de primera</em></h1>
 <p class="sub">Diseñamos, fabricamos e instalamos pistas de pádel extraordinarias en cualquier parte del mundo. Producción propia en España, cualquier color RAL y un único partner desde el proyecto hasta el mantenimiento.</p>
 <div class="ctas"><a class="btn b2" href="{pg.u('#configurador')}">Diseña tu pista en 3D →</a><a class="btn b3" href="#modelos">Ver modelos</a></div>
-</div><span class="cap">Recreación ilustrativa</span>
+</div><span class="cap">Requião, Portugal · Cubierta Arena Competition</span>
 </section>
 <script>(function(){{var h=document.querySelector('.hero.h3');if(!h)return;var v=1,r=0,sy=scrollY;
-if(!matchMedia('(min-width:769px) and (pointer:fine)').matches){{var M=[].map.call(h.querySelectorAll('.h3b,.h3t,.h3p'),function(e,i){{return [e,[.35,.8,1][i],[.3,.24,.21][i]]}}),w=h.querySelector('.w'),t0=performance.now(),gx=0,gy=0;
+if(!matchMedia('(min-width:769px) and (pointer:fine)').matches){{var M=[].map.call(h.querySelectorAll('.h3l'),function(e,i){{return [e,[.55,.58,.58,.6,.62][i],[.25,.25,.25,.24,.24][i]]}}),w=h.querySelector('.w'),t0=performance.now(),gx=0,gy=0;
 function fm(t){{var s=(t-t0)/1e3,ax=Math.sin(s*.45)*7+gx,ay=Math.cos(s*.33)*5+gy,z=(1.06+Math.sin(s*.21)*.03).toFixed(4),hh=h.offsetHeight,y=Math.min(sy,hh);
 for(var i=0;i<M.length;i++){{var m=M[i];m[0].style.transform='translate3d('+(ax*m[1]).toFixed(2)+'px,'+(ay*m[1]+y*m[2]).toFixed(2)+'px,0) scale('+z+')'}}
 w.style.transform='translate3d(0,'+(-y*.18).toFixed(1)+'px,0)';w.style.opacity=(1-y/hh*1.1).toFixed(3);r=v?requestAnimationFrame(fm):0}}
 addEventListener('scroll',function(){{sy=scrollY}},{{passive:true}});
 addEventListener('deviceorientation',function(e){{if(e.gamma==null)return;gx=Math.max(-20,Math.min(20,e.gamma))*.35;gy=Math.max(-20,Math.min(20,e.beta-45))*.25}},{{passive:true}});
 new IntersectionObserver(function(e){{v=e[0].isIntersecting;if(v&&!r)r=requestAnimationFrame(fm)}}).observe(h);return}}
-var L=[].map.call(h.querySelectorAll('.h3l'),function(e){{return [e,+e.dataset.d]}}),tx=0,ty=0,x=0,y=0,G=h.querySelector('.h3g'),px=-1e5,py=-1e5,lo=0;
-function f(t){{x+=(tx-x)*.07;y+=(ty-y)*.07;for(var i=0;i<L.length;i++){{var d=L[i][1],e=L[i][0];e.style.transform='translate3d('+(-x*28*d).toFixed(2)+'px,'+(-y*16*d-sy*.12*Math.abs(d)).toFixed(2)+'px,0)'+(d<0?' scale(1.12)':'')}}
-var q=G.firstChild.lastChild.getBoundingClientRect(),c=Math.max(q.width/1920,q.height/1080),X=q.left+(q.width-1920*c)*.6+1328*c,Y=q.top+(q.height-1080*c)*.5+518*c,R=q.width*.16,tg=Math.max(0,Math.min(1,1-(Math.hypot(px-X,py-Y)-R*.3)/R));lo+=(tg-lo)*.1;G.style.opacity=lo.toFixed(3);r=(v&&(Math.abs(tg-lo)>.003||Math.abs(tx-x)>.001||Math.abs(ty-y)>.001))?requestAnimationFrame(f):0}}
+var L=[].map.call(h.querySelectorAll('.h3l'),function(e){{return [e,+e.dataset.d]}}),tx=0,ty=0,x=0,y=0,px=-1e5,py=-1e5;
+function f(t){{x+=(tx-x)*.07;y+=(ty-y)*.07;for(var i=0;i<L.length;i++){{var d=L[i][1],e=L[i][0];e.style.transform='translate3d('+(-x*28*d).toFixed(2)+'px,'+(-y*16*d-sy*.12*Math.abs(d)).toFixed(2)+'px,0)'}}
+r=(v&&(Math.abs(tx-x)>.001||Math.abs(ty-y)>.001))?requestAnimationFrame(f):0}}
 function g(){{if(!r&&v)r=requestAnimationFrame(f)}}
 h.addEventListener('pointermove',function(e){{var q=h.getBoundingClientRect();px=e.clientX;py=e.clientY;px=e.clientX;py=e.clientY;tx=(e.clientX-q.left)/q.width*2-1;ty=(e.clientY-q.top)/q.height*2-1;g()}},{{passive:true}});
 h.addEventListener('pointerleave',function(){{tx=ty=0;px=py=-1e5;px=py=-1e5;g()}},{{passive:true}});
@@ -1655,8 +1649,8 @@ def page_model(key):
     schema = [product(spec), faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Pistas', '#modelos'), (m['nombre'], pg.path)])]
     return pg, head(pg, title, desc, schema, og_img=m['img']) + body
 
-PROY_GAL = {'proyecto-padel-club-switzerland': [('proyecto-padel-club-switzerland-pasillo', 'Pasillo de acceso entre pistas, Padel Club Switzerland'), ('proyecto-padel-club-switzerland-red', 'Red con la marca Padel Club Switzerland sobre césped rojo')]}   # solo fotos de calidad
-PROY_MODELO = {'proyecto-medina-sport-center': 'full', 'proyecto-arosa-lago-flotante': 'full'}   # modelo Berilio, solo donde lo sabemos seguro
+PROY_GAL = {'proyecto-requiao-portugal': [('proyecto-requiao-portugal-exterior', 'Cubierta Arena Competition de Requião entre viñedos, Portugal'), ('proyecto-requiao-portugal-red', 'Pista Berilio Full Panoramic bajo la cubierta, a la altura de la red'), ('proyecto-requiao-portugal-cenital', 'Vista cenital de la cubierta y la finca de Requião'), ('proyecto-requiao-portugal-remate', 'Remate de esquina con la G de GIMPADEL bajo la estructura de la cubierta'), ('proyecto-requiao-portugal-cesped', 'Césped azul y línea de la pista de Requião')], 'proyecto-padel-club-switzerland': [('proyecto-padel-club-switzerland-pasillo', 'Pasillo de acceso entre pistas, Padel Club Switzerland'), ('proyecto-padel-club-switzerland-red', 'Red con la marca Padel Club Switzerland sobre césped rojo')]}   # solo fotos de calidad
+PROY_MODELO = {'proyecto-medina-sport-center': 'full', 'proyecto-arosa-lago-flotante': 'full', 'proyecto-requiao-portugal': 'full'}   # modelo Berilio, solo donde lo sabemos seguro
 PROY_CSS = """
 .pjx{background:#06080c;color:#fff;overflow:hidden;padding:120px 0 0;position:relative}
 .pjx:before{content:'';position:absolute;inset:0;background:radial-gradient(60%% 70%% at 80%% 30%%,rgba(0,155,219,.22),transparent 70%%);pointer-events:none}

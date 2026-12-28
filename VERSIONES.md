@@ -196,6 +196,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v189-plataforma-portatil-completa | 2026-12-28 | Página de la plataforma portátil ampliada con los datos técnicos del fabricante: despiece 3D interactivo (three.js, 4 capas), sistema modular (módulo 2,5 m, perfiles, alturas de pie), datos estructurales (4 kN/m², 25 kN por pie, normas EN) y ficha técnica en PDF (3 páginas, 6 idiomas) descargable con formulario → Odoo. |
 | v190-cabecera-plataformas | 2026-12-28 | /plataformas-pista-padel/: la foto de la terraza pasa a ser el fondo de la cabecera (mismo estilo que Quiénes somos) y se quita la banda de foto de debajo. |
 | v191-proyectos-home | 2026-12-28 | Portada: proyectos reducidos a Padelta Arosa (grande, foto regenerada en alta calidad hasta 2000 px) + Club VG, 254 Racquet Club (Kenia), Padelta Chur y Padel City, y el botón «Ver todos los proyectos». La imagen de carga del configurador usa el mismo render que las tarjetas de modelo. |
+| v192-portada-requiao | 2026-12-28 | Portada nueva: interior de la cubierta Arena Competition de Requião con la Berilio Full Panoramic montándose por capas; tarjetas de modelo unificadas al estilo de la Berilio Pro; interruptor día/noche desactivado (siempre modo día); proyecto Portugal Requião con 6 fotos |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

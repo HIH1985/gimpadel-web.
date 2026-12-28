@@ -810,7 +810,7 @@ def head(pg, title, desc, schema, og_img='hero-full-panoramic', robots='index,fo
 '''
 
 # Menú principal: «Productos» abre un panel con toda la gama; el resto, enlaces directos
-NAV = [('configurador', 'Configurador 3D', '#configurador'), ('proyectos', 'Proyectos', 'proyectos-pistas-padel/'), ('empresa', 'Empresa', 'quienes-somos/')]
+NAV = [('proyectos', 'Proyectos', 'proyectos-pistas-padel/'), ('empresa', 'Quiénes somos', 'quienes-somos/'), ('blog', 'Noticias', 'blog-pistas-de-padel/')]
 SOLUCIONES_NAV = [('cubiertas', 'Cubiertas', 'Juega todo el año, con lluvia o sol', 'cubiertas-pistas-padel/'),
                   ('plataforma', 'Plataforma portátil', 'Tu pista sin obra civil', 'plataforma-portatil-pista-padel/'),
                   ('flotante', 'Plataforma flotante', 'Tu pista sobre el agua', 'plataforma-flotante-pista-padel/'),

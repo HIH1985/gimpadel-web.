@@ -334,7 +334,7 @@ def page_cubiertas():
 
 def page_plataformas():
     pg = Page('plataformas-pista-padel/')
-    title = 'Plataformas para pistas de pádel: portátil y flotante | GIMPADEL'
+    title = 'Plataformas para pistas de pádel: portátil y flotante'
     desc = 'Plataformas GIMPADEL para pistas de pádel: portátil, para montar la pista sin obra civil en 1-2 días, o flotante, para jugar sobre lagos y puertos.'
     def card(href, img, alt, eb, h, li, go):
         lis = ''.join(f'<li>{esc(x)}</li>' for x in li)

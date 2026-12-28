@@ -207,6 +207,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v200-redirecciones-afinadas | 2026-12-28 | Redirecciones 301: las URL antiguas que iban a la portada van ahora a su equivalente (proyectos, Quiénes somos, configurador, plataforma flotante para Arosa). 113/113 URL del sitemap antiguo con destino |
 | v201-az-padel | 2026-12-28 | Proyecto AZ Padel (Santo Tirso, Portugal) en Proyectos y en el mapa; logo AZ Padel en el bloque de clientes (10 logos: 5 + 5, 2 por fila en móvil). Caras del público difuminadas |
 | v202-az-padel-galeria | 2026-12-28 | AZ Padel: dos fotos más en la galería del proyecto (pista y pasillo), con la cara del operario difuminada |
+| v203-seo-imagenes | 2026-12-28 | SEO antes del lanzamiento: 104 imágenes con nombre descriptivo (pista-padel…, pistas-padel-<club>…), huella ?v= contra la caché del navegador, textos alternativos descriptivos por defecto, imágenes en el sitemap, títulos y descripciones ajustados, imagen social del artículo de Padelta, tabla del blog sin desbordar en móvil |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

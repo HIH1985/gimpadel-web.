@@ -9,7 +9,7 @@ Todo el contenido está en este archivo: cambia un texto aquí y vuelve a genera
 CSS crítico en línea, imágenes AVIF/WebP responsive, fuentes propias, 3D bajo demanda,
 datos estructurados schema.org en cada página. Cero peticiones a terceros.
 """
-import json, os, re, shutil, sys, html
+import json, hashlib, os, re, shutil, sys, html
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -56,7 +56,7 @@ MODELOS = {
         rasgos=['Acero galvanizado, montantes cada 2 m', 'Focos LED dobles sobre báculo recto', 'Cualquier color de la carta RAL', 'Interior y exterior'],
         ideal='Clubes que amplían pistas, polideportivos municipales, urbanizaciones, hoteles y proyectos de exportación.',
         estructura='Montantes cada 2 m en todo el perímetro', vis='Buena, con montantes entre cristales', uso='Clubes, polideportivos, hoteles y exportación',
-        meta='Pista de pádel Berilio Pro de GIMPADEL: estructura de acero galvanizado con montantes cada 2 m, vidrio templado de 10 o 12 mm y cualquier color RAL. Ficha y presupuesto.', ilum='LED tipo proyector de 200 W sobre báculo recto, o LED lineal de 240 W'),
+        meta='Pista de pádel Berilio Pro de GIMPADEL: acero galvanizado con montantes cada 2 m, vidrio templado de 10 o 12 mm y cualquier color RAL. Ficha y presupuesto.', ilum='LED tipo proyector de 200 W sobre báculo recto, o LED lineal de 240 W'),
     'panoramic': dict(slug='berilio-panoramic', nombre='Berilio Panoramic', tag='Precisión milimétrica', img='berilio-panoramic', img2='berilio-panoramic-negro',
         corto='Una pista de pádel única, diseñada con precisión milimétrica. Perfecta para jugadores y organizaciones que buscan una pista premium.',
         largo='El modelo GIMPADEL Berilio Panoramic es un tipo de pista de pádel único, diseñado con precisión milimétrica. Sus cristales sin montantes, enmarcados por una viga perimetral, ofrecen una visión panorámica limpia para jugadores y público. Perfecta para jugadores y organizaciones que buscan una pista premium.',
@@ -265,8 +265,25 @@ class Page:
     @property
     def canonical(self): return SITE + '/' + self.path
 
+ALT_DEF = {'berilio-full-panoramic-frontal': 'Pista de pádel Berilio Full Panoramic de GIMPADEL, vista frontal sin pilares en las esquinas',
+    'card-berilio-pro': 'Pista de pádel Berilio Pro de GIMPADEL',
+    'club-indoor': 'Club de pádel indoor con pistas GIMPADEL',
+    'cubierta-arena-competition': 'Cubierta Arena Competition sobre pistas de pádel',
+    'fabrica-detalle': 'Fabricación de pistas de pádel en la planta de GIMPADEL en León',
+    'led-perimetral-detalle': 'Iluminación LED perimetral de una pista de pádel GIMPADEL',
+    'noticia-opct-campeones': 'Padelta, partner de GIMPADEL, campeón de la One Point Challenge Tour',
+    'premios-gimpadel': 'Premios y menciones especiales de GIMPADEL, fabricante de pistas de pádel',
+    'vista-aerea-pistas': 'Vista aérea de un club con pistas de pádel GIMPADEL'}
+def alt_def(slug):
+    """Texto alternativo por defecto: descriptivo para Google Imágenes y lectores de pantalla."""
+    if slug in ALT_DEF: return ALT_DEF[slug]
+    for x in PROYECTOS + MUNDO:
+        if x[0] == slug: return f'Pistas de pádel GIMPADEL en {x[1]}, {x[2]}'
+    return ''
+
 def picture(pg, slug, alt, sizes, eager=False, cls='', ratio=None):
     s, w, h, ws = IMG[slug]
+    if not alt: alt = alt_def(slug)
     av = ', '.join(f"{pg.a(f'img/{slug}-{x}.avif')} {x}w" for x in ws)
     wb = ', '.join(f"{pg.a(f'img/{slug}-{x}.webp')} {x}w" for x in ws)
     mid = ws[min(1, len(ws) - 1)]
@@ -2263,8 +2280,25 @@ def ext_blank(h):
     return re.sub(r'<a\b[^>]*href="https?://[^"]+"[^>]*>', f, h)
 
 
+# Nombres públicos de las imágenes (SEO): la clave interna (manifest) se publica con el nombre de img_alias.json.
+# En HTML cada imagen lleva ?v=<huella del archivo>: si se cambia una foto, el navegador la vuelve a descargar.
+IMG_ALIAS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img_alias.json')))
+_IMG_V = {}
+def _img_v(f):
+    if f not in _IMG_V:
+        fp = os.path.join(ROOT, 'web', 'assets', 'img', f)
+        _IMG_V[f] = hashlib.md5(open(fp, 'rb').read()).hexdigest()[:8] if os.path.exists(fp) else ''
+    return _IMG_V[f]
+def img_public(content, version=True):
+    def f(m):
+        n = IMG_ALIAS.get(m.group(2), m.group(2)) + m.group(3)
+        v = _img_v(n) if version else ''
+        return m.group(1) + n + (f'?v={v}' if v else '')
+    return re.sub(r'(assets/img/)([a-z0-9/_-]+?)(-(?:\d+|og)\.(?:webp|avif|jpg|png)|\.(?:webp|avif|jpg|png|svg))(?![?\w])', f, content)
+
 def write(path, content):
     if path.endswith('.html'): content = fx_cfg(content)
+    if path.endswith(('.html', '.txt', '.xml', '.json', '.webmanifest')): content = img_public(content, path.endswith('.html'))
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w', encoding='utf-8') as f: f.write(content)
@@ -2306,8 +2340,20 @@ def main():
     write('assets/asistente.json', json.dumps(faqs, ensure_ascii=False, separators=(',', ':')))
     if not PREVIEW:
         def alts(pg): return '' if len(LANGS) == 1 else ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{pg.abs(l)}"/>' for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{pg.abs("es")}"/>'
-        urls = ''.join(f'<url><loc>{pg.abs(l)}</loc><lastmod>{TODAY}</lastmod>{alts(pg)}</url>' for pg in keys for l in LANGS)
-        write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>')
+        def imgs(pg):
+            # Google Imágenes: la versión mayor de cada foto de contenido de la página (sin logos ni piezas del despiece)
+            h_ = dict((p_.path, x) for p_, x in es_pages).get(pg.path, '')
+            out, vistos_ = [], set()
+            for pic in re.findall(r'<picture\b.*?</picture>', h_, flags=re.S):
+                al = re.search(r'alt="([^"]+)"', pic)
+                ws_ = re.findall(r'img/([a-z0-9_-]+)-(\d+)\.webp', pic)
+                if not al or not ws_: continue
+                sl, w_ = max(ws_, key=lambda t: int(t[1]))
+                if sl in vistos_ or sl.startswith(('despiece', 'hero3d')): continue
+                vistos_.add(sl); out.append(f'<image:image><image:loc>{SITE}/assets/img/{sl}-{w_}.webp</image:loc></image:image>')
+            return ''.join(out[:60])
+        urls = ''.join(f'<url><loc>{pg.abs(l)}</loc><lastmod>{TODAY}</lastmod>{alts(pg)}{imgs(pg) if l == "es" else ""}</url>' for pg in keys for l in LANGS)
+        write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">{urls}</urlset>')
         bots = ['Googlebot', 'Googlebot-Image', 'GoogleOther', 'Google-Extended', 'Google-CloudVertexBot', 'Bingbot', 'BingPreview', 'Slurp', 'DuckDuckBot', 'DuckAssistBot',
                 'YandexBot', 'Baiduspider', 'Yeti', 'SeznamBot', 'Qwantbot', 'EcosiaBot', 'PetalBot', 'Applebot', 'Applebot-Extended',
                 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User',

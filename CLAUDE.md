@@ -24,6 +24,7 @@ Este archivo lo lee Claude al empezar cada sesión. Resume cómo está hecha la 
   - fuente en `web/assets/js/configurador3d.js` (three.js);
   - tras cambiarlo hay que regenerar `configurador3d.bundle.js` con esbuild (formato iife, minificado);
   - modelos CAD en `web/assets/models/*.glb`.
+- Imágenes: se generan con la clave interna del `manifest.json`, pero se publican con un nombre SEO (`src/img_alias.json`, p. ej. `proyecto-olama-leon` → `pistas-padel-olama-leon`). `write()` traduce las rutas y añade `?v=<huella>` para que un cambio de foto se vea al momento aunque el navegador guarde caché 30 días. Una imagen nueva: nombre descriptivo con «pista(s)-padel» y lugar o modelo, y texto alternativo descriptivo (si falta, `alt_def()` lo genera para proyectos). El sitemap incluye las imágenes.
 - Formulario → Odoo con `web/api/odoo-lead.php`. La clave vive solo en el servidor, en `api/odoo-config.php`, que no va a git ni a FTP. Odoo recibe los valores en español.
 
 ## Publicar

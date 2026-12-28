@@ -30,7 +30,7 @@ BLOG_CSS = """
 .acta{margin:36px 0 8px;padding:28px;border-radius:20px;background:var(--k);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .acta h3{margin:0;font-size:1.3rem;color:#fff}.acta p{margin:4px 0 0!important;color:#b6bcc6!important;font-size:.92rem}
 .ameta{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:#b6bcc6;margin-top:18px}
-@media(max-width:1000px){.art{grid-template-columns:1fr}.toc{position:static}.bgh{grid-template-columns:1fr}.bgg{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.art{grid-template-columns:minmax(0,1fr)}.art .prose table{display:block;overflow-x:auto}.toc{position:static}.bgh{grid-template-columns:1fr}.bgg{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.bgg{grid-template-columns:1fr}.bgs .bgc{flex-direction:column}.bgs .bgc .im{width:100%%;aspect-ratio:16/9}.ahero{aspect-ratio:16/10}}
 """
 CSS += BLOG_CSS
@@ -39,7 +39,7 @@ CSS += BLOG_CSS
 # antiguo: URL de la web anterior (para la redirección 301). pub: fecha de publicación original o nueva.
 ARTICULOS = [
 dict(slug='padelta-campeon-one-point-challenge-tour', cat='Noticias', img='noticia-opct-campeones', min=3, pub='2026-12-21',
- titulo='Padelta, partner de GIMPADEL, gana la One Point Challenge Tour',
+ titulo='Padelta, partner de GIMPADEL, gana la One Point Challenge Tour', seo='Padelta gana la One Point Challenge Tour | GIMPADEL',
  h1='Nuestro partner en Suiza, <em>campeón del mundo</em> en Múnich',
  desc='José Manuel Blánquez Montoya, de Padelta Academy, partner estratégico de GIMPADEL en Suiza, gana en Múnich la World Final de la One Point Challenge Tour.',
  resumen=['<b>José Manuel Blánquez Montoya</b>, director de la <b>Padelta Academy</b>, y el entrenador de Padelta <b>David Antolín</b> ganaron en <b>Múnich</b> la <b>World Final de la One Point Challenge Tour</b>.',
@@ -68,7 +68,7 @@ dict(slug='padelta-campeon-one-point-challenge-tour', cat='Noticias', img='notic
  faq=[('¿Quién ha ganado la World Final de la One Point Challenge Tour?', 'José Manuel Blánquez Montoya, director de la Padelta Academy, y el entrenador David Antolín ganaron la World Final de la One Point Challenge Tour en Múnich el 19 de diciembre de 2026. Son un leonés y un almeriense que han hecho su carrera deportiva en el proyecto suizo de Padelta.'),
       ('¿Qué relación tiene Padelta con GIMPADEL?', 'Padelta es el partner estratégico de GIMPADEL en Suiza. Juntos han equipado muchos clubes por toda Suiza con pistas de pádel GIMPADEL, como Padelta Arosa, Milandia, Puls 5, Chur City, Baden City, St. Gallen o Thun.')]),
 dict(slug='premios-gimpadel-padelcyl-fele', cat='Noticias', img='premios-gimpadel', min=3, pub='2026-12-18',
- titulo='GIMPADEL recibe las menciones especiales de Padelcyl y FELE',
+ titulo='GIMPADEL recibe las menciones especiales de Padelcyl y FELE', seo='Menciones especiales de Padelcyl y FELE para GIMPADEL',
  h1='GIMPADEL, <em>doble mención especial</em> en Castilla y León',
  desc='La Federación de Pádel de Castilla y León y FELE (Empresas de León) reconocen a GIMPADEL, fabricante leonés de pistas de pádel, con dos menciones especiales.',
  resumen=['La <b>Federación de Pádel de Castilla y León</b> entregó a GIMPADEL la <b>Mención Especial 2025</b> en la Gala Padelcyl 2026.',
@@ -434,7 +434,7 @@ def page_articulo(slug):
             'datePublished': pub, 'dateModified': TODAY, 'author': {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'GIMPADEL'},
             'publisher': {'@id': SITE + '/#org'}, 'mainEntityOfPage': pg.canonical, 'image': SITE + f'/assets/img/{a["img"]}-og.jpg', 'articleSection': a['cat']}
     schema = [post, faq_ld(a['faq']), crumbs_ld(pg, [('Inicio', ''), ('Blog', BLOG), (a['titulo'], pg.path)])]
-    return pg, head(pg, a['titulo'] + ' | GIMPADEL', a['desc'], schema, og_img=a['img']) + body
+    return pg, head(pg, a.get('seo', a['titulo'] + ' | GIMPADEL'), a['desc'], schema, og_img=a['img']) + body
 
 def blog_pages():
     return [page_blog()] + [page_articulo(a['slug']) for a in ARTICULOS]

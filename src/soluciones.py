@@ -470,29 +470,59 @@ new IntersectionObserver(function(es,o){{if(!es[0].isIntersecting)return;o.disco
 def page_flotante():
     pg = Page('plataforma-flotante-pista-padel/')
     title = 'Plataforma flotante: pista de pádel sobre el agua | GIMPADEL'
-    desc = 'Pista de pádel sobre el agua con la plataforma flotante GIMPADEL: lagos, puertos, hoteles y eventos. Caso real: lago de Arosa (Suiza), 2025.'
-    para = [('Eventos y exhibiciones', 'Una pista sobre el agua convierte cualquier torneo o activación de marca en una imagen que se comparte sola.'),
-            ('Hoteles y resorts', 'Una experiencia única para los huéspedes, integrada en el paisaje del lago, la playa o el puerto deportivo.'),
-            ('Destinos y ayuntamientos', 'Un reclamo turístico y deportivo que pone el destino en el mapa durante la temporada.'),
-            ('Clubes junto al agua', 'Más pistas sin ocupar terreno: el club crece sobre el lago, el pantano o la dársena.')]
+    desc = 'Pista de pádel sobre el agua: plataforma flotante modular, de hormigón o móvil, insumergible y anclada al fondo. Ficha técnica y caso real en Arosa (Suiza).'
+    kpi = [('Insumergible', 'flotadores integrados, sin óxido y con muy poco mantenimiento'), ('11,5–12 × 22 m', 'de superficie por pista, ampliable con más módulos'),
+           ('3–4 meses', 'de plazo en proyectos estándar; 6–9 en complejos'), ('2–3 días', 'de montaje y anclaje por pista sobre el agua')]
+    kp = ''.join(f'<div><b>{esc(a)}</b><p>{esc(b)}</p></div>' for a, b in kpi)
+    sist = [('Plataforma modular', 'La más económica', ['Fácil de transportar: un camión por pista', 'Rápida de instalar y de retirar', 'Para aguas tranquilas y protegidas', 'Ideal para construir por fases o de temporada']),
+            ('Hormigón flotante', 'Para instalaciones permanentes', ['Diseñada para el lugar y el modelo de negocio', 'Admite amarres de barcos grandes', 'Gran capacidad para zonas de servicio y cubiertas', 'Muchas opciones de distribución']),
+            ('Pista móvil', 'Fija o remolcable', ['Fabricada con materiales reciclados', 'Se usa en un sitio o se remolca a otro', 'Resiste bien el oleaje', 'Pensada para resorts, puertos y superyates'])]
+    sg = ''.join(f'<div class="capa"><i>{n + 1}</i><div><h3>{esc(t)}</h3><p class="sm2" style="white-space:normal;margin:2px 0 8px;font-weight:700;color:var(--blue,#4A72B2)">{esc(sub)}</p><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in li) + '</ul></div></div>' for n, (t, sub, li) in enumerate(sist))
+    para = [('Hoteles y resorts', 'Una experiencia única para los huéspedes, integrada en el paisaje del lago, la playa o el puerto.'),
+            ('Puertos y clubes náuticos', 'Un destino al que se llega en barco: pista, amarres y terraza en el mismo muelle.'),
+            ('Ciudades y destinos', 'Un reclamo turístico y deportivo en el centro urbano o en el frente marítimo, sin ocupar suelo.'),
+            ('Eventos y marcas', 'Una pista sobre el agua convierte cualquier torneo o activación de marca en una imagen que se comparte sola.')]
     pv = ''.join(f'<div><b>{esc(t)}</b><p>{esc(d)}</p></div>' for t, d in para)
-    pasos = [('Estudio del emplazamiento', ['Ubicación, profundidad y accesos', 'Permisos y requisitos del lugar']),
-             ('Diseño y fabricación', ['Plataforma flotante GIMPADEL a medida', 'Pista Berilio en el modelo y color elegidos']),
-             ('Anclaje y pasarela', ['Anclaje de la plataforma al fondo', 'Pasarela de acceso desde la orilla']),
-             ('Instalación', ['Montaje modular sobre el agua', 'Pista lista para jugar'])]
+    por = ['Donde no se puede construir en tierra, o el suelo es caro', 'Tramitación más sencilla que una obra fija', 'Se mueve, se transporta y se reutiliza', 'Materiales reciclables y sin cimentación', 'Accesible también por el agua', 'Plataforma multiuso: pádel, eventos, ocio']
+    pr = ''.join(f'<li>✓ {esc(x)}</li>' for x in por)
+    spec = [('Superficie por pista', '11,5 × 22 m (modular) · 12 × 22 m (hormigón y móvil)'), ('Estructura', 'Módulos de aluminio o acero, hormigón o fibra de vidrio reciclada'),
+            ('Flotación', 'Flotadores integrados · insumergible y sin óxido'), ('Tablero', 'Para exterior, con drenaje para secar rápido tras la lluvia'), ('Unión de módulos', 'Rígida, para una pista estable y cómoda de jugar'),
+            ('Anclaje', 'Calculado para cada emplazamiento · normalmente amarre submarino'), ('Acceso', 'Pasarela desde la orilla, accesible si el proyecto lo requiere'),
+            ('Pista', 'Berilio Pro, Panoramic o Full Panoramic · kit portátil para eventos y temporada'), ('Ampliación', 'Sin tamaños fijos: se puede ampliar más adelante'),
+            ('Plazo de entrega', '3–4 meses (pistas) · 6–9 meses (complejos) · posible por fases'), ('Mantenimiento', 'Muy bajo · larga vida útil y alto valor de reventa')]
+    sp = ''.join(f'<tr><th>{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in spec)
+    pasos = [('Estudio previo', ['Diseño conceptual y viabilidad técnica', 'Renders y documentación para permisos e inversores']),
+             ('Preconstrucción', ['Diseño ajustado al lugar y al transporte', 'Plan de entrega y de obra']),
+             ('Fabricación y montaje', ['Plataforma, pista Berilio y anclaje', 'Montaje sobre el agua con supervisión en obra']),
+             ('Postventa', ['Garantía y revisiones de calidad', 'Inspección anual opcional'])]
     capas = ''.join(f'<div class="capa"><i>{n + 1}</i><div><h3>{esc(t)}</h3><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in li) + '</ul></div></div>' for n, (t, li) in enumerate(pasos))
-    faq = [('¿Se puede instalar una pista de pádel sobre el agua?', 'Sí. GIMPADEL diseña, fabrica e instala plataformas flotantes para pistas de pádel. En 2025 instalamos una Berilio Full Panoramic sobre el lago de Arosa (Suiza), anclada al fondo y con pasarela de acceso desde la orilla.'),
-           ('¿Qué pista se puede montar sobre la plataforma flotante?', 'En Arosa instalamos una Berilio Full Panoramic: sin pilares en las esquinas, el lago y la montaña forman parte del juego. Cada proyecto se estudia para elegir el modelo más adecuado.'),
-           ('¿Es el mismo sistema que la plataforma portátil?', 'No. La plataforma portátil es una base para instalar la pista en tierra sin obra civil. La plataforma flotante es un sistema distinto, diseñado para trabajar sobre el agua.'),
-           ('¿Dónde se puede instalar?', 'En lagos, embalses, puertos deportivos o dársenas. Cada emplazamiento se estudia a medida: profundidad, anclaje, accesos y permisos.'),
-           ('¿Cómo pido presupuesto?', 'Cuéntanos dónde quieres instalarla y qué uso le vas a dar desde la página de contacto o por WhatsApp. Te respondemos en menos de 24 h.')]
+    faq = [('¿Se puede instalar una pista de pádel sobre el agua?', 'Sí. GIMPADEL diseña e instala plataformas flotantes para pistas de pádel. En 2025 instalamos una Berilio Full Panoramic sobre el lago de Arosa (Suiza), anclada al fondo y con pasarela de acceso desde la orilla.'),
+           ('¿Qué tamaño tiene la plataforma?', 'Cada pista necesita una superficie de unos 11,5 × 22 m en la versión modular y de 12 × 22 m en la de hormigón o la móvil. Como es modular, no hay tamaños fijos: se pueden añadir pistas, pasarelas, terrazas o zonas de servicio, ahora o más adelante.'),
+           ('¿Puede hundirse?', 'No. Los módulos llevan los flotadores integrados y son insumergibles. Además no se oxidan y necesitan muy poco mantenimiento.'),
+           ('¿Cómo se sujeta la plataforma?', 'Con un sistema de anclaje calculado para cada emplazamiento, según la profundidad, el fondo, el viento y el oleaje. Lo más habitual es un amarre submarino. Los módulos se unen de forma rígida para que la pista sea estable.'),
+           ('¿Aguanta el oleaje?', 'La plataforma modular está pensada para aguas tranquilas y protegidas, como lagos, embalses o dársenas. Para zonas con más oleaje recomendamos la plataforma de hormigón o la pista móvil, que resiste bien las olas.'),
+           ('¿Cuánto se tarda?', 'Entre 3 y 4 meses desde el pedido para una pista estándar y entre 6 y 9 meses para complejos con más servicios. El montaje y el anclaje sobre el agua llevan 2 o 3 días por pista. El proyecto se puede hacer por fases.'),
+           ('¿Qué pista se puede montar encima?', 'Cualquiera de nuestros modelos Berilio. En Arosa instalamos una Berilio Full Panoramic: sin pilares en las esquinas, el lago y la montaña forman parte del juego. Para eventos o uso de temporada se puede usar una pista con kit portátil.'),
+           ('¿Hace falta permiso?', 'Sí, pero suele ser más sencillo que el de una obra fija. En el estudio previo preparamos el diseño, los renders y la documentación técnica para los permisos y las autoridades.'),
+           ('¿Es el mismo sistema que la plataforma portátil?', 'No. La plataforma portátil es una base para instalar la pista en tierra sin obra civil. La plataforma flotante es un sistema distinto, diseñado para trabajar sobre el agua.')]
+    ficha = ficha_block(pg, 'flotante', {'nombre': 'plataforma flotante', 'slug': 'plataforma-flotante'},
+                        li=['Los tres sistemas: modular, hormigón flotante y pista móvil', 'Superficie, estructura, flotación y anclaje', 'Plazos, montaje y mantenimiento', 'Cómo trabajamos, del estudio previo a la postventa', 'Disponible en español, inglés, francés, alemán, italiano y portugués'],
+                        meta='PDF · 3 páginas · menos de 1 MB',
+                        cfg=f'¿Quieres estudiar tu proyecto? <a href="{pg.u("contacto/")}">Cuéntanos dónde</a> y te respondemos en menos de 24 h.')
     body = f'''{header(pg, 'flotante', solid=True)}
 <main id="main">
-<section class="ph-hero"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Plataforma flotante para pistas de pádel</nav>
+<section class="ph-hero"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span><a href="{pg.u('plataformas-pista-padel/')}">Plataformas</a><span>/</span>Plataforma flotante</nav>
 <span class="eb">Plataforma flotante GIMPADEL</span><h1>Plataforma flotante para pistas de pádel: <em>juega sobre el agua</em></h1>
-<p class="lead">Diseñamos, fabricamos e instalamos la plataforma y la pista. Para eventos, hoteles, resorts y destinos que quieren algo que nadie más tiene.</p>
-<div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('contacto/')}">Pide tu plataforma flotante</a><a class="btn b3" href="#arosa">Ver el proyecto de Arosa</a></div></div>
+<p class="lead">Instalamos tu pista sobre lagos, embalses, puertos deportivos y dársenas. Una plataforma modular, insumergible y anclada al fondo, para hoteles, puertos, ciudades y eventos que quieren algo que nadie más tiene.</p>
+<div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('contacto/')}">Pide tu plataforma flotante</a><a class="btn b3" href="#ficha">Descargar ficha técnica</a></div></div>
 <div class="shi">{picture(pg, 'proyecto-arosa-lago-flotante', 'Pista de pádel Berilio Full Panoramic de GIMPADEL sobre una plataforma flotante en el lago de Arosa, Suiza', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
+<section class="dark" style="padding:64px 0"><div class="w"><div class="vt4" style="margin-top:0">{kp}</div></div></section>
+<section aria-labelledby="sis-t"><div class="w g2" style="align-items:start">
+<div><span class="eb">Tres sistemas</span><h2 id="sis-t">Una plataforma <em>para cada agua</em></h2>
+<p class="lead">La solución final, la distribución y el anclaje se eligen cuando conocemos el lugar exacto y tu modelo de negocio. Todas son modulares, insumergibles y sin óxido.</p>
+<h3 class="ppt" style="margin-top:28px">Por qué sobre el agua</h3><ul class="chk" style="margin-top:14px;list-style:none;display:grid;gap:8px">{pr}</ul></div>
+<div>{sg}</div>
+</div></section>
 <section class="dark" id="arosa"><div class="w">
 <div class="g2" style="align-items:end;gap:32px"><div><span class="eb">Proyecto · Arosa, Suiza · 2025</span><h2>Una pista de pádel <em>sobre un lago de los Alpes</em></h2></div>
 <p class="lead" style="color:#d5d9df">En 2025 instalamos en el lago de Arosa una <a href="{pg.u('pistas/berilio-full-panoramic/')}" style="color:#fff;text-decoration:underline">Berilio Full Panoramic</a> sobre nuestra plataforma flotante, anclada al fondo y con pasarela de acceso desde la orilla. Un proyecto promovido por Padelta junto a Emmi Energy Milk y Nivea Sun.</p></div>
@@ -500,16 +530,23 @@ def page_flotante():
 <figure class="f1">{picture(pg, 'flotante-arosa-amanecer', 'Pista de pádel Berilio Full Panoramic de GIMPADEL sobre una plataforma flotante en el lago de Arosa, Suiza, al amanecer', '(max-width:860px) 100vw, 420px')}</figure>
 <figure>{picture(pg, 'flotante-arosa-juego', 'Partido en la pista de pádel flotante de Arosa con pasarela de acceso desde la orilla', '(max-width:860px) 100vw, 560px')}<figcaption>Partidos con público en la orilla y acceso por pasarela.</figcaption></figure>
 <figure>{picture(pg, 'flotante-arosa-bosque', 'Pista de pádel Berilio Full Panoramic flotante en el lago de Arosa rodeada de bosque', '(max-width:860px) 50vw, 280px')}<figcaption>Full Panoramic: sin pilares en las esquinas, el lago entra en el juego.</figcaption></figure>
-<figure>{picture(pg, 'flotante-arosa-montaje', 'Montaje de la plataforma flotante para la pista de pádel en el lago de Arosa', '(max-width:860px) 50vw, 280px')}<figcaption>Montaje modular de la plataforma GIMPADEL sobre el agua.</figcaption></figure>
+<figure>{picture(pg, 'flotante-arosa-montaje', 'Montaje de la plataforma flotante para la pista de pádel en el lago de Arosa', '(max-width:860px) 50vw, 280px')}<figcaption>Montaje modular de la plataforma sobre el agua.</figcaption></figure>
 </div>
 </div></section>
 <section class="soft"><div class="w"><span class="eb">Para quién</span><h2>Pensada para <em>sorprender</em></h2><div class="vt4">{pv}</div></div></section>
-<section><div class="w g2" style="align-items:start">
+<section><div class="w prose">
+<h2>Especificaciones de la plataforma flotante</h2>
+<table class="spec"><caption class="hp">Especificaciones de la plataforma flotante para pistas de pádel</caption><tbody>{sp}</tbody></table>
+<h2>Más que una pista</h2>
+<p>Sobre la plataforma caben varias pistas, pasarelas, zonas de servicio, bar, terraza, vestuarios o amarres para barcos. También se pueden añadir redes de extensión, puertas y zonas alrededor de la pista para jugar con más seguridad y comodidad. La distribución se define contigo en el estudio previo, antes de pedir los permisos.</p>
+</div></section>
+<section class="soft"><div class="w g2" style="align-items:start">
 <div><span class="eb">Cómo trabajamos</span><h2>Un único interlocutor, <em>de la orilla a la pista</em></h2>
-<p class="lead">Cada plataforma flotante es un proyecto a medida. Nos ocupamos de todo el proceso.</p></div>
+<p class="lead">Cada proyecto flotante es único: sus condiciones, su presupuesto y su plan de negocio. Por eso empezamos con un estudio previo que ahorra mucho dinero al final.</p></div>
 <div>{capas}</div>
 </div></section>
-<section class="soft"><div class="w prose">
+{ficha}
+<section><div class="w prose">
 <h2>Preguntas frecuentes sobre la plataforma flotante</h2>{faq_html(faq)}
 <p style="margin-top:32px"><a class="btn b1" href="{pg.u('contacto/')}">Cuéntanos tu proyecto →</a></p>
 <p style="margin-top:20px">¿Buscas instalar la pista en tierra sin obra civil? Mira nuestra <a href="{pg.u('plataforma-portatil-pista-padel/')}" style="text-decoration:underline">plataforma portátil</a>.</p>
@@ -517,10 +554,12 @@ def page_flotante():
 </main>
 {footer(pg)}
 {BASE_JS}
+{FICHA_JS}
 </body></html>'''
     prod = {'@context': 'https://schema.org', '@type': 'Product', 'name': 'Plataforma flotante para pistas de pádel', 'description': desc, 'brand': {'@id': SITE + '/#org'},
-            'category': 'Plataformas para pistas de pádel', 'url': pg.canonical, 'image': SITE + '/assets/img/proyecto-arosa-lago-flotante-og.jpg'}
-    schema = [prod, faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Plataforma flotante para pistas de pádel', pg.path)])]
+            'category': 'Plataformas para pistas de pádel', 'url': pg.canonical, 'image': SITE + '/assets/img/proyecto-arosa-lago-flotante-og.jpg',
+            'additionalProperty': [{'@type': 'PropertyValue', 'name': n, 'value': d} for n, d in spec]}
+    schema = [prod, faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Plataformas', 'plataformas-pista-padel/'), ('Plataforma flotante', pg.path)])]
     return pg, head(pg, title, desc, schema, og_img='proyecto-arosa-lago-flotante') + body
 
 

@@ -16,7 +16,7 @@ require __DIR__ . '/odoo-lib.php';
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow');
 
-const FICHA_MODELOS = ['plataforma-portatil' => 'Plataforma portátil', 'berilio-pro' => 'Berilio Pro', 'berilio-panoramic' => 'Berilio Panoramic', 'berilio-full-panoramic' => 'Berilio Full Panoramic'];
+const FICHA_MODELOS = ['plataforma-portatil' => 'Plataforma portátil', 'plataforma-flotante' => 'Plataforma flotante', 'berilio-pro' => 'Berilio Pro', 'berilio-panoramic' => 'Berilio Panoramic', 'berilio-full-panoramic' => 'Berilio Full Panoramic'];
 const FICHA_IDIOMAS = ['es' => 'Español', 'en' => 'Inglés', 'fr' => 'Francés', 'de' => 'Alemán', 'it' => 'Italiano', 'pt' => 'Portugués'];
 const PASE_DIAS = 30;
 
@@ -26,9 +26,9 @@ $cfg = is_file($configFile) ? (require $configFile) : [];
 // ---------------------------------------------------------------- descarga
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
     $f = (string)($_GET['f'] ?? '');
-    if (!preg_match('/^(berilio-(?:pro|panoramic|full-panoramic)|plataforma-portatil)-(es|en|fr|de|it|pt)$/', $f, $m)) { http_response_code(404); exit('Ficha no encontrada'); }
+    if (!preg_match('/^(berilio-(?:pro|panoramic|full-panoramic)|plataforma-portatil|plataforma-flotante)-(es|en|fr|de|it|pt)$/', $f, $m)) { http_response_code(404); exit('Ficha no encontrada'); }
     if (!paseValido((string)($_GET['p'] ?? ''), $cfg)) {
-        header('Location: ' . ($m[1] === 'plataforma-portatil' ? '/plataforma-portatil-pista-padel/' : '/pistas/' . $m[1] . '/') . '#ficha', true, 302);
+        header('Location: ' . (strpos($m[1], 'plataforma-') === 0 ? '/' . $m[1] . '-pista-padel/' : '/pistas/' . $m[1] . '/') . '#ficha', true, 302);
         exit;
     }
     $file = __DIR__ . '/fichas/ficha-tecnica-' . $f . '.pdf';

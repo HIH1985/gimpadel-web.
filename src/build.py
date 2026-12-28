@@ -1322,6 +1322,7 @@ def page_home():
     _wm = lambda i, t: f'<span class="wm w{i % 4}">{esc(t)}</span>'
     _logos = CESPED + TECNO
     fila1 = [f'<img class="cl" src="{pg.a(f"img/clientes/{sl}.webp")}" alt="{esc(n)}" title="{esc(n)}" width="{round(w * 34 / h)}" height="34"{' style="height:44px"' if sl == 'bamvolea' else ''} loading="lazy">' for sl, n, w, h in CLIENTES_LOGO]
+    fila1.insert(0, '<span class="mql"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Clubes y proyectos que confían en GIMPADEL</span>')
     _conlogo = {n for _, n, _, _ in CLIENTES_LOGO}
     fila2 = [_wm(i, c) for i, c in enumerate(CLUBES) if c not in _conlogo]
     for i, (sl, t, l, d) in enumerate(PROYECTOS):
@@ -1415,7 +1416,6 @@ new IntersectionObserver(function(e){{v=e[0].isIntersecting;g()}}).observe(h);ad
 <div class="mpd" id="mpd" aria-live="polite"></div></div>
 </div>
 </div>
-<h3 style="margin-top:48px;font-size:1.1rem">Clubes y proyectos que confían en GIMPADEL</h3>
 {mq}
 </div></section>
 
@@ -1853,6 +1853,13 @@ QS_CSS += """
 .ilp{border-color:rgba(127,211,247,.45);box-shadow:0 0 24px rgba(41,171,226,.18) inset}
 @media(max-width:960px){.ssg{grid-template-columns:1fr}.shs{height:260px}.ilw{grid-template-columns:1fr}}
 @media(max-width:560px){.ilg{grid-template-columns:repeat(2,1fr)}.ilw{padding:22px 18px}}
+"""
+QS_CSS += """
+.mq{margin-top:44px}.mq .mql{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.mq .mql svg{width:22px;height:22px;padding:4px;border-radius:7px;background:var(--grad);fill:#fff}
+"""
+QS_CSS += """
+.tc .flg img,.tc .flk img{filter:brightness(0) invert(1)!important;opacity:1!important}
 """
 CSS += QS_CSS
 QS_JS = r"""<script>

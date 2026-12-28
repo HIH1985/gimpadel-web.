@@ -57,10 +57,10 @@ Conoce nuestra historia →
 #### Completa tu proyecto
 ##### Cubiertas
 Juega los 12 meses
-##### Accesorios
-Tu marca en cada detalle
 ##### Bases portátiles
 Tu pista, sin obra
+##### Accesorios
+Tu marca en cada detalle
 #### Tipos de iluminación
 8 focos LED por pista o línea LED perimetral. Niveles de iluminación y clase según UNE-EN 12193.
 #### Clubes que juegan en primera, en más de 20 países
@@ -89,7 +89,6 @@ Burgos, España · Club indoor de 11 pistas.
 Kenia · Pista panorámica con césped violeta
 Ver todos los proyectos →
 +20países con pistasGIMPADEL instaladas
-##### Clubes y proyectos que confían en GIMPADEL
 #### Premiados en casa y fuera
 Leer la noticia →
 - Mención Especial 2025Federación de Pádel de Castilla y León

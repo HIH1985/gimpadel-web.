@@ -174,6 +174,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v167-sin-halo | 2026-12-28 | Carrusel de partners: quitado el halo de color de los logos (se mantienen los iconos de césped y tecnología). |
 | v168-bloque-soluciones-simple | 2026-12-28 | Portada: bloque «Más allá de la pista» simplificado. Tres tarjetas iguales que llevan directamente a Cubiertas, Accesorios y Bases portátiles (sin cifras ni textos largos), y debajo una franja «Tipos de iluminación» con LED 200/240/320 W y LED perimetral (lux y clase iguales que en el configurador y las fichas). |
 | v169-iluminacion-bloque | 2026-12-28 | Portada: «Tipos de iluminación» pasa a ser una sección propia (#iluminacion) con su título y entradilla, separada del bloque de cubiertas/accesorios/bases. |
+| v170-logos-pie-blanco | 2026-12-28 | Pie: todos los logos en blanco (incluido Realturf, que seguía en gris). Portada: Accesorios pasa a la derecha (Cubiertas, Bases portátiles, Accesorios) y el título «Clubes y proyectos que confían en GIMPADEL» va dentro del carrusel de clientes. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

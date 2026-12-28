@@ -2187,6 +2187,19 @@ ASIS_EXTRA = [   # respuestas propias del asistente de la web (sin coste: se bus
     ('¿Cómo contacto con GIMPADEL?', 'Por WhatsApp o teléfono en el +34 747 74 94 60, por email en sales@gimpadel.com o con el formulario de contacto. Respondemos en menos de 24 h laborables.', 'contacto/'),
 ]
 
+def ext_blank(h):
+    """Enlaces a otras webs: siempre en pestaña nueva, para que el visitante no salga de GIMPADEL."""
+    def f(m):
+        t = m.group(0)
+        if re.search(r'href="https?://(?:[a-z0-9-]+\.)*gimpadel\.com', t): return t
+        if 'target=' not in t: t = t[:-1] + ' target="_blank">'
+        r = re.search(r'rel="([^"]*)"', t)
+        if not r: t = t[:-1] + ' rel="noopener">'
+        elif 'noopener' not in r.group(1): t = t.replace(r.group(0), f'rel="{r.group(1)} noopener"')
+        return t
+    return re.sub(r'<a\b[^>]*href="https?://[^"]+"[^>]*>', f, h)
+
+
 def write(path, content):
     if path.endswith('.html'): content = fx_cfg(content)
     full = os.path.join(OUT, path)
@@ -2211,6 +2224,7 @@ def main():
         for pg, html_ in pages:
             if tr: html_ = tr.page(html_, TR_KEYS, JS_STR)
             name = pg.path + 'index.html' if (pg.path == '' or pg.path.endswith('/')) else pg.path
+            html_ = ext_blank(html_)
             size = write(name, html_)
             if LANG in ('es', 'en'): print(f'{name:60s} {size / 1024:6.1f} KB')
             if pg.key != '404.html' and LANG == 'es': keys.append(pg); es_pages.append((pg, html_))

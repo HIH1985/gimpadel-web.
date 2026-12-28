@@ -267,11 +267,12 @@ def page_cubiertas():
            ('¿La cubierta cumple la normativa?', 'La estructura se calcula y fabrica conforme a los Eurocódigos, las normas estructurales europeas, y las membranas tienen clasificación de reacción al fuego M2. En cada proyecto revisamos además la normativa local y las cargas de viento y nieve de la ubicación.')]
     body = f'''{header(pg, 'cubiertas', solid=True)}
 <main id="main">
-<section class="ph-hero"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Cubiertas para pistas de pádel</nav>
+<section class="ph-hero cbh"><div class="w shero"><div><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Cubiertas para pistas de pádel</nav>
 <span class="eb">Cubiertas</span><h1>Cubiertas para pistas de pádel: <em>juega los 12 meses</em></h1>
 <p class="lead">Cubiertas de aluminio y membrana de PVC para una pista, varias pistas en línea o clubes completos en paralelo. Te entregamos pista y cubierta en un único proyecto, con un solo interlocutor.</p>
 <div class="ctas" style="margin-top:28px"><a class="btn b2" href="{pg.u('?extra=cubierta#configurador')}">Pedir presupuesto</a><a class="btn b3" href="#modelos-cubierta">Ver modelos</a></div></div>
-<div class="shi">{picture(pg, 'cubierta-la-milla-panoramica', 'Interior de la cubierta Line Club de GIMPADEL en La Milla del Río (León): pórticos de aluminio y membrana blanca sobre la pista de pádel', '(max-width:960px) 100vw, 560px', eager=True)}</div></div></section>
+</div></section>
+<section class="cbn" aria-label="Cubierta GIMPADEL en un club">{picture(pg, 'cubierta-gimpadel-club', 'Cubierta GIMPADEL de membrana blanca con cerramiento transparente sobre las pistas de pádel de un club, rodeada de jardín', '100vw', eager=True)}</section>
 <section class="dark" style="padding:64px 0"><div class="w"><div class="vt4" style="margin-top:0">{vent}</div></div></section>
 <section id="obra-cubierta"><div class="w">
 <span class="eb">Obra realizada · La Milla del Río (León)</span><h2>Cubierta Line Club, <em>de la grúa al primer partido</em></h2>
@@ -328,7 +329,7 @@ def page_cubiertas():
               + [{'@type': 'PropertyValue', 'name': n, 'value': d} for n, d in CUB_COMUN[:5]]}} for i, c in enumerate(CUBIERTAS)]
     schema = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Cubiertas para pistas de pádel', 'itemListElement': items},
               faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Cubiertas para pistas de pádel', pg.path)])]
-    return pg, head(pg, title, desc, schema, og_img='cubierta-la-milla-panoramica') + body
+    return pg, head(pg, title, desc, schema, og_img='cubierta-gimpadel-club') + body
 
 
 def page_plataformas():
@@ -579,7 +580,7 @@ def home_soluciones(pg):
     return f'''<section id="cubiertas" class="sxw" aria-labelledby="sol-t"><div class="w">
 <div class="ssh"><span class="eb">Más allá de la pista</span><h2 id="sol-t">Completa tu <em>proyecto</em></h2></div>
 <div class="ssg">
-{card('cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'cubierta-gimpadel-exterior', 'Cubierta GIMPADEL de membrana blanca y cerramiento transparente para pistas de pádel')}
+{card('cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'cubierta-gimpadel-club', 'Cubierta GIMPADEL de membrana blanca y cerramiento transparente sobre las pistas de un club')}
 {card('plataforma-portatil-pista-padel/', 'Bases portátiles', 'Tu pista, sin obra', 'plataforma-terraza-gimpadel', 'Pista de pádel GIMPADEL sobre plataforma portátil en una terraza urbana')}
 {card('accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel')}
 </div>

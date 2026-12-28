@@ -1896,6 +1896,10 @@ QS_CSS += """
 .fmc-k{display:inline-block;margin-top:18px;font-weight:700}
 @media(max-width:700px){.fmc-n{display:none}}
 """
+QS_CSS += """
+.cbh .shero{grid-template-columns:1fr}.cbh .shero>div{max-width:860px}.cbh{padding-bottom:clamp(36px,4vw,56px)}
+.cbn{padding:0;background:#0a0a0a}.cbn picture{display:block}.cbn img{display:block;width:100%%;height:clamp(320px,72vh,820px);object-fit:cover;object-position:50%% 58%%}@media(max-width:700px){.cbn img{height:auto;aspect-ratio:4/3;object-position:60%% 60%%}}
+"""
 CSS += QS_CSS
 QS_JS = r"""<script>
 (function(){var t=document.querySelector('.tl');if(!t)return;

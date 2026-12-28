@@ -1905,6 +1905,13 @@ QS_CSS += """
 """
 QS_CSS += """
 """
+QS_CSS += """
+.iab{right:22px!important;bottom:86px!important;width:48px;height:48px!important;padding:0!important;justify-content:center;gap:0}.iab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wa{background:#0a0a0b;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 0 0 1px rgba(43,170,226,.25)}.wa svg{fill:#2baae2}.wa:hover{box-shadow:0 14px 36px rgba(0,0,0,.32),inset 0 0 0 1px rgba(43,170,226,.6)}
+"""
+QS_CSS += """
+.plb img{object-position:25%% 60%%}
+"""
 CSS += QS_CSS
 QS_JS = r"""<script>
 (function(){var t=document.querySelector('.tl');if(!t)return;

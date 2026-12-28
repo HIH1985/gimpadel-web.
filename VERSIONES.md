@@ -191,6 +191,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v184-encuadre-cubierta | 2026-12-28 | Foto de la cubierta con menos cielo y más cubierta y jardín: recorte propio para la tarjeta de Cubiertas del inicio y encuadre más bajo en la banda de la página de cubiertas. |
 | v185-renders-oficiales | 2026-12-28 | Tarjetas de los 3 modelos Berilio (inicio y «Otros modelos») con los renders oficiales de GIMPADEL, recortados sin fondo, en lugar de los renders de Blender. |
 | v186-premios-quienes-somos | 2026-12-28 | La sección de premios sale de la portada y pasa a Quiénes somos, después de la línea de tiempo. |
+| v187-plataforma-terraza-botones | 2026-12-28 | Nueva foto de pista sobre plataforma en terraza urbana: tarjeta «Bases portátiles» del inicio (encuadre desde la izquierda, ahora lleva a la página de plataformas), banda a todo el ancho y tarjeta portátil en /plataformas-pista-padel/. Botones flotantes: «Pregúntanos» solo con icono, encima del de WhatsApp; WhatsApp en negro con icono azul. |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

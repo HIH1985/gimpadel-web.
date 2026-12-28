@@ -355,8 +355,9 @@ def page_plataformas():
 <section class="ph-hero"><div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Plataformas para pistas de pádel</nav>
 <span class="eb">Plataformas GIMPADEL</span><h1>Plataformas para pistas de pádel: <em>en tierra o sobre el agua</em></h1>
 <p class="lead" style="max-width:760px">Monta tu pista donde otros no pueden. Sin obra civil sobre cualquier superficie, o flotando sobre un lago. Diseñamos, fabricamos e instalamos plataforma y pista.</p></div></section>
-<section style="padding-top:0"><div class="w plg2">
-{card('plataforma-portatil-pista-padel/', 'plataforma-nave', 'Plataforma portátil GIMPADEL para pista de pádel montada en una nave', 'Plataforma portátil', 'Tu pista, <em>sin obra</em>', ['Se instala en 1–2 días por pista', 'Salva desniveles de hasta 1,50 m', 'Aluminio y paneles VIROC, 100 % reutilizable'], 'Ver plataforma portátil')}
+<section class="cbn plb" aria-label="Pista GIMPADEL sobre plataforma portátil">{picture(pg, 'plataforma-terraza', 'Pista de pádel GIMPADEL de vidrio sobre plataforma portátil en la terraza de un edificio de oficinas, con bancos GIMPADEL', '100vw', eager=True)}</section>
+<section><div class="w plg2">
+{card('plataforma-portatil-pista-padel/', 'plataforma-terraza-card', 'Pista de pádel GIMPADEL sobre plataforma portátil en una terraza urbana', 'Plataforma portátil', 'Tu pista, <em>sin obra</em>', ['Se instala en 1–2 días por pista', 'Salva desniveles de hasta 1,50 m', 'Aluminio y paneles VIROC, 100 % reutilizable'], 'Ver plataforma portátil')}
 {card('plataforma-flotante-pista-padel/', 'proyecto-arosa-lago-flotante', 'Pista de pádel GIMPADEL sobre una plataforma flotante en el lago de Arosa, Suiza', 'Plataforma flotante', 'Juega <em>sobre el agua</em>', ['Lagos, embalses, puertos y dársenas', 'Anclada al fondo, con pasarela desde la orilla', 'Caso real: lago de Arosa (Suiza), 2025'], 'Ver plataforma flotante')}
 </div></section>
 <section class="soft"><div class="w"><span class="eb">Comparativa</span><h2>¿Qué plataforma <em>necesitas?</em></h2>
@@ -368,7 +369,7 @@ def page_plataformas():
 {BASE_JS}
 </body></html>'''
     schema = [faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Plataformas para pistas de pádel', pg.path)])]
-    return pg, head(pg, title, desc, schema, og_img='plataforma-nave') + body
+    return pg, head(pg, title, desc, schema, og_img='plataforma-terraza') + body
 
 
 def page_plataforma():
@@ -581,7 +582,7 @@ def home_soluciones(pg):
 <div class="ssh"><span class="eb">Más allá de la pista</span><h2 id="sol-t">Completa tu <em>proyecto</em></h2></div>
 <div class="ssg">
 {card('cubiertas-pistas-padel/', 'Cubiertas', 'Juega los 12 meses', 'cubierta-gimpadel-club-card', 'Cubierta GIMPADEL de membrana blanca y cerramiento transparente sobre las pistas de un club')}
-{card('plataforma-portatil-pista-padel/', 'Bases portátiles', 'Tu pista, sin obra', 'plataforma-terraza-gimpadel', 'Pista de pádel GIMPADEL sobre plataforma portátil en una terraza urbana')}
+{card('plataformas-pista-padel/', 'Bases portátiles', 'Tu pista, sin obra', 'plataforma-terraza-card', 'Pista de pádel GIMPADEL sobre plataforma portátil en una terraza urbana')}
 {card('accesorios-pistas-padel/', 'Accesorios', 'Tu marca en cada detalle', 'detalle-red-gimpadel', 'Protección de red personalizada con logo en una pista de pádel')}
 </div>
 </div></section>

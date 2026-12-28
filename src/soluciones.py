@@ -331,6 +331,45 @@ def page_cubiertas():
     return pg, head(pg, title, desc, schema, og_img='cubierta-la-milla-panoramica') + body
 
 
+def page_plataformas():
+    pg = Page('plataformas-pista-padel/')
+    title = 'Plataformas para pistas de pádel: portátil y flotante | GIMPADEL'
+    desc = 'Plataformas GIMPADEL para pistas de pádel: portátil, para montar la pista sin obra civil en 1-2 días, o flotante, para jugar sobre lagos y puertos.'
+    def card(href, img, alt, eb, h, li, go):
+        lis = ''.join(f'<li>{esc(x)}</li>' for x in li)
+        return (f'<a class="plc" href="{pg.u(href)}"><div class="pli">{picture(pg, img, alt, "(max-width:960px) 100vw, 600px")}</div>'
+                f'<div class="plt"><span class="eb">{eb}</span><h2>{h}</h2><ul>{lis}</ul><span class="btn b1">{go} →</span></div></a>')
+    cmp = [('Dónde', 'En tierra: solares, naves, cubiertas, parkings', 'Sobre el agua: lagos, embalses, puertos'),
+           ('Obra civil', 'No necesita', 'No necesita: se ancla al fondo'),
+           ('Instalación', '1–2 días por pista', 'Proyecto a medida según el emplazamiento'),
+           ('Desnivel', 'Salva hasta 1,50 m', '—'),
+           ('Reutilizable', 'Sí, 100 % desmontable', 'Sí, modular'),
+           ('Ideal para', 'Clubes, eventos, espacios temporales', 'Eventos, hoteles, resorts y destinos')]
+    trs = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a, b, c in cmp)
+    faq = [('¿Qué diferencia hay entre la plataforma portátil y la flotante?', 'La portátil es una base modular para instalar la pista en tierra sin obra civil. La flotante es un sistema distinto, diseñado para instalar la pista sobre el agua y anclarla al fondo.'),
+           ('¿Qué pistas se pueden montar sobre las plataformas?', 'Cualquier modelo de la gama Berilio: Pro, Panoramic o Full Panoramic. Cada proyecto se estudia para elegir el más adecuado.'),
+           ('¿Cómo pido presupuesto?', 'Cuéntanos dónde quieres instalar la pista desde la página de contacto o por WhatsApp. Te respondemos en menos de 24 h.')]
+    body = f'''{header(pg, 'plataforma', solid=True)}
+<main id="main">
+<section class="ph-hero"><div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Plataformas para pistas de pádel</nav>
+<span class="eb">Plataformas GIMPADEL</span><h1>Plataformas para pistas de pádel: <em>en tierra o sobre el agua</em></h1>
+<p class="lead" style="max-width:760px">Monta tu pista donde otros no pueden. Sin obra civil sobre cualquier superficie, o flotando sobre un lago. Diseñamos, fabricamos e instalamos plataforma y pista.</p></div></section>
+<section style="padding-top:0"><div class="w plg2">
+{card('plataforma-portatil-pista-padel/', 'plataforma-nave', 'Plataforma portátil GIMPADEL para pista de pádel montada en una nave', 'Plataforma portátil', 'Tu pista, <em>sin obra</em>', ['Se instala en 1–2 días por pista', 'Salva desniveles de hasta 1,50 m', 'Aluminio y paneles VIROC, 100 % reutilizable'], 'Ver plataforma portátil')}
+{card('plataforma-flotante-pista-padel/', 'proyecto-arosa-lago-flotante', 'Pista de pádel GIMPADEL sobre una plataforma flotante en el lago de Arosa, Suiza', 'Plataforma flotante', 'Juega <em>sobre el agua</em>', ['Lagos, embalses, puertos y dársenas', 'Anclada al fondo, con pasarela desde la orilla', 'Caso real: lago de Arosa (Suiza), 2025'], 'Ver plataforma flotante')}
+</div></section>
+<section class="soft"><div class="w"><span class="eb">Comparativa</span><h2>¿Qué plataforma <em>necesitas?</em></h2>
+<div class="tbl-w"><table class="fx-tab plcmp"><thead><tr><th></th><th scope="col">Portátil</th><th scope="col">Flotante</th></tr></thead><tbody>{trs}</tbody></table></div></div></section>
+<section><div class="w prose"><h2>Preguntas frecuentes sobre las plataformas</h2>{faq_html(faq)}
+<p style="margin-top:32px"><a class="btn b1" href="{pg.u('contacto/')}">Cuéntanos tu proyecto →</a></p></div></section>
+</main>
+{footer(pg)}
+{BASE_JS}
+</body></html>'''
+    schema = [faq_ld(faq), crumbs_ld(pg, [('Inicio', ''), ('Plataformas para pistas de pádel', pg.path)])]
+    return pg, head(pg, title, desc, schema, og_img='plataforma-nave') + body
+
+
 def page_plataforma():
     pg = Page('plataforma-portatil-pista-padel/')
     title = 'Plataforma portátil para pistas de pádel, sin obra | GIMPADEL'

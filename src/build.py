@@ -210,6 +210,7 @@ SLUGS = {  # ruta neutra (español) -> ruta localizada
     'contacto/': {'en': 'contact/', 'de': 'kontakt/', 'fr': 'contact/', 'it': 'contatti/', 'nl': 'contact/', 'ru': 'kontakty/'},
     'accesorios-pistas-padel/': {'en': 'padel-court-accessories/', 'de': 'padelplatz-zubehoer/', 'fr': 'accessoires-terrains-padel/', 'it': 'accessori-campi-padel/', 'nl': 'padelbaan-accessoires/', 'ru': 'aksessuary-dlya-kortov-padel/'},
     'plataforma-portatil-pista-padel/': {'en': 'portable-padel-court-platform/', 'de': 'mobile-padel-plattform/', 'fr': 'plateforme-portable-terrain-padel/', 'it': 'piattaforma-portatile-campo-padel/', 'nl': 'draagbaar-padelplatform/', 'ru': 'mobilnaya-platforma-dlya-korta-padel/'},
+    'plataformas-pista-padel/': {'en': 'padel-court-platforms/', 'de': 'padel-plattformen/', 'fr': 'plateformes-terrain-padel/', 'it': 'piattaforme-campo-padel/', 'nl': 'padelbaan-platforms/', 'ru': 'platformy-korty-padel/'},
     'plataforma-flotante-pista-padel/': {'en': 'floating-padel-court-platform/', 'de': 'schwimmende-padel-plattform/', 'fr': 'plateforme-flottante-terrain-padel/', 'it': 'piattaforma-galleggiante-campo-padel/', 'nl': 'drijvend-padelplatform/', 'ru': 'plavuchaya-platforma-dlya-korta-padel/'},
     'proyectos-pistas-padel/': {'en': 'padel-court-projects/', 'de': 'padelplatz-projekte/', 'fr': 'projets-terrains-padel/', 'it': 'progetti-campi-padel/', 'nl': 'padelbaan-projecten/', 'ru': 'proekty-kortov-padel/'},
     'configurador-pista-padel-3d/': {'en': 'padel-court-3d-configurator/', 'de': 'padelplatz-3d-konfigurator/', 'fr': 'configurateur-3d-terrain-padel/', 'it': 'configuratore-3d-campo-padel/', 'nl': 'padelbaan-3d-configurator/', 'ru': 'konfigurator-3d-korta-padel/'},
@@ -865,9 +866,7 @@ def mega(pg, active):
     def _sol(k, t, d, h):
         if k == 'flotante': return ''
         if k == 'plataforma':
-            return (f'<div class="mpl"><b>Plataformas</b><span>Tu pista sin obra civil o sobre el agua</span><p>'
-                    f'<a href="{pg.u("plataforma-portatil-pista-padel/")}"{cur(active == "plataforma")}>Portátil</a>'
-                    f'<a href="{pg.u("plataforma-flotante-pista-padel/")}"{cur(active == "flotante")}>Flotante</a></p></div>')
+            return f'<a href="{pg.u("plataformas-pista-padel/")}"{cur(active in ("plataforma", "flotante"))}><b>Plataformas</b><span>Portátil sin obra o flotante sobre el agua</span></a>'
         return f'<a href="{pg.u(h)}"{cur(k == active)}><b>{t}</b><span>{d}</span></a>'
     sol = ''.join(_sol(*x) for x in SOLUCIONES_NAV)
     return (f'<li class="dd{" on" if active in PRODUCTOS else ""}"><button class="ddb" type="button" aria-expanded="false" aria-controls="mega">Productos'
@@ -909,7 +908,7 @@ def footer(pg):
 {EMPRESA['direccion']}, {EMPRESA['cp']} {EMPRESA['ciudad']} ({EMPRESA['pais']})</p>
 <div class="soc"><a href="{EMPRESA['instagram']}" aria-label="Instagram" rel="noopener">{ICONS['ig']}</a><a href="{EMPRESA['linkedin']}" aria-label="LinkedIn" rel="noopener">{ICONS['in']}</a><a href="{EMPRESA['youtube']}" aria-label="YouTube" rel="noopener">{ICONS['yt']}</a><a href="{EMPRESA['facebook']}" aria-label="Facebook" rel="noopener">{ICONS['fb']}</a></div>
 </div>
-<div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('plataforma-flotante-pista-padel/')}">Plataforma flotante</a></li><li><a href="{pg.u('accesorios-pistas-padel/')}">Accesorios personalizados</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
+<div><p class="fh">Pistas de pádel</p><ul>{pistas}<li><a href="{pg.u('#configurador')}">Configurador 3D</a></li><li><a href="{pg.u('cubiertas-pistas-padel/')}">Cubiertas para pistas</a></li><li><a href="{pg.u('plataformas-pista-padel/')}">Plataformas</a></li><li><a href="{pg.u('plataforma-portatil-pista-padel/')}">Plataforma portátil</a></li><li><a href="{pg.u('plataforma-flotante-pista-padel/')}">Plataforma flotante</a></li><li><a href="{pg.u('accesorios-pistas-padel/')}">Accesorios personalizados</a></li><li><a href="{pg.u('normativa-pistas-padel/')}">Normativa de pistas de pádel</a></li></ul></div>
 <div><p class="fh">Empresa</p><ul><li><a href="{pg.u('quienes-somos/')}">Quiénes somos</a></li><li><a href="{pg.u('proyectos-pistas-padel/')}">Proyectos</a></li><li><a href="{pg.u('#internacional')}">Internacional</a></li><li><a href="{pg.u('#sostenibilidad')}">Compromiso sostenible</a></li><li><a href="{pg.u('#distribuidores')}">Distribuidores</a></li><li><a href="{pg.u('blog-pistas-de-padel/')}">Blog</a></li></ul></div>
 <div><p class="fh">Contacto</p><ul><li><a href="{pg.u('contacto/')}">Contacto</a></li><li><a href="{pg.u('#configurador')}">Pedir presupuesto</a></li><li><a href="https://wa.me/{EMPRESA['tel_link']}">WhatsApp</a></li><li><a href="mailto:{EMPRESA['email']}">Email</a></li></ul></div>
 </div>
@@ -1867,6 +1866,16 @@ QS_CSS += """
 .une{grid-template-columns:1fr;gap:6px}.une li{margin:0;padding:7px 12px;border:1px solid #2a2e35;border-radius:8px;font-size:.78rem;line-height:1.2;white-space:nowrap}
 details.sleg{margin-top:2px;border:0!important;padding:0!important}details.sleg summary{display:inline;padding:0!important;border:0!important;border-radius:0;cursor:pointer;list-style:none;font-size:.74rem;color:#7d8590;text-decoration:underline;text-underline-offset:3px}details.sleg summary::-webkit-details-marker{display:none}details.sleg p{margin-top:8px;font-size:.72rem;color:#8a9099}
 """
+QS_CSS += """
+.plg2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.plc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;color:var(--k);transition:box-shadow .3s,transform .3s}
+.plc:hover{box-shadow:0 24px 50px rgba(10,10,11,.1);transform:translateY(-3px)}
+.pli{aspect-ratio:16/10;overflow:hidden}.pli picture{display:block;height:100%%}.pli img{width:100%%;height:100%%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.plc:hover .pli img{transform:scale(1.05)}
+.plt{padding:26px 28px 30px;display:flex;flex-direction:column;gap:10px;flex:1}.plt h2{margin:0;font-size:clamp(1.5rem,2.4vw,2rem)}
+.plt ul{margin:4px 0 10px;padding-left:18px;color:var(--mut)}.plt li{margin:4px 0}.plt .btn{align-self:flex-start;margin-top:auto}
+.tbl-w{overflow-x:auto}.plcmp{min-width:560px}.plcmp th[scope=row]{width:22%%}.plcmp thead th{text-align:left}
+@media(max-width:860px){.plg2{grid-template-columns:1fr}}
+"""
 CSS += QS_CSS
 QS_JS = r"""<script>
 (function(){var t=document.querySelector('.tl');if(!t)return;
@@ -2218,7 +2227,7 @@ def main():
     import i18n
     keys, missing, es_pages = [], {}, []
     for LANG in LANGS:
-        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataforma(), page_flotante(), page_accesorios(), page_normativa(), page_proyectos(), page_quienes_somos(), page_configurador(), page_contacto()] + blog_pages() + legal_pages()
+        pages = [page_home(), page_model('pro'), page_model('panoramic'), page_model('full'), page_cubiertas(), page_plataformas(), page_plataforma(), page_flotante(), page_accesorios(), page_normativa(), page_proyectos(), page_quienes_somos(), page_configurador(), page_contacto()] + blog_pages() + legal_pages()
         if LANG == 'es': pages.append(page_404())
         tr = None if LANG == 'es' else i18n.Translator(LANG)
         for pg, html_ in pages:

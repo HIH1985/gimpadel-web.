@@ -2032,7 +2032,7 @@ QS_TL = [('hito-pista-movil-san-marcos-leon', 'Pista de pádel móvil GIMPADEL e
          ('hito-primera-pista-360', 'Primera pista de pádel GIMPADEL sin pilares en las esquinas, con vidrio panorámico', True, '2018', 'Pista 360°, los primeros del mercado', 'Lanzamos la primera pista sin pilares en las esquinas, con visión panorámica de 360°.'),
          ('hito-certificacion-kiwa', 'Logotipo de KIWA, la certificación de las pistas de pádel GIMPADEL para los Países Bajos', True, '2021', 'Certificación KIWA', 'Nuestras pistas quedan certificadas para el mercado holandés.'),
          ('proyecto-padel-arena-perugia', 'Pistas de pádel GIMPADEL en Padel Arena Perugia, Italia', True, '2023', 'Padel Arena Perugia', 'Nuestras pistas, en el Best Padel Club in Italy de los Italian Padel Awards.'),
-         ('proyecto-pistas-moviles-leon', 'Pista de pádel móvil GIMPADEL en León', True, '2024', 'Showroom León', 'Estrenamos nuestras últimas pistas en un club de casa.'),
+         ('hito-showroom-leon', 'Showroom de GIMPADEL en León: nave con pistas de pádel panorámicas e iluminación LED', True, '2024', 'Showroom León', 'Estrenamos nuestras últimas pistas en un club de casa.'),
          ('flotante-arosa-juego', 'Pista de pádel flotante en el lago de Arosa, en Suiza', False, '2025', 'Una pista sobre el agua', 'Junto con <a href="https://padelta.ch/" target="_blank" rel="noopener">Padelta</a> construimos una pista de pádel sobre una base flotante, en el lago de Arosa, en Suiza.')]
 
 

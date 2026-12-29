@@ -229,6 +229,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v222-auditoria-f3a | 2026-12-29 | Auditoría fase 3 (1.ª parte): Arena Competition 4,79 / 10,26 m en toda la web; cubiertas y plataforma aclaran «Portugal (las pistas se fabrican en España)»; lista completa de países (ISO, CLDR) ordenada por idioma en todos los formularios; banda «¿Tu club es el siguiente?» oscurecida a la derecha; encuadre del showroom |
 | v223-auditoria-f3b | 2026-12-29 | Auditoría fase 3 (2.ª parte): render en la cabecera de Pro, Panoramic y Full Panoramic (escritorio); despiece Pro con barra y botones sincronizados; blog con fecha, autor y filtros de categoría que funcionan; texto alternativo del visor 3D |
 | v224-auditoria-f3c | 2026-12-29 | Auditoría fase 3 (cierre): fondo provisional en fotos que tardan en cargar; «8 ud» unificado; contraste AA en fechas de noticias, numeración de pasos, eyebrow de premios y resumen del blog |
+| v225-pdf-configurador | 2026-12-29 | Configurador: «Descargar PDF de esta configuración» (imagen 3D, ficha traducida, enlace para recuperarla y contacto) en 6 idiomas; hito 2017 primera pista en Italia (Valle de Aosta) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

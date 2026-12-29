@@ -2026,8 +2026,8 @@ t.addEventListener('dragstart',function(e){e.preventDefault()});
 t.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false;return}var x=e.target.closest('li'),i=li.indexOf(x);if(i>-1&&i!==cur){e.preventDefault();go(i)}},true);
 t.scrollLeft=pos(Math.floor((li.length-1)/2));upd()})();
 </script>"""
-QS_TL = [('detalle-red-gimpadel', 'Red de una pista de pádel con el logotipo de GIMPADEL', True, '2004', 'Nace GIMPADEL', 'Diseñamos y encargamos la primera pista, montada en León.'),
-         ('vista-aerea-pistas', 'Vista aérea de cuatro pistas de pádel GIMPADEL', True, '2009', '+100 pistas montadas', 'Solo cinco años después de la primera.'),
+QS_TL = [('hito-pista-movil-san-marcos-leon', 'Pista de pádel móvil GIMPADEL en el torneo Ciudad de León, frente a San Marcos', True, '2004', 'Nace GIMPADEL', 'Diseñamos y encargamos la primera pista, montada en León.'),
+         ('hito-padel-d10-valladolid', 'Pistas de pádel GIMPADEL en el club Padel D10 de Valladolid', True, '2009', '+100 pistas montadas', 'Solo cinco años después de la primera.'),
          ('hito-esa-paises-bajos', 'Descarga de una pista de pádel GIMPADEL en la sede de la Agencia Espacial Europea (ESTEC), en los Países Bajos', True, '2012', 'Primera pista fuera de España', 'La montamos en la sede holandesa de la Agencia Espacial Europea.'),
          ('hito-primera-pista-360', 'Primera pista de pádel GIMPADEL sin pilares en las esquinas, con vidrio panorámico', True, '2018', 'Pista 360°, los primeros del mercado', 'Lanzamos la primera pista sin pilares en las esquinas, con visión panorámica de 360°.'),
          ('hito-certificacion-kiwa', 'Logotipo de KIWA, la certificación de las pistas de pádel GIMPADEL para los Países Bajos', True, '2021', 'Certificación KIWA', 'Nuestras pistas quedan certificadas para el mercado holandés.'),

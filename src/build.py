@@ -2029,7 +2029,7 @@ t.scrollLeft=pos(Math.floor((li.length-1)/2));upd()})();
 QS_TL = [('detalle-red-gimpadel', 'Red de una pista de pádel con el logotipo de GIMPADEL', True, '2004', 'Nace GIMPADEL', 'Diseñamos y encargamos la primera pista, montada en León.'),
          ('vista-aerea-pistas', 'Vista aérea de cuatro pistas de pádel GIMPADEL', True, '2009', '+100 pistas montadas', 'Solo cinco años después de la primera.'),
          ('hito-esa-paises-bajos', 'Descarga de una pista de pádel GIMPADEL en la sede de la Agencia Espacial Europea (ESTEC), en los Países Bajos', True, '2012', 'Primera pista fuera de España', 'La montamos en la sede holandesa de la Agencia Espacial Europea.'),
-         ('hero-full-panoramic', 'Pista de pádel GIMPADEL Berilio Full Panoramic sin pilares en las esquinas', True, '2018', 'Pista 360°, los primeros del mercado', 'Lanzamos la primera pista sin pilares en las esquinas, con visión panorámica de 360°.'),
+         ('hito-primera-pista-360', 'Primera pista de pádel GIMPADEL sin pilares en las esquinas, con vidrio panorámico', True, '2018', 'Pista 360°, los primeros del mercado', 'Lanzamos la primera pista sin pilares en las esquinas, con visión panorámica de 360°.'),
          ('fabrica-detalle', 'Detalle de la estructura de una pista GIMPADEL', True, '2021', 'Certificación KIWA', 'Nuestras pistas quedan certificadas para el mercado holandés.'),
          ('proyecto-padel-arena-perugia', 'Pistas de pádel GIMPADEL en Padel Arena Perugia, Italia', True, '2023', 'Padel Arena Perugia', 'Nuestras pistas, en el Best Padel Club in Italy de los Italian Padel Awards.'),
          ('proyecto-pistas-moviles-leon', 'Pista de pádel móvil GIMPADEL en León', True, '2024', 'Showroom León', 'Estrenamos nuestras últimas pistas en un club de casa.'),

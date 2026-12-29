@@ -222,6 +222,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v215-odoo-primer-contacto | 2026-12-28 | Formularios → Odoo: rellenan el campo «Fecha de primer contacto» del lead (se localiza por su etiqueta; si no existe, el lead entra igual) |
 | v216-26-paises | 2026-12-28 | 26 países (Canadá, Indonesia, Kuwait, Arabia Saudí, Catar, República Dominicana y Venezuela): cifras, FAQ, banderas y mapa con recuadros América, Oriente Medio, Kenia y Asia-Pacífico; cronología con Pista 360° (2018) y Padel Arena Perugia (2023) |
 | v217-hito-esa | 2026-12-29 | Cronología: foto real del hito 2012 (descarga de la pista en la Agencia Espacial Europea, ESTEC, Países Bajos), con caras difuminadas |
+| v218-hito-360 | 2026-12-29 | Cronología: foto real del hito 2018 (primera pista sin pilares en las esquinas) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

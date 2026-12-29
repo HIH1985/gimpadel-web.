@@ -223,6 +223,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v216-26-paises | 2026-12-28 | 26 países (Canadá, Indonesia, Kuwait, Arabia Saudí, Catar, República Dominicana y Venezuela): cifras, FAQ, banderas y mapa con recuadros América, Oriente Medio, Kenia y Asia-Pacífico; cronología con Pista 360° (2018) y Padel Arena Perugia (2023) |
 | v217-hito-esa | 2026-12-29 | Cronología: foto real del hito 2012 (descarga de la pista en la Agencia Espacial Europea, ESTEC, Países Bajos), con caras difuminadas |
 | v218-hito-360 | 2026-12-29 | Cronología: foto real del hito 2018 (primera pista sin pilares en las esquinas) |
+| v219-hito-kiwa | 2026-12-29 | Cronología: logotipo de KIWA en el hito 2021 (certificación para los Países Bajos) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

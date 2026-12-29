@@ -231,6 +231,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v224-auditoria-f3c | 2026-12-29 | Auditoría fase 3 (cierre): fondo provisional en fotos que tardan en cargar; «8 ud» unificado; contraste AA en fechas de noticias, numeración de pasos, eyebrow de premios y resumen del blog |
 | v225-pdf-configurador | 2026-12-29 | Configurador: «Descargar PDF de esta configuración» (imagen 3D, ficha traducida, enlace para recuperarla y contacto) en 6 idiomas; hito 2017 primera pista en Italia (Valle de Aosta) |
 | v226-pdf-diseno | 2026-12-29 | PDF del configurador con diseño de marca (cabecera oscura, pista sobre fondo blanco, ficha por líneas, sellos ISO) y enlace corto gimpadel.com/c/xxxxxxx (api/corto.php, carpeta api/cortos protegida y excluida del FTP) |
+| v227-precios | 2026-12-29 | Precios orientativos dados por GIMPADEL (sin IVA): Berilio Pro desde 18.900 €, Panoramic desde 20.900 €, Full Panoramic desde 22.500 €. En fichas, tarjetas, FAQ, Product/Offer, llms.txt y llms-full.txt, en 6 idiomas |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

@@ -180,7 +180,7 @@ NORMAS = [
 ]
 
 FAQ_HOME = [
-    ('¿Cuánto cuesta una pista de pádel?', 'Depende del modelo (Berilio Pro, Berilio Panoramic o Berilio Full Panoramic), del vidrio de 10 o 12 mm, del tipo de césped, de la iluminación y de si necesita cubierta u obra civil. Diseña tu pista en el configurador 3D y te enviamos un presupuesto cerrado en 24 horas.'),
+    ('¿Cuánto cuesta una pista de pádel?', 'Precios orientativos: Berilio Pro desde 18.900 € + IVA, Berilio Panoramic desde 20.900 € + IVA y Berilio Full Panoramic desde 22.500 € + IVA. El precio final depende del modelo, del vidrio de 10 o 12 mm, del tipo de césped, de la iluminación y de si necesita cubierta u obra civil. Diseña tu pista en el configurador 3D y te enviamos un presupuesto cerrado en 24 horas.'),
     ('¿Qué diferencia hay entre una pista panorámica y una full panorámica?', 'La Berilio Panoramic elimina los montantes de los cristales y los enmarca con una viga perimetral. La Berilio Full Panoramic elimina además por completo los pilares de las esquinas, ofreciendo una visión de 360 grados sin obstáculos, ideal para torneos y exhibiciones.'),
     ('¿Qué normativa debe cumplir una pista de pádel?', 'Las medidas y cerramientos los fija el Reglamento de Juego de la FIP. En Europa se toman como referencia la UNE-EN 12150-1 para el vidrio templado, el informe UNE 41958 IN para el pavimento y la UNE-EN 12193 para la iluminación. Consulta nuestra guía de normativa de pistas de pádel.'),
     ('¿Fabricáis vosotros las pistas?', 'Sí. Diseñamos y fabricamos en nuestras propias instalaciones en España, lo que nos permite garantizar plazos de entrega y controlar la calidad de cada elemento. Nuestro sistema de gestión está certificado ISO 9001 e ISO 14001.'),
@@ -684,6 +684,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 /* páginas de modelo (estilo ficha técnica PDF) */
 .mh-hero{min-height:min(74svh,680px);background:#04060a}.mh-hero:before,.mh-hero:after{content:'';position:absolute;inset:-10%% -5%%;pointer-events:none}.mh-hero:before{background:radial-gradient(75%% 52%% at 50%% 0,#8ee8ff 0%%,#19b8f0 14%%,#009BDB 30%%,#3f6fbf 52%%,transparent 80%%),radial-gradient(75%% 52%% at 50%% 100%%,#8ee8ff 0%%,#19b8f0 14%%,#009BDB 30%%,#3f6fbf 52%%,transparent 80%%);-webkit-mask:radial-gradient(circle,#000 .9px,transparent 1.3px) 0 0/4px 4px;mask:radial-gradient(circle,#000 .9px,transparent 1.3px) 0 0/4px 4px;animation:tbn 7s ease-in-out infinite alternate}.mh-hero:after{background:radial-gradient(30%% 20%% at 50%% 0,rgba(150,165,255,.9),transparent 70%%),radial-gradient(30%% 20%% at 50%% 100%%,rgba(150,165,255,.9),transparent 70%%),radial-gradient(70%% 40%% at 50%% 0,rgba(0,155,219,.35),transparent 75%%),radial-gradient(70%% 40%% at 50%% 100%%,rgba(0,155,219,.35),transparent 75%%);filter:blur(28px);opacity:.55;animation:tbn 7s ease-in-out infinite alternate-reverse}@media(prefers-reduced-motion:reduce){.mh-hero:before,.mh-hero:after{animation:none}}
 .fmc-i img,.pjs-p img,.pjx-r img,.afi img,.pli img,.qs-f img,.cb img,.bgc .im img{background:rgba(127,135,145,.2)}
+.mc p.mpr,.mpr{margin:.1rem 0 .55rem;font-weight:700;font-size:.95rem;color:#3f66a5}.mh-pr{margin:.2rem 0 1rem;font-size:1.15rem;font-weight:700;color:#fff}.mh-pr small{margin-left:.6rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9aa3ad}
 .mh-img{position:absolute;right:max(16px,calc((100vw - 1320px)/2));top:50%%;transform:translateY(-44%%);width:min(46vw,640px);z-index:1;pointer-events:none}.mh-img img{width:100%%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}.mh-hero>.w{position:relative;z-index:2}@media(max-width:1100px){.mh-img{display:none}}
 .mh-hero .crumb{color:#9aa1ab}.mh-hero .crumb a{color:#d5dae2}
 .mh-hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.98;text-transform:uppercase;letter-spacing:-.01em;margin:.8rem 0 .6rem}
@@ -1099,12 +1100,17 @@ def mc_feat(key):
     f = lambda ok, t: f'<li class="{"y" if ok else "n"}">{"✓" if ok else "—"} {t}</li>'
     return f'<ul class="mcf">{f(a, "Cristal sin montantes")}{f(b, "Sin pilares en las esquinas (360°)")}<li class="u"><b>Ideal para</b> {u}</li></ul>'
 
+# Precios orientativos (los da GIMPADEL; sin IVA). Cambiar aquí cambia fichas, tarjetas, FAQ, datos estructurados y llms.txt
+PRECIO = {'pro': 18900, 'panoramic': 20900, 'full': 22500}
+def eur(n): return f'{n:,}'.replace(',', '.') + ' €'
+def desde(key): return f'Desde {eur(PRECIO[key])} + IVA'
+
 def model_card(pg, key, m, h='h3', compact=False):
     if compact:
-        return f'''<a class="mc mcs rv" href="{pg.u('pistas/' + m['slug'] + '/')}"><div class="im">{picture(pg, 'card-' + m['slug'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 80vw, 520px')}</div><div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><span class="mcl">Ver ficha →</span></div></a>'''
+        return f'''<a class="mc mcs rv" href="{pg.u('pistas/' + m['slug'] + '/')}"><div class="im">{picture(pg, 'card-' + m['slug'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 80vw, 520px')}</div><div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p class="mpr">{desde(key)}</p><span class="mcl">Ver ficha →</span></div></a>'''
     return f'''<article class="mc rv">
 <div class="im">{picture(pg, 'card-' + m['slug'], f'Pista de pádel GIMPADEL {m["nombre"]}', '(max-width:960px) 100vw, 400px')}</div>
-<div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p>{m['corto']}</p>{bars(m['notas'])}{mc_feat(key)}
+<div class="bd"><{h}>{m['nombre']}</{h}><div class="tg">{m['tag']}</div><p class="mpr">{desde(key)}</p><p>{m['corto']}</p>{bars(m['notas'])}{mc_feat(key)}
 <div class="ac"><a class="btn b1 sm c3d" href="{pg.u(CFG_KEY + '?modelo=' + key)}"><svg class="cu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z M3.5 7.3L12 12l8.5-4.7M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Configurar en 3D</a><a class="btn b4 sm fdt" href="{pg.u('pistas/' + m['slug'] + '/')}"><svg class="pl" viewBox="0 0 26 16" aria-hidden="true"><rect x="1" y="1" width="24" height="14" rx=".5"/><path d="M13 1v14M6.2 1v14M19.8 1v14M6.2 8h13.6"/></svg>Ficha técnica<span class="hp"> {m['nombre']}</span></a></div></div>
 </article>'''
 
@@ -1672,14 +1678,15 @@ def page_model(key):
            (f'¿Cuánto tarda la instalación de una {m["nombre"]}?', 'Al fabricar en nuestras propias instalaciones controlamos los plazos de entrega. Te confirmamos el plazo exacto de fabricación, transporte y montaje en el presupuesto.'),
            (f'¿La {m["nombre"]} es una pista reglamentaria?', 'Sí. Tiene las medidas oficiales de 20 × 10 m y los cerramientos que fija el Reglamento de Juego de la FIP: fondos de 4 m (3 m de vidrio y 1 m de malla) y laterales escalonados de vidrio con malla central.'),
            (f'¿Se puede instalar la {m["nombre"]} en exterior?', 'Sí. Se fabrica para interior, exterior y exterior con cubierta. Para exterior recomendamos la iluminación y el césped adecuados a la climatología de cada zona; te asesoramos en el presupuesto.'),
-           (f'¿Qué precio tiene una pista de pádel {m["nombre"]}?', 'El precio depende del espesor del vidrio, el césped, la iluminación, los accesorios, el número de pistas, el transporte y la instalación. Configúrala en nuestro configurador 3D y te enviamos un presupuesto cerrado en 24 horas.'),
+           (f'¿Qué precio tiene una pista de pádel {m["nombre"]}?', f'Precio orientativo: desde {eur(PRECIO[key])} + IVA. ' + 'El precio depende del espesor del vidrio, el césped, la iluminación, los accesorios, el número de pistas, el transporte y la instalación. Configúrala en nuestro configurador 3D y te enviamos un presupuesto cerrado en 24 horas.'),
            (f'¿Ofrecéis mantenimiento para la {m["nombre"]}?', 'Sí. Ofrecemos servicio de mantenimiento para que tu pista siga como el primer día, además de la instalación con nuestro propio equipo en cualquier país.')]
     product = lambda spec: {'@context': 'https://schema.org', '@type': 'Product', 'name': f'Pista de pádel {m["nombre"]}', 'brand': {'@type': 'Brand', 'name': 'GIMPADEL'},
                'manufacturer': {'@id': SITE + '/#org'}, 'description': m['largo'], 'category': 'Pistas de pádel',
                'image': [f'{SITE}/assets/img/{m["img"]}-og.jpg', f'{SITE}/assets/img/{m["img2"]}-og.jpg'],
                'additionalProperty': [{'@type': 'PropertyValue', 'name': k, 'value': f'{v}/10'} for k, v in m['notas'].items()] + [{'@type': 'PropertyValue', 'name': a, 'value': b} for a, b in spec],
                'countryOfOrigin': {'@type': 'Country', 'name': 'España'}, 'model': m['nombre'], 'audience': {'@type': 'BusinessAudience', 'name': m['uso']},
-               'url': pg.canonical}
+               'url': pg.canonical, 'offers': {'@type': 'Offer', 'url': pg.canonical, 'priceCurrency': 'EUR', 'price': str(PRECIO[key]), 'availability': 'https://schema.org/InStock', 'seller': {'@id': SITE + '/#org'},
+                                               'priceSpecification': {'@type': 'UnitPriceSpecification', 'priceCurrency': 'EUR', 'minPrice': PRECIO[key], 'price': PRECIO[key], 'valueAddedTaxIncluded': False}}}
     others = ''.join(model_card(pg, k, o, compact=True) for k, o in MODELOS.items() if k != key)
     spec = [('Dimensiones de juego', '20 × 10 m (medidas reglamentarias)'), ('Fondos', '4 m de altura: 3 m de vidrio + 1 m de malla'),
             ('Laterales', 'Vidrio escalonado de 3 m y 2 m en los primeros 4 m + malla metálica de 3 m en la zona central'),
@@ -1710,6 +1717,7 @@ def page_model(key):
 <span class="eb" style="color:#9fd8f3">Pista de pádel GIMPADEL</span>
 <h1><span class="hp">Pista de pádel </span>{m['nombre']}</h1>
 <p class="mh-tag">{m['tag']}</p>
+<p class="mh-pr"><span>{desde(key)}</span> <small>Precio orientativo</small></p>
 <ul class="mh-ik" aria-label="Datos clave">{MH_IK}</ul>
 <div class="ctas"><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Configúrala en 3D →</a><a class="btn b3" href="#ficha">Ficha técnica (PDF)</a></div>
 </div>
@@ -2296,7 +2304,7 @@ def llms_full(pages):
 
 
 def llms_txt():
-    mod = '\n'.join(f'- [Pista de pádel {m["nombre"]}]({SITE}/pistas/{m["slug"]}/): {m["corto"]} Estructura: {m["estructura"].lower()}. Iluminación: {m["ilum"]}. Uso: {m["uso"].lower()}.' for m in MODELOS.values())
+    mod = '\n'.join(f'- [Pista de pádel {m["nombre"]}]({SITE}/pistas/{m["slug"]}/): {m["corto"]} Estructura: {m["estructura"].lower()}. Iluminación: {m["ilum"]}. Uso: {m["uso"].lower()}. Precio orientativo: desde {eur(PRECIO[k])} + IVA.' for k, m in MODELOS.items())
     cif = ', '.join(f'{n} {t}' for n, t in CIFRAS)
     faq = '\n'.join(f'- **{q}** {a}' for q, a in FAQ_HOME)
     return f"""# GIMPADEL

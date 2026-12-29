@@ -15,7 +15,7 @@ BLOG_CSS = """
 .bgc.big h2{font-size:clamp(1.5rem,2.4vw,2rem)}.bgc.big .im{aspect-ratio:16/10}
 .bgs{display:grid;gap:28px}.bgs .bgc{flex-direction:row}.bgs .bgc .im{width:42%%;aspect-ratio:auto;flex:none}.bgs .bgc h3{font-size:1.08rem}
 .bgg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
-.bgf{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.bgf span{padding:.45rem .9rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:.82rem;color:#d5d9df}
+.bgf{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.bgf button{font:inherit;cursor:pointer;background:none;padding:.45rem .9rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:.82rem;color:#d5d9df;transition:background .2s,color .2s}.bgf button:hover{border-color:#9fd8f3}.bgf button[aria-pressed=true]{background:#fff;color:#0a0a0b;border-color:#fff}.bgc[hidden]{display:none!important}.bgc .mt{display:flex;flex-wrap:wrap;gap:4px 12px}
 .art{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;align-items:start}
 .art .prose{max-width:none}.art .prose h2{scroll-margin-top:90px}.art .prose table{width:100%%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.93rem}
 .art .prose th,.art .prose td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.art .prose thead th{background:var(--bg);font-weight:700}
@@ -370,9 +370,12 @@ def blog_links(pg, html_):
     return re.sub(r'\{\{u:([^}]*)\}\}', lambda m: pg.u(m.group(1)), html_)
 
 def blog_card(pg, a, cls='', h='h3', sizes='(max-width:640px) 100vw, 400px'):
-    return (f'<a class="bgc {cls}" href="{pg.u(BLOG + a["slug"] + "/")}"><div class="im">{picture(pg, a["img"], "", sizes)}</div>'
+    return (f'<a class="bgc {cls}" data-cat="{esc(a["cat"])}" href="{pg.u(BLOG + a["slug"] + "/")}"><div class="im">{picture(pg, a["img"], "", sizes)}</div>'
             f'<div class="tx"><span class="bgk">{a["cat"]}</span><{h}>{esc(a["titulo"])}</{h}><p>{esc(a["desc"])}</p>'
-            f'<div class="mt"><span>{a["min"]} min de lectura</span></div></div></a>')
+            f'<div class="mt"><time datetime="{a["pub"]}">{a["pub"][8:10]}/{a["pub"][5:7]}/{a["pub"][:4]}</time><span>Equipo GIMPADEL</span><span>{a["min"]} min de lectura</span></div></div></a>')
+
+BLOG_JS = r"""<script>(function(){var L=document.documentElement.lang||'es';document.querySelectorAll('.bgc time').forEach(function(t){var d=new Date(t.getAttribute('datetime')+'T12:00:00');if(!isNaN(d))t.textContent=d.toLocaleDateString(L,{day:'numeric',month:'short',year:'numeric'})});
+var B=[].slice.call(document.querySelectorAll('.bgf button'));B.forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.cat;B.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});document.querySelectorAll('.bgc').forEach(function(a){a.hidden=!!c&&a.dataset.cat!==c})})})})()</script>"""
 
 def page_blog():
     pg = Page(BLOG)
@@ -386,7 +389,7 @@ def page_blog():
 <section class="ph-hero" style="padding-bottom:56px"><div class="w"><nav class="crumb" aria-label="Migas de pan"><a href="{pg.u('')}">Inicio</a><span>/</span>Blog</nav>
 <span class="eb">Blog GIMPADEL</span><h1>Blog de pistas de pádel: <em>guías para tu proyecto</em></h1>
 <p class="lead" style="max-width:680px">Lo que hemos aprendido en más de 30 años fabricando e instalando pistas: cómo elegirlas, iluminarlas, cubrirlas y sacar el máximo partido a tu club.</p>
-<div class="bgf">{''.join(f'<span>{c}</span>' for c in CATS)}</div></div></section>
+<div class="bgf" role="group" aria-label="Filtrar por categoría"><button type="button" data-cat="" aria-pressed="true">Todas</button>{''.join(f'<button type="button" data-cat="{esc(c)}" aria-pressed="false">{c}</button>' for c in CATS if any(x["cat"] == c for x in ARTICULOS))}</div></div></section>
 <section class="soft"><div class="w">
 <div class="bgh">{blog_card(pg, a0, 'big', 'h2', '(max-width:1000px) 100vw, 680px')}<div class="bgs">{side}</div></div>
 <div class="bgg">{grid}</div>
@@ -394,6 +397,7 @@ def page_blog():
 </main>
 {footer(pg)}
 {BASE_JS}
+{BLOG_JS}
 </body></html>"""
     blog = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'Blog de pistas de pádel GIMPADEL', 'url': pg.canonical, 'inLanguage': LANG, 'publisher': {'@id': SITE + '/#org'},
             'blogPost': [{'@type': 'BlogPosting', 'headline': a['titulo'], 'url': SITE + '/' + loc(BLOG + a['slug'] + '/'), 'datePublished': a['pub'], 'dateModified': TODAY} for a in ARTICULOS]}

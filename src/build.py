@@ -435,8 +435,8 @@ var w=F>=0?1:(cur>=1?E[cur]:0);K.style.transition="none";K.style.transform="none
 L.forEach(function(l){var d=l.dataset,g=+d.g,e=E[g];l.style.transform="translate3d("+(d.ox*W*e).toFixed(1)+"px,"+((d.dy*H+d.oy*W)*e).toFixed(1)+"px,0)";
 var o=(g===0&&F!==0?1-hd:1)*((F>=0||cur>=1)&&g!==cur?1-.82*w:1);l.style.opacity=o.toFixed(3)});
 var on=cur+1;C.forEach(function(c){var a=+c.dataset.g===cur;c.classList.toggle("on",a);c.classList.toggle("cur",a)});t.classList.toggle("dsp-0",cur<0);
-B.forEach(function(b){var a=+b.dataset.g===F;b.classList.toggle("dsp-off",!!b.dataset.h&&hd>.5&&!a);b.setAttribute("aria-pressed",a?"true":"false");if(a&&lc!==F&&mob.matches){var r=b.parentNode;r.scrollTo({left:b.offsetLeft-r.offsetWidth/2+b.offsetWidth/2,behavior:"smooth"})}});lc=F;
-if(N)N.textContent=F>=0?(F<9?"0":"")+(F+1):(on<10?"0":"")+on;R.value=Math.round(P*100);}
+B.forEach(function(b){var a=+b.dataset.g===(F>=0?F:cur);b.classList.toggle("dsp-off",!!b.dataset.h&&hd>.5&&!a);b.setAttribute("aria-pressed",a?"true":"false");if(a&&lc!==F&&mob.matches){var r=b.parentNode;r.scrollTo({left:b.offsetLeft-r.offsetWidth/2+b.offsetWidth/2,behavior:"smooth"})}});lc=F;
+if(N)N.textContent=F>=0?(F<9?"0":"")+(F+1):(on<10?"0":"")+on;R.value=F>=0?Math.round((F+1)/G*100):Math.round(P*100);}
 function place(){var r=S.getBoundingClientRect(),last=[-1e9,-1e9];C.forEach(function(c,i){if(!c.classList.contains("on"))return;
 var g=c.dataset.g,y=0,n=0;L.forEach(function(l){if(l.dataset.g===g){var q=l.getBoundingClientRect();y+=q.top+q.height/2;n++}});
 var s=i%2,top=Math.max(y/n-r.top-c.offsetHeight/2,last[s]+8,8);top=Math.min(top,r.height-c.offsetHeight-8);c.style.top=top+"px";last[s]=top+c.offsetHeight})}
@@ -682,6 +682,7 @@ table.cmp{width:100%%;border-collapse:collapse;margin-top:48px;font-size:.93rem;
 .pj h3{font-size:1.08rem}.pj p{font-size:.8rem;color:#d0d5dc}
 /* páginas de modelo (estilo ficha técnica PDF) */
 .mh-hero{min-height:min(74svh,680px);background:#04060a}.mh-hero:before,.mh-hero:after{content:'';position:absolute;inset:-10%% -5%%;pointer-events:none}.mh-hero:before{background:radial-gradient(75%% 52%% at 50%% 0,#8ee8ff 0%%,#19b8f0 14%%,#009BDB 30%%,#3f6fbf 52%%,transparent 80%%),radial-gradient(75%% 52%% at 50%% 100%%,#8ee8ff 0%%,#19b8f0 14%%,#009BDB 30%%,#3f6fbf 52%%,transparent 80%%);-webkit-mask:radial-gradient(circle,#000 .9px,transparent 1.3px) 0 0/4px 4px;mask:radial-gradient(circle,#000 .9px,transparent 1.3px) 0 0/4px 4px;animation:tbn 7s ease-in-out infinite alternate}.mh-hero:after{background:radial-gradient(30%% 20%% at 50%% 0,rgba(150,165,255,.9),transparent 70%%),radial-gradient(30%% 20%% at 50%% 100%%,rgba(150,165,255,.9),transparent 70%%),radial-gradient(70%% 40%% at 50%% 0,rgba(0,155,219,.35),transparent 75%%),radial-gradient(70%% 40%% at 50%% 100%%,rgba(0,155,219,.35),transparent 75%%);filter:blur(28px);opacity:.55;animation:tbn 7s ease-in-out infinite alternate-reverse}@media(prefers-reduced-motion:reduce){.mh-hero:before,.mh-hero:after{animation:none}}
+.mh-img{position:absolute;right:max(16px,calc((100vw - 1320px)/2));top:50%%;transform:translateY(-44%%);width:min(46vw,640px);z-index:1;pointer-events:none}.mh-img img{width:100%%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}.mh-hero>.w{position:relative;z-index:2}@media(max-width:1100px){.mh-img{display:none}}
 .mh-hero .crumb{color:#9aa1ab}.mh-hero .crumb a{color:#d5dae2}
 .mh-hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.98;text-transform:uppercase;letter-spacing:-.01em;margin:.8rem 0 .6rem}
 .mh-tag{font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:#a9c3ea;font-weight:600;margin-bottom:1.4rem}
@@ -1060,6 +1061,8 @@ GM_JS = r"""<script>(function(){var b=document.querySelector('.gmt'),h=document.
 if MODO_NOCHE: BASE_JS += GM_JS
 else: GM_TOG = ''
 BASE_JS += IA_JS
+# Texto alternativo del visor 3D (canvas de three.js): remite al resumen de la configuración
+BASE_JS += r"""<script>(function(){var v=document.getElementById('viewer');if(!v)return;function f(){var c=v.querySelector('canvas');if(!c)return false;c.setAttribute('role','img');c.setAttribute('aria-label','Vista 3D interactiva de la pista configurada. El resumen de la configuración está en la lista «Tu configuración».');if(document.getElementById('sum'))c.setAttribute('aria-describedby','sum');return true}if(!f())new MutationObserver(function(m,o){if(f())o.disconnect()}).observe(v,{childList:true,subtree:true})})()</script>"""
 # Listas de países ordenadas alfabéticamente en el idioma de la página
 BASE_JS += r"""<script>document.querySelectorAll('select[name=pais]').forEach(function(s){var L=document.documentElement.lang||'es',o=[].slice.call(s.options),k=o.filter(function(x){return x.value&&x.value!=='XX'});k.sort(function(a,b){return a.text.localeCompare(b.text,L)});var last=o.filter(function(x){return!x.value&&!x.disabled||x.value==='XX'});k.concat(last).forEach(function(x){s.appendChild(x)})})</script>"""
 # WhatsApp con el mensaje ya escrito: desde qué página nos escriben (el configurador añade la configuración)
@@ -1147,7 +1150,7 @@ TR_KEYS = ['Modelo', 'Estructura', 'Césped', 'Iluminación', 'Báculo', 'Vidrio
            'También le interesa', 'Equipamiento', 'Entradas', 'Con puertas', 'Entrada de competición (sin puertas)', 'Estado de la obra', 'Tamaño', 'Pádel 20 × 10 m', 'Individual 20 × 6 m', 'Recto', 'Curvo', 'En Z', 'Exterior', 'Interior', 'Exterior con cubierta', 'Vidrio templado 10 mm', 'Vidrio templado 12 mm', 'Vidrio laminado 6+6 mm', 'Vidrio Acoustic System',
            ' (personalizado)', 'Sin iluminación', 'Iluminación lineal', 'Encender luces', 'Apagar luces', 'Recomendada', 'según el modelo', 'Perimetral', 'Sin luz', 'solo estructura', 'Elige un sistema y míralo encendido en el 3D', 'Vidrio', 'Indiferente', 'Fabricante', 'Color'] + [n for n, _ in COL_EST + COL_CES] + [t for t, _ in EXTRAS] + [t for _, t in ILUM]
 # textos que viven dentro del JavaScript común (cookies, vídeo, carrusel, asistente): se traducen solo dentro de <script>
-JS_TXT = ['Hola, os escribo desde esta página de GIMPADEL:', 'Pistas GIMPADEL instaladas y en juego.', 'Vídeo: así fabricamos nuestras pistas de pádel', '¿No se reproduce? Ver en YouTube ↗', 'Vídeo de YouTube en modo de privacidad mejorada. Al reproducirlo, YouTube puede guardar datos en tu navegador.', 'Cerrar vídeo',
+JS_TXT = ['Hola, os escribo desde esta página de GIMPADEL:', 'Vista 3D interactiva de la pista configurada. El resumen de la configuración está en la lista «Tu configuración».', 'Pistas GIMPADEL instaladas y en juego.', 'Vídeo: así fabricamos nuestras pistas de pádel', '¿No se reproduce? Ver en YouTube ↗', 'Vídeo de YouTube en modo de privacidad mejorada. Al reproducirlo, YouTube puede guardar datos en tu navegador.', 'Cerrar vídeo',
           'Preferencias de cookies', 'Usamos cookies técnicas y, si lo aceptas, de análisis (Google Analytics) para medir visitas.', 'Más info', 'Técnicas', 'Necesarias para el funcionamiento de la web. Siempre activas.',
           'Cookies técnicas', 'Análisis', 'Google Analytics: estadísticas anónimas de uso.', 'Cookies de análisis', 'Rechazar', 'Aceptar', 'Configurar', 'Guardar selección',
           'Reanudar el carrusel', 'Pausar el carrusel', 'Modo claro', 'Modo oscuro', 'Más información →', 'No encuentro esa respuesta en nuestras preguntas frecuentes. Una persona del equipo te contesta enseguida por',
@@ -1695,6 +1698,7 @@ def page_model(key):
 <ul class="mh-ik" aria-label="Datos clave">{MH_IK}</ul>
 <div class="ctas"><a class="btn b2" href="{pg.u('?modelo=' + key + '#configurador')}">Configúrala en 3D →</a><a class="btn b3" href="#ficha">Ficha técnica (PDF)</a></div>
 </div>
+<div class="mh-img">{re.sub(r' style="[^"]*"', '', picture(pg, 'card-berilio-' + {'pro': 'pro', 'panoramic': 'panoramic', 'full': 'full-panoramic'}[key], 'Render 3D de la pista de pádel ' + m['nombre'] + ' de GIMPADEL', '46vw'), count=1)}</div>
 </section>
 
 <section id="descripcion" class="mh-mod"><div class="w mh-g">

@@ -239,6 +239,7 @@ ba9e5a8707	Recibir presupuesto en 24 h
 6c6d5e7000	Modo demo: en el servidor esta solicitud se crea como lead en Odoo CRM con la imagen 3D adjunta.
 7ce9f69457	No hemos podido enviar la solicitud. Escríbenos a sales@gimpadel.com o por WhatsApp.
 f94ce4c1c7	Hola, os escribo desde esta página de GIMPADEL:
+5c7c705ca2	Vista 3D interactiva de la pista configurada. El resumen de la configuración está en la lista «Tu configuración».
 4f4aead426	Pistas GIMPADEL instaladas y en juego.
 e7cd84628b	¿No se reproduce? Ver en YouTube ↗
 6f5071b6c4	Vídeo de YouTube en modo de privacidad mejorada. Al reproducirlo, YouTube puede guardar datos en tu navegador.
@@ -342,6 +343,7 @@ f0fe349413	¿Dudas con tu proyecto?
 876ddda4dc	Más guías <em>de pádel</em>
 b4479be7d1	Padelta, partner de GIMPADEL, gana la One Point Challenge Tour
 d62bc2855f	José Manuel Blánquez Montoya, de Padelta Academy, partner estratégico de GIMPADEL en Suiza, gana en Múnich la World Final de la One Point Challenge Tour.
+db365cad9a	Equipo GIMPADEL
 0039529734	3 min de lectura
 0e748ccd77	GIMPADEL recibe las menciones especiales de Padelcyl y FELE
 2febd783f2	La Federación de Pádel de Castilla y León y FELE (Empresas de León) reconocen a GIMPADEL, fabricante leonés de pistas de pádel, con dos menciones especiales.
@@ -553,6 +555,8 @@ fa79c6a79e	Lo habitual son 8 puntos de luz por pista, repartidos en 4 báculos. 
 353bf034fb	Blog GIMPADEL
 bcc197e910	Blog de pistas de pádel: <em>guías para tu proyecto</em>
 eb6e2799e7	Lo que hemos aprendido en más de 30 años fabricando e instalando pistas: cómo elegirlas, iluminarlas, cubrirlas y sacar el máximo partido a tu club.
+8a3c344036	Todas
+5f58ff59df	Filtrar por categoría
 42814f12c5	Guías de GIMPADEL sobre pistas de pádel: cómo elegir pista, panorámica o normal, iluminación, cubiertas, cómo montar un club, fabricación y exportación.
 d9c4de3a7c	Blog de pistas de pádel GIMPADEL
 2cf1cccdce	Internacionalización del pádel y Premier Padel | GIMPADEL
@@ -1581,6 +1585,7 @@ a4b416b458	¿Hablamos de tu proyecto?
 28d9ca6c54	Diseña tu Berilio Full Panoramic en 3D y recibe presupuesto en 24 h, o escríbenos por WhatsApp.
 ab70d3eb72	Abrir configurador →
 ae6690ac3a	Datos clave
+bfbaa3f5ed	Render 3D de la pista de pádel Berilio Full Panoramic de GIMPADEL
 97e811ef87	Despiece de la pista Berilio Full Panoramic
 ef2d51b6c4	Despiece de la pista de pádel GIMPADEL Berilio Full Panoramic: estructura, báculos, mallas, red y postes
 4fc0f30cc0	Grado de despiece de la pista, de montada a despiece completo
@@ -1654,6 +1659,7 @@ fbdbee8914	¿Cuánto tarda la instalación de una Berilio Panoramic?
 09a282d653	¿Qué precio tiene una pista de pádel Berilio Panoramic?
 51d49696fa	¿Ofrecéis mantenimiento para la Berilio Panoramic?
 ddb42e3796	Diseña tu Berilio Panoramic en 3D y recibe presupuesto en 24 h, o escríbenos por WhatsApp.
+b38a2e6892	Render 3D de la pista de pádel Berilio Panoramic de GIMPADEL
 d852cfaa11	Despiece de la pista Berilio Panoramic
 f7e25cd635	Despiece de la pista de pádel GIMPADEL Berilio Panoramic: estructura, báculos, mallas, red y postes
 dffa277634	Fotos reales de la Berilio Panoramic
@@ -1691,6 +1697,7 @@ b0a2bf6ed6	¿Se puede instalar la Berilio Pro en exterior?
 a2e41cf5ee	¿Qué precio tiene una pista de pádel Berilio Pro?
 546bf78df5	¿Ofrecéis mantenimiento para la Berilio Pro?
 7267016bb3	Diseña tu Berilio Pro en 3D y recibe presupuesto en 24 h, o escríbenos por WhatsApp.
+56341eaaee	Render 3D de la pista de pádel Berilio Pro de GIMPADEL
 cd9f29709e	Despiece de la pista Berilio Pro
 dc281a4985	Despiece de la pista de pádel GIMPADEL Berilio Pro: estructura, báculos, mallas, red y postes
 aad732aaaf	Fotos reales de la Berilio Pro

@@ -16,6 +16,7 @@ RewriteRule ^(feed|comments/feed)/?$ /blog-pistas-de-padel/ [L,R=301]
 # Sitemaps del WordPress anterior (Yoast) y categorías sin página propia
 RewriteRule ^(sitemap_index|page-sitemap|post-sitemap|portfolio-sitemap|category-sitemap|wp-sitemap)\.xml$ /sitemap.xml [L,R=301]
 RewriteRule ^blog/?$ /blog-pistas-de-padel/ [L,R=301]
+RewriteRule ^c/([A-Za-z0-9]{7})/?$ /api/corto.php?k=$1 [L,QSA]
 RewriteRule ^(pistas-de-padel|padel-en-el-mundo)/?$ /blog-pistas-de-padel/ [L,R=301]
 RewriteRule ^([a-z]{2}/)?portfolio-category/ /proyectos-pistas-padel/ [L,R=301]
 RewriteRule ^[a-z]{2}/blog-pistas-de-padel/[^/]+/?$ /blog-pistas-de-padel/ [L,R=301]

@@ -35,3 +35,4 @@ jobs:
             **/.git*
             **/.git*/**
             api/odoo-config.php
+            api/cortos/**

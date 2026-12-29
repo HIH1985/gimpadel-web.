@@ -41,6 +41,7 @@ jobs:
             **/.git*
             **/.git*/**
             api/odoo-config.php
+            api/cortos/**
             firmas-navidad/**
       - name: Avisar a Bing, Yandex y demás buscadores IndexNow de las URL del sitemap
         continue-on-error: true

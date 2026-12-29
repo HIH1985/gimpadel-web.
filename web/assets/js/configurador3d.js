@@ -674,11 +674,14 @@ export function createConfigurator(container, opts = {}) {
     const [p, t] = views[name]; controls.autoRotate = false;
     tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p), t1: new THREE.Vector3(...t), k: 0 };
   }
-  function snapshot(maxW = 1200) {
+  function snapshot(maxW = 1200, white = false) {
+    const bg = scene.background.clone(), fc = scene.fog.color.clone(), gv = ground.visible;
+    if (white) { scene.background.set('#ffffff'); scene.fog.color.set('#ffffff'); ground.visible = false; }   // PDF: pista sobre fondo blanco
     renderer.render(scene, camera);
     const src = renderer.domElement, s = Math.min(1, maxW / src.width);
     const c = document.createElement('canvas'); c.width = src.width * s; c.height = src.height * s;
     c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    if (white) { scene.background.copy(bg); scene.fog.color.copy(fc); ground.visible = gv; renderer.render(scene, camera); }
     return c.toDataURL('image/jpeg', 0.82);
   }
 

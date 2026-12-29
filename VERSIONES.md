@@ -230,6 +230,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v223-auditoria-f3b | 2026-12-29 | Auditoría fase 3 (2.ª parte): render en la cabecera de Pro, Panoramic y Full Panoramic (escritorio); despiece Pro con barra y botones sincronizados; blog con fecha, autor y filtros de categoría que funcionan; texto alternativo del visor 3D |
 | v224-auditoria-f3c | 2026-12-29 | Auditoría fase 3 (cierre): fondo provisional en fotos que tardan en cargar; «8 ud» unificado; contraste AA en fechas de noticias, numeración de pasos, eyebrow de premios y resumen del blog |
 | v225-pdf-configurador | 2026-12-29 | Configurador: «Descargar PDF de esta configuración» (imagen 3D, ficha traducida, enlace para recuperarla y contacto) en 6 idiomas; hito 2017 primera pista en Italia (Valle de Aosta) |
+| v226-pdf-diseno | 2026-12-29 | PDF del configurador con diseño de marca (cabecera oscura, pista sobre fondo blanco, ficha por líneas, sellos ISO) y enlace corto gimpadel.com/c/xxxxxxx (api/corto.php, carpeta api/cortos protegida y excluida del FTP) |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

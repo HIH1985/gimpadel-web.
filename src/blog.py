@@ -20,7 +20,7 @@ BLOG_CSS = """
 .art .prose{max-width:none}.art .prose h2{scroll-margin-top:90px}.art .prose table{width:100%%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.93rem}
 .art .prose th,.art .prose td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.art .prose thead th{background:var(--bg);font-weight:700}
 .art .prose a:not(.btn){color:var(--steel);text-decoration:underline;text-underline-offset:3px}.bgc .im picture,.ahero picture{display:block;height:100%%}
-.tldr{background:var(--bg);border-left:4px solid var(--cyan);border-radius:0 16px 16px 0;padding:20px 24px;margin:0 0 28px}.tldr>b{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);margin-bottom:6px}
+.tldr{background:var(--bg);border-left:4px solid var(--cyan);border-radius:0 16px 16px 0;padding:20px 24px;margin:0 0 28px}.tldr>b{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#3f66a5;margin-bottom:6px}
 .tldr ul{margin:0;padding-left:1.1rem}.tldr li{margin-bottom:.35rem!important}
 .toc{position:sticky;top:96px;border:1px solid var(--line);border-radius:18px;padding:20px 22px;font-size:.88rem}.toc b{display:block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
 .toc ol{padding-left:1.1rem;display:grid;gap:8px}.toc a{color:var(--ink)}.toc a:hover{color:var(--steel)}

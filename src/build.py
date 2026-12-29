@@ -739,6 +739,7 @@ details p{margin-top:12px;color:var(--mut);max-width:820px}
 /* cta */
 .cta{position:relative;overflow:hidden;background:var(--k);color:#fff;padding:clamp(84px,10vw,140px) 0}.cta .w{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .ctab{position:absolute;inset:0}.ctab picture{display:block;height:100%%}.ctab img{width:100%%;height:100%%;object-fit:cover;object-position:50%% 45%%}.ctab::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.9) 0%%,rgba(10,10,11,.6) 45%%,rgba(10,10,11,.15) 100%%),linear-gradient(0deg,rgba(10,10,11,.55),transparent 60%%)}
+.ctab-r::after{background:linear-gradient(90deg,rgba(10,10,11,.9) 0%%,rgba(10,10,11,.62) 42%%,rgba(10,10,11,.72) 70%%,rgba(10,10,11,.94) 100%%),linear-gradient(0deg,rgba(10,10,11,.55),transparent 60%%)}
 @media(max-width:700px){.ctab::after{background:linear-gradient(0deg,rgba(10,10,11,.92) 15%%,rgba(10,10,11,.55) 100%%)}}
 .cta .eb{color:var(--cyan)}.cta h2 em{color:var(--cyan)}.cta h2{margin:0;max-width:720px}
 /* páginas interiores */
@@ -963,7 +964,7 @@ def footer(pg):
 
 <div class="tb">
 <div class="tc"><p class="fh">Calidad y sostenibilidad</p>
-<div class="flg"><img src="{pg.a('img/pie/adok-iso-9001.webp')}" alt="Certificado ISO 9001 ADOK Calidad" width="63" height="56" loading="lazy" style="height:56px"><img src="{pg.a('img/pie/adok-iso-14001.webp')}" alt="Certificado ISO 14001 ADOK Medio Ambiente" width="63" height="56" loading="lazy" style="height:56px"><img src="{pg.a('img/pie/made-in-spain.webp')}" alt="Made in Spain: fabricación propia en España" width="60" height="44" loading="lazy" style="height:44px"></div>
+<div class="flg"><img src="{pg.a('img/pie/adok-iso-9001.webp')}" alt="Certificado ISO 9001 ADOK Calidad" width="63" height="56" loading="lazy" style="height:56px"><img src="{pg.a('img/pie/adok-iso-14001.webp')}" alt="Certificado ISO 14001 ADOK Medio Ambiente" width="63" height="56" loading="lazy" style="height:56px"><img src="{pg.a('img/pie/made-in-spain.webp')}" alt="Made in Spain: pistas de pádel de fabricación propia en España" width="60" height="44" loading="lazy" style="height:44px"></div>
 <p>{EMPRESA['nombre_certificado']} tiene la gestión de calidad (ISO 9001) y ambiental (ISO 14001) certificada por ADOK. Trabajamos con proveedores españoles para reducir nuestra huella de carbono.</p>
 <p class="fh" style="margin-top:20px">Miembro de</p>
 <a class="flk" href="https://www.clusterpadel.com/" rel="noopener" aria-label="Clúster Internacional de Pádel"><img src="{pg.a('img/pie/cluster.webp')}" alt="Clúster Internacional de Pádel" width="179" height="48" loading="lazy" style="height:48px"></a></div>
@@ -1059,6 +1060,8 @@ GM_JS = r"""<script>(function(){var b=document.querySelector('.gmt'),h=document.
 if MODO_NOCHE: BASE_JS += GM_JS
 else: GM_TOG = ''
 BASE_JS += IA_JS
+# Listas de países ordenadas alfabéticamente en el idioma de la página
+BASE_JS += r"""<script>document.querySelectorAll('select[name=pais]').forEach(function(s){var L=document.documentElement.lang||'es',o=[].slice.call(s.options),k=o.filter(function(x){return x.value&&x.value!=='XX'});k.sort(function(a,b){return a.text.localeCompare(b.text,L)});var last=o.filter(function(x){return!x.value&&!x.disabled||x.value==='XX'});k.concat(last).forEach(function(x){s.appendChild(x)})})</script>"""
 # WhatsApp con el mensaje ya escrito: desde qué página nos escriben (el configurador añade la configuración)
 BASE_JS += r"""<script>document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){if(a.href.indexOf('text=')<0)a.href=a.href.split('?')[0]+'?text='+encodeURIComponent('Hola, os escribo desde esta página de GIMPADEL:'+' '+location.origin+location.pathname)})</script>"""
 # Formularios: ningún campo sale como inválido (aria-invalid) antes de tocarlo; se valida al salir del campo o al enviar
@@ -1197,8 +1200,7 @@ def configurador(pg):
     cfab = '<div class="fab">' + ''.join(f'<div class="o"><input type="radio" name="cfab" id="cfab{i}" value="{esc(v)}"{" checked" if i == 0 else ""}><label for="cfab{i}">{esc(t)}</label></div>' for i, (t, v) in enumerate([('Indiferente', 'Sin preferencia'), ('Mondo', 'Mondo'), ('ACT Sport', 'ACT Sport'), ('Realturf', 'Realturf')])) + '</div>'
     ub = '<div class="oti">' + ''.join(otile('ubic', 'radio', i, k, t, t, i == 0) for i, (k, t) in enumerate([('ext', 'Exterior'), ('int', 'Interior'), ('cub', 'Exterior con cubierta')])) + '</div>'
     ex = ''.join(otile('extra', 'checkbox', i, k, t, v, c) for i, (k, t, v, c) in enumerate([('smart', 'SmartPadel (domotizable)', EXTRAS[0][0], EXTRAS[0][1]), ('prot', 'Protecciones en las entradas', EXTRAS[1][0], EXTRAS[1][1]), ('banco', 'Bancos personalizados', EXTRAS[2][0], EXTRAS[2][1])]))
-    paises = [('ES', 'España'), ('IT', 'Italia'), ('PT', 'Portugal'), ('FR', 'Francia'), ('BE', 'Bélgica'), ('CH', 'Suiza'), ('DE', 'Alemania'), ('NL', 'Países Bajos'),
-              ('GB', 'Reino Unido'), ('CZ', 'Rep. Checa'), ('SE', 'Suecia'), ('US', 'Estados Unidos'), ('MX', 'México'), ('AE', 'Emiratos Árabes'), ('XX', 'Otro')]
+    paises = CON_PAISES[:-1] + [('XX', 'Otro')]
     po = '<option value="" disabled selected>País *</option>' + ''.join(f'<option value="{c}">{n}</option>' for c, n in paises)
     return f'''<section id="configurador" class="dark" aria-labelledby="cfg-t">
 <div class="w">
@@ -2184,7 +2186,7 @@ def page_proyectos():
 <div class="mpd" id="mpd" aria-live="polite"></div></div>
 </div></div>
 </div></section>
-<div class="cta"><div class="ctab">{picture(pg, 'proyecto-club-vg-bruselas', '', '100vw')}</div><div class="w"><div><span class="eb">Tu proyecto</span><h2>¿Tu club es <em>el siguiente?</em></h2><p class="pjc">Diseña tu pista en 3D y te enviamos el presupuesto en menos de 24 h. Fabricamos en León e instalamos en cualquier país.</p></div><div class="ctas" style="margin:0"><a class="btn b2" href="{pg.u('#configurador')}">Diseña tu pista en 3D →</a><a class="btn b3" href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener" target="_blank">WhatsApp</a></div></div></div>
+<div class="cta"><div class="ctab ctab-r">{picture(pg, 'proyecto-club-vg-bruselas', '', '100vw')}</div><div class="w"><div><span class="eb">Tu proyecto</span><h2>¿Tu club es <em>el siguiente?</em></h2><p class="pjc">Diseña tu pista en 3D y te enviamos el presupuesto en menos de 24 h. Fabricamos en León e instalamos en cualquier país.</p></div><div class="ctas" style="margin:0"><a class="btn b2" href="{pg.u('#configurador')}">Diseña tu pista en 3D →</a><a class="btn b3" href="https://wa.me/{EMPRESA['tel_link']}" rel="noopener" target="_blank">WhatsApp</a></div></div></div>
 </main>
 {footer(pg)}
 {BASE_JS}

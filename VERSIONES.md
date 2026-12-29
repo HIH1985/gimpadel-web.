@@ -226,6 +226,7 @@ Para volver a una versión anterior basta con decir «vuelve a la v1» (o la que
 | v219-hito-kiwa | 2026-12-29 | Cronología: logotipo de KIWA en el hito 2021 (certificación para los Países Bajos) |
 | v220-hitos-2004-2009 | 2026-12-29 | Cronología: fotos reales de 2004 (pista móvil, torneo Ciudad de León frente a San Marcos) y 2009 (Padel D10, Valladolid) |
 | v221-hito-showroom | 2026-12-29 | Cronología: foto real del showroom de León (2024), recortada sin caras |
+| v222-auditoria-f3a | 2026-12-29 | Auditoría fase 3 (1.ª parte): Arena Competition 4,79 / 10,26 m en toda la web; cubiertas y plataforma aclaran «Portugal (las pistas se fabrican en España)»; lista completa de países (ISO, CLDR) ordenada por idioma en todos los formularios; banda «¿Tu club es el siguiente?» oscurecida a la derecha; encuadre del showroom |
 
 ## Modo de trabajo
 Mientras se termina la web se trabaja **solo en español** (`python3 src/build.py`): sin selector de idioma ni hreflang.

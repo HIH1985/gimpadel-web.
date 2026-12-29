@@ -126,7 +126,7 @@ cc54b7ef38	Protección de la red de una pista de pádel personalizada con logo
 f3822e22f5	Ilustración de una pista de pádel con iluminación LED perimetral suspendida sobre su contorno
 f470b71637	Certificado ISO 9001 ADOK Calidad
 b8ac676f15	Certificado ISO 14001 ADOK Medio Ambiente
-afa58be726	Made in Spain: fabricación propia en España
+92b10d36d1	Made in Spain: pistas de pádel de fabricación propia en España
 e30d493c2b	Clúster Internacional de Pádel
 58176dcbde	Nos impulsa · ICE Castilla y León · Junta de Castilla y León
 574fbdbb12	Pyme Digital · Fondos Europeos · Cámara de Comercio de León
@@ -741,19 +741,254 @@ e68491e91c	Nombre
 99af3763e0	Teléfono
 0c664fca6d	País
 8382b90fa2	País *
-1ea132ffbd	España
-102fe67471	Italia
-5b6a8411d2	Francia
-072b962d51	Bélgica
-0216985bc0	Suiza
+702bdfd543	Afganistán
+79b9d273ac	Albania
 c536e6a488	Alemania
-9224b93177	Países Bajos
-5f88e4464d	Reino Unido
-2f8192d9d5	Rep. Checa
-b272f400bd	Suecia
+9d3bd1fb52	Andorra
+a42522a0cd	Angola
+796be2c7d3	Anguila
+6dce1889c7	Antigua y Barbuda
+650a87bc55	Antártida
+8f2eb062b1	Arabia Saudí
+6c9da1348f	Argelia
+354bf98925	Argentina
+5f4599daa3	Armenia
+f3a826101b	Aruba
+ceafb51e2b	Australia
+593905b319	Austria
+5d14cbf257	Azerbaiyán
+1f797564f7	Bahamas
+0d4b0cd72d	Bangladés
+93409af2f2	Barbados
+3faf73a354	Baréin
+e1cecc3fbf	Belice
+46c2bb7235	Benín
+b5f7d8da2d	Bermudas
+506b939240	Bielorrusia
+a001af75ee	Bolivia
+383437a46f	Bosnia y Herzegovina
+a648e123f6	Botsuana
+6a969b07c9	Brasil
+a35e447442	Brunéi
+5c77726358	Bulgaria
+e71b56d923	Burkina Faso
+4617585b87	Burundi
+a317e29ca8	Bután
+072b962d51	Bélgica
+07dee45ea5	Cabo Verde
+7dd321c08e	Camboya
+997da97b02	Camerún
+6e80721dfe	Canadá
+f95b442b56	Caribe neerlandés
+6726b80262	Catar
+6c6b1b2b3e	Chad
+acb3c6a0f4	Chequia
+349507e41d	Chile
+d2eaf2aa15	China
+7b7c250b97	Chipre
+fe97adfc01	Ciudad del Vaticano
+2f73739960	Colombia
+a6f983b413	Comoras
+77f256b436	Congo
+826060a11e	Corea del Norte
+61b38023e8	Corea del Sur
+1bf429f940	Costa Rica
+4ba9471283	Croacia
+c484b137e2	Cuba
+c1bdacd8e6	Curazao
+7f3d0b8a29	Côte d’Ivoire
+cd87af2e1d	Dinamarca
+bc1cd4f07d	Dominica
+09f199d251	Ecuador
+851976b82b	Egipto
+259a6e935b	El Salvador
+b385a96fba	Emiratos Árabes Unidos
+18740af5bc	Eritrea
+b7b0ac2c8f	Eslovaquia
+389562a695	Eslovenia
+1ea132ffbd	España
 cccbd8ae87	Estados Unidos
+f0a96da3f8	Estonia
+a454f7af97	Esuatini
+0ddd9fa93c	Etiopía
+22cf60b65e	Filipinas
+c0c28a853b	Finlandia
+2f40f6bf3e	Fiyi
+5b6a8411d2	Francia
+4f778e2f3e	Gabón
+7c39974f44	Gambia
+9113c6c0c1	Georgia
+317dbac907	Ghana
+e51335897c	Gibraltar
+3f7db958f1	Granada
+f9243f8429	Grecia
+6f74f979f9	Groenlandia
+82b23dcf4e	Guadalupe
+f8aa3a934e	Guam
+11760e1aac	Guatemala
+2b3cb2665d	Guayana Francesa
+34fb2dc01c	Guernesey
+b47b54fd3a	Guinea
+5d5b0ba273	Guinea Ecuatorial
+2623f47e63	Guinea-Bisáu
+bc88a24030	Guyana
+c1d5607198	Haití
+5aa588714a	Honduras
+b13ce0da5c	Hungría
+967ce367d8	India
+35536a41b2	Indonesia
+01aa4d2337	Irak
+9376f9173d	Irlanda
+4027a47a61	Irán
+ee089b2558	Isla Bouvet
+59444ff7fb	Isla Norfolk
+3c962aebf5	Isla de Man
+30a5326403	Isla de Navidad
+1ab346571c	Islandia
+30a0d878e4	Islas Aland
+b600cebdac	Islas Caimán
+f72b9b15f6	Islas Cocos
+e7c2603c94	Islas Cook
+e191b80b11	Islas Feroe
+c6b20998dc	Islas Georgia del Sur y Sandwich del Sur
+26eed33383	Islas Heard y McDonald
+6f040ccc33	Islas Malvinas
+76547e805e	Islas Marianas del Norte
+881a2e93e4	Islas Marshall
+aba4344592	Islas Pitcairn
+05710241fd	Islas Salomón
+b77ccad767	Islas Turcas y Caicos
+efd11976d2	Islas Vírgenes Británicas
+ba88eb8d73	Islas Vírgenes de EE. UU.
+539c35514f	Islas menores alejadas de EE. UU.
+4c197dfd67	Israel
+102fe67471	Italia
+5eedd6a16a	Jamaica
+28f883262b	Japón
+ff4636d0ca	Jersey
+2ee9f70fec	Jordania
+12a75a1a28	Kazajistán
+cc10edd669	Kenia
+b90d868cc5	Kirguistán
+3f57adf2c0	Kiribati
+93295b0c76	Kuwait
+7998be8d44	Laos
+82dabbc540	Lesoto
+df897258b6	Letonia
+1ed5dd9d83	Liberia
+4dc1ab0262	Libia
+b0ddce0f54	Liechtenstein
+344d8e0ab5	Lituania
+3d157e9ac2	Luxemburgo
+9b21ddda03	Líbano
+a45bf76d1e	Macedonia del Norte
+f92bcb6a06	Madagascar
+80cca7ae36	Malasia
+0c5e78af0f	Malaui
+6e42e0d526	Maldivas
+daa6a489db	Mali
+1a591a3e91	Malta
+a2d15aea1f	Marruecos
+01a2bcc8be	Martinica
+36335bda9e	Mauricio
+85fa355bdb	Mauritania
+dcc64425ee	Mayotte
+5a7d7bc916	Micronesia
+b1050ea4b7	Moldavia
+f54da380ba	Mongolia
+479fb34bdb	Montenegro
+35f005157c	Montserrat
+a40a9be00a	Mozambique
+e43063f998	Myanmar (Birmania)
 e9d4eca609	México
-7299ecad9c	Emiratos Árabes
+778972c5a3	Mónaco
+bfe79debce	Namibia
+f648c72a69	Nauru
+0e1d589f58	Nepal
+4812648c8a	Nicaragua
+9742d008c4	Nigeria
+c635e30148	Niue
+8b2d2d5398	Noruega
+38412cb4b3	Nueva Caledonia
+91993de1f8	Nueva Zelanda
+5020692f53	Níger
+6a7c87b7ad	Omán
+e305e85187	Pakistán
+cb7a9c7962	Palaos
+88329bdf2e	Panamá
+d7ad9fdde6	Papúa Nueva Guinea
+71a4529647	Paraguay
+9224b93177	Países Bajos
+367866f0fd	Perú
+ae4e2dc94a	Polinesia Francesa
+759a6635c1	Polonia
+fe23c52dc2	Puerto Rico
+ef86dac3cc	RAE de Hong Kong (China)
+71693ebafd	RAE de Macao (China)
+5f88e4464d	Reino Unido
+555a80a657	República Centroafricana
+0672772b39	República Democrática del Congo
+027be5b31e	República Dominicana
+761fa4009a	Reunión
+4a2e60a0f8	Ruanda
+3e15400ebd	Rumanía
+bb1e7cd019	Rusia
+f5680604ea	Samoa
+aa0d4911dc	Samoa Americana
+e14691d687	San Bartolomé
+2b730c9087	San Cristóbal y Nieves
+87fd3befcc	San Marino
+56208d737f	San Martín
+927a2c9421	San Pedro y Miquelón
+092b77981c	San Vicente y las Granadinas
+fc29bf395d	Santa Elena
+25c4d6410e	Santa Lucía
+ff18c552d9	Santo Tomé y Príncipe
+d8973b8edf	Senegal
+6d31bf00d7	Serbia
+3d2d7b1c34	Seychelles
+a6bd40fb37	Sierra Leona
+b9f87c80f8	Singapur
+ad7c3cc73f	Sint Maarten
+3fe830bd1e	Siria
+4dfdf195ec	Somalia
+197042c4de	Sri Lanka
+649ed271aa	Sudáfrica
+b84b584bf7	Sudán
+270d79e588	Sudán del Sur
+b272f400bd	Suecia
+0216985bc0	Suiza
+fefdec5340	Surinam
+ac97e850a4	Svalbard y Jan Mayen
+be738643ae	Sáhara Occidental
+8337499bf3	Tailandia
+c08f945b9b	Taiwán
+7e380be8dc	Tanzania
+a2403e05f1	Tayikistán
+3fe5369cf9	Territorio Británico del Océano Índico
+2b41c1f98e	Territorios Australes Franceses
+a44553b8d2	Territorios Palestinos
+2d79f6dbae	Timor-Leste
+30949d5f4a	Togo
+a08c1ca2fc	Tokelau
+e8a1234b84	Tonga
+acf5d02f08	Trinidad y Tobago
+db2e2f192c	Turkmenistán
+85be6fce66	Turquía
+9a2248f7c4	Tuvalu
+9168d62b9d	Túnez
+70b8077ab1	Ucrania
+e92904bce8	Uganda
+66b98924b3	Uruguay
+3c244aef39	Uzbekistán
+d16ad2dcc6	Vanuatu
+9d4ac43d5e	Venezuela
+681101d8f9	Vietnam
+4db31d077f	Wallis y Futuna
+ac33d641f4	Yemen
+340b315dab	Yibuti
+dcf25ed56c	Zambia
+7286bb8ad7	Zimbabue
 ada1c1ef4a	Otro
 eb9e23efc4	Mensaje
 270ee2cedf	Acepto la <a1>política de privacidad</a> y que GIMPADEL me contacte sobre esta solicitud.
@@ -912,6 +1147,7 @@ a87b2ada34	PVC blanco o transparente de 700 g/m² con tratamiento ignífugo M2, 
 660de99927	Cálculo estructural
 8ae3e5bb06	Conforme a los Eurocódigos (normas estructurales europeas)
 6b19946fda	Fabricación
+57d14ebe4e	Portugal (las pistas GIMPADEL se fabrican en España)
 e442937c31	Line: luz natural difusa a través de la membrana de PVC.
 6eff3412cb	Arena: varias pistas en paralelo bajo una única estructura diáfana.
 d0a21e0e5d	Cómo trabajamos tu cubierta
@@ -929,7 +1165,7 @@ a895eaeb5c	Las medidas son de referencia. El largo depende del número de pistas
 72cdc68d8f	¿Qué cubierta es mejor para varias pistas?
 68222206ce	Si las pistas están en línea, una tras otra, los modelos Line son modulares y se alargan según el número de pistas. Si están en paralelo, una junto a otra, los modelos Arena, de 23 m de ancho, cubren dos o más pistas junto con pasillos, zonas de ocio, bar o vestuarios.
 449bcfcc2e	¿Qué altura tiene una cubierta para pista de pádel?
-e69c0158f8	Según el modelo, la altura central va de 9,60 m (Line Club) a 10,12 m (Arena Premier), y la altura lateral de 4,65 m a 6,60 m. El reglamento de pádel recomienda una altura libre mínima de 6 m sobre la zona de juego.
+4ff71408c6	Según el modelo, la altura central va de 9,60 m (Line Club) a 10,26 m (Arena Competition), y la altura lateral de 4,79 m a 6,60 m. El reglamento de pádel recomienda una altura libre mínima de 6 m sobre la zona de juego.
 6389a11c52	¿De qué material es la cubierta?
 2af0523f4e	La estructura es de aluminio anodizado o lacado (aleación 6082 T6), con uniones de acero galvanizado en caliente, membrana de PVC blanco de 700 g/m² con tratamiento ignífugo M2 y arriostramiento con cables de acero de 10 mm.
 656e6a429f	¿Cuánto mide una cubierta para 4 pistas de pádel?
@@ -952,7 +1188,7 @@ ebc9f9f110	Alzado del pórtico de la cubierta Arena Competition: 23 metros de lu
 ff3a420202	Cubierta Line Competition sobre pista de pádel
 4cb840f410	Alzado de la cubierta Line Competition: 15,00 m de ancho, 6,10 m de altura lateral y 9,80 m en el centro
 7c3bfdbdc3	Cubierta Arena Competition sobre pista de pádel
-917c2cf38b	Alzado de la cubierta Arena Competition: 23,00 m de ancho, 4,65 m de altura lateral y 10,10 m en el centro
+23692a8166	Alzado de la cubierta Arena Competition: 23,00 m de ancho, 4,79 m de altura lateral y 10,26 m en el centro
 2ea9e98c5b	Cubierta Arena Premier sobre pista de pádel
 fbb0c1e1d4	Alzado de la cubierta Arena Premier: 23,00 m de ancho, 6,22 m de altura lateral y 10,12 m en el centro
 aa8654155c	Interior de una cubierta Line sobre una pista de pádel
@@ -1092,24 +1328,8 @@ fbc18497db	Descubre todos nuestros proyectos
 a312de5c01	Ver proyectos <i1>→</i>
 d180a557cb	América
 3c5e2ae823	Oriente Medio
-cc10edd669	Kenia
 58aca01bc6	Asia-Pacífico
 76ab5f50ae	países con pistas<br>GIMPADEL instaladas
-593905b319	Austria
-3d157e9ac2	Luxemburgo
-9376f9173d	Irlanda
-3c962aebf5	Isla de Man
-b13ce0da5c	Hungría
-3e15400ebd	Rumanía
-f9243f8429	Grecia
-6e80721dfe	Canadá
-027be5b31e	República Dominicana
-9d4ac43d5e	Venezuela
-93295b0c76	Kuwait
-8f2eb062b1	Arabia Saudí
-6726b80262	Catar
-35536a41b2	Indonesia
-ceafb51e2b	Australia
 578c47e3fb	Clubes y proyectos que confían en GIMPADEL
 aa6302584b	Red de distribución
 ac60f09c73	¿Quieres distribuir <em>nuestras pistas?</em>

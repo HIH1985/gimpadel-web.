@@ -447,12 +447,12 @@ desde 25,00 m
 Altura lateral
 6,60 m
 6,10 m
-4,65 m
+4,79 m
 6,22 m
 Altura central
 9,60 m
 9,80 m
-10,10 m
+10,26 m
 10,12 m
 Viga principal
 210 × 110 × 5,5 mm
@@ -473,7 +473,7 @@ Cables de acero de 10 mm con recubrimiento de PVC transparente
 Cálculo estructural
 Conforme a los Eurocódigos (normas estructurales europeas)
 Fabricación
-Portugal
+Portugal (las pistas GIMPADEL se fabrican en España)
 #### Cómo trabajamos tu cubierta
 - Proyecto. Nos cuentas la ubicación, el número de pistas y cómo usarás el espacio; estudiamos el encaje de pista y cubierta.
 - Personalización. Eliges modelo, acabados, colores y opciones para que la instalación refleje la identidad de tu club.
@@ -483,7 +483,7 @@ Portugal
 #### Preguntas frecuentes sobre cubiertas
 La Line Club, de 10,70 m de ancho, cubre solo la zona de juego y se instala pegada a la pista. Si quieres cubrir también los pasillos de acceso y tener espacio para el juego fuera de pista, la opción es la Line Competition, de 15 m de ancho.
 Si las pistas están en línea, una tras otra, los modelos Line son modulares y se alargan según el número de pistas. Si están en paralelo, una junto a otra, los modelos Arena, de 23 m de ancho, cubren dos o más pistas junto con pasillos, zonas de ocio, bar o vestuarios.
-Según el modelo, la altura central va de 9,60 m (Line Club) a 10,12 m (Arena Premier), y la altura lateral de 4,65 m a 6,60 m. El reglamento de pádel recomienda una altura libre mínima de 6 m sobre la zona de juego.
+Según el modelo, la altura central va de 9,60 m (Line Club) a 10,26 m (Arena Competition), y la altura lateral de 4,79 m a 6,60 m. El reglamento de pádel recomienda una altura libre mínima de 6 m sobre la zona de juego.
 La estructura es de aluminio anodizado o lacado (aleación 6082 T6), con uniones de acero galvanizado en caliente, membrana de PVC blanco de 700 g/m² con tratamiento ignífugo M2 y arriostramiento con cables de acero de 10 mm.
 Con pistas en paralelo, una cubierta Arena de 23 m de ancho y unos 48 m de largo cubre cuatro pistas con sus pasillos, en una sola estructura sin pilares dentro de la zona de juego: unos 1.100 m² cubiertos. Es la solución que estamos ejecutando en Boadilla del Monte (Madrid).
 Sí. Las cortinas laterales son recogibles y pueden ser de PVC blanco o transparente, para ventilar de forma natural en los meses de calor y cerrar en invierno.
@@ -606,7 +606,7 @@ EN 1990, EN 1993-1-1, EN 1993-1-8, EN 1999-1-1 y EN 13782
 Sistema
 Modular, ampliable, 100 % desmontable y reutilizable
 Fabricación
-Portugal
+Portugal (las pistas GIMPADEL se fabrican en España)
 #### Detalles del sistema
 Diseñada para transportarse, manipularse e instalarse con facilidad, y para desmontarse y reutilizarse por completo. Es la base ideal para nuestras pistas móviles para eventos, para terrazas y cubiertas de edificios, solares temporales o naves sin solera.
 #### Ficha técnica de la plataforma portátil en PDF

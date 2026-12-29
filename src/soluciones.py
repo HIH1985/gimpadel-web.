@@ -8,7 +8,7 @@ CUBIERTAS = [
     dict(k='line-competition', nombre='Line Competition', familia='Line', ancho=15.00, largo=22.50, lat=6.10, cen=9.80, viga='210 × 110 × 5,5 mm', pistas=1,
          corto='Cubre la pista y los pasillos de circulación y acceso. Permite el juego fuera de pista.',
          rasgos=['Para pistas en línea con pasillos cubiertos', 'Espacio para juego fuera de pista', 'Cortinas laterales recogibles para ventilación natural', 'Estructura modular ampliable']),
-    dict(k='arena-competition', nombre='Arena Competition', familia='Arena', ancho=23.00, largo=25.00, lat=4.65, cen=10.10, viga='240 × 110 × 4 mm', pistas=2,
+    dict(k='arena-competition', nombre='Arena Competition', familia='Arena', ancho=23.00, largo=25.00, lat=4.79, cen=10.26, viga='240 × 110 × 4 mm', pistas=2,
          corto='Para dos o más pistas en paralelo, con pasillos y zonas de ocio cubiertas.',
          rasgos=['Para clubes y academias', 'Espacio para juego fuera de pista', 'Pasillos de circulación cubiertos alrededor de las pistas', 'Cortinas laterales recogibles · estructura modular ampliable']),
     dict(k='arena-premier', nombre='Arena Premier', familia='Arena', ancho=23.00, largo=25.00, lat=6.22, cen=10.12, viga='240 × 110 × 4 mm', pistas=2,
@@ -22,7 +22,7 @@ CUB_COMUN = [
     ('Cortinas laterales', 'PVC blanco o transparente de 700 g/m² con tratamiento ignífugo M2, recogibles'),
     ('Arriostramiento', 'Cables de acero de 10 mm con recubrimiento de PVC transparente'),
     ('Cálculo estructural', 'Conforme a los Eurocódigos (normas estructurales europeas)'),
-    ('Fabricación', 'Portugal'),
+    ('Fabricación', 'Portugal (las pistas GIMPADEL se fabrican en España)'),
 ]
 CUB_VENTAJAS = [('Eurocódigos', 'Estructura calculada según las normas estructurales europeas.'),
                 ('Protección', 'Alta resistencia al viento, la lluvia y la radiación UV.'),
@@ -259,7 +259,7 @@ def page_cubiertas():
     vent = ''.join(f'<div><b>{esc(t)}</b><p>{esc(d)}</p></div>' for t, d in CUB_VENTAJAS)
     faq = [('¿Qué cubierta necesito para una sola pista de pádel?', 'La Line Club, de 10,70 m de ancho, cubre solo la zona de juego y se instala pegada a la pista. Si quieres cubrir también los pasillos de acceso y tener espacio para el juego fuera de pista, la opción es la Line Competition, de 15 m de ancho.'),
            ('¿Qué cubierta es mejor para varias pistas?', 'Si las pistas están en línea, una tras otra, los modelos Line son modulares y se alargan según el número de pistas. Si están en paralelo, una junto a otra, los modelos Arena, de 23 m de ancho, cubren dos o más pistas junto con pasillos, zonas de ocio, bar o vestuarios.'),
-           ('¿Qué altura tiene una cubierta para pista de pádel?', 'Según el modelo, la altura central va de 9,60 m (Line Club) a 10,12 m (Arena Premier), y la altura lateral de 4,65 m a 6,60 m. El reglamento de pádel recomienda una altura libre mínima de 6 m sobre la zona de juego.'),
+           ('¿Qué altura tiene una cubierta para pista de pádel?', 'Según el modelo, la altura central va de 9,60 m (Line Club) a 10,26 m (Arena Competition), y la altura lateral de 4,79 m a 6,60 m. El reglamento de pádel recomienda una altura libre mínima de 6 m sobre la zona de juego.'),
            ('¿De qué material es la cubierta?', 'La estructura es de aluminio anodizado o lacado (aleación 6082 T6), con uniones de acero galvanizado en caliente, membrana de PVC blanco de 700 g/m² con tratamiento ignífugo M2 y arriostramiento con cables de acero de 10 mm.'),
            ('¿Cuánto mide una cubierta para 4 pistas de pádel?', 'Con pistas en paralelo, una cubierta Arena de 23 m de ancho y unos 48 m de largo cubre cuatro pistas con sus pasillos, en una sola estructura sin pilares dentro de la zona de juego: unos 1.100 m² cubiertos. Es la solución que estamos ejecutando en Boadilla del Monte (Madrid).'),
            ('¿Se pueden abrir los laterales?', 'Sí. Las cortinas laterales son recogibles y pueden ser de PVC blanco o transparente, para ventilar de forma natural en los meses de calor y cerrar en invierno.'),
@@ -384,7 +384,7 @@ def page_plataforma():
             ('Tablero', 'Paneles VIROC de 22 mm, gris cemento, reacción al fuego B-s1,d0 (EN 13501-1)'),
             ('Carga de uso', '4 kN/m² repartida sobre el tablero'), ('Carga máxima por pie', '25 kN'),
             ('Tornillería', 'Clase 8.8'), ('Cálculo según', 'EN 1990, EN 1993-1-1, EN 1993-1-8, EN 1999-1-1 y EN 13782'),
-            ('Sistema', 'Modular, ampliable, 100 % desmontable y reutilizable'), ('Fabricación', 'Portugal')]
+            ('Sistema', 'Modular, ampliable, 100 % desmontable y reutilizable'), ('Fabricación', 'Portugal (las pistas GIMPADEL se fabrican en España)')]
     sp = ''.join(f'<tr><th scope="row">{esc(n)}</th><td>{esc(d)}</td></tr>' for n, d in spec)
     perf = [('Viga reforzada', '150 × 55 mm', 'Forma las vigas de 2,5 m y de 1,25 m con los perfiles macho y hembra.'),
             ('Pilar exterior', '93 × 93 mm', 'El pie: se desliza sobre el pilar interior para fijar la altura.'),
@@ -692,8 +692,8 @@ CON_CSS = """
 """
 CSS += CON_CSS
 
-CON_PAISES = [('ES', 'España'), ('IT', 'Italia'), ('PT', 'Portugal'), ('FR', 'Francia'), ('BE', 'Bélgica'), ('CH', 'Suiza'), ('DE', 'Alemania'), ('NL', 'Países Bajos'),
-              ('GB', 'Reino Unido'), ('CZ', 'Rep. Checa'), ('SE', 'Suecia'), ('US', 'Estados Unidos'), ('MX', 'México'), ('AE', 'Emiratos Árabes'), ('', 'Otro')]
+from paises import PAISES_ISO
+CON_PAISES = PAISES_ISO + [('', 'Otro')]
 CON_TIPOS = ['Presupuesto de pistas', 'Cubiertas o plataforma', 'Quiero ser distribuidor', 'Postventa y mantenimiento', 'Otra consulta']
 CON_IC = {
     'mail': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg>',

@@ -51,6 +51,8 @@ $mensaje = clean($in['mensaje'] ?? '', 2000);
 $conf    = is_array($in['configuracion'] ?? null) ? $in['configuracion'] : [];
 $utm     = is_array($in['utm'] ?? null) ? $in['utm'] : [];
 $origen  = clean($in['origen'] ?? '', 300);
+$enlace  = trim((string)($in['enlace'] ?? ''));   // enlace (corto) que reabre exactamente esta configuración
+if (!preg_match('#^https://(www\.|pruebas\.)?gimpadel\.com/(c/[A-Za-z0-9]{7}|(?:[a-z]{2}/)?[a-z0-9-]+/\?c=[A-Za-z0-9_-]{10,8000})$#', $enlace)) { $enlace = ''; }
 $idioma  = clean($in['idioma'] ?? 'es', 5);
 $contacto = (($in['canal'] ?? '') === 'contacto');   // formulario de la página Contacto
 if (!$contacto && (strlen(preg_replace('/\D/', '', $tel)) < 6 || $pais === '')) { fail(422, 'Teléfono y país son obligatorios'); }
@@ -70,6 +72,7 @@ foreach ($conf as $k => $v) {
 }
 $description = '<p><b>' . ($contacto ? 'Consulta desde el formulario de contacto de la web' : ($consulta ? 'Consulta desde el configurador de la web, sin configurar pista' : 'Solicitud desde el configurador 3D de la web')) . '</b></p>'
     . '<table border="1" cellpadding="4" style="border-collapse:collapse">' . $rows . '</table>'
+    . ($enlace !== '' ? '<p><b>Abrir esta configuración en el configurador 3D:</b> <a href="' . h($enlace) . '" target="_blank">' . h($enlace) . '</a></p>' : '')
     . ($mensaje !== '' ? '<p><b>Mensaje:</b><br>' . nl2br(h($mensaje)) . '</p>' : '')
     . '<p style="color:#888">Página: ' . h($origen) . ' · Idioma: ' . h($idioma)
     . ($utm ? ' · UTM: ' . h(http_build_query($utm)) : '') . '</p>';

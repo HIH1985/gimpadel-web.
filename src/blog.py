@@ -90,7 +90,7 @@ dict(slug='premios-gimpadel-padelcyl-fele', cat='Noticias', img='premios-gimpade
 <p>Gracias a la Federación de Pádel de Castilla y León, a FELE y, sobre todo, a los clubes que confían en nosotros. Si estás pensando en tu próximo proyecto, puedes diseñar tu pista en el <a href="{{u:#configurador}}">configurador 3D</a> o ver nuestros modelos <a href="{{u:pistas/berilio-pro/}}">Berilio Pro</a>, <a href="{{u:pistas/berilio-panoramic/}}">Berilio Panoramic</a> y <a href="{{u:pistas/berilio-full-panoramic/}}">Berilio Full Panoramic</a>.</p>''',
  faq=[('¿Qué premios ha recibido GIMPADEL?', 'La Mención Especial 2025 de la Federación de Pádel de Castilla y León (Gala Padelcyl 2026) y la Mención Especial Sector Servicios de FELE en el XXXIV Día de la Empresa. Además, Padel Arena Perugia, equipado con pistas GIMPADEL, fue elegido Best Padel Club in Italy en los Italian Padel Awards.'),
       ('¿Dónde fabrica GIMPADEL sus pistas de pádel?', 'En España, en León, con producción propia y sistema de gestión certificado ISO 9001 e ISO 14001.')]),
-dict(slug='pista-panoramica-o-normal', cat='Guías de compra', img='berilio-full-panoramic-frontal', min=7, pub='2026-12-14',
+dict(slug='pista-panoramica-o-normal', cat='Guías de compra', img='proyecto-requiao-portugal', min=7, pub='2026-12-14',
  titulo='Pista de pádel panorámica o normal: cuál elegir',
  h1='Pista de pádel panorámica o normal: <em>diferencias y cuál elegir</em>',
  desc='Diferencias entre pista de pádel normal (con montantes), panorámica y full panorámica: visibilidad, estructura, juego y cuál elegir para tu club.',
@@ -268,7 +268,7 @@ dict(slug='como-se-fabrica-una-pista-de-padel', cat='Técnica', img='fabrica-det
 <h2 id="orientacion">Orientación e iluminación</h2>
 <p>En exterior se recomienda orientar el eje largo de la pista en dirección <b>norte-sur</b> (admitiendo una variación entre norte-noreste y norte-noroeste) para que el sol no deslumbre. La iluminación debe cumplir la norma UNE-EN 12193; te lo explicamos en <a href="{{u:blog-pistas-de-padel/iluminacion-pistas-de-padel/}}">iluminación de pistas de pádel</a>.</p>''',
  faq=[('¿De qué material es una pista de pádel?', 'Estructura de acero galvanizado y lacado, vidrio templado de seguridad de 10 o 12 mm, malla metálica electrosoldada y césped artificial sobre una base plana.'),
-      ('¿Cuánto se tarda en montar una pista de pádel?', 'Con la base preparada, el montaje de una pista suele llevar pocos días. El plazo total depende sobre todo de la obra civil y de las licencias.'),
+      ('¿Cuánto se tarda en montar una pista de pádel?', 'Trabajamos habitualmente con material en stock y, en los pedidos por encargo, el plazo de fabricación es de 6 a 8 semanas, según la carga de trabajo y el número de pistas. Con la base preparada, el montaje lleva aproximadamente 3 días por pista. El plazo total depende sobre todo de la obra civil y de las licencias.'),
       ('¿Qué orientación debe tener una pista de pádel exterior?', 'Se recomienda que el eje largo de la pista vaya en dirección norte-sur, con una variación admisible entre norte-noreste y norte-noroeste.')]),
 
 dict(slug='errores-al-elegir-pista-de-padel', cat='Guías de compra', img='vista-aerea-pistas', min=6, pub='2022-08-30', antiguo='pistas-de-padel/errores-mas-comunes-al-elegir-tu-pista-de-padel/',

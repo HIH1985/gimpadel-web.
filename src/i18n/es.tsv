@@ -20,6 +20,7 @@ bb46e90b22	Configurador 3D
 8541c1877e	Proyectos
 4c99a4f0a8	Quiénes somos
 07d1d6195e	Noticias
+d607fe4678	Diseña tu pista en 3D →
 1099b3d30d	Pedir presupuesto
 4f70d8c37e	Inicio
 960c0e76c8	Accesorios para pistas de pádel
@@ -342,7 +343,6 @@ a4d114c5a9	Preguntas frecuentes
 6f90cd938e	La altura libre mínima sobre la pista es de 6 m, sin vigas ni focos que la invadan.
 f8b1de246e	¿Tienes un proyecto?
 39e4aac7a6	Diseña tu pista en 3D y recibe el presupuesto en menos de 24 h.
-d607fe4678	Diseña tu pista en 3D →
 bffc6edd93	En este artículo
 f0fe349413	¿Dudas con tu proyecto?
 9f92aac66c	Habla con nuestro equipo técnico →
@@ -361,7 +361,7 @@ db365cad9a	Equipo GIMPADEL
 db9878a4a4	Club de pádel indoor con pistas GIMPADEL
 2590b0296b	Padelta, partner de GIMPADEL, campeón de la One Point Challenge Tour
 7e973f976d	Premios y menciones especiales de GIMPADEL, fabricante de pistas de pádel
-6f91d6aff9	Pista de pádel Berilio Full Panoramic de GIMPADEL, vista frontal sin pilares en las esquinas
+c15e7a6aef	Pistas de pádel GIMPADEL en Portugal Requião, Requião, Vila Nova de Famalicão, Portugal
 82df899d1e	Cómo montar un club de pádel paso a paso: estudio de mercado, ubicación, número de pistas, licencias, elección de pistas, iluminación y reservas.
 54802c8766	Cómo montar un club de pádel: guía paso a paso
 0b397e2b77	Cómo se fabrica una pista de pádel | GIMPADEL
@@ -399,7 +399,7 @@ ab5c24e341	Orientación e iluminación
 e3adadfb6b	¿De qué material es una pista de pádel?
 59bea9ea3f	Estructura de acero galvanizado y lacado, vidrio templado de seguridad de 10 o 12 mm, malla metálica electrosoldada y césped artificial sobre una base plana.
 b5a1513f8a	¿Cuánto se tarda en montar una pista de pádel?
-66b7f84583	Con la base preparada, el montaje de una pista suele llevar pocos días. El plazo total depende sobre todo de la obra civil y de las licencias.
+70396d5b6d	Trabajamos habitualmente con material en stock y, en los pedidos por encargo, el plazo de fabricación es de 6 a 8 semanas, según la carga de trabajo y el número de pistas. Con la base preparada, el montaje lleva aproximadamente 3 días por pista. El plazo total depende sobre todo de la obra civil y de las licencias.
 1a5555cb31	¿Qué orientación debe tener una pista de pádel exterior?
 bae431ce9d	Se recomienda que el eje largo de la pista vaya en dirección norte-sur, con una variación admisible entre norte-noreste y norte-noroeste.
 0a8a274ef3	Iluminación de pistas de pádel: lux y LED
@@ -1370,7 +1370,7 @@ e50ac241b9	¿Fabricáis vosotros las pistas?
 feb7530ea8	Sí. Diseñamos y fabricamos en nuestras propias instalaciones en España, lo que nos permite garantizar plazos de entrega y controlar la calidad de cada elemento. Nuestro sistema de gestión está certificado ISO 9001 e ISO 14001.
 3907c7855b	¿Instaláis pistas fuera de España?
 3bb3787d72	Sí. Tenemos pistas en 26 países, como Estados Unidos, Portugal, Francia, Italia, Suiza, Alemania, Austria, Bélgica, Países Bajos, Luxemburgo, Irlanda, Reino Unido, Isla de Man, Hungría, Rumanía, Grecia, Canadá, Indonesia, Kuwait, Arabia Saudí, Catar, República Dominicana, Venezuela, Kenia o Australia. Nuestro equipo de logística e instaladores se desplaza a cualquier parte del mundo.
-7cb6b6b428	Ver 6 preguntas más
+3d9f52855d	Ver 7 preguntas más
 71c2312c9e	¿Cuánto mide una pista de pádel?
 59445afcdd	Una pista de pádel reglamentaria mide 20 × 10 m de superficie de juego. Los fondos tienen 4 m de altura (3 m de vidrio y 1 m de malla) y los laterales combinan vidrio escalonado de 3 y 2 m con malla metálica de 3 m en la zona central.
 2715592277	¿Qué césped instaláis en vuestras pistas de pádel?
@@ -1380,6 +1380,8 @@ feb7530ea8	Sí. Diseñamos y fabricamos en nuestras propias instalaciones en Esp
 3fb0840c45	Ambos son vidrio templado de seguridad conforme a la UNE-EN 12150-1. El de 12 mm aporta más rigidez y un rebote más uniforme, por eso es el habitual en clubes de alto uso y competición; el de 10 mm es una opción válida para proyectos ajustados en presupuesto.
 6b588c08c8	¿Qué incluye vuestro servicio?
 6ecaa7411b	Todo el proceso con un único interlocutor: diseño y conceptualización, fabricación en nuestras propias instalaciones, transporte internacional, instalación con nuestro equipo y mantenimiento posterior.
+7aa1ac52d7	¿Cuánto se tarda en fabricar una pista de pádel?
+af6f363895	Trabajamos habitualmente con material en stock y, en los pedidos por encargo, el plazo de fabricación es de 6 a 8 semanas, según la carga de trabajo y el número de pistas. Con la base preparada, el montaje lleva aproximadamente 3 días por pista. El plazo exacto de fabricación, transporte y montaje te lo confirmamos en el presupuesto.
 d51c91a72d	¿Se puede poner el logo del club en la pista?
 8c015af812	Sí. Podemos incluir tu logo en la protección de la red, en la entrada de la pista y, en la Berilio Full Panoramic, en las aletas de las esquinas. Además puedes elegir cualquier color RAL para la estructura.
 304523e0ff	Bamvolea, León · Pistas GIMPADEL
@@ -1403,7 +1405,6 @@ a616accd84	Padelta Arosa, Arosa, Suiza
 0b9de9af9c	Pistas de pádel GIMPADEL en 254 Racquet Club, Kenia
 506d2b9551	Padelta Chur City, Chur, Suiza
 2d833a78de	Pistas de pádel GIMPADEL en Padelta Chur City, Chur, Suiza
-c15e7a6aef	Pistas de pádel GIMPADEL en Portugal Requião, Requião, Vila Nova de Famalicão, Portugal
 1b2c420072	Mapa interactivo de países con pistas GIMPADEL
 6d4851ee78	Algunos países con pistas GIMPADEL
 08a3b88ea7	Padelta
@@ -1498,9 +1499,12 @@ b3e1294a6e	<strong>Pilares · base y orejetas</strong>Cada pilar es una pieza co
 0985ca2662	Montada
 7d99486c32	Despiece
 f599d47acf	Césped, vidrio y LED
+51355b0b65	Acabados
 ccc289229e	Báculos y perfiles
+7d14fc8849	Báculos
 bbdfb1fa2e	Mallas
 f70f535eed	Red y postes
+cc9db3a795	Red
 9c5f1e211a	Pilares
 9190403c08	El modelo
 4b383d0035	El modelo <b>GIMPADEL Berilio Full Panoramic</b> es <b>la mejor pista</b> del mercado. Su diseño minimalista elimina por completo los pilares en las esquinas y proporciona una <b>visión panorámica de 360 grados</b> sin obstáculos visuales. Perfecta para <b>torneos y exhibiciones</b>.
@@ -1584,7 +1588,7 @@ aa3c886202	Pistas centrales, torneos, exhibiciones, clubes de referencia y event
 13da3ef484	Sí: la estructura se fabrica en cualquier color de la carta RAL, y el césped está disponible en azul, verde, negro, gris, rojo, teja, violeta, azul navy o bitono azul claro / azul oscuro (según fabricante).
 7c0f4a1692	Ver 5 preguntas más
 7905aae9b9	¿Cuánto tarda la instalación de una Berilio Full Panoramic?
-0c31f5e9fe	Al fabricar en nuestras propias instalaciones controlamos los plazos de entrega. Te confirmamos el plazo exacto de fabricación, transporte y montaje en el presupuesto.
+129626a4be	Al fabricar en nuestras propias instalaciones controlamos los plazos de entrega. Trabajamos habitualmente con material en stock y, en los pedidos por encargo, el plazo de fabricación es de 6 a 8 semanas, según la carga de trabajo y el número de pistas. Con la base preparada, el montaje lleva aproximadamente 3 días por pista. Te confirmamos el plazo exacto de fabricación, transporte y montaje en el presupuesto.
 84e3d262d6	¿La Berilio Full Panoramic es una pista reglamentaria?
 1665b70f49	Sí. Tiene las medidas oficiales de 20 × 10 m y los cerramientos que fija el Reglamento de Juego de la FIP: fondos de 4 m (3 m de vidrio y 1 m de malla) y laterales escalonados de vidrio con malla central.
 56b8b64286	¿Se puede instalar la Berilio Full Panoramic en exterior?
@@ -2288,7 +2292,7 @@ c573e5d577	Red y césped de competición
 df3e704ff2	Diseñamos, fabricamos e instalamos pistas de pádel para clubes de todo el mundo, con el trato cercano de un equipo que conoce cada proyecto por su nombre.
 c4f5d20b43	De un encargo nació <em>una marca, y sobre todo un equipo</em>
 4d16852086	Nuestro equipo en el Padel World Summit de Barcelona ’26
-c9a26f8fd8	Héctor Arroyo, fundador de GIMPADEL, venía del diseño gráfico. Un día un amigo le pidió que le diseñara una pista de pádel, de hierro y vidrio.
+3ba644b5ea	Héctor Arroyo, fundador de GIMPADEL, venía del mundo del diseño, con un máster en diseño industrial. Un día un amigo le pidió que le diseñara una pista de pádel, de hierro y vidrio.
 1ac7df7dc8	Aquel encargo lo cambió todo. Héctor creía en el pádel y estaba convencido de que era un deporte con mucho futuro. De esa primera pista y de esa convicción nació, en León, la marca GIMPADEL.
 4c52f40777	Hoy GIMPADEL sigue teniendo sus raíces en León y la ambición de ayudar a clubes de Europa y de fuera de ella a tener las pistas que imaginan. Pero no queremos trabajar como una marca grande: detrás de cada proyecto sigue habiendo personas que lo piensan, lo dibujan y lo cuidan como si fuera para un amigo. Una filosofía cercana, que no cambia con la distancia.
 e84b64f4b7	Clientes

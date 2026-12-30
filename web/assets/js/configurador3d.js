@@ -556,7 +556,7 @@ export function createConfigurator(container, opts = {}) {
         const capG = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b))));
         return [geo, capG];
       };
-      const H = 2.02, T = 0.11, D = 0.11, R = 0.045;
+      const H = state.model === 'pro' ? 2.02 : 2.19, T = 0.11, D = 0.11, R = 0.045;   // altura libre del acceso medida en el CAD de cada modelo
       const pad = (len, px, py, pz, rotZ) => {
         const grp = new THREE.Group(); grp.position.set(px, py, pz); if (rotZ) grp.rotation.z = rotZ;
         const [geo, capG] = padGeo(T, D, len, R);
